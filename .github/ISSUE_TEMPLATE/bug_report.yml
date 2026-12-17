@@ -1,0 +1,54 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The keys you press or the code you run, in order, starting from the Python prompt.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Versions of pyreadline3 (`pip show pyreadline3`), Python and Windows.
+      placeholder: pyreadline3 3.5.6, Python 3.13.2, Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: terminal
+    attributes:
+      label: Terminal
+      description: The window the program runs in.
+      placeholder: Windows Terminal, conhost (cmd.exe), VS Code terminal, PyCharm, ...
+    validations:
+      required: true
+  - type: input
+    id: program
+    attributes:
+      label: Program
+      description: The program which shows the problem.
+      placeholder: python, IPython, pdb, a program of your own, ...
+    validations:
+      required: true
+  - type: dropdown
+    id: basic-repl
+    attributes:
+      label: Is the environment variable PYTHON_BASIC_REPL set?
+      description: Python 3.13 and later use their own prompt, unless it is set.
+      options:
+        - "No"
+        - "Yes"
+        - I do not know
+    validations:
+      required: true

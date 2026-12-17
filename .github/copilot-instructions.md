@@ -1,0 +1,46 @@
+# Instructions for coding agents
+
+`pyreadline3`: the `readline` module for Python on Windows, in pure Python on `ctypes`, without dependencies. Over a million downloads a month, and `import readline` runs in every interactive Python which has it: **correctness comes first**.
+
+This is the only file for agent instructions; `CLAUDE.md` just includes it. Put standing rules of the maintainer here, not in a memory. Keep it short: it is read in every session.
+
+## Tokens
+
+- Never read raw logs or full output. Redirect to a file; read the summary, the failures or a `grep` of it, 40 lines at most. Use quiet flags (`pytest -q --tb=short`, `git diff --stat`).
+- Search first, read only the lines needed, batch independent calls, do not reread what you wrote.
+- Delegate self-contained work to the cheapest model which can do it. Brief: files owned, rules, what done looks like, report under 30 lines.
+  - Haiku: test matrix, collecting facts, mechanical edits
+  - Sonnet: tests of existing behavior, docs, workflows
+  - Opus: console behavior, compatibility, design, final review
+- Do not delegate what takes a few commands. One writer per file. Check the diff and run the checks on delegated work.
+
+## Commands
+
+`uv` and `make` only; `make` lists the targets. `make check` before finishing, `make test-all` for every Python version. Workflows call make targets.
+
+## Compatibility
+
+- Python 3.8 to the newest release, all tested. Only the maintainer drops one.
+- `readline` behaves as CPython documents it; document deliberate differences.
+- Other projects import from the submodules: moved names stay importable from the old place.
+- `import readline` never raises, prints or stalls because of the user's machine.
+
+## Code
+
+- At most 300 lines per file and one class (enums and exceptions too) per module, checked by `tests/test_repository_rules.py`. Its list of older exceptions only shrinks.
+- Split an older file only once tests cover it.
+- `ruff`, strict `mypy`, `pytest`; American English.
+
+## Tests
+
+- A fix comes with a test which fails without it. Coverage never goes down.
+- Test console behavior in the real pseudo console of `tests/terminal`, not with a stand-in.
+- Never touch the history, settings or clipboard of the user.
+
+## Docs and git
+
+- One improvement per pull request, small enough to review closely. Never mix a refactoring, tooling or docs with a change of behavior.
+- A refactoring changes no behavior at all, and proves it: same tests before and after, same names importable. Report a bug found on the way; fix it in its own pull request.
+- In the same change, update `docs/project/changelog.rst` ("Unreleased") for what users notice, and `docs/project/roadmap.rst` for what is finished, found or put off. Setup and releases: `docs/project/development.rst`.
+- Commit, push, open pull requests or answer issues only when asked. `master` takes squashed pull requests, merged by the maintainer.
+- Never claim a fix for a problem which was not reproduced.

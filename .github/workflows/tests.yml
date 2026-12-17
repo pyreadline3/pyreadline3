@@ -1,0 +1,201 @@
+name: Tests
+
+on:
+  pull_request:
+    branches: [master]
+  schedule:
+    # Daily on master, to notice new releases of Python or of the
+    # development tools which break the tests.
+    - cron: "23 3 * * *"
+  # Allows a run by hand from the Actions tab.
+  workflow_dispatch:
+
+# The jobs only read the repository.
+permissions:
+  contents: read
+
+# A new commit on a pull request replaces the runs of the previous one, which
+# would otherwise wait for runners ahead of it. Runs on master are kept.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # The package works on Windows only, so every job which imports it runs there.
+  run-tests:
+    name: Run tests on ${{ matrix.os }} with Python ${{ matrix.python-version }}
+
+    strategy:
+      matrix:
+        os: [windows-latest]
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+        include:
+          # The previous release of Windows, with the oldest and the newest Python.
+          - { os: windows-2022, python-version: "3.8" }
+          - { os: windows-2022, python-version: "3.15" }
+          # Windows on ARM, with the oldest and the newest Python which
+          # has a build for it. The full names keep uv from using an emulated one.
+          - { os: windows-11-arm, python-version: cpython-3.11-windows-aarch64-none }
+          - { os: windows-11-arm, python-version: cpython-3.15-windows-aarch64-none }
+      fail-fast: false
+
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+
+    # make runs its commands with the shell it finds, so use bash on every
+    # system.
+    defaults:
+      run:
+        shell: bash
+
+    env:
+      # Run in the environment which make install-test created, without
+      # adding the other development tools to it.
+      UV_NO_SYNC: "1"
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: make install-test
+
+      - name: Run the tests
+        run: make test
+        timeout-minutes: 20 # a hanging test fails the run, so that it is reported
+
+  # The 32-bit Python of Windows is still in use.
+  run-tests-32-bit:
+    name: Run tests with 32-bit Python 3.13
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        shell: bash
+
+    env:
+      UV_NO_SYNC: "1"
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: cpython-3.13-windows-x86-none
+
+      - name: Install dependencies
+        run: make install-test
+
+      - name: Show the interpreter
+        run: uv run python -c "import struct; print(struct.calcsize('P') * 8, 'bit')"
+
+      - name: Run the tests
+        run: make test
+        timeout-minutes: 20 # a hanging test fails the run, so that it is reported
+
+  # Coverage runs on one version: the subprocess measurement needs a newer
+  # coverage than Python 3.8 can install.
+  run-coverage:
+    name: Measure the coverage
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        shell: bash
+
+    env:
+      UV_NO_SYNC: "1"
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: make install-test
+
+      - name: Run the tests with coverage
+        run: make coverage
+        timeout-minutes: 20
+
+  # The other jobs install the versions of uv.lock, which only change once a
+  # month. This one installs the newest release of every development tool,
+  # so a release which breaks the tests shows within a day.
+  run-tests-with-latest-dependencies:
+    name: Run tests with the latest dependencies
+    if: github.event_name != 'pull_request'
+
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        shell: bash
+
+    env:
+      UV_NO_SYNC: "1"
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.15"
+
+      - name: Install the newest versions of the dependencies
+        run: make install-latest
+
+      - name: Show the installed versions
+        run: uv pip list
+
+      - name: Run the tests
+        run: make test
+        timeout-minutes: 20 # a hanging test fails the run, so that it is reported
+
+  # A failed run on a schedule otherwise only shows in the Actions tab.
+  report-failure:
+    name: Report a failed daily run
+    needs:
+      - run-tests
+      - run-tests-32-bit
+      - run-coverage
+      - run-tests-with-latest-dependencies
+    if: failure() && github.event_name == 'schedule'
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+      issues: write # required to open the issue
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Open an issue, or comment on the open one
+        run: make report-failure
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

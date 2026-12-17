@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://pyreadline3.readthedocs.io/
+    about: Guides and the reference.
+  - name: Ask a question
+    url: https://github.com/pyreadline3/pyreadline3/discussions
+    about: Ask for help with using the package.
+  - name: Report a vulnerability
+    url: https://github.com/pyreadline3/pyreadline3/security/advisories/new
+    about: Report a security problem privately, not in a public issue.

@@ -1,114 +1,358 @@
 [build-system]
-requires = ["setuptools", "setuptools-scm", "setuptools-git-versioning"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling>=1.27", "hatch-vcs"]
+build-backend = "hatchling.build"
+
 
 [project]
 name = "pyreadline3"
-authors = [
-    { name = "Bassem Girgis", email = "brgirgis@gmail.com" },
-    { name = "Jorgen Stenarson", email = "jorgen.stenarson@kroywen.se" },
-    { name = "Gary Bishop", email = "unknwon@unknown.com" },
-    { name = "Jack Trainor", email = "unknwon@unknown.com" },
-]
-maintainers = [{ name = "Bassem Girgis", email = "brgirgis@gmail.com" }]
+dynamic = ["version"]
 description = "A python implementation of GNU readline."
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.8"
-keywords = ['readline', 'pyreadline', 'pyreadline3']
-license = { text = "BSD" }
-classifiers = [
-    'Development Status :: 5 - Production/Stable',
-
-    'Environment :: Console',
-
-    'Operating System :: Microsoft :: Windows',
-
-    'License :: OSI Approved :: BSD License',
-
-    'Programming Language :: Python :: 3.8',
-    'Programming Language :: Python :: 3.9',
-    'Programming Language :: Python :: 3.10',
-    'Programming Language :: Python :: 3.11',
-    'Programming Language :: Python :: 3.12',
+license = "BSD-3-Clause"
+license-files = ["LICENSE.md"]
+authors = [
+  { name = "Bassem Girgis", email = "brgirgis@gmail.com" },
+  { name = "Jorgen Stenarson", email = "jorgen.stenarson@kroywen.se" },
+  { name = "Gary Bishop" },
+  { name = "Jack Trainor" },
 ]
+maintainers = [{ name = "Bassem Girgis", email = "brgirgis@gmail.com" }]
+keywords = ["readline", "pyreadline", "pyreadline3"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+]
+# No dependencies: the package is pure Python on ctypes.
 dependencies = []
-dynamic = ["version"]
+
 
 [project.urls]
 Homepage = "https://github.com/pyreadline3/pyreadline3"
-Documentation = "https://github.com/pyreadline3/pyreadline3"
+Documentation = "https://pyreadline3.readthedocs.io/"
 Repository = "https://github.com/pyreadline3/pyreadline3.git"
 Issues = "https://github.com/pyreadline3/pyreadline3/issues"
-Changelog = "https://github.com/pyreadline3/pyreadline3/blob/master/doc/ChangeLog"
+Changelog = "https://pyreadline3.readthedocs.io/en/latest/project/changelog.html"
 
-[project.optional-dependencies]
-dev = ["build", "flake8", "mypy", "pytest", "twine"]
 
-[tool.setuptools]
-py-modules = ["readline"]
+# The development tools are dependency groups, which are not part of the
+# published metadata. They replace the "dev" extra of earlier releases.
+[dependency-groups]
+# Lower bounds are the newest releases which still install on Python 3.8, so
+# that uv can resolve one lock file for every supported version.
+test = [
+  "pytest>=8.3.0",
+  "pytest-cov>=7.0.0; python_version >= '3.9'",
+  "pytest-cov>=5.0.0; python_version < '3.9'",
+  "pyte>=0.8.2",
+]
+lint = ["mypy>=1.14.0", "ruff>=0.14.0"]
+docs = ["sphinx>=8.1.3", "furo>=2025.9.25", "sphinx-autobuild>=2024.10.3"]
+dev = [
+  { include-group = "test" },
+  { include-group = "lint" },
+  { include-group = "docs" },
+]
 
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["*"]
 
-[tool.setuptools.package-data]
-"*" = ["py.typed", "pyreadlineconfig.ini"]
+# The documentation is built with one Python version, on Read the Docs and
+# in CI. Saying so keeps the lock file from holding older, vulnerable
+# versions of what the theme depends on for the sake of Python 3.8.
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.12" }
+dev = { requires-python = ">=3.12" }
 
-[tool.setuptools.dynamic]
-readme = { file = ["README.md"] }
 
-[tool.setuptools-git-versioning]
-enabled = true
+# The version is the git tag of the release, for example v3.5.6 gives 3.5.6.
+[tool.hatch.version]
+source = "vcs"
+# For source archives from GitHub, which have no tags.
+fallback-version = "0.0.1"
+
+# The wheel holds the top-level module readline and the package pyreadline3,
+# which includes its py.typed markers and pyreadlineconfig.ini.
+[tool.hatch.build.targets.wheel]
+only-include = ["src/pyreadline3", "src/readline.py"]
+sources = ["src"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE.md"]
+
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]
 log_cli = 1
 log_cli_level = "INFO"
 log_cli_format = "%(asctime)s [%(levelname)8s] %(message)s (%(filename)s:%(lineno)s)"
 log_cli_date_format = "%Y-%m-%d %H:%M:%S"
 
-[tool.flake8]
-ignore = ["D", "E1", "E2", "E3", "E5", "W2", "W3", "W5", "E203", "W504", "E712"]
-max-line-length = 80
-exclude = [
-    ".tox",
-    ".nox",
-    ".local",
-    ".git",
-    "__pycache__",
-    ".nox",
-    ".venv",
-    "venv",
-    "env",
-    "build",
-    "dist",
-    ".pytest_cache",
-    "scratch",
+
+[tool.coverage.run]
+source = ["pyreadline3", "readline"]
+omit = ["*/ironpython_*"]
+parallel = true
+# Cover the programs which the tests start. This needs coverage 7.10, which
+# is the one that make coverage runs on.
+patch = ["subprocess"]
+
+[tool.coverage.report]
+# 83 % when this was set. Raise it as the coverage grows.
+fail_under = 82
+
+
+[tool.ruff]
+line-length = 88
+target-version = "py38"
+src = ["src", "tests"]
+extend-exclude = ["doc", "docs/_build"]
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # flake8-bugbear
+  "UP",  # pyupgrade
+  "S",   # flake8-bandit
+  "T20", # flake8-print
+  "D",   # pydocstyle
+]
+ignore = [
+  "D105", # magic methods need no docstring
+  "D107", # constructor parameters are documented in the class docstring
 ]
 
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert and start the interpreter.
+"tests/**" = ["D", "S"]
+"docs/conf.py" = ["D"]
+# Example scripts, which are not part of the package. The codes of UP only shrink.
+"scripts/**" = ["D", "T20", "S", "UP009", "UP031"]
+".github/scripts/*.py" = ["T20", "S603", "S607"]
+# BEGIN LEGACY RUFF
+# Legacy files. This list only shrinks: fix a file, then remove its entry.
+# Never add a file or a code; new files meet every rule.
+"src/pyreadline3/__init__.py" = ["D104", "F401", "F403", "I001", "UP009", "UP032"]
+"src/pyreadline3/clipboard/__init__.py" = ["D104", "UP009"]
+"src/pyreadline3/clipboard/api.py" = ["D100", "UP009"]
+"src/pyreadline3/clipboard/get_clipboard_text_and_convert.py" = ["D100", "D202", "D205", "D209", "D400", "UP009", "UP031"]
+"src/pyreadline3/clipboard/ironpython_clipboard.py" = ["D100", "D103", "T201", "UP009"]
+"src/pyreadline3/clipboard/no_clipboard.py" = ["D100", "D103", "UP009"]
+"src/pyreadline3/clipboard/obsolete.py" = ["D100", "UP009", "UP031"]
+"src/pyreadline3/clipboard/win32_clipboard.py" = ["D100", "D103", "T201", "UP009"]
+"src/pyreadline3/configuration/startup.py" = ["D100", "D103", "F401", "T201"]
+"src/pyreadline3/console/__init__.py" = ["D104", "F403"]
+"src/pyreadline3/console/ansi.py" = ["B018", "D100", "D101", "D102", "D103", "D403", "E501", "F401", "UP004", "UP031"]
+"src/pyreadline3/console/console.py" = ["B007", "B010", "B904", "D100", "D101", "D102", "D103", "D202", "D205", "D209", "D403", "E402", "E501", "E741", "F401", "F403", "F405", "F811", "I001", "T201", "UP004", "UP009", "UP018", "UP031"]
+"src/pyreadline3/console/console_attributes.py" = ["D100"]
+"src/pyreadline3/console/consolebase.py" = ["D100", "D101", "D102", "D403", "UP004"]
+"src/pyreadline3/console/event.py" = ["D100", "UP004", "UP031"]
+"src/pyreadline3/console/ironpython_console.py" = ["B007", "D100", "D102", "D103", "D403", "E402", "E501", "E741", "F401", "F821", "F841", "T201", "UP004", "UP009", "UP031"]
+"src/pyreadline3/error.py" = ["D100", "D101", "UP009"]
+"src/pyreadline3/get_doc.py" = ["D100", "D103"]
+"src/pyreadline3/keysyms/__init__.py" = ["D104", "UP009"]
+"src/pyreadline3/keysyms/api.py" = ["D100", "UP009"]
+"src/pyreadline3/keysyms/constant_values.py" = ["D100", "UP009"]
+"src/pyreadline3/keysyms/ironpython_constants.py" = ["D100", "UP009"]
+"src/pyreadline3/keysyms/ironpython_keysyms.py" = ["D100", "D103", "UP009"]
+"src/pyreadline3/keysyms/key_press.py" = ["D100", "D101", "D102", "UP009", "UP031"]
+"src/pyreadline3/keysyms/keysyms.py" = ["D100", "D103", "T201", "UP009"]
+"src/pyreadline3/keysyms/make_key_press_from_key_description.py" = ["D100", "D103", "UP009"]
+"src/pyreadline3/keysyms/win32_constants.py" = ["D100", "UP009"]
+"src/pyreadline3/lineeditor/__init__.py" = ["D104"]
+"src/pyreadline3/lineeditor/history.py" = ["D100", "D101", "D102", "D202", "D205", "D209", "D400", "E401", "E501", "F401", "I001", "UP004", "UP009", "UP020", "UP024", "UP031"]
+"src/pyreadline3/lineeditor/lineobj.py" = ["D100", "D101", "D102", "D103", "D400", "S101", "T201", "UP004", "UP009", "UP031"]
+"src/pyreadline3/lineeditor/wordmatcher.py" = ["D100", "D103", "UP009"]
+"src/pyreadline3/logger/__init__.py" = ["D104", "UP009"]
+"src/pyreadline3/logger/control.py" = ["D100", "D103", "UP009"]
+"src/pyreadline3/logger/log.py" = ["D100", "D103", "UP009"]
+"src/pyreadline3/logger/logger.py" = ["D100", "UP009"]
+"src/pyreadline3/logger/null_handler.py" = ["D100", "D101", "D102", "UP009"]
+"src/pyreadline3/logger/socket_stream.py" = ["D100", "D101", "D102", "UP009"]
+"src/pyreadline3/modes/__init__.py" = ["D104"]
+"src/pyreadline3/modes/basemode.py" = ["D100", "D101", "D102", "D202", "D205", "D209", "D300", "D301", "D400", "D401", "D403", "E501", "F821", "F841", "T201", "UP004", "UP009", "UP031"]
+"src/pyreadline3/modes/emacs.py" = ["D100", "D101", "D102", "D205", "D209", "D300", "D400", "D401", "D403", "E501", "E712", "F841", "UP004", "UP009", "UP031"]
+"src/pyreadline3/modes/notemacs.py" = ["D100", "D101", "D202", "D205", "D209", "D300", "D400", "D401", "F401", "F821", "T201", "UP009", "UP031"]
+"src/pyreadline3/modes/vi.py" = ["B007", "D100", "D101", "D102", "D103", "D400", "D403", "S306", "S605", "UP009", "UP031"]
+"src/pyreadline3/py3k_compat.py" = ["D100", "D103", "S102", "UP015"]
+"src/pyreadline3/rlmain.py" = ["B008", "B904", "D100", "D101", "D102", "D205", "D209", "D400", "D401", "D403", "E501", "F401", "F811", "T201", "UP004", "UP009", "UP031"]
+"src/pyreadline3/unicode_helper.py" = ["D100", "D103", "D202", "D400", "D401", "D403", "UP009"]
+"src/readline.py" = ["D100", "D205", "D209", "E501"]
+"tests/common.py" = ["UP009"]
+"tests/test_emacs.py" = ["I001", "T201", "UP009", "UP031"]
+"tests/test_import.py" = ["B028", "UP009"]
+"tests/test_vi.py" = ["I001", "T201", "UP009", "UP031"]
+# END LEGACY RUFF
+
+
+[tool.ruff.format]
+# Legacy files which are not formatted yet. The list only shrinks: format a
+# file, then remove it here. Never add a file.
+# BEGIN LEGACY FORMAT
+exclude = [
+  "README.md",
+  "scripts/py/tk_gui.py",
+  "src/pyreadline3/clipboard/get_clipboard_text_and_convert.py",
+  "src/pyreadline3/console/__init__.py",
+  "src/pyreadline3/console/console.py",
+  "src/pyreadline3/keysyms/key_press.py",
+  "src/pyreadline3/lineeditor/history.py",
+  "src/pyreadline3/lineeditor/lineobj.py",
+  "src/pyreadline3/logger/null_handler.py",
+  "src/pyreadline3/modes/emacs.py",
+  "tests/test_emacs.py",
+  "tests/test_misc.py",
+  "tests/test_vi.py",
+]
+# END LEGACY FORMAT
+
+
 [tool.mypy]
-
-# A
-allow_untyped_globals = false
-allow_redefinition = false
-
-# D
-disallow_any_unimported = true
-
-# N
-no_implicit_optional = true
-
-# S
-show_error_codes = true
-show_error_context = true
-show_column_numbers = true
-
+# mypy 2 can check for Python 3.10 and later only. Ruff, with target py38,
+# guards the syntax which Python 3.8 lacks, and the tests run on 3.8.
+python_version = "3.10"
+platform = "win32"
 strict = true
-strict_optional = true
-
-# W
-warn_no_return = true
 warn_unreachable = true
+disallow_any_unimported = true
+show_error_codes = true
+
+# The older modules have no annotations yet, and the tests have to call them.
+[[tool.mypy.overrides]]
+module = "tests.unit.*"
+disallow_untyped_calls = false
+
+# BEGIN LEGACY MYPY
+# Legacy modules. This list only shrinks: fix a module, then remove its
+# override. Never add a module or an error code; new modules are strict.
 
 [[tool.mypy.overrides]]
-module = ["tkinter"]
-ignore_missing_imports = true
+module = "pyreadline3.clipboard.ironpython_clipboard"
+disable_error_code = ["import-not-found"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.configuration.startup"
+disable_error_code = ["attr-defined", "no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.console"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.console.ansi"
+disable_error_code = ["assignment", "import-not-found", "no-untyped-call", "no-untyped-def", "operator", "unreachable"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.console.console"
+disable_error_code = ["arg-type", "assignment", "attr-defined", "comparison-overlap", "misc", "name-defined", "no-redef", "no-untyped-call", "no-untyped-def", "unreachable"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.console.consolebase"
+disable_error_code = ["no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.console.event"
+disable_error_code = ["attr-defined", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.console.ironpython_console"
+disable_error_code = ["attr-defined", "import-not-found", "misc", "name-defined", "no-any-unimported", "no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.get_doc"
+disable_error_code = ["no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.keysyms.ironpython_constants"
+disable_error_code = ["import-not-found"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.keysyms.ironpython_keysyms"
+disable_error_code = ["import-not-found"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.keysyms.key_press"
+disable_error_code = ["arg-type"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.lineeditor.history"
+disable_error_code = ["assignment", "no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.lineeditor.lineobj"
+disable_error_code = ["assignment", "call-arg", "comparison-overlap", "index", "misc", "no-untyped-call", "no-untyped-def", "operator", "unreachable", "var-annotated"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.lineeditor.wordmatcher"
+disable_error_code = ["no-untyped-call", "no-untyped-def", "var-annotated"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.modes.basemode"
+disable_error_code = ["arg-type", "assignment", "call-overload", "name-defined", "no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.modes.emacs"
+disable_error_code = ["attr-defined", "call-arg", "comparison-overlap", "has-type", "misc", "no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.modes.notemacs"
+disable_error_code = ["attr-defined", "call-arg", "comparison-overlap", "has-type", "name-defined", "no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.modes.vi"
+disable_error_code = ["assignment", "call-arg", "comparison-overlap", "no-untyped-call", "no-untyped-def", "operator", "truthy-function", "type-arg", "unreachable"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.py3k_compat"
+disable_error_code = ["arg-type"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.rlmain"
+disable_error_code = ["arg-type", "assignment", "attr-defined", "import-not-found", "misc", "no-redef", "no-untyped-call", "no-untyped-def", "unreachable"]
+
+[[tool.mypy.overrides]]
+module = "pyreadline3.unicode_helper"
+disable_error_code = ["unreachable"]
+
+[[tool.mypy.overrides]]
+module = "readline"
+disable_error_code = ["no-untyped-call", "no-untyped-def", "unused-ignore"]
+
+[[tool.mypy.overrides]]
+module = "tests.common"
+disable_error_code = ["no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "tests.test_emacs"
+disable_error_code = ["assignment", "attr-defined", "no-untyped-call", "no-untyped-def", "var-annotated"]
+
+[[tool.mypy.overrides]]
+module = "tests.test_history"
+disable_error_code = ["attr-defined", "no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "tests.test_lineeditor"
+disable_error_code = ["call-arg", "no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "tests.test_misc"
+disable_error_code = ["no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "tests.test_vi"
+disable_error_code = ["assignment", "no-untyped-call", "no-untyped-def", "var-annotated"]
+# END LEGACY MYPY
