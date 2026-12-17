@@ -1,77 +1,79 @@
+<img src="https://raw.githubusercontent.com/pyreadline3/pyreadline3/master/docs/_static/logo.png" width="96" height="96" alt="The logo: two prompts which form a 3, and a cursor">
+
 # pyreadline3
 
-[![PyPi Badge](https://img.shields.io/pypi/v/pyreadline3)](https://pypi.org/project/pyreadline3/)
-![Publish](https://github.com/pyreadline3/pyreadline3/workflows/Publish/badge.svg)
-![Test](https://github.com/pyreadline3/pyreadline3/workflows/Test/badge.svg)
-[![Downloads](https://static.pepy.tech/personalized-badge/pyreadline3?period=week&units=international_system&left_color=black&right_color=orange&left_text=Last%20Week)](https://pepy.tech/project/pyreadline3)
-[![Downloads](https://static.pepy.tech/personalized-badge/pyreadline3?period=month&units=international_system&left_color=black&right_color=orange&left_text=Month)](https://pepy.tech/project/pyreadline3)
-[![Downloads](https://static.pepy.tech/personalized-badge/pyreadline3?period=total&units=international_system&left_color=black&right_color=orange&left_text=Total)](https://pepy.tech/project/pyreadline3)
+[![Tests](https://github.com/pyreadline3/pyreadline3/actions/workflows/tests.yml/badge.svg)](https://github.com/pyreadline3/pyreadline3/actions/workflows/tests.yml)
+[![Documentation](https://readthedocs.org/projects/pyreadline3/badge/?version=latest)](https://pyreadline3.readthedocs.io/)
+[![PyPI version](https://img.shields.io/pypi/v/pyreadline3)](https://pypi.org/project/pyreadline3/)
+[![Python versions](https://img.shields.io/pypi/pyversions/pyreadline3)](https://pypi.org/project/pyreadline3/)
+[![Weekly downloads](https://img.shields.io/pypi/dw/pyreadline3?label=downloads%2Fweek)](https://pypistats.org/packages/pyreadline3)
+[![Monthly downloads](https://img.shields.io/pypi/dm/pyreadline3?label=downloads%2Fmonth)](https://pypistats.org/packages/pyreadline3)
+[![Total downloads](https://img.shields.io/pepy/dt/pyreadline3?label=total%20downloads)](https://pepy.tech/projects/pyreadline3)
+[![License](https://img.shields.io/pypi/l/pyreadline3)](https://github.com/pyreadline3/pyreadline3/blob/master/LICENSE.md)
 
-The `pyreadline3` package is based on the stale package `pyreadline` located
-[here](https://github.com/pyreadline/pyreadline).
-The original `pyreadline` package is a Python implementation of GNU `readline`
-functionality.
-It is based on the `ctypes` based UNC `readline` package by Gary Bishop.
-It is not complete.
-It has been tested for use with Windows 10.
+The `readline` module for Python on Windows: line editing, history and tab completion at the console prompt. Written in Python on top of `ctypes`, with no dependencies.
 
-Version 3.4+ of pyreadline3 runs on Python 3.8+.
+CPython on Linux and macOS has a `readline` module, and CPython on Windows does not. `pyreadline3` installs one, so code which imports `readline` runs on Windows, and `input()`, `cmd` and `pdb` get the editing keys and the history people expect.
 
-`pyreadline3` is available on PyPI and can be installed with
+Full documentation: **https://pyreadline3.readthedocs.io/**
 
-    pip install pyreadline3
+## Installation
+
+```shell
+pip install pyreadline3
+```
+
+If your own package needs it on Windows only, depend on it with an environment marker:
+
+```text
+pyreadline3; sys_platform == "win32"
+```
+
+## Example
+
+After installation, `import readline` works and the prompt of `input()` is editable:
+
+```python
+import readline
+
+WORDS = ["start", "status", "stop"]
+
+def complete(text, state):
+    matches = [word for word in WORDS if word.startswith(text)]
+    return matches[state] if state < len(matches) else None
+
+readline.set_completer(complete)
+readline.parse_and_bind("tab: complete")
+command = input("> ")  # arrow keys, Ctrl-R search, Tab completion
+```
 
 ## Features
 
-- keyboard text selection and copy/paste
-- Shift-arrowkeys for text selection
-- Control-c can be used for copy activate with allow_ctrl_c(True) in config file
-- Double tapping ctrl-c will raise a KeyboardInterrupt, use ctrl_c_tap_time_interval(x)
-- where x is your preferred tap time window, default 0.3 s.
-- paste pastes first line of content on clipboard.
-- ipython_paste, pastes tab-separated data as list of lists or numpy array if all data is numeric
-- paste_mulitline_code pastes multi line code, removing any empty lines.
+- The functions of CPython's `readline` module, apart from a few listed in the documentation
+- Emacs (default), Notemacs and Vi editing modes
+- History, with incremental search, saved to and loaded from a file
+- Tab completion through the completer function of your program
+- Selection with the Shift keys, and copy and paste with the Windows clipboard
+- Settings and key bindings in `~/pyreadlineconfig.ini`, which is executed as Python code
+- Pure Python, with no dependencies
 
-The latest development version is always available at the project git
-[repository](https://github.com/pyreadline3/pyreadline3)
+## Compatibility
 
-## Development
+- Windows, and Python 3.8 or newer. Importing it on another system raises a `RuntimeError`.
+- Python 3.13 and newer have their own interactive prompt, which does not use `readline`. Set the environment variable `PYTHON_BASIC_REPL` to use `pyreadline3` at that prompt. `input()`, `pdb`, `cmd` and `code` still use it. See the [Python versions](https://pyreadline3.readthedocs.io/en/latest/guide/python-versions.html) page.
 
-To clone the library for development:
+## Documentation
 
-    git clone git@github.com:pyreadline3/pyreadline3.git
+- [What it is and when you need it](https://pyreadline3.readthedocs.io/en/latest/guide/overview.html)
+- [Key bindings](https://pyreadline3.readthedocs.io/en/latest/guide/key-bindings.html)
+- [Configuration](https://pyreadline3.readthedocs.io/en/latest/guide/configuration.html)
+- [History](https://pyreadline3.readthedocs.io/en/latest/guide/history.html)
+- [Changelog](https://pyreadline3.readthedocs.io/en/latest/project/changelog.html)
 
-or
+## Contributing
 
-    git clone https://github.com/pyreadline3/pyreadline3.git
+Questions, bug reports and pull requests are welcome in the [issue tracker](https://github.com/pyreadline3/pyreadline3/issues). The [development guide](https://pyreadline3.readthedocs.io/en/latest/project/development.html) describes the setup, the tests and how a release is made.
 
-### Build The Virtual Environment
+## License
 
-The current earliest Python version supported is `3.8`. You need to be able to create a virtual environment at this version to make sure any changes you make is combatible.
-
-If you are using `conda`:
-
-    conda create --prefix=.venv python=3.8 --yes
-
-If you are using `venv`, make sure you have the right base package:
-
-    >> python --version
-    Python 3.8.x
-
-Once you verify your base Python, you can then create a virtual environment using:
-
-    virtualenv -p py3.8 .venv
-
-### Setup
-
-Once you have created your virtual environment and made sure it is active in your current command line:
-
-    pip install -e .[dev]
-
-This should all the dependencies you need for developing into the library and also allow you to run the unit tests:
-
-    pytest
-
-### Debugging
-
- WIP
+A BSD-type license; see [LICENSE.md](https://github.com/pyreadline3/pyreadline3/blob/master/LICENSE.md). The project is based on `pyreadline`, which in turn is based on a `ctypes` implementation by Gary Bishop.

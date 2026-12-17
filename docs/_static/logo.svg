@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="pyreadline3">
+  <rect width="64" height="64" rx="15" fill="#0b1d33"/>
+  <g fill="none" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15.5 14 30.5 23 15.5 32" stroke="#38bdf8"/>
+    <path d="M15.5 32 30.5 41 15.5 50" stroke="#f1f5f9"/>
+  </g>
+  <rect x="37.5" y="46.3" width="15.5" height="7.4" rx="1.8" fill="#facc15"/>
+</svg>
