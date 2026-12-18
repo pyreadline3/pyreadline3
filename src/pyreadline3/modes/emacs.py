@@ -8,13 +8,13 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-
 import typing
 
 from .._moved import moved_names as _moved_names
 from ..errors import LeaveModeTryNext as _LeaveModeTryNext
-from ..lineeditor import lineobj
-from ..lineeditor.lineobj import Point as Point
+from ..lineeditor import lineobj  # noqa: F401, modes.emacs.lineobj
+from ..lineeditor.end_of_line import EndOfLine as _EndOfLine
+from ..lineeditor.point import Point as Point
 from ..logger import log
 from . import basemode
 from .digit_argument_mode import DigitArgumentMode as _DigitArgumentMode
@@ -97,9 +97,9 @@ class EmacsMode(
             return False
 
         if keytuple in self.exit_dispatch:
-            pars = (self.l_buffer, lineobj.EndOfLine(self.l_buffer))
+            pars = (self.l_buffer, _EndOfLine(self.l_buffer))
             log("exit_dispatch:<%s, %s>" % pars)
-            if lineobj.EndOfLine(self.l_buffer) == 0:
+            if _EndOfLine(self.l_buffer) == 0:
                 raise EOFError
         if keyinfo.key_name or keyinfo.control or keyinfo.meta:
             default = nop
@@ -123,7 +123,7 @@ class EmacsMode(
         """Move back through the history list, fetching the previous
         command."""
         self._history.previous_history(self.l_buffer)
-        self.l_buffer.point = lineobj.EndOfLine
+        self.l_buffer.point = _EndOfLine
         self.finalize()
 
     def next_history(self, e):  # (C-n)
