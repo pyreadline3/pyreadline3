@@ -15,6 +15,7 @@ from pyreadline3.console.ansi_state import AnsiState
 from pyreadline3.errors import (
     EscapeHistory,
     GetSetError,
+    LeaveModeTryNext,
     MockConsoleError,
     ReadlineError,
 )
@@ -26,6 +27,7 @@ MOVED = [
     (GetSetError, "pyreadline3.error"),
     (EscapeHistory, "pyreadline3.lineeditor.history"),
     (MockConsoleError, "pyreadline3.rlmain"),
+    (LeaveModeTryNext, "pyreadline3.modes.emacs"),
 ]
 
 
@@ -138,3 +140,60 @@ def test_mock_console_classes_are_the_same_in_both_modules() -> None:
     assert console.MockConsoleError is error.MockConsoleError
     with pytest.raises(error.MockConsoleError):
         console.MockConsole().size = 1
+
+
+EMACS_HELPERS = {
+    "DigitArgumentMode": "pyreadline3.modes.digit_argument_mode",
+    "IncrementalSearchPromptMode": "pyreadline3.modes.incremental_search_prompt_mode",
+    "LeaveModeTryNext": "pyreadline3.errors",
+    "SearchPromptMode": "pyreadline3.modes.search_prompt_mode",
+}
+
+
+@pytest.mark.parametrize("name", sorted(EMACS_HELPERS))
+def test_emacs_helpers_name_their_old_module(name: str) -> None:
+    cls = getattr(importlib.import_module(EMACS_HELPERS[name]), name)
+    assert cls.__module__ == "pyreadline3.modes.emacs"
+    assert cls.__qualname__ == name
+    assert repr(cls) == f"<class 'pyreadline3.modes.emacs.{name}'>"
+    assert cls.__doc__ is None
+
+
+@pytest.mark.parametrize("name", sorted(EMACS_HELPERS))
+def test_emacs_helpers_are_the_same_in_both_modules(name: str) -> None:
+    emacs = importlib.import_module("pyreadline3.modes.emacs")
+    new = importlib.import_module(EMACS_HELPERS[name])
+    with pytest.warns(DeprecationWarning, match=f"emacs.{name} is deprecated"):
+        assert getattr(new, name) is getattr(emacs, name)
+
+
+def test_emacs_mode_keeps_its_bases_and_mro() -> None:
+    emacs = importlib.import_module("pyreadline3.modes.emacs")
+    digit = importlib.import_module("pyreadline3.modes.digit_argument_mode")
+    isearch = importlib.import_module(
+        "pyreadline3.modes.incremental_search_prompt_mode"
+    )
+    search = importlib.import_module("pyreadline3.modes.search_prompt_mode")
+    leave = importlib.import_module("pyreadline3.errors")
+    basemode = importlib.import_module("pyreadline3.modes.basemode")
+    assert emacs.EmacsMode.__bases__ == (
+        digit.DigitArgumentMode,
+        isearch.IncrementalSearchPromptMode,
+        search.SearchPromptMode,
+        basemode.BaseMode,
+    )
+    assert [c.__name__ for c in emacs.EmacsMode.__mro__] == [
+        "EmacsMode",
+        "DigitArgumentMode",
+        "IncrementalSearchPromptMode",
+        "SearchPromptMode",
+        "BaseMode",
+        "object",
+    ]
+    assert digit.DigitArgumentMode.__mro__ == (digit.DigitArgumentMode, object)
+    assert leave.LeaveModeTryNext.__mro__ == (
+        leave.LeaveModeTryNext,
+        Exception,
+        BaseException,
+        object,
+    )
