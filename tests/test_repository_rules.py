@@ -23,7 +23,7 @@ MAX_LINES = 300
 MAX_CLASSES = 1
 
 #: Files which are generated, and so not written by hand.
-EXEMPT = frozenset({"uv.lock"})
+EXEMPT = frozenset({"uv.lock", "tests/public_names.json"})
 
 # BEGIN GRANDFATHERED LINES
 GRANDFATHERED_LINES: Dict[str, int] = {
