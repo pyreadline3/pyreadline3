@@ -9,7 +9,12 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
-Nothing yet.
+Fixed
+~~~~~
+
+* **Types**: type checkers such as mypy use the types of ``pyreadline3``. The
+  ``py.typed`` marker was only in three of its subpackages, where type
+  checkers do not look, so they treated the whole package as untyped.
 
 Versions
 --------

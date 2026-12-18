@@ -32,6 +32,7 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
+  "Typing :: Typed",
 ]
 # No dependencies: the package is pure Python on ctypes.
 dependencies = []
@@ -79,8 +80,7 @@ source = "vcs"
 # For source archives from GitHub, which have no tags.
 fallback-version = "0.0.1"
 
-# The wheel holds the top-level module readline and the package pyreadline3,
-# which includes its py.typed markers and pyreadlineconfig.ini.
+# The wheel: the module readline, and pyreadline3 with py.typed and pyreadlineconfig.ini.
 [tool.hatch.build.targets.wheel]
 only-include = ["src/pyreadline3", "src/readline.py"]
 sources = ["src"]
