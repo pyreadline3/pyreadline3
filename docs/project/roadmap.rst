@@ -8,10 +8,10 @@ item is a pull request of its own. What is finished moves to the
 Bugs
 ----
 
-* A line of output is lost from the scrollback when the prompt reaches the
-  bottom of the window (:issue:`40`). The trouble in
-  Visual Studio Code (:issue:`45`) may have the same
-  cause.
+* In Visual Studio Code 1.109 and later, the prompt is not shown after the
+  output reaches the bottom of the terminal (:issue:`45`). Not reproduced yet;
+  check it again since the fix of :issue:`40`, which changed how the window
+  scrolls for the prompt.
 * :kbd:`Ctrl+L` clears the screen but leaves the prompt where it was
   (:issue:`43`).
 * The history file is written in the encoding of the system, which loses

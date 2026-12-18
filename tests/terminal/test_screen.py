@@ -1,0 +1,31 @@
+"""What the screen and the scrollback show around the prompt."""
+
+from .conftest import Start
+
+NUMBERS = """
+import readline
+for i in range(30):
+    print("line%d" % i)
+input("ready> ")
+"""
+
+
+def test_no_line_is_lost_when_the_prompt_is_at_the_bottom(start: Start) -> None:
+    session = start(NUMBERS, lines=12)
+    session.wait_for("ready> ")
+    session.console.wait(0.5)
+    shown = session.scrollback + session.screen
+    assert [line for line in shown if line.startswith("line")] == [
+        f"line{i}" for i in range(30)
+    ]
+
+
+def test_a_long_line_at_the_bottom_keeps_the_output_above(start: Start) -> None:
+    session = start(NUMBERS, lines=12)
+    session.wait_for("ready> ")
+    session.press("x" * 200)
+    session.wait_until(lambda: "".join(session.screen).count("x") == 200)
+    shown = session.scrollback + session.screen
+    assert [line for line in shown if line.startswith("line")] == [
+        f"line{i}" for i in range(30)
+    ]

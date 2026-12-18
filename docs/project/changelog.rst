@@ -23,6 +23,10 @@ Fixed
 * **Input from NUL**: ``input()`` raises ``EOFError`` at once, as Python does
   without ``readline``, when the standard input is ``NUL``, as in
   ``python script.py < NUL``. It waited for ever.
+* **Scrollback**: no line of output is lost any more when the prompt reaches
+  the bottom of the window. Each time the window scrolled to keep a free line
+  below the prompt, its top line was dropped instead of moving to the
+  scrollback, see :issue:`40`.
 
 Versions
 --------
