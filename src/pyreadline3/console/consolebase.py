@@ -1,57 +1,32 @@
-__all__: "list[str]" = []
+# *****************************************************************************
+#       Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
+#       Copyright (C) 2020 Bassem Girgis. <brgirgis@gmail.com>
+#
+#  Distributed under the terms of the BSD License.  The full license is in
+#  the file COPYING, distributed as part of this software.
+# *****************************************************************************
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-_KEPT_FOR_STAR_IMPORT = ["baseconsole"]
-__all__ += _KEPT_FOR_STAR_IMPORT
+"""The old place of ``pyreadline3.console.baseconsole``, until 4.0.
 
+Every name of the module moved; importing one from here gives the same object,
+with a ``DeprecationWarning``.
+"""
 
-class baseconsole(object):
-    def __init__(self):
-        pass
+import typing
 
-    def bell(self):
-        raise NotImplementedError
+from pyreadline3._moved import moved_names as _moved_names
 
-    def pos(self, x=None, y=None):
-        """Move or query the window cursor."""
-        raise NotImplementedError
+_MOVED = {
+    "baseconsole": "pyreadline3.console.baseconsole",
+}
 
-    def size(self):
-        raise NotImplementedError
+if typing.TYPE_CHECKING:
+    from pyreadline3.console.baseconsole import baseconsole as baseconsole
+else:
+    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
-    def rectangle(self, rect, attr=None, fill=" "):
-        """Fill Rectangle."""
-        raise NotImplementedError
-
-    def write_scrolling(self, text, attr=None):
-        """write text at current cursor position while watching for scrolling.
-
-        If the window scrolls because you are at the bottom of the screen
-        buffer, all positions that you are storing will be shifted by the
-        scroll amount. For example, I remember the cursor position of the
-        prompt so that I can redraw the line but if the window scrolls,
-        the remembered position is off.
-
-        This variant of write tries to keep track of the cursor position
-        so that it will know when the screen buffer is scrolled. It
-        returns the number of lines that the buffer scrolled.
-
-        """
-        raise NotImplementedError
-
-    def getkeypress(self):
-        """Return next key press event from the queue, ignoring others."""
-        raise NotImplementedError
-
-    def write(self, text):
-        raise NotImplementedError
-
-    def page(self, attr=None, fill=" "):
-        """Fill the entire screen."""
-        raise NotImplementedError
-
-    def isatty(self):
-        return True
-
-    def flush(self):
-        pass
+# Everything moved: a star import still gives the names it gave before, each
+# with its DeprecationWarning, until 4.0.
+__all__ = [
+    "baseconsole",
+]
