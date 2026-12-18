@@ -24,6 +24,8 @@ Bugs
 * An error in the settings file makes ``import readline`` fail.
 * ``set_mode("vi")`` in the settings file does not make ``bind_key`` bind in
   the vi mode.
+* The vi command ``v`` passes ``EDITOR`` and the name of the file to the shell
+  without quotes, so a temporary folder with a space in its path breaks it.
 * A startup hook which fails hides its traceback behind a ``NameError``.
 * :kbd:`Ctrl+Y` after :kbd:`Ctrl+K` fails with a ``TypeError`` and loses the
   line. Killing a word does not keep it for :kbd:`Ctrl+Y`.
