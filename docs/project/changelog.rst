@@ -50,6 +50,10 @@ Fixed
   ``set_history_length(-1)``, saves the whole history, and a length of 0
   saves no line, as in CPython. -1 dropped the oldest line at every save, other
   negative lengths saved too few lines, and 0 saved everything.
+* **Package without its metadata**: ``import readline`` no longer fails with
+  an ``AttributeError`` when the package is copied into a folder, vendored or
+  zipped, so that Python finds no installed distribution. ``__version__`` is
+  then ``"0+unknown"``.
 
 Versions
 --------
