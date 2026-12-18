@@ -107,6 +107,9 @@ Rules for the code
   modules are used by other projects, so a moved name stays importable from
   where it was.
 * Use American English in code, comments and documentation.
+* Every checkout step of the workflows has its own ``timeout-minutes``, so
+  that a checkout which stalls on a runner fails in minutes, not at the
+  time limit of its job. ``tests/test_workflows.py`` checks it.
 
 Tests
 -----
