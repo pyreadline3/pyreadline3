@@ -107,22 +107,12 @@ def test_reverse_search_finds_latest_match_first() -> None:
     assert history.history_cursor == 2
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="repeating the same search stops on the non-matching line "
-    "before the previous match",
-)
 def test_repeated_reverse_search_goes_to_the_next_older_match() -> None:
     history = make("alpha", "beta", "alpine", "gamma")
     history.reverse_search_history("al")
     assert history.reverse_search_history("al") == "alpha"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="the first history entry is never searched: IndexError when it "
-    "is the only match",
-)
 def test_reverse_search_can_find_the_first_entry() -> None:
     assert make("alpha", "beta", "gamma").reverse_search_history("alp") == "alpha"
 
