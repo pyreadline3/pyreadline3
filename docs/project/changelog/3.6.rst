@@ -1,6 +1,22 @@
 3.6
 ===
 
+3.6.1 (2026-12-18)
+------------------
+
+:release:`3.6.1`
+
+The code which runs at your prompt behaves as in 3.6.0, and the wheel and
+the source distribution hold the same files.
+
+Changed
+~~~~~~~
+
+* **Workflows**: every build checks that the wheel holds the package and
+  nothing else, and that the source distribution holds the package, its
+  tests and what a build needs, ``pyproject.toml``, ``README.md`` and
+  ``LICENSE.md``: ``make check-contents``, also before an upload to PyPI.
+
 3.6.0 (2026-12-18)
 ------------------
 
