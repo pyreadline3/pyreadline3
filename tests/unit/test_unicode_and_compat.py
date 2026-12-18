@@ -4,7 +4,7 @@ from typing import Any, Dict
 import pytest
 
 from pyreadline3 import py3k_compat, unicode_helper
-from pyreadline3.error import GetSetError, ReadlineError
+from pyreadline3.errors import GetSetError, ReadlineError
 
 
 def test_ensure_unicode_decodes_bytes_with_the_console_codepage(

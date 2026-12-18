@@ -18,7 +18,7 @@ import sys
 import pyreadline3.clipboard as clipboard
 import pyreadline3.lineeditor.history as history
 import pyreadline3.lineeditor.lineobj as lineobj
-from pyreadline3.error import ReadlineError
+from pyreadline3.errors import ReadlineError
 from pyreadline3.keysyms import make_key_press_from_key_description
 from pyreadline3.logger import log
 from pyreadline3.py3k_compat import is_callable, is_ironpython

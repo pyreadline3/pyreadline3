@@ -25,13 +25,12 @@ from pyreadline3.keysyms import make_key_press_from_key_description
 from pyreadline3.py3k_compat import is_ironpython
 from pyreadline3.unicode_helper import ensure_str, ensure_unicode
 
-from .error import GetSetError, ReadlineError
+from .errors import GetSetError, ReadlineError
 from .logger import log
 from .modes import editingmodes
 from .py3k_compat import execfile, is_callable
 
 # an attempt to implement readline for Python in Python using ctypes
-
 
 if is_ironpython:  # ironpython does not provide a prompt string to readline
     import System

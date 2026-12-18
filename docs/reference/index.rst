@@ -129,3 +129,26 @@ Importing the package on a system other than Windows raises
 ``pyreadline3.keysyms`` and ``pyreadline3.clipboard``) are not a supported
 interface. Other projects import them, and the maintainers keep their names
 working, but they can change.
+
+Package ``pyreadline3.errors``
+------------------------------
+
+.. py:module:: pyreadline3.errors
+   :synopsis: The exceptions of the package
+
+Every exception of the package, each in a module of its own. Import them
+from the package: ``from pyreadline3.errors import ReadlineError``. Their
+``__module__`` names the module which defined them before, so that
+``repr()``, tracebacks and pickles stay the same.
+
+.. py:exception:: ReadlineError
+
+   The base class of the errors of the package.
+
+.. py:exception:: GetSetError
+
+   A :exc:`ReadlineError` for a setting which cannot be read or written.
+
+.. py:exception:: EscapeHistory
+
+   An exception of the history, which nothing raises at present.

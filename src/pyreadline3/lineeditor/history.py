@@ -8,15 +8,20 @@
 # *****************************************************************************
 
 import re, operator, string, sys, os, io
+import typing
 
+from pyreadline3._moved import moved_names as _moved_names
 from pyreadline3.logger import log
 from pyreadline3.unicode_helper import ensure_str, ensure_unicode
 
 from . import lineobj
 
+_MOVED = {"EscapeHistory": "pyreadline3.errors"}
 
-class EscapeHistory(Exception):
-    pass
+if typing.TYPE_CHECKING:
+    from ..errors import EscapeHistory as EscapeHistory
+else:
+    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 
 class LineHistory(object):
