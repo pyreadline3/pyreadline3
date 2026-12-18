@@ -24,7 +24,7 @@ class SearchPromptMode(object):  # noqa: D101, no docstring: __doc__ stays None
     __module__ = "pyreadline3.modes.emacs"
 
     def __init__(self, rlobj):
-        pass
+        self.non_inc_last_query = ""
 
     def _process_non_incremental_search_keyevent(self, keyinfo):
         keytuple = keyinfo.tuple()
@@ -34,6 +34,9 @@ class SearchPromptMode(object):  # noqa: D101, no docstring: __doc__ stays None
         if keyinfo.key_name == "backspace":
             self.non_inc_query = self.non_inc_query[:-1]
         elif keyinfo.key_name in ["return", "escape"]:
+            if keyinfo.key_name == "return":
+                self.non_inc_query = self.non_inc_query or self.non_inc_last_query
+                self.non_inc_last_query = self.non_inc_query
             if self.non_inc_query:
                 if self.non_inc_direction == -1:
                     res = history.reverse_search_history(self.non_inc_query)
@@ -44,7 +47,7 @@ class SearchPromptMode(object):  # noqa: D101, no docstring: __doc__ stays None
             self.prompt = self.non_inc_oldprompt
             self.process_keyevent_queue = self.process_keyevent_queue[:-1]
             self._history.history_cursor = len(self._history.history)
-            if keyinfo.key_name == "escape":
+            if keyinfo.key_name == "escape" or not self.non_inc_query:
                 self.l_buffer = self.non_inc_oldline
             else:
                 self.l_buffer.set_line(res)
