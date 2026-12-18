@@ -100,6 +100,9 @@
     "write_color": "pyreadline3.console.ansi.write_color",
     "write_color_old": "pyreadline3.console.ansi.write_color_old"
   },
+  "pyreadline3.console.ansi_state": {
+    "AnsiState": "pyreadline3.console.ansi.AnsiState"
+  },
   "pyreadline3.console.console": {
     "AnsiState": "pyreadline3.console.ansi.AnsiState",
     "AnsiWriter": "pyreadline3.console.ansi.AnsiWriter",
