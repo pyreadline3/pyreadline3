@@ -3,8 +3,8 @@ name: Quality
 on:
   push:
     branches: [master]
+  # Every pull request, also one which is stacked on another.
   pull_request:
-    branches: [master]
 
 # The jobs only read the repository.
 permissions:
