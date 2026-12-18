@@ -91,4 +91,4 @@ Version 4.0
 -----------
 
 * Remove the old places of the names which moved to modules of their own:
-  they warn since 3.x, see the :doc:`changelog`.
+  they warn since 3.6.0, see the :doc:`changelog`.
