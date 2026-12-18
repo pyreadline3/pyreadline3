@@ -2,7 +2,7 @@ from typing import List
 
 import pytest
 
-from pyreadline3.lineeditor.history import LineHistory
+from pyreadline3.lineeditor.line_history import LineHistory
 from pyreadline3.lineeditor.lineobj import ReadLineTextBuffer
 
 

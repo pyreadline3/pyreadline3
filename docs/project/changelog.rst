@@ -47,7 +47,9 @@ Deprecated
   * ``pyreadline3.error``: ``ReadlineError`` and ``GetSetError`` from
     ``pyreadline3.errors``.
   * ``pyreadline3.lineeditor.history``: ``EscapeHistory`` from
-    ``pyreadline3.errors``.
+    ``pyreadline3.errors``. The module is renamed after its class:
+    ``LineHistory`` and every other name of it from
+    ``pyreadline3.lineeditor.line_history``.
   * ``pyreadline3.lineeditor.lineobj``: ``NotAWordError`` from
     ``pyreadline3.errors``; ``CurrentWord``, ``EndOfLine``,
     ``LinePositioner``, ``LineSlice``, ``Mark``, ``NextChar``, ``NextWordEnd``,
