@@ -443,26 +443,3 @@ def install_readline(hook):
             System.Console.WriteLine(text)
 
     IronPythonConsole.PythonCommandLine.MyConsole = IronPythonWrapper()
-
-
-if __name__ == "__main__":
-    import sys
-    import time
-
-    c = Console(0)
-    sys.stdout = c
-    sys.stderr = c
-    c.page()
-    c.pos(5, 10)
-    c.write("hi there")
-    c.title("Testing console")
-    #    c.bell()
-    print()
-    print("size", c.size())
-    print("  some printed output")
-    for i in range(10):
-        e = c.getkeypress()
-        print(e.Key, chr(e.KeyChar), ord(e.KeyChar), e.Modifiers)
-    del c
-
-    System.Console.Clear()

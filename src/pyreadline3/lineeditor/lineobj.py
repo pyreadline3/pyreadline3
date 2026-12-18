@@ -753,16 +753,3 @@ def test_positioner(buff, points, positioner):
             out[point] = "."
             out[pos] = "^"
         print('"%s"' % ("".join(out)))
-
-
-if __name__ == "__main__":
-    print('%-15s "%s"' % ("Position", q.get_line_text()))
-    print('%-15s "%s"' % ("Point", show_pos(q, q.point)))
-
-    for name, positioner_q in all_positioners:
-        pos_q = positioner_q(q)
-
-        print('%-15s "%s"' % (name, show_pos(q, pos_q, "^")))
-
-    l_t = ReadLineTextBuffer("kjjk asads   asad")
-    l_t.point = _EndOfLine
