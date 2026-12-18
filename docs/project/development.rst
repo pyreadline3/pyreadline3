@@ -92,6 +92,8 @@ Rules for the code
   enums and exceptions included. ``tests/test_repository_rules.py`` checks
   both; older files which break the rules are listed in that test, and the
   list only shrinks.
+* A module of the package which defines one class is named after it, in
+  snake case: ``AnsiState`` lives in ``ansi_state.py``.
 * Functions of ``readline`` behave as in CPython. Names of the internal
   modules are used by other projects, so a moved name stays importable from
   where it was.

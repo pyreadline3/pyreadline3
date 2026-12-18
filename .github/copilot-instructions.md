@@ -29,6 +29,7 @@ This is the only file for agent instructions; `CLAUDE.md` just includes it. Put 
 
 - At most 300 lines per file and one class (enums and exceptions too) per module, checked by `tests/test_repository_rules.py`. Its list of older exceptions only shrinks.
 - A new public name goes into the `__all__` of its module.
+- A module with one class is named after it, in snake case: `AnsiState` in `ansi_state.py`.
 - Exception classes live in `pyreadline3.errors`, one module each.
 - Split an older file only once tests cover it.
 - `ruff`, strict `mypy`, `pytest`; American English.

@@ -2,6 +2,8 @@
 
 * No text file has more than 300 lines.
 * A Python module defines at most one class, enums and exceptions included.
+* A module of the package which defines one class is named after it, in snake
+  case: ``AnsiState`` lives in ``ansi_state.py``.
 
 Files which broke the rules before they were enforced are listed below with
 their present size. The lists only shrink: such a file may not grow, its
@@ -11,6 +13,7 @@ number: split the file instead.
 """
 
 import ast
+import re
 import subprocess
 from pathlib import Path
 from typing import Dict, Iterator, List, Optional
@@ -48,6 +51,9 @@ GRANDFATHERED_CLASSES: Dict[str, int] = {
     "src/pyreadline3/rlmain.py": 2,
 }
 # END GRANDFATHERED CLASSES
+
+#: Modules of the package whose one class has another name.
+GRANDFATHERED_NAMES: Dict[str, str] = {}
 
 
 def repository_files() -> List[Path]:
@@ -170,6 +176,47 @@ def test_no_module_defines_more_than_one_class() -> None:
     assert not problems, "\n".join(problems)
 
 
+def snake_case(name: str) -> str:
+    """Return a class name in snake case: ``AnsiState`` gives ``ansi_state``."""
+    name = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", name)
+    return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower()
+
+
+def misnamed_modules() -> Dict[str, str]:
+    """Return the modules of the package named otherwise than their one class."""
+    found = {}
+    for path in repository_files():
+        name = relative(path)
+        if path.suffix == ".py" and name.startswith("src/"):
+            tree = ast.parse(path.read_bytes(), filename=str(path))
+            classes = [node.name for node in _classes_in(tree.body)]
+            if len(classes) == 1 and snake_case(classes[0]) != path.stem:
+                found[name] = classes[0]
+    return found
+
+
+def test_snake_case_of_class_names() -> None:
+    assert snake_case("AnsiState") == "ansi_state"
+    assert snake_case("SMALL_RECT") == "small_rect"
+    assert snake_case("baseconsole") == "baseconsole"
+    assert snake_case("NotAWordError") == "not_a_word_error"
+
+
+def test_a_class_module_is_named_after_its_class() -> None:
+    """A module of the package with one class has its name, in snake case."""
+    problems = [
+        f"{name}: name it {snake_case(cls)}.py, after its class {cls}"
+        for name, cls in sorted(misnamed_modules().items())
+        if GRANDFATHERED_NAMES.get(name) != cls
+    ]
+    problems += [
+        f"{name}: named after its class now, remove it from the list"
+        for name in sorted(GRANDFATHERED_NAMES)
+        if name not in misnamed_modules()
+    ]
+    assert not problems, "\n".join(problems)
+
+
 def test_this_file_follows_its_own_rules() -> None:
     """The checks themselves are small and define no class."""
     assert count_classes(Path(__file__)) == 0
@@ -179,5 +226,6 @@ def test_this_file_follows_its_own_rules() -> None:
 def test_lists_name_files_which_exist() -> None:
     """An entry of a list for a file which is gone is removed with it."""
     names = {relative(path) for path in repository_files()}
-    gone = sorted((set(GRANDFATHERED_LINES) | set(GRANDFATHERED_CLASSES)) - names)
+    listed = set(GRANDFATHERED_LINES) | set(GRANDFATHERED_CLASSES)
+    gone = sorted((listed | set(GRANDFATHERED_NAMES)) - names)
     assert not gone, f"remove from the lists: {', '.join(gone)}"
