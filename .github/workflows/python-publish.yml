@@ -45,5 +45,8 @@ jobs:
       - name: Check that the text files end lines with CRLF
         run: make check-line-endings
 
+      - name: Check that the distributions hold the package and nothing else
+        run: make check-contents
+
       - name: Publish to PyPI
         run: make publish

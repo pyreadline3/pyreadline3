@@ -62,6 +62,9 @@ Make targets
    * - ``check-release``
      - Check that the files in ``dist`` have the version of a tag:
        ``make check-release TAG=v3.5.6``.
+   * - ``check-contents``
+     - Check that the files in ``dist`` hold the package and nothing else;
+       the source distribution also holds the tests.
    * - ``publish``
      - Upload ``dist`` to PyPI. The release workflow runs it; you do not.
    * - ``clean``
@@ -170,7 +173,26 @@ Releases
 --------
 
 The version is not written in any file. It is derived from the git tag: the
-tag ``v3.5.6`` gives the version ``3.5.6``. To release:
+tag ``v3.5.6`` gives the version ``3.5.6``.
+
+A version is ``MAJOR.MINOR.PATCH``, as in `Semantic Versioning
+<https://semver.org/>`_. Pick the part to raise from the largest change
+since the last release:
+
+* **Major**, such as 4.0.0: a name or a behavior goes away or changes in a
+  way which breaks code that uses it, such as the removal of the old places
+  of moved names.
+* **Minor**, such as 3.7.0: something new for users, a deprecation, a name
+  which moves with a ``DeprecationWarning``, or a new supported Python
+  version. Code which works with the last release keeps working.
+* **Patch**, such as 3.6.1: a fix of a bug, or a change of the packaging,
+  the workflows or the docs, which leaves the behavior and the names alone.
+
+When a release is asked for, read "Unreleased" in the changelog: a section
+"Removed", or a change which breaks code, makes it major; a section "Added"
+or "Deprecated" makes it minor; anything else makes it a patch. Only the
+maintainer drops a Python version, and only in a minor or major release. To
+release:
 
 1. In a pull request, move the text under "Unreleased" in
    ``docs/project/changelog.rst`` to the page of its minor version,

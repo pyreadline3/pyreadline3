@@ -80,13 +80,13 @@ source = "vcs"
 # For source archives from GitHub, which have no tags.
 fallback-version = "0.0.1"
 
-# The wheel: the module readline, and pyreadline3 with py.typed and pyreadlineconfig.ini.
+# The package only, as .github/scripts/check_contents.py lists: make check-contents.
 [tool.hatch.build.targets.wheel]
 only-include = ["src/pyreadline3", "src/readline.py"]
 sources = ["src"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/README.md", "/LICENSE.md"]
+only-include = ["src/pyreadline3", "src/readline.py", "tests", "README.md", "LICENSE.md"]
 
 
 [tool.pytest.ini_options]

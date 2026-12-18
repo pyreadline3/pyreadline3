@@ -4,7 +4,7 @@
 PYTHONS := 3.8 3.9 3.10 3.11 3.12 3.13 3.14 3.15
 
 .PHONY: help install install-test install-latest lint format typecheck test test-all \
-	coverage check docs docs-live docs-clean version build check-release check-line-endings publish \
+	coverage check docs docs-live docs-clean version build check-release check-line-endings check-contents publish \
 	report-failure clean
 
 help:  ## Show the available targets
@@ -73,6 +73,9 @@ check-release:  ## Check that the distributions have the version of a tag: TAG=v
 
 check-line-endings:  ## Check that the text files of the distributions end lines with CRLF
 	uv run --no-project python .github/scripts/check_line_endings.py dist/*
+
+check-contents:  ## Check that the distributions hold the package and nothing else
+	uv run --no-project python .github/scripts/check_contents.py dist/*
 
 publish:  ## Upload the built distributions to PyPI
 	uv publish

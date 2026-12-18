@@ -46,5 +46,6 @@ This is the only file for agent instructions; `CLAUDE.md` just includes it. Put 
 - One improvement per pull request, small enough to review closely. Never mix a refactoring, tooling or docs with a change of behavior.
 - A refactoring changes no behavior at all, and proves it: same tests before and after, and `tests/public_names.json` only gains names. A moved class keeps its old `__module__`. Report a bug found on the way; fix it in its own pull request.
 - In the same change, update `docs/project/changelog.rst` ("Unreleased") for what users notice, and `docs/project/roadmap.rst` for what is finished, found or put off. Setup and releases: `docs/project/development.rst`.
+- Versions are `MAJOR.MINOR.PATCH`: major for a break, minor for something new, a deprecation or a move, patch for a fix, packaging, workflows or docs. Read the sections of "Unreleased" to pick; the rule: "Releases" in `development.rst`.
 - Commit, push, open pull requests or answer issues only when asked. `master` takes squashed pull requests, merged by the maintainer.
 - Never claim a fix for a problem which was not reproduced.
