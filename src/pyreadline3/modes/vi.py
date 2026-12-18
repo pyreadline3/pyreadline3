@@ -17,7 +17,7 @@ from pyreadline3._moved import moved_names as _moved_names
 from pyreadline3.lineeditor import end_of_line, prev_char
 from pyreadline3.logger import log
 
-from . import basemode
+from . import base_mode, basemode  # noqa: F401, basemode: star import
 from .vi_event import ViEvent as _ViEvent
 from .vi_external_editor import ViExternalEditor as _ViExternalEditor
 from .vi_list import vi_list as _vi_list
@@ -51,7 +51,7 @@ _KEPT_FOR_STAR_IMPORT = [
 __all__ += _KEPT_FOR_STAR_IMPORT
 
 
-class ViMode(basemode.BaseMode):
+class ViMode(base_mode.BaseMode):
     mode = "vi"
 
     def __init__(self, rlobj):

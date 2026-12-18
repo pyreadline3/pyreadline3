@@ -645,7 +645,7 @@
   },
   "pyreadline3.modes": {
   },
-  "pyreadline3.modes.basemode": {
+  "pyreadline3.modes.base_mode": {
     "BaseMode": "pyreadline3.modes.basemode.BaseMode",
     "ReadlineError": "pyreadline3.error.ReadlineError",
     "commonprefix": "pyreadline3.modes.basemode.commonprefix",
@@ -655,6 +655,17 @@
     "is_ironpython": "False",
     "log": "pyreadline3.logger.log.log",
     "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description"
+  },
+  "pyreadline3.modes.basemode": {
+    "BaseMode": "pyreadline3.modes.basemode.BaseMode (deprecated, now in pyreadline3.modes.base_mode)",
+    "ReadlineError": "pyreadline3.error.ReadlineError (deprecated, now in pyreadline3.modes.base_mode)",
+    "commonprefix": "pyreadline3.modes.basemode.commonprefix (deprecated, now in pyreadline3.modes.base_mode)",
+    "ensure_str": "pyreadline3.unicode_helper.ensure_str (deprecated, now in pyreadline3.modes.base_mode)",
+    "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode (deprecated, now in pyreadline3.modes.base_mode)",
+    "is_callable": "pyreadline3.py3k_compat.is_callable (deprecated, now in pyreadline3.modes.base_mode)",
+    "is_ironpython": "False (deprecated, now in pyreadline3.modes.base_mode)",
+    "log": "pyreadline3.logger.log.log (deprecated, now in pyreadline3.modes.base_mode)",
+    "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description (deprecated, now in pyreadline3.modes.base_mode)"
   },
   "pyreadline3.modes.digit_argument_mode": {
     "DigitArgumentMode": "pyreadline3.modes.emacs.DigitArgumentMode",

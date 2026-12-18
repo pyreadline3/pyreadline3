@@ -16,7 +16,7 @@ import pyreadline3.logger as logger
 from pyreadline3.lineeditor.end_of_line import EndOfLine as _EndOfLine
 from pyreadline3.logger import log
 
-from . import basemode
+from . import base_mode, basemode  # noqa: F401, basemode: star import
 
 __all__ = ["NotEmacsMode"]
 
@@ -29,7 +29,7 @@ _KEPT_FOR_STAR_IMPORT = [
 __all__ += _KEPT_FOR_STAR_IMPORT
 
 
-class NotEmacsMode(basemode.BaseMode):
+class NotEmacsMode(base_mode.BaseMode):
     mode = "notemacs"
 
     def __init__(self, rlobj):
