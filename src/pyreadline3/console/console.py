@@ -112,6 +112,7 @@ funcs = [
     "SetConsoleTextAttribute",
     "SetConsoleTitleW",
     "SetConsoleWindowInfo",
+    "WaitForSingleObject",
     "WriteConsoleW",
     "WriteConsoleOutputCharacterW",
     "WriteFile",
@@ -468,11 +469,10 @@ class Console(object):
         Cevent = INPUT_RECORD()
         count = DWORD(0)
         while True:
-            event_count = DWORD(0)
             if inputHookFunc:
                 call_function(inputHookFunc, ())
-            self.GetNumberOfConsoleInputEvents(self.hin, byref(event_count))
-            if event_count:
+            # Wait for input 50 ms at most: Python acts on Ctrl+C in between.
+            if self.WaitForSingleObject(HANDLE(self.hin), 50) == 0:  # WAIT_OBJECT_0
                 status = self.ReadConsoleInputW(self.hin, byref(Cevent), 1, byref(count))
                 if status and count.value == 1:
                     e = event(self, Cevent)

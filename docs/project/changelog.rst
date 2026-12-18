@@ -16,6 +16,10 @@ Fixed
   editor, creates its temporary file at once with ``tempfile.mkstemp``,
   readable by the user only. It only chose a free name before, which another
   program could take first.
+* **Processor time**: waiting for a key no longer keeps a core busy, as it did
+  since 3.5.6. A key still ends the wait at once, and Python gets control back
+  every 50 ms, so :kbd:`Ctrl+C` still interrupts at once and an input hook such
+  as that of ``tkinter`` still runs, see :issue:`47`.
 
 Versions
 --------
