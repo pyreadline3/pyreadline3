@@ -35,7 +35,7 @@ GRANDFATHERED_LINES: Dict[str, int] = {
     "src/pyreadline3/modes/emacs.py": 532,
     "src/pyreadline3/modes/notemacs.py": 612,
     "src/pyreadline3/modes/vi.py": 1223,
-    "src/pyreadline3/rlmain.py": 618,
+    "src/pyreadline3/rlmain.py": 617,
 }
 # END GRANDFATHERED LINES
 
