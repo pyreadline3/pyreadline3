@@ -10,7 +10,7 @@ from typing import Dict, List, Tuple, Type
 
 import pytest
 
-from pyreadline3.console.ansi_state import AnsiState
+from pyreadline3.console import AnsiState
 from pyreadline3.errors import EscapeHistory, GetSetError, ReadlineError
 from tests.test_public_names import module_names
 

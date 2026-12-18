@@ -29,6 +29,7 @@ This is the only file for agent instructions; `CLAUDE.md` just includes it. Put 
 
 - At most 300 lines per file and one class (enums and exceptions too) per module, checked by `tests/test_repository_rules.py`. Its list of older exceptions only shrinks.
 - Exception classes live in `pyreadline3.errors`, one module each.
+- Outside a subpackage, import what it exports from the subpackage: `from pyreadline3.console import AnsiState`, not from `ansi_state`. Checked by `tests/test_package_imports.py`.
 - Split an older file only once tests cover it.
 - `ruff`, strict `mypy`, `pytest`; American English.
 - Text files have Windows line endings (CRLF); git stores them with LF through `.gitattributes`, the `Makefile` excepted. Checked by `tests/test_line_endings.py`, and the distributions by `make check-line-endings`.

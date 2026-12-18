@@ -39,7 +39,7 @@ def moved_names(
 ) -> Tuple[Callable[[str], object], Callable[[], List[str]]]:
     """Return ``__getattr__`` and ``__dir__`` for the module named ``module``.
 
-    ``moved`` maps each moved name to the module which defines it now, under
+    ``moved`` maps each moved name to the module to import it from now, under
     the same name.
     """
 

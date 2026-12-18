@@ -603,7 +603,7 @@ class Readline(BaseReadline):
         return self.get_line_buffer() + "\n"
 
     def handle_ctrl_c(self):
-        from .console.event import Event
+        from .console import Event
         from .keysyms import KeyPress
 
         log("KBDIRQ")

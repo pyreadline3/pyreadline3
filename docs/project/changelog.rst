@@ -9,7 +9,12 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
-Nothing yet.
+Changed
+~~~~~~~
+
+* The ``DeprecationWarning`` of ``pyreadline3.console.ansi.AnsiState`` says
+  to import it from ``pyreadline3.console``, which exports it, instead of
+  ``pyreadline3.console.ansi_state``. Both give the same class.
 
 Versions
 --------

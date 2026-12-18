@@ -9,7 +9,7 @@ import typing
 from .._moved import moved_names as _moved_names
 from .ansi_state import AnsiState as _AnsiState
 
-_MOVED = {"AnsiState": "pyreadline3.console.ansi_state"}
+_MOVED = {"AnsiState": "pyreadline3.console"}
 
 if typing.TYPE_CHECKING:
     from .ansi_state import AnsiState as AnsiState

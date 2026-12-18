@@ -106,6 +106,9 @@ Rules for the code
   modules and the other subpackages alike: ``from .ansi_state import
   AnsiState``, ``from ..logger import log``; never ``pyreadline3.x``.
   ``tests/test_relative_imports.py`` checks it.
+* Code outside a subpackage, such as ``pyreadline3.console``, imports what
+  the subpackage exports from the subpackage itself, not from the module
+  inside it. ``tests/test_package_imports.py`` checks it.
 * Functions of ``readline`` behave as in CPython. Names of the internal
   modules are used by other projects, so a moved name stays importable from
   where it was.
