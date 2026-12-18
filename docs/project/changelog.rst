@@ -38,6 +38,10 @@ Fixed
   file and the line, and ``import readline`` goes on with the lines before
   the error, as GNU readline does. Any error, such as a typo, made
   ``import readline`` fail, and with it the interactive prompt.
+* **Hooks which raise**: an error in the function given to
+  ``set_startup_hook`` or ``set_pre_input_hook`` is ignored, as in CPython,
+  and ``input()`` goes on. It printed the error, then a ``NameError``, and
+  ``input()`` returned an empty line at once.
 
 Versions
 --------
