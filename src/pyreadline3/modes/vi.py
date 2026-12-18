@@ -12,9 +12,8 @@
 
 import os
 
-import pyreadline3.lineeditor.lineobj as lineobj
-from pyreadline3.logger import log
-
+from ..lineeditor import lineobj
+from ..logger import log
 from . import basemode
 
 

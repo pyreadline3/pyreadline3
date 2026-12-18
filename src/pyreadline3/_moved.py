@@ -9,16 +9,16 @@
 
 An old module declares which of its names moved and where, and gets a module
 ``__getattr__`` and ``__dir__`` (PEP 562) which serve them with a
-``DeprecationWarning``, until 4.0 removes them::
+``DeprecationWarning``, until 4.0 removes them. ``pyreadline3/error.py``::
 
     import typing
 
-    from pyreadline3._moved import moved_names as _moved_names
+    from ._moved import moved_names as _moved_names
 
     _MOVED = {"ReadlineError": "pyreadline3.errors"}
 
     if typing.TYPE_CHECKING:
-        from pyreadline3.errors import ReadlineError as ReadlineError
+        from .errors import ReadlineError as ReadlineError
     else:
         __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 

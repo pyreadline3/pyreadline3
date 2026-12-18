@@ -99,6 +99,10 @@ Rules for the code
   distributions.
 * Every file sorts its imports as ruff does: no file is exempt from the
   rule ``I001``. ``tests/test_repository_rules.py`` checks it.
+* Inside the package, a module imports the package relatively, its own
+  modules and the other subpackages alike: ``from .ansi_state import
+  AnsiState``, ``from ..logger import log``; never ``pyreadline3.x``.
+  ``tests/test_relative_imports.py`` checks it.
 * Functions of ``readline`` behave as in CPython. Names of the internal
   modules are used by other projects, so a moved name stays importable from
   where it was.
