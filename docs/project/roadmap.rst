@@ -8,7 +8,6 @@ item is a pull request of its own. What is finished moves to the
 Bugs
 ----
 
-* An empty standard input, such as ``NUL``, makes ``input()`` hang.
 * A line of output is lost from the scrollback when the prompt reaches the
   bottom of the window (:issue:`40`). The trouble in
   Visual Studio Code (:issue:`45`) may have the same
