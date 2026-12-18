@@ -15,6 +15,9 @@
     "log": "pyreadline3.logger.log.log",
     "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description"
   },
+  "pyreadline3._moved": {
+    "moved_names": "pyreadline3._moved.moved_names"
+  },
   "pyreadline3.clipboard": {
     "get_clipboard_text_and_convert": "pyreadline3.clipboard.get_clipboard_text_and_convert.get_clipboard_text_and_convert",
     "set_clipboard_text": "pyreadline3.clipboard.win32_clipboard.set_clipboard_text"
@@ -174,8 +177,8 @@
     "Event": "pyreadline3.console.event.Event"
   },
   "pyreadline3.error": {
-    "GetSetError": "pyreadline3.error.GetSetError",
-    "ReadlineError": "pyreadline3.error.ReadlineError"
+    "GetSetError": "pyreadline3.error.GetSetError (deprecated, now in pyreadline3.errors)",
+    "ReadlineError": "pyreadline3.error.ReadlineError (deprecated, now in pyreadline3.errors)"
   },
   "pyreadline3.errors": {
     "EscapeHistory": "pyreadline3.lineeditor.history.EscapeHistory",
@@ -394,7 +397,7 @@
   "pyreadline3.lineeditor": {
   },
   "pyreadline3.lineeditor.history": {
-    "EscapeHistory": "pyreadline3.lineeditor.history.EscapeHistory",
+    "EscapeHistory": "pyreadline3.lineeditor.history.EscapeHistory (deprecated, now in pyreadline3.errors)",
     "LineHistory": "pyreadline3.lineeditor.history.LineHistory",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str",
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",

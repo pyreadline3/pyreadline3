@@ -4,7 +4,7 @@ from typing import List
 import pytest
 
 from pyreadline3 import clipboard
-from pyreadline3.error import ReadlineError
+from pyreadline3.errors import ReadlineError
 from pyreadline3.keysyms import KeyPress
 from pyreadline3.modes.basemode import BaseMode
 from pyreadline3.modes.emacs import EmacsMode

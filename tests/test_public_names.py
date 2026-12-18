@@ -6,9 +6,19 @@ which does not start with ``_`` and where its object comes from: the defining
 module and qualified name of a class or function of this package, the value
 of a number, or the type of text and of any other object of this package.
 
+A name which moved to another module stays importable from its old place with
+a ``DeprecationWarning`` until 4.0, served by the module ``__getattr__`` which
+``pyreadline3._moved`` builds from the module's ``_MOVED`` mapping. It is
+recorded under its old place too, with where it comes from as for any other
+name and then where to import it from now::
+
+    "ReadlineError": "pyreadline3.error.ReadlineError (deprecated, now in
+    pyreadline3.errors)"
+
 A change of the file shows in the review of a pull request. A refactoring may
-add names, never remove or change one. After a deliberate change, write the
-file again with ``uv run python -m tests.test_public_names``.
+add names, or mark one as deprecated, never remove or change one otherwise.
+After a deliberate change, write the file again with
+``uv run python -m tests.test_public_names``.
 """
 
 import ctypes
@@ -88,7 +98,12 @@ def public_names() -> Dict[str, Dict[str, str]]:
                 origin = describe(value)
                 if origin is not None:
                     attributes[attribute] = origin
-        found[name] = attributes
+        moved: Dict[str, str] = getattr(module, "_MOVED", {})
+        for attribute, new_module in moved.items():
+            value = getattr(importlib.import_module(new_module), attribute)
+            origin = describe(value)
+            attributes[attribute] = f"{origin} (deprecated, now in {new_module})"
+        found[name] = dict(sorted(attributes.items()))
     return found
 
 

@@ -161,7 +161,7 @@ def test_prompt_color_is_stored(readline: Any, tmp_path: Path) -> None:
 def test_broken_config_file_is_reported_as_readline_error(
     readline: Any, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    from pyreadline3.error import ReadlineError
+    from pyreadline3.errors import ReadlineError
 
     with pytest.raises(ReadlineError):
         load(readline, tmp_path, "this is not python\n")

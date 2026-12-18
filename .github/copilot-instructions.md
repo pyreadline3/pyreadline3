@@ -22,7 +22,7 @@ This is the only file for agent instructions; `CLAUDE.md` just includes it. Put 
 
 - Python 3.8 to the newest release, all tested. Only the maintainer drops one.
 - `readline` behaves as CPython documents it; document deliberate differences.
-- Other projects import from the submodules: moved names stay importable from the old place.
+- Other projects import from the submodules: moved names stay importable from the old place, with a `DeprecationWarning`, until 4.0.
 - `import readline` never raises, prints or stalls because of the user's machine.
 
 ## Code

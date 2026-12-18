@@ -9,6 +9,19 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
+Deprecated
+~~~~~~~~~~
+
+* Names which moved to modules of their own still import from their old
+  places, with a ``DeprecationWarning``. Version 4.0 removes the old places:
+  import these names from their new modules. Every exception of the
+  package imports from ``pyreadline3.errors``.
+
+  * ``pyreadline3.error``: ``ReadlineError`` and ``GetSetError`` from
+    ``pyreadline3.errors``.
+  * ``pyreadline3.lineeditor.history``: ``EscapeHistory`` from
+    ``pyreadline3.errors``.
+
 Fixed
 ~~~~~
 
