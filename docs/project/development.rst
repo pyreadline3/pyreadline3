@@ -136,6 +136,13 @@ does not warn. A module which copies the names of an old module with
 ``from ... import *`` needs a ``_MOVED`` of its own, as the star import does
 not copy the names which ``__getattr__`` serves.
 
+Every module lists its interface in ``__all__``: what the other modules of
+the package import from it, what the documentation describes and what other
+projects are known to import. A new public name goes into ``__all__``, and a
+deprecated one never does. The other names which a star import of the module
+gave before it had ``__all__`` are in its ``_KEPT_FOR_STAR_IMPORT`` until
+4.0; ``tests/test_module_all.py`` checks both.
+
 Documentation
 -------------
 

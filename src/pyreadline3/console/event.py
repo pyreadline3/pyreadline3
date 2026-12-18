@@ -1,3 +1,6 @@
+__all__ = ["Event"]
+
+
 class Event(object):
     """Represent events from the console."""
 

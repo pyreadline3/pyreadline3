@@ -1,3 +1,10 @@
+__all__: "list[str]" = []
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["baseconsole"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
+
 class baseconsole(object):
     def __init__(self):
         pass

@@ -9,6 +9,8 @@
 
 """The error of the stand-in console when something tries to change it."""
 
+__all__ = ["MockConsoleError"]
+
 
 class MockConsoleError(Exception):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.rlmain before, and still importable from there.

@@ -8,6 +8,8 @@
 
 """An exception of the history, which nothing raises at present."""
 
+__all__ = ["EscapeHistory"]
+
 
 class EscapeHistory(Exception):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.lineeditor.history before, and still importable

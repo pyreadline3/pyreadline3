@@ -53,6 +53,27 @@ from typing import Union
 from ..keysyms.win32_constants import CF_UNICODETEXT, GHND
 from ..unicode_helper import ensure_unicode
 
+__all__ = ["get_clipboard_text", "set_clipboard_text"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = [
+    "CF_UNICODETEXT",
+    "CloseClipboard",
+    "EmptyClipboard",
+    "EnumClipboardFormats",
+    "GHND",
+    "GetClipboardData",
+    "GetClipboardFormatName",
+    "GlobalAlloc",
+    "GlobalLock",
+    "GlobalUnlock",
+    "OpenClipboard",
+    "SetClipboardData",
+    "ensure_unicode",
+]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
+
 OpenClipboard = windll.user32.OpenClipboard
 OpenClipboard.argtypes = [wintypes.HWND]
 OpenClipboard.restype = wintypes.BOOL

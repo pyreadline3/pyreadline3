@@ -8,6 +8,9 @@
 
 """The colors and intensity of console text, as ANSI and Windows know them."""
 
+__all__ = ["AnsiState"]
+
+
 # The class is moved unchanged from pyreadline3.console.ansi, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D102, UP004, UP031

@@ -9,6 +9,17 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
+Changed
+~~~~~~~
+
+* Every module of the package lists its interface in ``__all__``. A
+  ``from module import *`` still gives every name of the package which it
+  gave before, until 4.0, but no longer the names which a module only
+  imported, such as standard modules and the names of ``ctypes`` and
+  ``typing``; they stay attributes of the module. ``import readline``, the
+  names of ``readline``, and those of ``pyreadline3`` and
+  ``pyreadline3.console``, with or without a star import, are unchanged.
+
 Deprecated
 ~~~~~~~~~~
 

@@ -76,6 +76,17 @@ if typing.TYPE_CHECKING:
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
+__all__ = ["ReadLineTextBuffer", "kill_ring_to_clipboard"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = [
+    "NextWord", "PrevWord", "TextLine", "all_positioners", "biter", "clipboard",
+    "ensure_unicode", "k", "q", "quote_char", "show_pos", "test_positioner",
+    "wordmatcher",
+]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
+
 # set to true to copy every addition to kill ring to clipboard
 kill_ring_to_clipboard = False
 

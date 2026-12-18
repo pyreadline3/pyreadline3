@@ -11,6 +11,8 @@
 
 from ctypes import Union, c_char, c_wchar
 
+__all__ = ["CHAR_UNION"]
+
 
 class CHAR_UNION(Union):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.console.console before, and still importable

@@ -47,6 +47,19 @@ import sys
 
 import clr
 
+__all__ = ["Console", "install_readline"]
+
+# fmt: off
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = [
+    "AnsiState", "CTRL_C_EVENT", "Event", "ansicolor", "color", "event", "log",
+    "make_event_from_key_description", "make_key_press",
+    "make_key_press_from_key_description", "make_key_symbol", "winattr",
+]
+# fmt: on
+__all__ += _KEPT_FOR_STAR_IMPORT
+
+
 clr.AddReferenceToFileAndPath(sys.executable)
 
 

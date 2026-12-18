@@ -16,6 +16,12 @@
 
 from pyreadline3.errors import MockConsoleError
 
+__all__ = ["MockConsole"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["MockConsoleError"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
 
 class MockConsole(object):
     """object used during refactoring. Should raise errors when someone tries

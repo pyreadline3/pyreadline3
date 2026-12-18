@@ -8,6 +8,9 @@
 
 """The base class of the positioners, which find a position in a line."""
 
+__all__ = ["LinePositioner"]
+
+
 # The class is moved unchanged from pyreadline3.lineeditor.lineobj, which is a
 # legacy file, and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D102, UP004

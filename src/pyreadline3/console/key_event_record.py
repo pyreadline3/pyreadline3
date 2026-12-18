@@ -13,6 +13,12 @@ from ctypes import Structure, c_byte, c_int, c_short
 
 from .char_union import CHAR_UNION
 
+__all__ = ["KEY_EVENT_RECORD"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["CHAR_UNION"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
 
 class KEY_EVENT_RECORD(Structure):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.console.console before, and still importable

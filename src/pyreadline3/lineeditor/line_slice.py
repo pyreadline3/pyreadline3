@@ -8,6 +8,9 @@
 
 """The base class of the slices, which find a part of a line."""
 
+__all__ = ["LineSlice"]
+
+
 # The class is moved unchanged from pyreadline3.lineeditor.lineobj, which is a
 # legacy file, and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D102, UP004

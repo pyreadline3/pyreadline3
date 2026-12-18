@@ -9,6 +9,13 @@
 import sys
 from typing import Iterable, Union
 
+__all__ = ["biter", "ensure_str", "ensure_unicode"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["pyreadline_codepage"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
+
 #: Also support non-latin chars.
 _pyreadline_fallback_codepage = "utf-8"
 try:

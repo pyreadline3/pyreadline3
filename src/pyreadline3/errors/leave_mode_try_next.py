@@ -9,6 +9,8 @@
 
 """The signal of a key prompt to leave and pass the key to the mode below."""
 
+__all__ = ["LeaveModeTryNext"]
+
 
 class LeaveModeTryNext(Exception):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.modes.emacs before, and still importable

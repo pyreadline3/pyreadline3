@@ -11,6 +11,13 @@ from typing import Any, Tuple
 
 from ..unicode_helper import ensure_unicode
 
+__all__ = ["KeyPress"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["ensure_unicode"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
+
 
 class KeyPress:
     def __init__(
