@@ -2,7 +2,7 @@ from typing import Optional
 
 import pytest
 
-from pyreadline3.modes.emacs import EmacsMode
+from pyreadline3.modes.emacs_mode import EmacsMode
 from tests.unit.helpers import line_of, make_mode, press, type_text
 
 

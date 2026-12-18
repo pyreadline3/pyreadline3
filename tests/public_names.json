@@ -674,11 +674,17 @@
   },
   "pyreadline3.modes.emacs": {
     "DigitArgumentMode": "pyreadline3.modes.emacs.DigitArgumentMode (deprecated, now in pyreadline3.modes.digit_argument_mode)",
-    "EmacsMode": "pyreadline3.modes.emacs.EmacsMode",
+    "EmacsMode": "pyreadline3.modes.emacs.EmacsMode (deprecated, now in pyreadline3.modes.emacs_mode)",
     "IncrementalSearchPromptMode": "pyreadline3.modes.emacs.IncrementalSearchPromptMode (deprecated, now in pyreadline3.modes.incremental_search_prompt_mode)",
     "LeaveModeTryNext": "pyreadline3.modes.emacs.LeaveModeTryNext (deprecated, now in pyreadline3.errors)",
-    "Point": "<pyreadline3.lineeditor.lineobj.Point>",
+    "Point": "<pyreadline3.lineeditor.lineobj.Point> (deprecated, now in pyreadline3.modes.emacs_mode)",
     "SearchPromptMode": "pyreadline3.modes.emacs.SearchPromptMode (deprecated, now in pyreadline3.modes.search_prompt_mode)",
+    "commonprefix": "pyreadline3.modes.emacs.commonprefix (deprecated, now in pyreadline3.modes.emacs_mode)",
+    "log": "pyreadline3.logger.log.log (deprecated, now in pyreadline3.modes.emacs_mode)"
+  },
+  "pyreadline3.modes.emacs_mode": {
+    "EmacsMode": "pyreadline3.modes.emacs.EmacsMode",
+    "Point": "<pyreadline3.lineeditor.lineobj.Point>",
     "commonprefix": "pyreadline3.modes.emacs.commonprefix",
     "log": "pyreadline3.logger.log.log"
   },

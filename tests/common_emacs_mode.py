@@ -5,7 +5,7 @@
 
 import pyreadline3.logger as logger
 from pyreadline3.logger import log
-from pyreadline3.modes.emacs import EmacsMode
+from pyreadline3.modes.emacs_mode import EmacsMode
 
 from .common_event import keytext_to_keyinfo_and_event
 from .common_mock_console import MockConsole
