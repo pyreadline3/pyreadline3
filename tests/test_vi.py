@@ -27,12 +27,12 @@ from pyreadline3.modes.vi import (
     vi_pos_word_long,
     vi_pos_word_short,
 )
+
 from .common import (
     MockConsole,
     MockReadline,
     keytext_to_keyinfo_and_event,
 )
-
 
 # ----------------------------------------------------------------------
 

@@ -9,8 +9,8 @@
 # *****************************************************************************
 
 
+from importlib.metadata import PackageNotFoundError, version
 from platform import system
-from importlib.metadata import version, PackageNotFoundError
 
 from . import (
     clipboard,

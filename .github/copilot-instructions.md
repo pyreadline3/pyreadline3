@@ -32,6 +32,7 @@ This is the only file for agent instructions; `CLAUDE.md` just includes it. Put 
 - Split an older file only once tests cover it.
 - `ruff`, strict `mypy`, `pytest`; American English.
 - Text files have Windows line endings (CRLF); git stores them with LF through `.gitattributes`, the `Makefile` excepted. Checked by `tests/test_line_endings.py`, and the distributions by `make check-line-endings`.
+- Imports are sorted by ruff in every file: no exemption from `I001`.
 
 ## Tests
 

@@ -31,10 +31,9 @@ from pyreadline3.unicode_helper import ensure_str, ensure_unicode
 
 try:
     import ctypes.util
+    from _ctypes import call_function
     from ctypes import *
     from ctypes.wintypes import *
-
-    from _ctypes import call_function
 except ImportError:
     raise ImportError("You need ctypes to run this code")
 
