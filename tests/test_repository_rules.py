@@ -30,7 +30,7 @@ GRANDFATHERED_LINES: Dict[str, int] = {
     "pyproject.toml": 358,
     "src/pyreadline3/console/console.py": 906,
     "src/pyreadline3/console/ironpython_console.py": 469,
-    "src/pyreadline3/lineeditor/lineobj.py": 866,
+    "src/pyreadline3/lineeditor/lineobj.py": 724,
     "src/pyreadline3/modes/basemode.py": 582,
     "src/pyreadline3/modes/emacs.py": 532,
     "src/pyreadline3/modes/notemacs.py": 612,
@@ -45,7 +45,7 @@ GRANDFATHERED_LINES: Dict[str, int] = {
 GRANDFATHERED_CLASSES: Dict[str, int] = {
     "src/pyreadline3/console/console.py": 15,
     "src/pyreadline3/console/ironpython_console.py": 2,
-    "src/pyreadline3/lineeditor/lineobj.py": 22,
+    "src/pyreadline3/lineeditor/lineobj.py": 4,
     "src/pyreadline3/modes/vi.py": 2,
     "src/pyreadline3/rlmain.py": 2,
     "tests/common.py": 3,
