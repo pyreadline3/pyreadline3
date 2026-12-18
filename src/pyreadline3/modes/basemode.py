@@ -15,14 +15,13 @@ import os
 import re
 import sys
 
-import pyreadline3.clipboard as clipboard
-import pyreadline3.lineeditor.history as history
-import pyreadline3.lineeditor.lineobj as lineobj
-from pyreadline3.errors import ReadlineError
-from pyreadline3.keysyms import make_key_press_from_key_description
-from pyreadline3.logger import log
-from pyreadline3.py3k_compat import is_callable, is_ironpython
-from pyreadline3.unicode_helper import ensure_str, ensure_unicode
+from .. import clipboard
+from ..errors import ReadlineError
+from ..keysyms import make_key_press_from_key_description
+from ..lineeditor import history, lineobj
+from ..logger import log
+from ..py3k_compat import is_callable, is_ironpython
+from ..unicode_helper import ensure_str, ensure_unicode
 
 
 class BaseMode(object):

@@ -22,12 +22,12 @@ import re
 import sys
 import traceback
 
-import pyreadline3.unicode_helper as unicode_helper
-from pyreadline3.console.ansi import AnsiWriter
-from pyreadline3.console.ansi_state import AnsiState
-from pyreadline3.keysyms import KeyPress, make_key_press
-from pyreadline3.logger import log
-from pyreadline3.unicode_helper import ensure_str, ensure_unicode
+from .. import unicode_helper
+from ..keysyms import KeyPress, make_key_press
+from ..logger import log
+from ..unicode_helper import ensure_str, ensure_unicode
+from .ansi import AnsiWriter
+from .ansi_state import AnsiState
 
 try:
     import ctypes.util

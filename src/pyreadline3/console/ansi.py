@@ -6,13 +6,13 @@ import re
 import sys
 import typing
 
-from pyreadline3._moved import moved_names as _moved_names
-from pyreadline3.console.ansi_state import AnsiState as _AnsiState
+from .._moved import moved_names as _moved_names
+from .ansi_state import AnsiState as _AnsiState
 
 _MOVED = {"AnsiState": "pyreadline3.console.ansi_state"}
 
 if typing.TYPE_CHECKING:
-    from pyreadline3.console.ansi_state import AnsiState as AnsiState
+    from .ansi_state import AnsiState as AnsiState
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 

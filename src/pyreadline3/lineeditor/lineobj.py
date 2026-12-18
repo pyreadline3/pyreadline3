@@ -8,9 +8,8 @@
 # *****************************************************************************
 
 
-import pyreadline3.clipboard as clipboard
-from pyreadline3.unicode_helper import biter, ensure_unicode
-
+from .. import clipboard
+from ..unicode_helper import biter, ensure_unicode
 from . import wordmatcher
 
 # set to true to copy every addition to kill ring to clipboard

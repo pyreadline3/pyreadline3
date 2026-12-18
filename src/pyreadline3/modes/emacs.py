@@ -9,10 +9,9 @@
 # *****************************************************************************
 
 
-import pyreadline3.lineeditor.lineobj as lineobj
-from pyreadline3.lineeditor.lineobj import Point
-from pyreadline3.logger import log
-
+from ..lineeditor import lineobj
+from ..lineeditor.lineobj import Point
+from ..logger import log
 from . import basemode
 
 

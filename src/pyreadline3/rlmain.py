@@ -16,19 +16,15 @@ import time
 from glob import glob
 
 import pyreadline3
-import pyreadline3.clipboard as clipboard
-import pyreadline3.console as console
-import pyreadline3.lineeditor.history as history
-import pyreadline3.lineeditor.lineobj as lineobj
-import pyreadline3.logger as logger
-from pyreadline3.keysyms import make_key_press_from_key_description
-from pyreadline3.py3k_compat import is_ironpython
-from pyreadline3.unicode_helper import ensure_str, ensure_unicode
 
+from . import clipboard, console, logger
 from .errors import GetSetError, ReadlineError
+from .keysyms import make_key_press_from_key_description
+from .lineeditor import history, lineobj
 from .logger import log
 from .modes import editingmodes
-from .py3k_compat import execfile, is_callable
+from .py3k_compat import execfile, is_callable, is_ironpython
+from .unicode_helper import ensure_str, ensure_unicode
 
 # an attempt to implement readline for Python in Python using ctypes
 
@@ -320,9 +316,9 @@ class BaseReadline(object):
                 del modes[mode].exit_dispatch[keyinfo]
 
         def setkill_ring_to_clipboard(killring):
-            import pyreadline3.lineeditor.lineobj
+            from .lineeditor import lineobj as _lineobj
 
-            pyreadline3.lineeditor.lineobj.kill_ring_to_clipboard = killring
+            _lineobj.kill_ring_to_clipboard = killring
 
         def sethistoryfilename(filename):
             self.mode._history.history_filename = os.path.expanduser(
@@ -607,8 +603,8 @@ class Readline(BaseReadline):
         return self.get_line_buffer() + "\n"
 
     def handle_ctrl_c(self):
-        from pyreadline3.console.event import Event
-        from pyreadline3.keysyms import KeyPress
+        from .console.event import Event
+        from .keysyms import KeyPress
 
         log("KBDIRQ")
         event = Event(0, 0)
