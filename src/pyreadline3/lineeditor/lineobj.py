@@ -11,14 +11,28 @@
 import pyreadline3.clipboard as clipboard
 from pyreadline3.unicode_helper import biter, ensure_unicode
 
+from ..errors import NotAWordError as NotAWordError
 from . import wordmatcher
+from .current_word import CurrentWord as CurrentWord
+from .end_of_line import EndOfLine as EndOfLine
+from .line_positioner import LinePositioner as LinePositioner
+from .line_slice import LineSlice as LineSlice
+from .mark import Mark as Mark
+from .next_char import NextChar as NextChar
+from .next_word_end import NextWordEnd as NextWordEnd
+from .next_word_start import NextWordStart as NextWordStart
+from .point import Point as Point
+from .point_slice import PointSlice as PointSlice
+from .prev_char import PrevChar as PrevChar
+from .prev_space import PrevSpace as PrevSpace
+from .prev_word_end import PrevWordEnd as PrevWordEnd
+from .prev_word_start import PrevWordStart as PrevWordStart
+from .start_of_line import StartOfLine as StartOfLine
+from .word_end import WordEnd as WordEnd
+from .word_start import WordStart as WordStart
 
 # set to true to copy every addition to kill ring to clipboard
 kill_ring_to_clipboard = False
-
-
-class NotAWordError(IndexError):
-    pass
 
 
 def quote_char(c):
@@ -27,140 +41,6 @@ def quote_char(c):
 
 
 # ############# Line positioner ########################
-
-
-class LinePositioner(object):
-    def __call__(self, line):
-        NotImplementedError("Base class !!!")
-
-
-class NextChar(LinePositioner):
-    def __call__(self, line):
-        if line.point < len(line.line_buffer):
-            return line.point + 1
-        else:
-            return line.point
-
-
-NextChar = NextChar()
-
-
-class PrevChar(LinePositioner):
-    def __call__(self, line):
-        if line.point > 0:
-            return line.point - 1
-        else:
-            return line.point
-
-
-PrevChar = PrevChar()
-
-
-class NextWordStart(LinePositioner):
-    def __call__(self, line):
-        return line.next_start_segment(line.line_buffer, line.is_word_token)[line.point]
-
-
-NextWordStart = NextWordStart()
-
-
-class NextWordEnd(LinePositioner):
-    def __call__(self, line):
-        return line.next_end_segment(line.line_buffer, line.is_word_token)[line.point]
-
-
-NextWordEnd = NextWordEnd()
-
-
-class PrevWordStart(LinePositioner):
-    def __call__(self, line):
-        return line.prev_start_segment(line.line_buffer, line.is_word_token)[line.point]
-
-
-PrevWordStart = PrevWordStart()
-
-
-class WordStart(LinePositioner):
-    def __call__(self, line):
-        if line.is_word_token(line.get_line_text()[Point(line) : Point(line) + 1]):
-            if Point(line) > 0 and line.is_word_token(
-                line.get_line_text()[Point(line) - 1 : Point(line)]
-            ):
-                return PrevWordStart(line)
-            else:
-                return line.point
-        else:
-            raise NotAWordError("Point is not in a word")
-
-
-WordStart = WordStart()
-
-
-class WordEnd(LinePositioner):
-    def __call__(self, line):
-        if line.is_word_token(line.get_line_text()[Point(line) : Point(line) + 1]):
-            if line.is_word_token(
-                line.get_line_text()[Point(line) + 1 : Point(line) + 2]
-            ):
-                return NextWordEnd(line)
-            else:
-                return line.point
-        else:
-            raise NotAWordError("Point is not in a word")
-
-
-WordEnd = WordEnd()
-
-
-class PrevWordEnd(LinePositioner):
-    def __call__(self, line):
-        return line.prev_end_segment(line.line_buffer, line.is_word_token)[line.point]
-
-
-PrevWordEnd = PrevWordEnd()
-
-
-class PrevSpace(LinePositioner):
-    def __call__(self, line):
-        point = line.point
-        if line[point - 1 : point].get_line_text() == " ":
-            while point > 0 and line[point - 1 : point].get_line_text() == " ":
-                point -= 1
-        while point > 0 and line[point - 1 : point].get_line_text() != " ":
-            point -= 1
-        return point
-
-
-PrevSpace = PrevSpace()
-
-
-class StartOfLine(LinePositioner):
-    def __call__(self, line):
-        return 0
-
-
-StartOfLine = StartOfLine()
-
-
-class EndOfLine(LinePositioner):
-    def __call__(self, line):
-        return len(line.line_buffer)
-
-
-EndOfLine = EndOfLine()
-
-
-class Point(LinePositioner):
-    def __call__(self, line):
-        return line.point
-
-
-Point = Point()
-
-
-class Mark(LinePositioner):
-    def __call__(self, line):
-        return line.mark
 
 
 k = Mark()
@@ -174,19 +54,6 @@ all_positioners = sorted(
 )
 
 # ############## LineSlice #################
-
-
-class LineSlice(object):
-    def __call__(self, line):
-        NotImplementedError("Base class !!!")
-
-
-class CurrentWord(LineSlice):
-    def __call__(self, line):
-        return slice(WordStart(line), WordEnd(line), None)
-
-
-CurrentWord = CurrentWord()
 
 
 class NextWord(LineSlice):
@@ -211,14 +78,6 @@ class PrevWord(LineSlice):
 
 
 PrevWord = PrevWord()
-
-
-class PointSlice(LineSlice):
-    def __call__(self, line):
-        return slice(Point(line), Point(line) + 1, None)
-
-
-PointSlice = PointSlice()
 
 
 # ##############  TextLine  ######################
@@ -853,7 +712,6 @@ def test_positioner(buff, points, positioner):
 
 
 if __name__ == "__main__":
-
     print('%-15s "%s"' % ("Position", q.get_line_text()))
     print('%-15s "%s"' % ("Point", show_pos(q, q.point)))
 

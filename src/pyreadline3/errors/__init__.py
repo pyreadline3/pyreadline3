@@ -16,6 +16,7 @@ from .escape_history import EscapeHistory
 from .get_set_error import GetSetError
 from .leave_mode_try_next import LeaveModeTryNext
 from .mock_console_error import MockConsoleError
+from .not_a_word_error import NotAWordError
 from .readline_error import ReadlineError
 
 __all__ = [
@@ -23,5 +24,6 @@ __all__ = [
     "GetSetError",
     "LeaveModeTryNext",
     "MockConsoleError",
+    "NotAWordError",
     "ReadlineError",
 ]
