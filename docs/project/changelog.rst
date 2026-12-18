@@ -63,6 +63,9 @@ Fixed
 * **Ctrl+R** searches the first line of the history too. When only that line
   matched, it failed with an ``IndexError`` and the line was lost; pressed
   again, it stopped at the line after it, which did not match.
+* **Ctrl+R and Ctrl+S pressed again** stay on the last match when no line
+  further on matches, as in GNU readline. They went to a line which did not
+  match, and :kbd:`Enter` took it.
 
 Versions
 --------
