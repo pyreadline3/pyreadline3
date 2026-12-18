@@ -58,3 +58,15 @@ def test_ctrl_r_shows_the_reverse_search_prompt(start: Start) -> None:
     assert session.screen[0].startswith("reverse-i-search")
     session.press("\r")
     session.wait_for("got 'two'")
+
+
+def test_alt_p_searches_without_a_traceback(start: Start) -> None:
+    session = start(PROGRAM.format(history=["two", "one", "twin"]))
+    session.wait_for("ready> ")
+    session.press("\x1bptw")
+    session.wait_for("ready> :tw")
+    session.press("\r")
+    session.wait_until(lambda: session.screen[0] == "ready> twin")
+    session.press("\r")
+    session.wait_for("got 'twin'")
+    assert "Traceback" not in "\n".join(session.scrollback + session.screen)
