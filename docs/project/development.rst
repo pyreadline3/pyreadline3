@@ -97,6 +97,8 @@ Rules for the code
   ``Makefile`` keeps LF, for GNU make on Linux. ``tests/test_line_endings.py``
   checks the checkout, and ``make check-line-endings`` the built
   distributions.
+* Every file sorts its imports as ruff does: no file is exempt from the
+  rule ``I001``. ``tests/test_repository_rules.py`` checks it.
 * Functions of ``readline`` behave as in CPython. Names of the internal
   modules are used by other projects, so a moved name stays importable from
   where it was.

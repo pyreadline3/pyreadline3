@@ -7,7 +7,12 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-import re, operator, string, sys, os, io
+import io
+import operator
+import os
+import re
+import string
+import sys
 import typing
 
 from pyreadline3._moved import moved_names as _moved_names

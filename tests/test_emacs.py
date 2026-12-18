@@ -13,12 +13,12 @@ import unittest
 import pyreadline3.logger as logger
 from pyreadline3.logger import log
 from pyreadline3.modes.emacs import EmacsMode
+
 from .common import (
     MockConsole,
     MockReadline,
     keytext_to_keyinfo_and_event,
 )
-
 
 logger.sock_silent = True
 logger.show_event = ["debug"]
