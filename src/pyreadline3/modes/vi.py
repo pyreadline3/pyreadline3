@@ -11,14 +11,29 @@
 
 
 import os as os
+import typing
 
 import pyreadline3.lineeditor.lineobj as lineobj
+from pyreadline3._moved import moved_names as _moved_names
 from pyreadline3.logger import log
 
 from . import basemode
-from .vi_event import ViEvent as ViEvent
-from .vi_external_editor import ViExternalEditor as ViExternalEditor
-from .vi_list import vi_list as vi_list
+from .vi_event import ViEvent as _ViEvent
+from .vi_external_editor import ViExternalEditor as _ViExternalEditor
+from .vi_list import vi_list as _vi_list
+
+_MOVED = {
+    "ViEvent": "pyreadline3.modes.vi_event",
+    "ViExternalEditor": "pyreadline3.modes.vi_external_editor",
+    "vi_list": "pyreadline3.modes.vi_list",
+}
+
+if typing.TYPE_CHECKING:
+    from .vi_event import ViEvent as ViEvent
+    from .vi_external_editor import ViExternalEditor as ViExternalEditor
+    from .vi_list import vi_list as vi_list
+else:
+    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 
 class ViMode(basemode.BaseMode):
@@ -550,11 +565,11 @@ class ViCommand:
         self.state = _VI_MOTION_ARGUMENT
 
     def key_j(self, char):
-        self.readline.vi_down(ViEvent(char))
+        self.readline.vi_down(_ViEvent(char))
         self.state = _VI_END
 
     def key_k(self, char):
-        self.readline.vi_up(ViEvent(char))
+        self.readline.vi_up(_ViEvent(char))
         self.state = _VI_END
 
     def key_semicolon(self, char):
@@ -808,7 +823,7 @@ class ViCommand:
         self.state = _VI_END
 
     def key_v(self, char):
-        editor = ViExternalEditor(self.readline.l_buffer.line_buffer)
+        editor = _ViExternalEditor(self.readline.l_buffer.line_buffer)
         self.readline.l_buffer.line_buffer = list(editor.result)
         self.readline.l_buffer.point = 0
         self.is_edit = True
@@ -1106,7 +1121,7 @@ def vi_pos_end_long(line, index=0, count=1):
 
 
 def vi_pos_back_short(line, index=0, count=1):
-    line = vi_list(line)
+    line = _vi_list(line)
     try:
         for i in range(count):
             index -= 1
@@ -1125,7 +1140,7 @@ def vi_pos_back_short(line, index=0, count=1):
 
 
 def vi_pos_back_long(line, index=0, count=1):
-    line = vi_list(line)
+    line = _vi_list(line)
     try:
         for i in range(count):
             index -= 1
