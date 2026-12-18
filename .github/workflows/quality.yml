@@ -82,7 +82,7 @@ jobs:
         run: |
           uv run --no-project python -m zipfile -l dist/*.whl > contents.txt
           cat contents.txt
-          for file in readline.py pyreadline3/__init__.py \
+          for file in readline.py pyreadline3/__init__.py pyreadline3/py.typed \
               pyreadline3/configuration/pyreadlineconfig.ini; do
             grep -q "^$file " contents.txt || { echo "Missing: $file"; exit 1; }
           done
