@@ -1,0 +1,59 @@
+3.4
+===
+
+3.4.3 (2024-09-11)
+------------------
+
+:release:`3.4.3`
+
+Fixed
+~~~~~
+
+* **The history file** can hold characters outside of ASCII, and is closed
+  after use. By :user:`ankostis` in :pr:`6`.
+
+Known problems
+~~~~~~~~~~~~~~
+
+* Saving the history fails with an ``AttributeError``. Use 3.5.3 or later.
+
+3.4.2 (2024-09-11)
+------------------
+
+:release:`3.4.2`
+
+Added
+~~~~~
+
+* The ANSI codes for the default colors of the terminal. By
+  :user:`Chris3606` in :pr:`21`.
+
+Changed
+~~~~~~~
+
+* The supported Python versions are updated. By :user:`brgirgis` in
+  :pr:`22`.
+
+Fixed
+~~~~~
+
+* Background colors in ANSI codes, see :issue:`20`. By :user:`Chris3606` in
+  :pr:`21`.
+
+3.4.1 (2022-01-24)
+------------------
+
+:release:`3.4.1`
+
+Documentation
+~~~~~~~~~~~~~
+
+* A correction in the documentation.
+
+3.4.0 (2022-01-24)
+------------------
+
+:release:`3.4.0`
+
+The first release of ``pyreadline3`` with a tag on GitHub. The
+:doc:`older changelog <legacy>` has what came before.

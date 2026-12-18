@@ -1,0 +1,189 @@
+from typing import Tuple
+
+import pytest
+
+from pyreadline3.modes.vi import ViMode
+from tests.unit.helpers import line_of, make_mode, press, type_text
+
+
+def command_mode(text: str, point: int = 0) -> ViMode:
+    """Type text in insert mode, leave it with Escape and go to point."""
+    mode = make_mode(ViMode)
+    type_text(mode, text)
+    press(mode, "Escape")
+    mode.l_buffer.point = point
+    return mode
+
+
+def state(mode: ViMode) -> Tuple[str, int]:
+    return line_of(mode), mode.l_buffer.point
+
+
+def test_mode_starts_in_insert_mode_and_inserts_typed_text() -> None:
+    mode = make_mode(ViMode)
+    type_text(mode, "hello world")
+    assert mode.vi_is_insert_mode
+    assert state(mode) == ("hello world", 11)
+
+
+def test_escape_leaves_insert_mode_and_steps_back_one_character() -> None:
+    mode = make_mode(ViMode)
+    type_text(mode, "abc")
+    press(mode, "Escape")
+    assert not mode.vi_is_insert_mode
+    assert mode.l_buffer.point == 2
+
+
+def test_escape_in_command_mode_rings_the_bell() -> None:
+    mode = command_mode("abc")
+    press(mode, "Escape")
+    mode.rlobj._bell.assert_called_once()
+
+
+@pytest.mark.parametrize(
+    ("keys", "start", "point"),
+    [
+        ("w", 0, 6),
+        ("b", 6, 0),
+        ("$", 0, 10),
+        ("0", 5, 0),
+        ("^", 5, 0),
+        ("l", 0, 1),
+        ("h", 3, 2),
+        ("e", 0, 4),
+        ("W", 0, 6),
+        ("B", 8, 6),
+        ("fo", 0, 4),
+        ("to", 0, 3),
+        ("%", 0, 0),
+    ],
+)
+def test_motions_move_the_cursor(keys: str, start: int, point: int) -> None:
+    mode = command_mode("hello world", start)
+    type_text(mode, keys)
+    assert mode.l_buffer.point == point
+
+
+@pytest.mark.parametrize(
+    ("keys", "expected"),
+    [
+        ("x", ("ello world", 0)),
+        ("3x", ("lo world", 0)),
+        ("dw", ("world", 0)),
+        ("d$", ("", 0)),
+        ("dl", ("ello world", 0)),
+        ("D", ("", 0)),
+        ("rJ", ("Jello world", 0)),
+        ("~", ("Hello world", 1)),
+        ("cwbye", ("bye world", 3)),
+    ],
+)
+def test_edit_commands(keys: str, expected: Tuple[str, int]) -> None:
+    mode = command_mode("hello world")
+    type_text(mode, keys)
+    if keys.startswith("cw"):
+        press(mode, "Escape")
+        expected = ("bye world", 2)
+    assert state(mode) == expected
+
+
+def test_insert_commands_enter_insert_mode_at_the_right_place() -> None:
+    mode = command_mode("abc", 1)
+    type_text(mode, "aX")
+    assert state(mode) == ("abXc", 3)
+    press(mode, "Escape")
+    type_text(mode, "IY")
+    assert line_of(mode) == "YabXc"
+    press(mode, "Escape")
+    type_text(mode, "AZ")
+    assert line_of(mode) == "YabXcZ"
+
+
+def test_undo_restores_the_text_before_the_last_change() -> None:
+    mode = command_mode("hello", 0)
+    type_text(mode, "xu")
+    assert line_of(mode) == "hello"
+
+
+def test_yank_and_paste_put_the_deleted_word_back() -> None:
+    mode = command_mode("hello world")
+    type_text(mode, "dwP")
+    assert line_of(mode) == "hello world"
+
+
+def test_paste_after_the_cursor() -> None:
+    mode = command_mode("hello world")
+    type_text(mode, "dwp")
+    assert line_of(mode) == "whello orld"
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="p on an empty line raises AssertionError: the point goes past the end",
+)
+def test_paste_into_an_empty_line_inserts_the_yanked_text() -> None:
+    mode = command_mode("ab")
+    type_text(mode, "dwp")
+    assert line_of(mode) == "ab"
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="dd is ignored; vi deletes the whole line",
+)
+def test_dd_deletes_the_whole_line() -> None:
+    mode = command_mode("hello world")
+    type_text(mode, "dd")
+    assert line_of(mode) == ""
+
+
+def test_return_accepts_the_line_into_history() -> None:
+    mode = make_mode(ViMode)
+    type_text(mode, "abc")
+    assert press(mode, "Return") is True
+    assert mode._history.get_history_item(1) == "abc"
+
+
+def test_control_d_on_an_empty_line_signals_end_of_file() -> None:
+    with pytest.raises(EOFError):
+        press(make_mode(ViMode), "Control-d")
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="Control-d raises EOFError even when the line holds text",
+)
+def test_control_d_on_text_does_not_signal_end_of_file() -> None:
+    # GNU readline accepts the line, as Return does.
+    mode = make_mode(ViMode)
+    type_text(mode, "abc")
+    assert press(mode, "Control-d") is True
+
+
+def test_backspace_in_insert_mode_deletes_the_previous_character() -> None:
+    mode = make_mode(ViMode)
+    type_text(mode, "abc")
+    press(mode, "BackSpace")
+    assert line_of(mode) == "ab"
+
+
+def test_history_keys_recall_older_lines() -> None:
+    mode = make_mode(ViMode)
+    mode.add_history("one")
+    mode.add_history("two")
+    press(mode, "Control-p")
+    assert line_of(mode) == "two"
+    press(mode, "Control-p")
+    assert line_of(mode) == "one"
+    press(mode, "Control-n")
+    assert line_of(mode) == "two"
+
+
+def test_unknown_command_key_rings_the_bell() -> None:
+    mode = command_mode("abc")
+    type_text(mode, "Q")
+    mode.rlobj._bell.assert_called()
+
+
+def test_representation_names_the_mode() -> None:
+    assert repr(make_mode(ViMode)) == "<ViMode>"

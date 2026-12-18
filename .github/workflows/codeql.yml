@@ -1,0 +1,48 @@
+name: CodeQL
+
+on:
+  # Every pull request, also one which is stacked on another.
+  pull_request:
+  schedule:
+    # Daily on master, to analyze what was merged and to pick up new queries
+    # on unchanged code.
+    - cron: "17 4 * * *"
+
+# A new commit on a pull request replaces the runs of the previous one, which
+# would otherwise wait for runners ahead of it. Runs on master are kept.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  scan-for-vulnerabilities:
+    name: Scan ${{ matrix.language }} code for vulnerabilities
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    permissions:
+      contents: read
+      security-events: write # required to upload the results
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, actions]
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+
+      - name: Run the analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}

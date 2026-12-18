@@ -1,0 +1,88 @@
+name: Quality
+
+on:
+  push:
+    branches: [master]
+  # Every pull request, also one which is stacked on another.
+  pull_request:
+
+# The jobs only read the repository.
+permissions:
+  contents: read
+
+# A new commit on a pull request replaces the runs of the previous one, which
+# would otherwise wait for runners ahead of it. Runs on master are kept.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint-and-typecheck:
+    # The package raises when it is imported elsewhere than on Windows, but
+    # ruff reads the code only and mypy is told to check it for Windows.
+    name: Lint and type check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Run ruff
+        run: make lint
+
+      - name: Run mypy
+        run: make typecheck
+
+  build-docs:
+    # On Linux, as on Read the Docs. The documentation does not import the
+    # package.
+    name: Build the docs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Build the documentation
+        run: make docs
+
+  build-package:
+    name: Build the package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the version is read from the git tags
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Build the distributions
+        run: make build
+
+      - name: Check the contents of the wheel
+        run: |
+          uv run --no-project python -m zipfile -l dist/*.whl > contents.txt
+          cat contents.txt
+          for file in readline.py pyreadline3/__init__.py \
+              pyreadline3/configuration/pyreadlineconfig.ini; do
+            grep -q "^$file " contents.txt || { echo "Missing: $file"; exit 1; }
+          done

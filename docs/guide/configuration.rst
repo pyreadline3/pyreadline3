@@ -1,0 +1,166 @@
+Configuration
+=============
+
+.. warning::
+
+   The settings file is **executed as Python code**, with the full rights of
+   the user who runs Python, every time the ``readline`` module is first
+   imported. Anyone who can write the file can run code in every Python
+   program of that user. Keep it in your home folder, do not copy one from a
+   source you do not trust, and do not make it writable by others. An error
+   in the file, such as a typo, raises an exception from ``import readline``.
+
+The file
+--------
+
+The settings file is ``pyreadlineconfig.ini`` in your home folder
+(``~/pyreadlineconfig.ini``, which is ``%USERPROFILE%\pyreadlineconfig.ini``
+on Windows). Without the file, the defaults apply. The file is read once, when
+``readline`` is imported; changes need a new Python process. The path cannot
+be changed.
+
+Despite its extension, the file is a Python script. The functions of this page
+are available in it as global names, with no ``import``. A sample file is installed
+with the package, as ``pyreadline3/configuration/pyreadlineconfig.ini``
+in ``site-packages``. Copy it to your home folder and
+edit it. Lines which start with ``#`` are comments, as in any Python file.
+
+.. code-block:: python
+
+   # ~/pyreadlineconfig.ini
+   history_filename("~/.my_python_history")
+   history_length(1000)
+   bind_key("Control-w", "backward_kill_word")
+   bell_style("none")
+
+Editing mode
+------------
+
+``set_mode(name)``
+   Select the editing mode: ``"emacs"`` (the default), ``"notemacs"`` or
+   ``"vi"``. See :doc:`key-bindings`. The bindings made with ``bind_key``
+   always go to the ``emacs`` mode, whatever ``set_mode`` selected.
+
+Key bindings
+------------
+
+``bind_key(key, command)``
+   Bind a key to a command. ``command`` is the name of a method of the
+   ``emacs`` editing mode, such as ``"kill_line"`` (the names of
+   :doc:`key-bindings`). It can also be a function which takes the mode and
+   the key event as arguments. An unknown name prints a message and binds
+   nothing.
+
+``un_bind_key(key)``
+   Remove the binding of a key.
+
+``bind_exit_key(key)``
+   Make a key end the input when it is pressed on an empty line. By default
+   these are :kbd:`Ctrl-D` and :kbd:`Ctrl-Z`.
+
+``un_bind_exit_key(key)``
+   Remove such a key.
+
+A key is written as a string. It is a single character (``"x"``), or the name
+of a key: ``"Return"``, ``"Tab"``, ``"Escape"``, ``"Space"``, ``"BackSpace"``,
+``"Delete"``, ``"Insert"``, ``"Home"``, ``"End"``, ``"Left"``, ``"Right"``,
+``"Up"``, ``"Down"``, ``"Prior"`` (page up), ``"Next"`` (page down),
+``"F1"`` to ``"F24"``, ``"numpad0"`` to ``"numpad9"``, and a few more. The
+case of key names does not matter. Any number of the prefixes ``Control-``
+(or ``Ctrl-``), ``Alt-`` (or ``Meta-``) and ``Shift-`` can come before it,
+for example ``"Control-Shift-v"``. For ``bind_key`` to a letter, the letter is
+lowercased, so ``"Control-W"`` and ``"Control-w"`` are the same key.
+
+Completion
+----------
+
+``completer_delims(characters)``
+   The characters which end a word for tab completion. The default in the
+   code is the string ``" \t\n\"\\'`@$><=;|&{("``. The sample file adds ``?``.
+
+``show_all_if_ambiguous(value)``
+   ``"on"`` (the default) lists all matches when more than one remains after
+   the common prefix is inserted. With any other value the bell rings.
+
+``mark_directories(value)``
+   ``"on"`` (the default) adds the path separator to the directories among
+   file name completions. It applies to ``complete_filesystem`` only.
+
+``complete_filesystem(value)``
+   ``"on"`` completes file names when the completer function of the program
+   gives no match. The default is ``"off"``.
+
+Appearance and bell
+-------------------
+
+``bell_style(style)``
+   ``"none"`` (the default) or ``"audible"``. ``"visible"`` is accepted, but
+   ringing the bell then raises ``NotImplementedError``. Any other value
+   raises ``ReadlineError`` when the bell would ring.
+
+``set_prompt_color(name)``, ``set_input_color(name)``
+   The color of the prompt and of the text typed. The names are ``black``,
+   ``gray``, ``white``, the dark colors ``darkred``, ``darkgreen``,
+   ``darkyellow``, ``darkblue``, ``darkmagenta``, ``darkcyan``, and the bright
+   colors ``red``, ``green``, ``yellow``, ``blue``, ``magenta``, ``cyan``. An
+   unknown name gives gray.
+   They fail at present, and with them ``import readline``; see the
+   :doc:`roadmap </project/roadmap>`.
+
+History
+-------
+
+``history_filename(path)``
+   The file which ``read_history_file()`` and ``write_history_file()`` use
+   when called without a name. A leading ``~`` is expanded. See
+   :doc:`history`.
+
+``history_length(count)``
+   The number of lines ``write_history_file()`` saves. See :doc:`history`.
+
+Clipboard and interrupts
+------------------------
+
+``allow_ctrl_c(value)``
+   With ``True``, a single :kbd:`Ctrl-C` is passed to the editor as a key,
+   so it can be bound, for example to copy the selection, and two presses
+   within ``ctrl_c_tap_time_interval`` raise ``KeyboardInterrupt``. The
+   default is ``False``: every :kbd:`Ctrl-C` raises it.
+
+``ctrl_c_tap_time_interval(seconds)``
+   The time window for the double press, 0.3 by default.
+
+``kill_ring_to_clipboard(value)``
+   With ``True``, text which a kill command removes is also copied to the
+   Windows clipboard. The default is ``False``.
+
+``enable_ipython_paste_for_paths(value)``
+   With ``True`` (the default), the paste command ``ipython_paste`` changes
+   a short clipboard text of one line (under 300 characters, no tab) to
+   forward slashes and escapes its spaces. Whatever this is set to, text
+   with tabs, such as cells of a spreadsheet, is pasted as a Python list of
+   lists.
+
+Switching it off and debugging
+------------------------------
+
+``disable_readline(value)``
+   With ``True``, ``import readline`` still succeeds, but the functions of
+   the module do nothing (they take one argument at most) and the prompt functions of Python are not
+   replaced.
+
+``debug_output(mode, filename="pyreadline_debug_log.txt")``
+   ``"on"`` writes a log to ``filename`` in the current folder and to a
+   socket on the local machine; ``"on_nologfile"`` uses the socket only;
+   any other value switches logging off. It is meant for the development of
+   this package.
+
+Names for use in the file
+-------------------------
+
+``version``
+   The version of ``pyreadline3`` as a string.
+
+``mode``, ``modes``
+   The name of the ``emacs`` mode, and a dictionary of the editing modes
+   by name.

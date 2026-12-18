@@ -1,0 +1,121 @@
+3.5
+===
+
+3.5.6 (2026-05-14)
+------------------
+
+:release:`3.5.6`
+
+Fixed
+~~~~~
+
+* **Ctrl+C at the prompt** raises ``KeyboardInterrupt`` at once, not only
+  after the next key. By :user:`davedikian` in :pr:`33`.
+
+Known problems
+~~~~~~~~~~~~~~
+
+* Waiting for a key keeps the processor busy, see :issue:`47`.
+
+3.5.5 (2026-05-14)
+------------------
+
+:release:`3.5.5`
+
+Added
+~~~~~
+
+* ``readline.backend``, which Python 3.13 needs for its prompt, ``pdb`` and
+  ``cmd``. By :user:`zelosleone` in :pr:`44`.
+
+Changed
+~~~~~~~
+
+* The modules for keys and the clipboard are split into smaller ones. By
+  :user:`brgirgis` in :pr:`35`.
+
+3.5.4 (2024-09-18)
+------------------
+
+:release:`3.5.4`
+
+Changed
+~~~~~~~
+
+* The logger is split into smaller modules. By :user:`brgirgis` in :pr:`32`
+  and :pr:`34`.
+
+Removed
+~~~~~~~
+
+* The module ``pyreadline3.release``. The version is
+  ``pyreadline3.__version__``.
+
+3.5.3 (2024-09-17)
+------------------
+
+:release:`3.5.3`
+
+Fixed
+~~~~~
+
+* **The history file** has one command per line again. By
+  :user:`davedikian` in :pr:`30`.
+
+3.5.2 (2024-09-14)
+------------------
+
+:release:`3.5.2`
+
+Changed
+~~~~~~~
+
+* Imports for Python 2 are gone. By :user:`brgirgis` in :pr:`29`.
+
+Known problems
+~~~~~~~~~~~~~~
+
+* The history is saved as a single line. Use 3.5.3 or later.
+
+3.5.1 (2024-09-14)
+------------------
+
+:release:`3.5.1`
+
+Changed
+~~~~~~~
+
+* The package is built from ``pyproject.toml``. By :user:`brgirgis` in
+  :pr:`28`.
+
+Fixed
+~~~~~
+
+* Saving the history does not fail any more.
+
+Known problems
+~~~~~~~~~~~~~~
+
+* The history is saved as a single line. Use 3.5.3 or later.
+
+3.5.0 (2024-09-14)
+------------------
+
+:release:`3.5.0`
+
+Added
+~~~~~
+
+* ``readline`` has a documentation string, see :issue:`19`. By
+  :user:`brgirgis` in :pr:`27`.
+
+Fixed
+~~~~~
+
+* ``KeyboardInterrupt`` is raised when :kbd:`Ctrl+C` is released, not only
+  after the next key. By :user:`davedikian` in :pr:`26`.
+
+Known problems
+~~~~~~~~~~~~~~
+
+* Saving the history fails with an ``AttributeError``. Use 3.5.3 or later.

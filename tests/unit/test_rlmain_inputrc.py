@@ -1,0 +1,168 @@
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from pyreadline3.keysyms import make_key_press_from_key_description
+from pyreadline3.lineeditor import lineobj
+from pyreadline3.modes.vi import ViMode
+from tests.unit.rlmain_support import make_readline
+
+
+@pytest.fixture
+def readline(monkeypatch: pytest.MonkeyPatch) -> Any:
+    return make_readline(monkeypatch)
+
+
+def load(readline: Any, tmp_path: Path, text: str) -> None:
+    config = tmp_path / "pyreadlineconfig.ini"
+    config.write_text(text, encoding="utf-8")
+    readline.read_inputrc(str(config))
+
+
+def key_of(key: str) -> Any:
+    return make_key_press_from_key_description(key).tuple()
+
+
+def test_missing_config_file_is_not_an_error(readline: Any, tmp_path: Path) -> None:
+    readline.read_inputrc(str(tmp_path / "missing.ini"))
+    assert readline.mode.mark_directories == "on"
+
+
+def test_bind_key_binds_a_command_of_the_first_mode(
+    readline: Any, tmp_path: Path
+) -> None:
+    load(readline, tmp_path, 'bind_key("Control-t", "kill_whole_line")\n')
+    assert readline.mode.key_dispatch[key_of("Control-t")] == (
+        readline.mode.kill_whole_line
+    )
+
+
+def test_bind_key_accepts_a_function_which_gets_the_mode(
+    readline: Any, tmp_path: Path
+) -> None:
+    load(
+        readline,
+        tmp_path,
+        "def shout(self, e):\n"
+        "    self.insert_text('!')\n"
+        "bind_key('Control-t', shout)\n",
+    )
+    readline.mode.key_dispatch[key_of("Control-t")](None)
+    assert readline.get_line_buffer() == "!"
+
+
+def test_bind_key_reports_an_unknown_command(
+    readline: Any, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    load(readline, tmp_path, 'bind_key("Control-t", "no_such_command")\n')
+    assert "unknown command 'no_such_command'" in capsys.readouterr().out
+    assert key_of("Control-t") not in readline.mode.key_dispatch
+
+
+def test_un_bind_key_removes_a_binding(readline: Any, tmp_path: Path) -> None:
+    load(readline, tmp_path, 'un_bind_key("Control-k")\n')
+    assert key_of("Control-k") not in readline.mode.key_dispatch
+
+
+def test_un_bind_key_ignores_a_key_without_binding(
+    readline: Any, tmp_path: Path
+) -> None:
+    load(readline, tmp_path, 'un_bind_key("Control-t")\n')
+
+
+def test_exit_keys_can_be_added_and_removed(readline: Any, tmp_path: Path) -> None:
+    load(
+        readline,
+        tmp_path,
+        'bind_exit_key("Control-q")\nun_bind_exit_key("Control-d")\n',
+    )
+    assert key_of("Control-q") in readline.mode.exit_dispatch
+    assert key_of("Control-d") not in readline.mode.exit_dispatch
+
+
+def test_set_mode_switches_the_active_editing_mode(
+    readline: Any, tmp_path: Path
+) -> None:
+    load(readline, tmp_path, 'set_mode("vi")\n')
+    assert isinstance(readline.mode, ViMode)
+
+
+def test_mode_settings_are_stored(readline: Any, tmp_path: Path) -> None:
+    load(
+        readline,
+        tmp_path,
+        'mark_directories("off")\n'
+        'show_all_if_ambiguous("off")\n'
+        'completer_delims(" ,")\n'
+        'complete_filesystem("ON")\n'
+        "enable_ipython_paste_for_paths(False)\n",
+    )
+    mode = readline.mode
+    assert mode.mark_directories == "off"
+    assert mode.show_all_if_ambiguous == "off"
+    assert mode.completer_delims == " ,"
+    assert mode.complete_filesystem == "on"
+    assert mode.enable_ipython_paste_for_paths is False
+
+
+def test_readline_settings_are_stored(readline: Any, tmp_path: Path) -> None:
+    load(
+        readline,
+        tmp_path,
+        'bell_style("visible")\n'
+        "allow_ctrl_c(True)\n"
+        "ctrl_c_tap_time_interval(0.5)\n"
+        "history_length(7)\n"
+        "disable_readline(True)\n",
+    )
+    assert readline.bell_style == "visible"
+    assert readline.allow_ctrl_c is True
+    assert readline.ctrl_c_tap_time_interval == 0.5
+    assert readline.get_history_length() == 7
+    assert readline.disable_readline is True
+
+
+def test_history_filename_is_expanded_and_stored(readline: Any, tmp_path: Path) -> None:
+    target = tmp_path / "history.txt"
+    load(readline, tmp_path, f"history_filename({str(target)!r})\n")
+    stored = readline.mode._history.history_filename
+    assert Path(stored.decode() if isinstance(stored, bytes) else stored) == target
+
+
+def test_kill_ring_to_clipboard_switches_the_module_flag(
+    readline: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(lineobj, "kill_ring_to_clipboard", False)
+    load(readline, tmp_path, "kill_ring_to_clipboard(True)\n")
+    assert lineobj.kill_ring_to_clipboard is True
+
+
+def test_config_can_use_the_version(readline: Any, tmp_path: Path) -> None:
+    load(readline, tmp_path, "history_length(len(version) * 0 + 3)\n")
+    assert readline.get_history_length() == 3
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="set_prompt_color raises AttributeError: it looks up _color_trtable "
+    "on the readline object, where the table does not exist",
+)
+def test_prompt_color_is_stored(readline: Any, tmp_path: Path) -> None:
+    load(readline, tmp_path, 'set_prompt_color("red")\n')
+    assert readline.prompt_color == 12
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="an error in the config file is re-raised as it is; import readline "
+    "fails instead of reporting ReadlineError and carrying on",
+)
+def test_broken_config_file_is_reported_as_readline_error(
+    readline: Any, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from pyreadline3.error import ReadlineError
+
+    with pytest.raises(ReadlineError):
+        load(readline, tmp_path, "this is not python\n")
+    capsys.readouterr()
