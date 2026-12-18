@@ -192,10 +192,7 @@ convention = "pep257"
 "src/pyreadline3/rlmain.py" = ["B008", "B904", "D100", "D101", "D102", "D205", "D209", "D400", "D401", "D403", "E501", "F401", "F811", "T201", "UP004", "UP009", "UP031"]
 "src/pyreadline3/unicode_helper.py" = ["D100", "D103", "D202", "D400", "D401", "D403", "UP009"]
 "src/readline.py" = ["D100", "D205", "D209", "E501"]
-"tests/common.py" = ["UP009"]
-"tests/test_emacs.py" = ["T201", "UP009", "UP031"]
 "tests/test_import.py" = ["B028", "UP009"]
-"tests/test_vi.py" = ["T201", "UP009", "UP031"]
 # END LEGACY RUFF
 
 
@@ -214,9 +211,7 @@ exclude = [
   "src/pyreadline3/lineeditor/lineobj.py",
   "src/pyreadline3/logger/null_handler.py",
   "src/pyreadline3/modes/emacs.py",
-  "tests/test_emacs.py",
   "tests/test_misc.py",
-  "tests/test_vi.py",
 ]
 # END LEGACY FORMAT
 
@@ -333,19 +328,19 @@ module = "readline"
 disable_error_code = ["no-untyped-call", "no-untyped-def", "unused-ignore"]
 
 [[tool.mypy.overrides]]
-module = "tests.common"
+module = ["tests.common_event", "tests.common_mock_console", "tests.common_mock_readline"]
 disable_error_code = ["no-untyped-call", "no-untyped-def"]
 
 [[tool.mypy.overrides]]
-module = "tests.test_emacs"
+module = ["tests.common_emacs_mode", "tests.test_emacs_delete", "tests.test_emacs_history", "tests.test_emacs_keyinfo", "tests.test_emacs_movement", "tests.test_emacs_selection"]
 disable_error_code = ["assignment", "attr-defined", "no-untyped-call", "no-untyped-def", "var-annotated"]
 
 [[tool.mypy.overrides]]
-module = "tests.test_history"
+module = ["tests.test_history_empty_search", "tests.test_history_prev_next", "tests.test_history_prev_next1", "tests.test_history_search_incr"]
 disable_error_code = ["attr-defined", "no-untyped-call", "no-untyped-def"]
 
 [[tool.mypy.overrides]]
-module = "tests.test_lineeditor"
+module = ["tests.test_lineeditor_copy", "tests.test_lineeditor_linepos", "tests.test_lineeditor_linepos2", "tests.test_lineeditor_linepos3", "tests.test_lineeditor_movement"]
 disable_error_code = ["call-arg", "no-untyped-call", "no-untyped-def"]
 
 [[tool.mypy.overrides]]
@@ -353,6 +348,6 @@ module = "tests.test_misc"
 disable_error_code = ["no-untyped-def"]
 
 [[tool.mypy.overrides]]
-module = "tests.test_vi"
+module = ["tests.common_vi_editor", "tests.common_vi_mode", "tests.test_vi_part1", "tests.test_vi_part2", "tests.test_vi_part3", "tests.test_vi_part4", "tests.test_vi_part5", "tests.test_vi_part6", "tests.test_vi_part7", "tests.test_vi_part8"]
 disable_error_code = ["assignment", "no-untyped-call", "no-untyped-def", "var-annotated"]
 # END LEGACY MYPY
