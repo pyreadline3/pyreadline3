@@ -12,7 +12,6 @@ import unittest
 from io import StringIO
 
 from pyreadline3.modes.vi import (
-    ViExternalEditor,
     ViMode,
     vi_is_word,
     vi_pos_back_long,
@@ -27,6 +26,7 @@ from pyreadline3.modes.vi import (
     vi_pos_word_long,
     vi_pos_word_short,
 )
+from pyreadline3.modes.vi_external_editor import ViExternalEditor
 
 from .common import (
     MockConsole,

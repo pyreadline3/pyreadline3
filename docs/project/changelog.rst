@@ -25,6 +25,10 @@ Deprecated
   case in ``pyreadline3.modes``, such as
   ``pyreadline3.modes.digit_argument_mode``. The old places warn until 4.0
   removes them.
+* ``pyreadline3.modes.vi``: ``ViEvent`` imports from
+  ``pyreadline3.modes.vi_event``, ``ViExternalEditor`` from
+  ``pyreadline3.modes.vi_external_editor`` and ``vi_list`` from
+  ``pyreadline3.modes.vi_list``. The old places warn until 4.0 removes them.
 * ``pyreadline3.rlmain`` and ``pyreadline3``: ``MockConsole`` imports from
   ``pyreadline3.console`` and ``MockConsoleError`` from
   ``pyreadline3.errors``. The old places warn until 4.0 removes them.
