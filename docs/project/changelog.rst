@@ -58,6 +58,9 @@ Deprecated
     ``StartOfLine``, ``WordEnd`` and ``WordStart``, each from the module of
     the same name in snake case in ``pyreadline3.lineeditor``, such as
     ``pyreadline3.lineeditor.end_of_line``.
+  * ``pyreadline3.modes.basemode``: the module is renamed after its class,
+    ``BaseMode``, ``commonprefix`` and every other name of it import from
+    ``pyreadline3.modes.base_mode``.
   * ``pyreadline3.modes.emacs``: ``LeaveModeTryNext`` from
     ``pyreadline3.errors``; ``DigitArgumentMode``,
     ``IncrementalSearchPromptMode`` and

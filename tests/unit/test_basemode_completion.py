@@ -4,7 +4,7 @@ from typing import Any, List
 
 import pytest
 
-from pyreadline3.modes import basemode
+from pyreadline3.modes import base_mode
 from pyreadline3.modes.emacs import EmacsMode
 from tests.unit.helpers import line_of, make_mode
 
@@ -38,7 +38,7 @@ def written(mode: EmacsMode) -> str:
     ],
 )
 def test_commonprefix_is_case_insensitive(words: List[str], expected: str) -> None:
-    assert basemode.commonprefix(words) == expected
+    assert base_mode.commonprefix(words) == expected
 
 
 def test_get_completions_sets_word_bounds_and_collects_matches() -> None:

@@ -17,7 +17,7 @@ from pyreadline3.lineeditor.point import Point as Point
 from pyreadline3.logger import log
 
 from ..errors import LeaveModeTryNext as _LeaveModeTryNext
-from . import basemode
+from . import base_mode, basemode  # noqa: F401, basemode: star import
 from .digit_argument_mode import DigitArgumentMode as _DigitArgumentMode
 from .incremental_search_prompt_mode import (
     IncrementalSearchPromptMode as _IncrementalSearchPromptMode,
@@ -50,12 +50,12 @@ __all__ += _KEPT_FOR_STAR_IMPORT
 
 
 class EmacsMode(
-    _DigitArgumentMode, _IncrementalSearchPromptMode, _SearchPromptMode, basemode.BaseMode
+    _DigitArgumentMode, _IncrementalSearchPromptMode, _SearchPromptMode, base_mode.BaseMode
 ):
     mode = "emacs"
 
     def __init__(self, rlobj):
-        basemode.BaseMode.__init__(self, rlobj)
+        base_mode.BaseMode.__init__(self, rlobj)
         _IncrementalSearchPromptMode.__init__(self, rlobj)
         _SearchPromptMode.__init__(self, rlobj)
         _DigitArgumentMode.__init__(self, rlobj)
