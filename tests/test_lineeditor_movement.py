@@ -1,81 +1,8 @@
-# Copyright (C) 2006  Michael Graz. <mgraz@plan10.com>
+"""Tests of Test_movement."""
 
-
-import sys
 import unittest
 
 from pyreadline3.lineeditor import lineobj
-
-sys.path.append("../..")
-
-# ----------------------------------------------------------------------
-
-
-# ----------------------------------------------------------------------
-
-
-class Test_copy(unittest.TestCase):
-    def test_copy1(self):
-        t_line = lineobj.ReadLineTextBuffer("first second")
-        q = t_line.copy()
-        self.assertEqual(q.get_line_text(), t_line.get_line_text())
-        self.assertEqual(q.point, t_line.point)
-        self.assertEqual(q.mark, t_line.mark)
-
-    def test_copy2(self):
-        t_line = lineobj.ReadLineTextBuffer("first second", point=5)
-        q = t_line.copy()
-        self.assertEqual(q.get_line_text(), t_line.get_line_text())
-        self.assertEqual(q.point, t_line.point)
-        self.assertEqual(q.mark, t_line.mark)
-
-
-class Test_linepos(unittest.TestCase):
-    t = "test text"
-
-    def test_NextChar(self):
-        t = self.t
-        t_line = lineobj.ReadLineTextBuffer(t)
-        for i in range(len(t)):
-            self.assertEqual(i, t_line.point)
-            t_line.point = lineobj.NextChar
-        # advance past end of buffer
-        t_line.point = lineobj.NextChar
-        self.assertEqual(len(t), t_line.point)
-
-    def test_PrevChar(self):
-        t = self.t
-        t_line = lineobj.ReadLineTextBuffer(t, point=len(t))
-        for i in range(len(t)):
-            self.assertEqual(len(t) - i, t_line.point)
-            t_line.point = lineobj.PrevChar
-        # advance past beginning of buffer
-        t_line.point = lineobj.PrevChar
-        self.assertEqual(0, t_line.point)
-
-    def test_EndOfLine(self):
-        t = self.t
-        t_line = lineobj.ReadLineTextBuffer(t, point=len(t))
-        for i in range(len(t)):
-            t_line.point = i
-            t_line.point = lineobj.EndOfLine
-            self.assertEqual(len(t), t_line.point)
-
-    def test_StartOfLine(self):
-        t = self.t
-        t_line = lineobj.ReadLineTextBuffer(t, point=len(t))
-        for i in range(len(t)):
-            t_line.point = i
-            t_line.point = lineobj.StartOfLine
-            self.assertEqual(0, t_line.point)
-
-
-class Tests_linepos2(Test_linepos):
-    t = "kajkj"
-
-
-class Tests_linepos3(Test_linepos):
-    t = ""
 
 
 class Test_movement(unittest.TestCase):
@@ -252,10 +179,6 @@ class Test_movement(unittest.TestCase):
             self.assertEqual(p, cmd(t_line))
 
 
-# ----------------------------------------------------------------------
-# utility functions
-
-
 def get_point_pos(pstr):
     return pstr.index("#")
 
@@ -265,10 +188,3 @@ def get_mark_pos(mstr):
         return mstr.index("#")
     except ValueError:
         return -1
-
-
-# ----------------------------------------------------------------------
-
-
-if __name__ == "__main__":
-    unittest.main()
