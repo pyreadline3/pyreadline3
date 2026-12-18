@@ -20,7 +20,7 @@ Deprecated
 ~~~~~~~~~~
 
 * ``pyreadline3.rlmain`` and ``pyreadline3``: ``MockConsole`` imports from
-  ``pyreadline3.mock_console`` and ``MockConsoleError`` from
+  ``pyreadline3.console`` and ``MockConsoleError`` from
   ``pyreadline3.errors``. The old places warn until 4.0 removes them.
 
 Versions

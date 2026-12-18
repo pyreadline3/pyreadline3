@@ -4,8 +4,8 @@ from typing import Any
 
 import pytest
 
+from pyreadline3.console import MockConsole
 from pyreadline3.errors import MockConsoleError
-from pyreadline3.mock_console import MockConsole
 from tests.unit.rlmain_support import make_readline
 
 

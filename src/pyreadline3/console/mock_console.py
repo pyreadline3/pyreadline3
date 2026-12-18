@@ -14,7 +14,7 @@
 # ruff: noqa: D102, D205, UP004
 # mypy: disable-error-code="no-untyped-def"
 
-from .errors import MockConsoleError
+from ..errors import MockConsoleError
 
 
 class MockConsole(object):

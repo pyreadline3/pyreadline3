@@ -20,23 +20,23 @@ import pyreadline3
 
 from . import clipboard, console, logger
 from ._moved import moved_names as _moved_names
+from .console import MockConsole as _MockConsole
 from .errors import GetSetError, ReadlineError
 from .keysyms import make_key_press_from_key_description
 from .lineeditor import history, lineobj
 from .logger import log
-from .mock_console import MockConsole as _MockConsole
 from .modes import editingmodes
 from .py3k_compat import execfile, is_callable, is_ironpython
 from .unicode_helper import ensure_str, ensure_unicode
 
 _MOVED = {
-    "MockConsole": "pyreadline3.mock_console",
+    "MockConsole": "pyreadline3.console",
     "MockConsoleError": "pyreadline3.errors",
 }
 
 if typing.TYPE_CHECKING:
+    from .console import MockConsole as MockConsole
     from .errors import MockConsoleError as MockConsoleError
-    from .mock_console import MockConsole as MockConsole
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 

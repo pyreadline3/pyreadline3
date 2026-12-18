@@ -11,14 +11,13 @@ from typing import Dict, List, Tuple, Type
 
 import pytest
 
-from pyreadline3.console import AnsiState
+from pyreadline3.console import AnsiState, MockConsole
 from pyreadline3.errors import (
     EscapeHistory,
     GetSetError,
     MockConsoleError,
     ReadlineError,
 )
-from pyreadline3.mock_console import MockConsole
 from tests.test_public_names import module_names
 
 MOVED = [
@@ -129,7 +128,7 @@ def test_mock_console_names_its_old_module() -> None:
 
 def test_mock_console_classes_are_the_same_in_both_modules() -> None:
     rlmain = importlib.import_module("pyreadline3.rlmain")
-    console = importlib.import_module("pyreadline3.mock_console")
+    console = importlib.import_module("pyreadline3.console.mock_console")
     error = importlib.import_module("pyreadline3.errors")
     with pytest.warns(DeprecationWarning, match="rlmain.MockConsole is deprecated"):
         assert console.MockConsole is rlmain.MockConsole
