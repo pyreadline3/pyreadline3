@@ -25,6 +25,7 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
+        timeout-minutes: 5 # a stalled checkout fails in minutes, not at the job limit
         with:
           fetch-depth: 0 # the version is read from the git tags
 

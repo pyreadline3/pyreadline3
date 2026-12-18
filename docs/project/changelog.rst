@@ -14,6 +14,9 @@ Changed
 
 * **Line endings**: every text file of the wheel and of the source
   distribution ends its lines with CRLF, as on Windows. Most had LF before.
+* **Workflows**: a step which checks out the repository stops after five
+  minutes, so a checkout which stalls on a runner fails then, not after the
+  30 minutes of its job.
 
 Deprecated
 ~~~~~~~~~~
