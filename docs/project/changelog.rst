@@ -29,6 +29,10 @@ Deprecated
     ``SearchPromptMode``, each from the module of the same name in snake case
     in ``pyreadline3.modes``, such as
     ``pyreadline3.modes.digit_argument_mode``.
+  * ``pyreadline3.modes.vi``: ``ViEvent`` from
+    ``pyreadline3.modes.vi_event``, ``ViExternalEditor`` from
+    ``pyreadline3.modes.vi_external_editor``, ``vi_list`` from
+    ``pyreadline3.modes.vi_list``.
   * ``pyreadline3.rlmain`` and ``pyreadline3``: ``MockConsole`` from
     ``pyreadline3.mock_console``, ``MockConsoleError`` from
     ``pyreadline3.errors``.
