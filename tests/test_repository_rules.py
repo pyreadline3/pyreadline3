@@ -35,7 +35,7 @@ GRANDFATHERED_LINES: Dict[str, int] = {
     "src/pyreadline3/modes/emacs.py": 716,
     "src/pyreadline3/modes/notemacs.py": 612,
     "src/pyreadline3/modes/vi.py": 1279,
-    "src/pyreadline3/rlmain.py": 632,
+    "src/pyreadline3/rlmain.py": 618,
     "tests/test_emacs.py": 412,
     "tests/test_vi.py": 2207,
 }
@@ -48,7 +48,7 @@ GRANDFATHERED_CLASSES: Dict[str, int] = {
     "src/pyreadline3/lineeditor/lineobj.py": 22,
     "src/pyreadline3/modes/emacs.py": 5,
     "src/pyreadline3/modes/vi.py": 5,
-    "src/pyreadline3/rlmain.py": 4,
+    "src/pyreadline3/rlmain.py": 2,
     "tests/common.py": 3,
     "tests/test_emacs.py": 7,
     "tests/test_history.py": 4,

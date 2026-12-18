@@ -475,6 +475,13 @@
     "SocketStream": "pyreadline3.logger.socket_stream.SocketStream",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str"
   },
+  "pyreadline3.mock_console": {
+    "MockConsole": "pyreadline3.rlmain.MockConsole",
+    "MockConsoleError": "pyreadline3.rlmain.MockConsoleError"
+  },
+  "pyreadline3.mock_console_error": {
+    "MockConsoleError": "pyreadline3.rlmain.MockConsoleError"
+  },
   "pyreadline3.modes": {
   },
   "pyreadline3.modes.basemode": {
