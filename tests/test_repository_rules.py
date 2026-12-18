@@ -43,7 +43,6 @@ GRANDFATHERED_LINES: Dict[str, int] = {
 
 # BEGIN GRANDFATHERED CLASSES
 GRANDFATHERED_CLASSES: Dict[str, int] = {
-    "src/pyreadline3/console/ansi.py": 2,
     "src/pyreadline3/console/console.py": 15,
     "src/pyreadline3/console/ironpython_console.py": 2,
     "src/pyreadline3/lineeditor/lineobj.py": 22,
