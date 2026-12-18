@@ -693,10 +693,15 @@
     "Point": "<pyreadline3.lineeditor.lineobj.Point>",
     "log": "pyreadline3.logger.log.log"
   },
-  "pyreadline3.modes.notemacs": {
+  "pyreadline3.modes.not_emacs_mode": {
     "NotEmacsMode": "pyreadline3.modes.notemacs.NotEmacsMode",
     "commonprefix": "pyreadline3.modes.notemacs.commonprefix",
     "log": "pyreadline3.logger.log.log"
+  },
+  "pyreadline3.modes.notemacs": {
+    "NotEmacsMode": "pyreadline3.modes.notemacs.NotEmacsMode (deprecated, now in pyreadline3.modes.not_emacs_mode)",
+    "commonprefix": "pyreadline3.modes.notemacs.commonprefix (deprecated, now in pyreadline3.modes.not_emacs_mode)",
+    "log": "pyreadline3.logger.log.log (deprecated, now in pyreadline3.modes.not_emacs_mode)"
   },
   "pyreadline3.modes.search_prompt_mode": {
     "SearchPromptMode": "pyreadline3.modes.emacs.SearchPromptMode",

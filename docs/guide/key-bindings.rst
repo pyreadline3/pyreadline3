@@ -3,8 +3,8 @@ Key bindings
 
 This page lists the keys which are bound when no settings file changes them.
 It was written from the key tables of the editing modes in the source
-(``modes/emacs_mode.py``, ``modes/notemacs.py`` and ``modes/vi.py``). To see the
-bindings of your own installation, including your changes, look at
+(``modes/emacs_mode.py``, ``modes/not_emacs_mode.py`` and ``modes/vi.py``). To
+see the bindings of your own installation, including your changes, look at
 ``readline.rl.mode.key_dispatch``. To change them, see
 :doc:`configuration`.
 
