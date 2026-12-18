@@ -30,6 +30,10 @@ Fixed
 * **Ctrl+L** redraws the prompt and the line at the top of the cleared screen,
   as GNU readline does. It drew them where they were before, so typing went on
   at the bottom of an empty window, see :issue:`43`.
+* **Colors in the settings file**: ``set_prompt_color`` and
+  ``set_input_color`` color the prompt and the text typed. They raised
+  ``AttributeError``, which made ``import readline`` fail, and the colors
+  they set were reset afterwards.
 
 Versions
 --------

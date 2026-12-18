@@ -55,6 +55,11 @@ class Session:
             for line in self._screen.history.top
         ]
 
+    def color(self, column: int, line: int) -> str:
+        """The color of the character at a column and a line, from zero."""
+        self.update()
+        return str(self._screen.buffer[line][column].fg)
+
     @property
     def cursor(self) -> "tuple[int, int]":
         """The column and the line of the cursor, from zero."""
