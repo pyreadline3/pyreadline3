@@ -40,20 +40,26 @@ CLASSES = {
 SLICES = {"CurrentWord", "PointSlice"}
 
 
+def moved(name: str) -> Any:
+    """Return a moved name from its new module, which does not warn."""
+    module = INSTANCES.get(name) or CLASSES[name]
+    return getattr(importlib.import_module(module), name)
+
+
 @pytest.mark.parametrize("name", sorted(INSTANCES))
 def test_positioner_classes_name_their_old_module(name: str) -> None:
-    cls = type(getattr(lineobj, name))
+    cls = type(moved(name))
     assert cls.__module__ == OLD
     assert cls.__qualname__ == name
     assert repr(cls) == f"<class '{OLD}.{name}'>"
     assert cls.__doc__ is None
-    base = lineobj.LineSlice if name in SLICES else lineobj.LinePositioner
+    base = moved("LineSlice") if name in SLICES else moved("LinePositioner")
     assert cls.__mro__ == (cls, base, object)
 
 
 @pytest.mark.parametrize("name", sorted(CLASSES))
 def test_classes_name_their_old_module(name: str) -> None:
-    cls = getattr(lineobj, name)
+    cls = moved(name)
     assert isinstance(cls, type)
     assert cls.__module__ == OLD
     assert cls.__qualname__ == name
@@ -62,15 +68,17 @@ def test_classes_name_their_old_module(name: str) -> None:
 
 
 def test_class_bases_are_kept() -> None:
-    assert lineobj.NotAWordError.__mro__[1:] == IndexError.__mro__
-    assert lineobj.LinePositioner.__mro__[1:] == (object,)
-    assert lineobj.LineSlice.__mro__[1:] == (object,)
-    assert lineobj.Mark.__mro__[1:] == (lineobj.LinePositioner, object)
+    assert moved("NotAWordError").__mro__[1:] == IndexError.__mro__
+    assert moved("LinePositioner").__mro__[1:] == (object,)
+    assert moved("LineSlice").__mro__[1:] == (object,)
+    assert moved("Mark").__mro__[1:] == (moved("LinePositioner"), object)
 
 
 def test_not_a_word_error_survives_pickling() -> None:
-    copy = pickle.loads(pickle.dumps(lineobj.NotAWordError("text")))
-    assert type(copy) is lineobj.NotAWordError
+    # Pickle finds the class under its old place, which warns.
+    with pytest.warns(DeprecationWarning, match="NotAWordError is deprecated"):
+        copy = pickle.loads(pickle.dumps(moved("NotAWordError")("text")))
+    assert type(copy) is moved("NotAWordError")
     assert copy.args == ("text",)
 
 
@@ -78,28 +86,28 @@ def test_all_positioners_are_the_same() -> None:
     names = [name for name, _ in lineobj.all_positioners]
     assert names == sorted([*set(INSTANCES) - SLICES, "Mark"])
     for name, value in lineobj.all_positioners:
-        expected = lineobj.k if name == "Mark" else getattr(lineobj, name)
+        expected = lineobj.k if name == "Mark" else moved(name)
         assert value is expected
 
 
 def test_mark_slices_and_base_classes_still_work() -> None:
     line = TextLine("ab cd", point=1, mark=4)
     assert lineobj.k(line) == 4
-    # mypy takes the name for the class, which lineobj rebinds to an instance.
-    point_slice: Any = lineobj.PointSlice
-    assert point_slice(line) == slice(1, 2, None)
-    assert line[lineobj.PointSlice].get_line_text() == "b"
-    assert lineobj.LinePositioner()(line) is None
-    assert lineobj.LineSlice()(line) is None
+    assert moved("PointSlice")(line) == slice(1, 2, None)
+    assert line[moved("PointSlice")].get_line_text() == "b"
+    assert moved("LinePositioner")()(line) is None
+    assert moved("LineSlice")()(line) is None
 
 
 @pytest.mark.parametrize("name", sorted(INSTANCES))
 def test_positioners_are_the_same_in_both_modules(name: str) -> None:
     new = importlib.import_module(INSTANCES[name])
-    assert getattr(new, name) is getattr(lineobj, name)
+    with pytest.warns(DeprecationWarning, match=f"lineobj.{name} is deprecated"):
+        assert getattr(new, name) is getattr(lineobj, name)
 
 
 @pytest.mark.parametrize("name", sorted(CLASSES))
 def test_classes_are_the_same_in_both_modules(name: str) -> None:
     new = importlib.import_module(CLASSES[name])
-    assert getattr(new, name) is getattr(lineobj, name)
+    with pytest.warns(DeprecationWarning, match=f"lineobj.{name} is deprecated"):
+        assert getattr(new, name) is getattr(lineobj, name)

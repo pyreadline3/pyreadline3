@@ -9,12 +9,12 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-
 import os as os
 import typing
 
-import pyreadline3.lineeditor.lineobj as lineobj
+import pyreadline3.lineeditor.lineobj as lineobj  # noqa: F401, modes.vi.lineobj
 from pyreadline3._moved import moved_names as _moved_names
+from pyreadline3.lineeditor import end_of_line, prev_char
 from pyreadline3.logger import log
 
 from . import basemode
@@ -55,7 +55,7 @@ class ViMode(basemode.BaseMode):
 
         # Process exit keys. Only exit on empty line
         if keytuple in self.exit_dispatch:
-            if lineobj.EndOfLine(self.l_buffer) == 0:
+            if end_of_line.EndOfLine(self.l_buffer) == 0:
                 raise EOFError
 
         dispatch_func = self.key_dispatch.get(keytuple, self.vi_key)
@@ -140,7 +140,7 @@ class ViMode(basemode.BaseMode):
             else:
                 self._vi_command = ViCommand(self)
             self.vi_set_insert_mode(False)
-            self.l_buffer.point = lineobj.PrevChar
+            self.l_buffer.point = prev_char.PrevChar
         elif self._vi_command and self._vi_command.is_replace_one:
             self._vi_command.add_char(e.char)
         else:

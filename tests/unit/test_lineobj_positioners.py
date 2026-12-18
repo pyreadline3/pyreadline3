@@ -2,26 +2,23 @@ from typing import Any, Callable
 
 import pytest
 
+from pyreadline3.errors import NotAWordError
 from pyreadline3.lineeditor import lineobj
-from pyreadline3.lineeditor.lineobj import (
-    CurrentWord,
-    EndOfLine,
-    NextChar,
-    NextWord,
-    NextWordEnd,
-    NextWordStart,
-    NotAWordError,
-    Point,
-    PrevChar,
-    PrevSpace,
-    PrevWord,
-    PrevWordEnd,
-    PrevWordStart,
-    StartOfLine,
-    TextLine,
-    WordEnd,
-    WordStart,
-)
+from pyreadline3.lineeditor.current_word import CurrentWord
+from pyreadline3.lineeditor.end_of_line import EndOfLine
+from pyreadline3.lineeditor.line_positioner import LinePositioner
+from pyreadline3.lineeditor.lineobj import NextWord, PrevWord, TextLine
+from pyreadline3.lineeditor.next_char import NextChar
+from pyreadline3.lineeditor.next_word_end import NextWordEnd
+from pyreadline3.lineeditor.next_word_start import NextWordStart
+from pyreadline3.lineeditor.point import Point
+from pyreadline3.lineeditor.prev_char import PrevChar
+from pyreadline3.lineeditor.prev_space import PrevSpace
+from pyreadline3.lineeditor.prev_word_end import PrevWordEnd
+from pyreadline3.lineeditor.prev_word_start import PrevWordStart
+from pyreadline3.lineeditor.start_of_line import StartOfLine
+from pyreadline3.lineeditor.word_end import WordEnd
+from pyreadline3.lineeditor.word_start import WordStart
 
 Positioner = Callable[[TextLine], int]
 
@@ -214,7 +211,7 @@ def test_quoted_text_survives_a_nul_character() -> None:
 )
 def test_base_positioner_is_abstract() -> None:
     with pytest.raises(NotImplementedError):
-        lineobj.LinePositioner()(at("a", 0))
+        LinePositioner()(at("a", 0))
 
 
 @pytest.mark.xfail(

@@ -8,28 +8,73 @@
 # *****************************************************************************
 
 
+import typing
+
 import pyreadline3.clipboard as clipboard
+from pyreadline3._moved import moved_names as _moved_names
 from pyreadline3.unicode_helper import biter, ensure_unicode
 
-from ..errors import NotAWordError as NotAWordError
+from ..errors import NotAWordError as _NotAWordError
 from . import wordmatcher
-from .current_word import CurrentWord as CurrentWord
-from .end_of_line import EndOfLine as EndOfLine
-from .line_positioner import LinePositioner as LinePositioner
-from .line_slice import LineSlice as LineSlice
-from .mark import Mark as Mark
-from .next_char import NextChar as NextChar
-from .next_word_end import NextWordEnd as NextWordEnd
-from .next_word_start import NextWordStart as NextWordStart
-from .point import Point as Point
-from .point_slice import PointSlice as PointSlice
-from .prev_char import PrevChar as PrevChar
-from .prev_space import PrevSpace as PrevSpace
-from .prev_word_end import PrevWordEnd as PrevWordEnd
-from .prev_word_start import PrevWordStart as PrevWordStart
-from .start_of_line import StartOfLine as StartOfLine
-from .word_end import WordEnd as WordEnd
-from .word_start import WordStart as WordStart
+from .current_word import CurrentWord as _CurrentWord
+from .end_of_line import EndOfLine as _EndOfLine
+from .line_positioner import LinePositioner as _LinePositioner
+from .line_slice import LineSlice as _LineSlice
+from .mark import Mark as _Mark
+from .next_char import NextChar as _NextChar
+from .next_word_end import NextWordEnd as _NextWordEnd
+from .next_word_start import NextWordStart as _NextWordStart
+from .point import Point as _Point
+from .prev_char import PrevChar as _PrevChar
+from .prev_space import PrevSpace as _PrevSpace
+from .prev_word_end import PrevWordEnd as _PrevWordEnd
+from .prev_word_start import PrevWordStart as _PrevWordStart
+from .start_of_line import StartOfLine as _StartOfLine
+from .word_end import WordEnd as _WordEnd  # noqa: F401, for all_positioners
+from .word_start import WordStart as _WordStart  # noqa: F401, for all_positioners
+
+_MOVED = {
+    "CurrentWord": "pyreadline3.lineeditor.current_word",
+    "EndOfLine": "pyreadline3.lineeditor.end_of_line",
+    "LinePositioner": "pyreadline3.lineeditor.line_positioner",
+    "LineSlice": "pyreadline3.lineeditor.line_slice",
+    "Mark": "pyreadline3.lineeditor.mark",
+    "NextChar": "pyreadline3.lineeditor.next_char",
+    "NextWordEnd": "pyreadline3.lineeditor.next_word_end",
+    "NextWordStart": "pyreadline3.lineeditor.next_word_start",
+    "NotAWordError": "pyreadline3.errors",
+    "Point": "pyreadline3.lineeditor.point",
+    "PointSlice": "pyreadline3.lineeditor.point_slice",
+    "PrevChar": "pyreadline3.lineeditor.prev_char",
+    "PrevSpace": "pyreadline3.lineeditor.prev_space",
+    "PrevWordEnd": "pyreadline3.lineeditor.prev_word_end",
+    "PrevWordStart": "pyreadline3.lineeditor.prev_word_start",
+    "StartOfLine": "pyreadline3.lineeditor.start_of_line",
+    "WordEnd": "pyreadline3.lineeditor.word_end",
+    "WordStart": "pyreadline3.lineeditor.word_start",
+}
+
+if typing.TYPE_CHECKING:
+    from ..errors import NotAWordError as NotAWordError
+    from .current_word import CurrentWord as CurrentWord
+    from .end_of_line import EndOfLine as EndOfLine
+    from .line_positioner import LinePositioner as LinePositioner
+    from .line_slice import LineSlice as LineSlice
+    from .mark import Mark as Mark
+    from .next_char import NextChar as NextChar
+    from .next_word_end import NextWordEnd as NextWordEnd
+    from .next_word_start import NextWordStart as NextWordStart
+    from .point import Point as Point
+    from .point_slice import PointSlice as PointSlice
+    from .prev_char import PrevChar as PrevChar
+    from .prev_space import PrevSpace as PrevSpace
+    from .prev_word_end import PrevWordEnd as PrevWordEnd
+    from .prev_word_start import PrevWordStart as PrevWordStart
+    from .start_of_line import StartOfLine as StartOfLine
+    from .word_end import WordEnd as WordEnd
+    from .word_start import WordStart as WordStart
+else:
+    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 # set to true to copy every addition to kill ring to clipboard
 kill_ring_to_clipboard = False
@@ -43,37 +88,37 @@ def quote_char(c):
 # ############# Line positioner ########################
 
 
-k = Mark()
+k = _Mark()
 
 all_positioners = sorted(
     [
         (value.__class__.__name__, value)
         for key, value in globals().items()
-        if isinstance(value, LinePositioner)
+        if isinstance(value, _LinePositioner)
     ]
 )
 
 # ############## LineSlice #################
 
 
-class NextWord(LineSlice):
+class NextWord(_LineSlice):
     def __call__(self, line):
         work = TextLine(line)
-        work.point = NextWordStart
+        work.point = _NextWordStart
         start = work.point
-        stop = NextWordEnd(work)
+        stop = _NextWordEnd(work)
         return slice(start, stop)
 
 
 NextWord = NextWord()
 
 
-class PrevWord(LineSlice):
+class PrevWord(_LineSlice):
     def __call__(self, line):
         work = TextLine(line)
-        work.point = PrevWordEnd
+        work.point = _PrevWordEnd
         stop = work.point
-        start = PrevWordStart(work)
+        start = _PrevWordStart(work)
         return slice(start, stop)
 
 
@@ -153,7 +198,7 @@ class TextLine(object):
         return self.__class__(self)
 
     def set_point(self, value):
-        if isinstance(value, LinePositioner):
+        if isinstance(value, _LinePositioner):
             value = value(self)
         assert value <= len(self.line_buffer)
         if value > len(self.line_buffer):
@@ -165,7 +210,7 @@ class TextLine(object):
 
     point = property(get_point, set_point)
 
-    def visible_line_width(self, position=Point):
+    def visible_line_width(self, position=_Point):
         """Return the visible width of the text up to position."""
         extra_char_width = len(
             [None for c in self[:position].line_buffer if 0x2013 <= ord(c) <= 0xFFFD]
@@ -214,7 +259,7 @@ class TextLine(object):
     def __getitem__(self, key):
         # Check if key is LineSlice, convert to regular slice
         # and continue processing
-        if isinstance(key, LineSlice):
+        if isinstance(key, _LineSlice):
             key = key(self)
         if isinstance(key, slice):
             if key.step is None:
@@ -222,19 +267,19 @@ class TextLine(object):
             else:
                 raise RuntimeError('step is not "None"')
             if key.start is None:
-                start = StartOfLine(self)
-            elif isinstance(key.start, LinePositioner):
+                start = _StartOfLine(self)
+            elif isinstance(key.start, _LinePositioner):
                 start = key.start(self)
             else:
                 start = key.start
             if key.stop is None:
-                stop = EndOfLine(self)
-            elif isinstance(key.stop, LinePositioner):
+                stop = _EndOfLine(self)
+            elif isinstance(key.stop, _LinePositioner):
                 stop = key.stop(self)
             else:
                 stop = key.stop
             return self.__class__(self.line_buffer[start:stop], point=0)
-        elif isinstance(key, LinePositioner):
+        elif isinstance(key, _LinePositioner):
             return self.line_buffer[key(self)]
         elif isinstance(key, tuple):
             # Multiple slice not allowed
@@ -245,20 +290,20 @@ class TextLine(object):
 
     def __delitem__(self, key):
         point = self.point
-        if isinstance(key, LineSlice):
+        if isinstance(key, _LineSlice):
             key = key(self)
         if isinstance(key, slice):
             start = key.start
             stop = key.stop
-            if isinstance(start, LinePositioner):
+            if isinstance(start, _LinePositioner):
                 start = start(self)
             elif start is None:
                 start = 0
-            if isinstance(stop, LinePositioner):
+            if isinstance(stop, _LinePositioner):
                 stop = stop(self)
             elif stop is None:
-                stop = EndOfLine(self)
-        elif isinstance(key, LinePositioner):
+                stop = _EndOfLine(self)
+        elif isinstance(key, _LinePositioner):
             start = key(self)
             stop = start + 1
         else:
@@ -273,12 +318,12 @@ class TextLine(object):
             self.point = start
 
     def __setitem__(self, key, value):
-        if isinstance(key, LineSlice):
+        if isinstance(key, _LineSlice):
             key = key(self)
         if isinstance(key, slice):
             start = key.start
             stop = key.stop
-        elif isinstance(key, LinePositioner):
+        elif isinstance(key, _LinePositioner):
             start = key(self)
             stop = start + 1
         else:
@@ -347,64 +392,64 @@ class ReadLineTextBuffer(TextLine):
 
     def beginning_of_line(self):
         self.selection_mark = -1
-        self.point = StartOfLine
+        self.point = _StartOfLine
 
     def end_of_line(self):
         self.selection_mark = -1
-        self.point = EndOfLine
+        self.point = _EndOfLine
 
     def forward_char(self, argument=1):
         if argument < 0:
             self.backward_char(-argument)
         self.selection_mark = -1
         for _ in range(argument):
-            self.point = NextChar
+            self.point = _NextChar
 
     def backward_char(self, argument=1):
         if argument < 0:
             self.forward_char(-argument)
         self.selection_mark = -1
         for _ in range(argument):
-            self.point = PrevChar
+            self.point = _PrevChar
 
     def forward_word(self, argument=1):
         if argument < 0:
             self.backward_word(-argument)
         self.selection_mark = -1
         for _ in range(argument):
-            self.point = NextWordStart
+            self.point = _NextWordStart
 
     def backward_word(self, argument=1):
         if argument < 0:
             self.forward_word(-argument)
         self.selection_mark = -1
         for _ in range(argument):
-            self.point = PrevWordStart
+            self.point = _PrevWordStart
 
     def forward_word_end(self, argument=1):
         if argument < 0:
             self.backward_word_end(-argument)
         self.selection_mark = -1
         for _ in range(argument):
-            self.point = NextWordEnd
+            self.point = _NextWordEnd
 
     def backward_word_end(self, argument=1):
         if argument < 0:
             self.forward_word_end(-argument)
         self.selection_mark = -1
         for _ in range(argument):
-            self.point = NextWordEnd
+            self.point = _NextWordEnd
 
     # Movement select
     def beginning_of_line_extend_selection(self):
         if self.enable_selection and self.selection_mark < 0:
             self.selection_mark = self.point
-        self.point = StartOfLine
+        self.point = _StartOfLine
 
     def end_of_line_extend_selection(self):
         if self.enable_selection and self.selection_mark < 0:
             self.selection_mark = self.point
-        self.point = EndOfLine
+        self.point = _EndOfLine
 
     def forward_char_extend_selection(self, argument=1):
         if argument < 0:
@@ -412,7 +457,7 @@ class ReadLineTextBuffer(TextLine):
         if self.enable_selection and self.selection_mark < 0:
             self.selection_mark = self.point
         for _ in range(argument):
-            self.point = NextChar
+            self.point = _NextChar
 
     def backward_char_extend_selection(self, argument=1):
         if argument < 0:
@@ -420,7 +465,7 @@ class ReadLineTextBuffer(TextLine):
         if self.enable_selection and self.selection_mark < 0:
             self.selection_mark = self.point
         for _ in range(argument):
-            self.point = PrevChar
+            self.point = _PrevChar
 
     def forward_word_extend_selection(self, argument=1):
         if argument < 0:
@@ -428,7 +473,7 @@ class ReadLineTextBuffer(TextLine):
         if self.enable_selection and self.selection_mark < 0:
             self.selection_mark = self.point
         for _ in range(argument):
-            self.point = NextWordStart
+            self.point = _NextWordStart
 
     def backward_word_extend_selection(self, argument=1):
         if argument < 0:
@@ -436,7 +481,7 @@ class ReadLineTextBuffer(TextLine):
         if self.enable_selection and self.selection_mark < 0:
             self.selection_mark = self.point
         for _ in range(argument):
-            self.point = PrevWordStart
+            self.point = _PrevWordStart
 
     def forward_word_end_extend_selection(self, argument=1):
         if argument < 0:
@@ -444,7 +489,7 @@ class ReadLineTextBuffer(TextLine):
         if self.enable_selection and self.selection_mark < 0:
             self.selection_mark = self.point
         for _ in range(argument):
-            self.point = NextWordEnd
+            self.point = _NextWordEnd
 
     def backward_word_end_extend_selection(self, argument=1):
         if argument < 0:
@@ -452,7 +497,7 @@ class ReadLineTextBuffer(TextLine):
         if self.enable_selection and self.selection_mark < 0:
             self.selection_mark = self.point
         for _ in range(argument):
-            self.point = PrevWordEnd
+            self.point = _PrevWordEnd
 
     # delete
 
@@ -475,7 +520,7 @@ class ReadLineTextBuffer(TextLine):
         if self.delete_selection():
             argument -= 1
         for _ in range(argument):
-            del self[Point]
+            del self[_Point]
 
     def backward_delete_char(self, argument=1):
         if argument < 0:
@@ -493,7 +538,7 @@ class ReadLineTextBuffer(TextLine):
         if self.delete_selection():
             argument -= 1
         for _ in range(argument):
-            del self[Point:NextWordStart]
+            del self[_Point:_NextWordStart]
 
     def backward_delete_word(self, argument=1):
         if argument < 0:
@@ -501,16 +546,16 @@ class ReadLineTextBuffer(TextLine):
         if self.delete_selection():
             argument -= 1
         for _ in range(argument):
-            del self[PrevWordStart:Point]
+            del self[_PrevWordStart:_Point]
 
     def delete_current_word(self):
         if not self.delete_selection():
-            del self[CurrentWord]
+            del self[_CurrentWord]
         self.selection_mark = -1
 
     def delete_horizontal_space(self):
-        if self[Point] in " \t":
-            del self[PrevWordEnd:NextWordStart]
+        if self[_Point] in " \t":
+            del self[_PrevWordEnd:_NextWordStart]
         self.selection_mark = -1
 
     # Case
@@ -518,31 +563,31 @@ class ReadLineTextBuffer(TextLine):
     def upcase_word(self):
         p = self.point
         try:
-            self[CurrentWord] = self[CurrentWord].upper()
+            self[_CurrentWord] = self[_CurrentWord].upper()
             self.point = p
-        except NotAWordError:
+        except _NotAWordError:
             pass
 
     def downcase_word(self):
         p = self.point
         try:
-            self[CurrentWord] = self[CurrentWord].lower()
+            self[_CurrentWord] = self[_CurrentWord].lower()
             self.point = p
-        except NotAWordError:
+        except _NotAWordError:
             pass
 
     def capitalize_word(self):
         p = self.point
         try:
-            self[CurrentWord] = self[CurrentWord].capitalize()
+            self[_CurrentWord] = self[_CurrentWord].capitalize()
             self.point = p
-        except NotAWordError:
+        except _NotAWordError:
             pass
 
     # Transpose
 
     def transpose_chars(self):
-        p2 = Point(self)
+        p2 = _Point(self)
         if p2 == 0:
             return
         elif p2 == len(self):
@@ -555,17 +600,17 @@ class ReadLineTextBuffer(TextLine):
         word1 = TextLine(self)
         word2 = TextLine(self)
         if self.point == len(self):
-            word2.point = PrevWordStart
-            word1.point = PrevWordStart(word2)
+            word2.point = _PrevWordStart
+            word1.point = _PrevWordStart(word2)
         else:
-            word1.point = PrevWordStart
-            word2.point = NextWordStart
-        stop1 = NextWordEnd(word1)
-        stop2 = NextWordEnd(word2)
+            word1.point = _PrevWordStart
+            word2.point = _NextWordStart
+        stop1 = _NextWordEnd(word1)
+        stop2 = _NextWordEnd(word2)
         start1 = word1.point
         start2 = word2.point
-        self[start2:stop2] = word1[Point:NextWordEnd]
-        self[start1:stop1] = word2[Point:NextWordEnd]
+        self[start2:stop2] = word1[_Point:_NextWordEnd]
+        self[start1:stop1] = word2[_Point:_NextWordEnd]
         self.point = stop2
 
     # Kill
@@ -579,30 +624,30 @@ class ReadLineTextBuffer(TextLine):
         del self[:]
 
     def backward_kill_line(self):
-        del self[StartOfLine:Point]
+        del self[_StartOfLine:_Point]
 
     def unix_line_discard(self):
-        del self[StartOfLine:Point]
+        del self[_StartOfLine:_Point]
 
     def kill_word(self):
         """Kills to next word ending"""
-        del self[Point:NextWordEnd]
+        del self[_Point:_NextWordEnd]
 
     def backward_kill_word(self):
         """Kills to next word ending"""
         if not self.delete_selection():
-            del self[PrevWordStart:Point]
+            del self[_PrevWordStart:_Point]
         self.selection_mark = -1
 
     def forward_kill_word(self):
         """Kills to next word ending"""
         if not self.delete_selection():
-            del self[Point:NextWordEnd]
+            del self[_Point:_NextWordEnd]
         self.selection_mark = -1
 
     def unix_word_rubout(self):
         if not self.delete_selection():
-            del self[PrevSpace:Point]
+            del self[_PrevSpace:_Point]
         self.selection_mark = -1
 
     def kill_region(self):
@@ -721,4 +766,4 @@ if __name__ == "__main__":
         print('%-15s "%s"' % (name, show_pos(q, pos_q, "^")))
 
     l_t = ReadLineTextBuffer("kjjk asads   asad")
-    l_t.point = EndOfLine
+    l_t.point = _EndOfLine

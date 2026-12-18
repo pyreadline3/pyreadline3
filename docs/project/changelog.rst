@@ -23,6 +23,14 @@ Deprecated
     ``pyreadline3.errors``.
   * ``pyreadline3.lineeditor.history``: ``EscapeHistory`` from
     ``pyreadline3.errors``.
+  * ``pyreadline3.lineeditor.lineobj``: ``NotAWordError`` from
+    ``pyreadline3.errors``; ``CurrentWord``, ``EndOfLine``,
+    ``LinePositioner``, ``LineSlice``, ``Mark``, ``NextChar``, ``NextWordEnd``,
+    ``NextWordStart``, ``Point``, ``PointSlice``,
+    ``PrevChar``, ``PrevSpace``, ``PrevWordEnd``, ``PrevWordStart``,
+    ``StartOfLine``, ``WordEnd`` and ``WordStart``, each from the module of
+    the same name in snake case in ``pyreadline3.lineeditor``, such as
+    ``pyreadline3.lineeditor.end_of_line``.
   * ``pyreadline3.modes.emacs``: ``LeaveModeTryNext`` from
     ``pyreadline3.errors``; ``DigitArgumentMode``,
     ``IncrementalSearchPromptMode`` and
