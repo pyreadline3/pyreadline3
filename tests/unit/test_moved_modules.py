@@ -51,6 +51,14 @@ def test_the_old_module_serves_every_name_of_the_new(
 
 
 @pytest.mark.parametrize("old, new, name", RENAMED)
+def test_a_star_import_of_the_old_module_gives_what_it_gave(
+    old: str, new: str, name: str
+) -> None:
+    # The new module took the __all__ of the old one with it.
+    assert importlib.import_module(old).__all__ == importlib.import_module(new).__all__
+
+
+@pytest.mark.parametrize("old, new, name", RENAMED)
 def test_the_class_pickles_by_its_old_module(old: str, new: str, name: str) -> None:
     cls = getattr(importlib.import_module(new), name)
     with pytest.warns(DeprecationWarning, match=f"{old}.{name} is deprecated"):
