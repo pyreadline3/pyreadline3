@@ -4,14 +4,23 @@
 import os
 import re
 import sys
+import typing
 
-from pyreadline3.console.ansi_state import AnsiState as AnsiState
+from pyreadline3._moved import moved_names as _moved_names
+from pyreadline3.console.ansi_state import AnsiState as _AnsiState
+
+_MOVED = {"AnsiState": "pyreadline3.console.ansi_state"}
+
+if typing.TYPE_CHECKING:
+    from pyreadline3.console.ansi_state import AnsiState as AnsiState
+else:
+    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 terminal_escape = re.compile("(\001?\033\\[[0-9;]*m\002?)")
 escape_parts = re.compile("\001?\033\\[([0-9;]*)m\002?")
 
 
-defaultstate = AnsiState(False, False, "white")
+defaultstate = _AnsiState(False, False, "white")
 
 trtable = {
     0: "black",
@@ -27,10 +36,10 @@ trtable = {
 
 class AnsiWriter(object):
     def __init__(self, default=defaultstate):
-        if isinstance(defaultstate, AnsiState):
+        if isinstance(defaultstate, _AnsiState):
             self.defaultstate = default
         else:
-            self.defaultstate = AnsiState()
+            self.defaultstate = _AnsiState()
             self.defaultstate.winattr = defaultstate
 
     def write_color(self, text, attr=None):
@@ -38,12 +47,12 @@ class AnsiWriter(object):
 
         return the number of characters written.
         """
-        if isinstance(attr, AnsiState):
+        if isinstance(attr, _AnsiState):
             defaultstate = attr
         elif attr is None:  # use attribute form initial console
             attr = self.defaultstate.copy()
         else:
-            defaultstate = AnsiState()
+            defaultstate = _AnsiState()
             defaultstate.winattr = attr
             attr = defaultstate
         chunks = terminal_escape.split(text)

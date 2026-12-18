@@ -94,12 +94,14 @@ def test_ansi_state_names_its_old_module() -> None:
 def test_ansi_state_is_the_same_class_in_both_modules() -> None:
     ansi = importlib.import_module("pyreadline3.console.ansi")
     new = importlib.import_module("pyreadline3.console.ansi_state")
-    assert new.AnsiState is ansi.AnsiState
-    assert type(ansi.defaultstate) is ansi.AnsiState
+    with pytest.warns(DeprecationWarning, match="ansi.AnsiState is deprecated"):
+        assert new.AnsiState is ansi.AnsiState
+    assert type(ansi.defaultstate) is new.AnsiState
 
 
 def test_an_ansi_state_survives_pickling() -> None:
     state = AnsiState(True, False, "red", "blue", True)
-    copy = pickle.loads(pickle.dumps(state))
+    with pytest.warns(DeprecationWarning, match="is deprecated"):
+        copy = pickle.loads(pickle.dumps(state))
     assert type(copy) is AnsiState
     assert repr(copy) == repr(state)

@@ -3,12 +3,12 @@ from typing import List, Optional, Tuple
 import pytest
 
 from pyreadline3.console.ansi import (
-    AnsiState,
     AnsiWriter,
     defaultstate,
     write_color,
     write_color_old,
 )
+from pyreadline3.console.ansi_state import AnsiState
 
 BOLD = 0x0008
 INVERSE = 0x4000
