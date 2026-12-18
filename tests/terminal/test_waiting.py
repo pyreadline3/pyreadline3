@@ -58,3 +58,22 @@ def test_waiting_for_a_key_uses_no_processor_time(start: Start) -> None:
     used = float(line.split("used=")[1].split()[0])
     session.press("\r")
     assert used < 0.2, f"{used:.3f} s of processor time in 2 s of waiting"
+
+
+EMPTY_INPUT = """
+import subprocess, sys
+code = "import readline\\ntry: input('? ')\\nexcept EOFError: print('end of file')"
+try:
+    subprocess.run([sys.executable, "-c", code], stdin=subprocess.DEVNULL, timeout=5)
+except subprocess.TimeoutExpired:
+    print("hangs")
+"""
+
+
+def test_input_from_nul_ends_at_once(start: Start) -> None:
+    # The input is NUL, not a console, and the output is still the console.
+    session = start(EMPTY_INPUT)
+    session.wait_until(
+        lambda: any(t in "".join(session.screen) for t in ("end of file", "hangs"))
+    )
+    assert "end of file" in "".join(session.screen)
