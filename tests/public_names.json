@@ -563,6 +563,15 @@
     "vi_pos_word_long": "pyreadline3.modes.vi.vi_pos_word_long",
     "vi_pos_word_short": "pyreadline3.modes.vi.vi_pos_word_short"
   },
+  "pyreadline3.modes.vi_event": {
+    "ViEvent": "pyreadline3.modes.vi.ViEvent"
+  },
+  "pyreadline3.modes.vi_external_editor": {
+    "ViExternalEditor": "pyreadline3.modes.vi.ViExternalEditor"
+  },
+  "pyreadline3.modes.vi_list": {
+    "vi_list": "pyreadline3.modes.vi.vi_list"
+  },
   "pyreadline3.py3k_compat": {
     "execfile": "pyreadline3.py3k_compat.execfile",
     "is_callable": "pyreadline3.py3k_compat.is_callable",
