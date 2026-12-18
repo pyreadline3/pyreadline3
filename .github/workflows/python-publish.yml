@@ -41,5 +41,8 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: make check-release TAG="$TAG"
 
+      - name: Check that the text files end lines with CRLF
+        run: make check-line-endings
+
       - name: Publish to PyPI
         run: make publish
