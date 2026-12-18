@@ -193,6 +193,7 @@
     "GetSetError": "pyreadline3.error.GetSetError",
     "LeaveModeTryNext": "pyreadline3.modes.emacs.LeaveModeTryNext",
     "MockConsoleError": "pyreadline3.rlmain.MockConsoleError",
+    "NotAWordError": "pyreadline3.lineeditor.lineobj.NotAWordError",
     "ReadlineError": "pyreadline3.error.ReadlineError"
   },
   "pyreadline3.errors.escape_history": {
@@ -207,6 +208,9 @@
   },
   "pyreadline3.errors.mock_console_error": {
     "MockConsoleError": "pyreadline3.rlmain.MockConsoleError"
+  },
+  "pyreadline3.errors.not_a_word_error": {
+    "NotAWordError": "pyreadline3.lineeditor.lineobj.NotAWordError"
   },
   "pyreadline3.errors.readline_error": {
     "ReadlineError": "pyreadline3.error.ReadlineError"
@@ -412,12 +416,28 @@
   },
   "pyreadline3.lineeditor": {
   },
+  "pyreadline3.lineeditor.current_word": {
+    "CurrentWord": "<pyreadline3.lineeditor.lineobj.CurrentWord>",
+    "LineSlice": "pyreadline3.lineeditor.lineobj.LineSlice",
+    "WordEnd": "<pyreadline3.lineeditor.lineobj.WordEnd>",
+    "WordStart": "<pyreadline3.lineeditor.lineobj.WordStart>"
+  },
+  "pyreadline3.lineeditor.end_of_line": {
+    "EndOfLine": "<pyreadline3.lineeditor.lineobj.EndOfLine>",
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner"
+  },
   "pyreadline3.lineeditor.history": {
     "EscapeHistory": "pyreadline3.lineeditor.history.EscapeHistory (deprecated, now in pyreadline3.errors)",
     "LineHistory": "pyreadline3.lineeditor.history.LineHistory",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str",
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
     "log": "pyreadline3.logger.log.log"
+  },
+  "pyreadline3.lineeditor.line_positioner": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner"
+  },
+  "pyreadline3.lineeditor.line_slice": {
+    "LineSlice": "pyreadline3.lineeditor.lineobj.LineSlice"
   },
   "pyreadline3.lineeditor.lineobj": {
     "CurrentWord": "<pyreadline3.lineeditor.lineobj.CurrentWord>",
@@ -450,6 +470,65 @@
     "quote_char": "pyreadline3.lineeditor.lineobj.quote_char",
     "show_pos": "pyreadline3.lineeditor.lineobj.show_pos",
     "test_positioner": "pyreadline3.lineeditor.lineobj.test_positioner"
+  },
+  "pyreadline3.lineeditor.mark": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "Mark": "pyreadline3.lineeditor.lineobj.Mark"
+  },
+  "pyreadline3.lineeditor.next_char": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "NextChar": "<pyreadline3.lineeditor.lineobj.NextChar>"
+  },
+  "pyreadline3.lineeditor.next_word_end": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "NextWordEnd": "<pyreadline3.lineeditor.lineobj.NextWordEnd>"
+  },
+  "pyreadline3.lineeditor.next_word_start": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "NextWordStart": "<pyreadline3.lineeditor.lineobj.NextWordStart>"
+  },
+  "pyreadline3.lineeditor.point": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "Point": "<pyreadline3.lineeditor.lineobj.Point>"
+  },
+  "pyreadline3.lineeditor.point_slice": {
+    "LineSlice": "pyreadline3.lineeditor.lineobj.LineSlice",
+    "Point": "<pyreadline3.lineeditor.lineobj.Point>",
+    "PointSlice": "<pyreadline3.lineeditor.lineobj.PointSlice>"
+  },
+  "pyreadline3.lineeditor.prev_char": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "PrevChar": "<pyreadline3.lineeditor.lineobj.PrevChar>"
+  },
+  "pyreadline3.lineeditor.prev_space": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "PrevSpace": "<pyreadline3.lineeditor.lineobj.PrevSpace>"
+  },
+  "pyreadline3.lineeditor.prev_word_end": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "PrevWordEnd": "<pyreadline3.lineeditor.lineobj.PrevWordEnd>"
+  },
+  "pyreadline3.lineeditor.prev_word_start": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "PrevWordStart": "<pyreadline3.lineeditor.lineobj.PrevWordStart>"
+  },
+  "pyreadline3.lineeditor.start_of_line": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "StartOfLine": "<pyreadline3.lineeditor.lineobj.StartOfLine>"
+  },
+  "pyreadline3.lineeditor.word_end": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "NextWordEnd": "<pyreadline3.lineeditor.lineobj.NextWordEnd>",
+    "NotAWordError": "pyreadline3.lineeditor.lineobj.NotAWordError",
+    "Point": "<pyreadline3.lineeditor.lineobj.Point>",
+    "WordEnd": "<pyreadline3.lineeditor.lineobj.WordEnd>"
+  },
+  "pyreadline3.lineeditor.word_start": {
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
+    "NotAWordError": "pyreadline3.lineeditor.lineobj.NotAWordError",
+    "Point": "<pyreadline3.lineeditor.lineobj.Point>",
+    "PrevWordStart": "<pyreadline3.lineeditor.lineobj.PrevWordStart>",
+    "WordStart": "<pyreadline3.lineeditor.lineobj.WordStart>"
   },
   "pyreadline3.lineeditor.wordmatcher": {
     "is_non_word_token": "pyreadline3.lineeditor.wordmatcher.is_non_word_token",
