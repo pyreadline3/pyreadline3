@@ -13,10 +13,7 @@ from pyreadline3.logger import log
 from pyreadline3.unicode_helper import ensure_str, ensure_unicode
 
 from . import lineobj
-
-
-class EscapeHistory(Exception):
-    pass
+from .escape_history import EscapeHistory as EscapeHistory
 
 
 class LineHistory(object):

@@ -183,6 +183,10 @@
     "is_callable": "pyreadline3.py3k_compat.is_callable",
     "rl": "<pyreadline3.rlmain.Readline>"
   },
+  "pyreadline3.get_set_error": {
+    "GetSetError": "pyreadline3.error.GetSetError",
+    "ReadlineError": "pyreadline3.error.ReadlineError"
+  },
   "pyreadline3.keysyms": {
     "KeyPress": "pyreadline3.keysyms.key_press.KeyPress",
     "make_key_press": "pyreadline3.keysyms.keysyms.make_key_press",
@@ -378,6 +382,9 @@
   },
   "pyreadline3.lineeditor": {
   },
+  "pyreadline3.lineeditor.escape_history": {
+    "EscapeHistory": "pyreadline3.lineeditor.history.EscapeHistory"
+  },
   "pyreadline3.lineeditor.history": {
     "EscapeHistory": "pyreadline3.lineeditor.history.EscapeHistory",
     "LineHistory": "pyreadline3.lineeditor.history.LineHistory",
@@ -519,6 +526,9 @@
     "execfile": "pyreadline3.py3k_compat.execfile",
     "is_callable": "pyreadline3.py3k_compat.is_callable",
     "is_ironpython": "False"
+  },
+  "pyreadline3.readline_error": {
+    "ReadlineError": "pyreadline3.error.ReadlineError"
   },
   "pyreadline3.rlmain": {
     "BaseReadline": "pyreadline3.rlmain.BaseReadline",
