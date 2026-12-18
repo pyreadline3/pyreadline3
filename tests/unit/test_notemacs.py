@@ -3,7 +3,7 @@ from typing import Any
 
 import pytest
 
-from pyreadline3.modes.notemacs import NotEmacsMode
+from pyreadline3.modes.not_emacs_mode import NotEmacsMode
 from tests.unit.helpers import key_event, line_of, make_mode
 
 
