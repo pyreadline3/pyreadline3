@@ -12,7 +12,7 @@
 
 # The class is moved unchanged from pyreadline3.modes.vi, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D102, S306, S605, UP031
+# ruff: noqa: D102, S605, UP031
 # mypy: disable-error-code="no-untyped-call, no-untyped-def"
 
 import os
@@ -39,7 +39,11 @@ class ViExternalEditor:  # noqa: D101, no docstring: __doc__ stays None
     def get_tempfile(self):
         import tempfile
 
-        return tempfile.mktemp(prefix="readline-", suffix=".py")
+        # mkstemp creates the file, so that no other program can take the
+        # name between this call and the write.
+        handle, filename = tempfile.mkstemp(prefix="readline-", suffix=".py")
+        os.close(handle)
+        return filename
 
     def file_open(self, filename, mode):
         return open(filename, mode)
