@@ -14,8 +14,6 @@ Bugs
   scrolls for the prompt.
 * The ``notemacs`` editing mode stops at the first key with "Readline internal
   error": it has no ``process_keyevent``.
-* A history length of -1, which means no limit, drops the oldest command at
-  every save, and a length of 0 saves everything.
 * The history file ends its lines with ``\r\n``. Python's own prompt of 3.13
   and later, which shares ``~/.python_history``, takes a line ending in
   ``\r`` for part of a multi-line entry, so it reads the whole file as one
