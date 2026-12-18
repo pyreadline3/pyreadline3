@@ -157,7 +157,7 @@ convention = "pep257"
 "src/pyreadline3/configuration/startup.py" = ["D100", "D103", "F401", "T201"]
 "src/pyreadline3/console/__init__.py" = ["D104", "F403"]
 "src/pyreadline3/console/ansi.py" = ["B018", "D100", "D101", "D102", "D103", "D403", "E501", "F401", "UP004", "UP031"]
-"src/pyreadline3/console/console.py" = ["B007", "B010", "B904", "D100", "D101", "D102", "D103", "D202", "D205", "D209", "D403", "E402", "E501", "E741", "F401", "F403", "F405", "F811", "T201", "UP004", "UP009", "UP018", "UP031"]
+"src/pyreadline3/console/console.py" = ["B007", "B010", "B904", "D100", "D102", "D103", "D202", "D205", "D209", "D403", "E402", "E501", "E741", "F401", "F403", "F405", "F811", "T201", "UP004", "UP009", "UP018", "UP031"]
 "src/pyreadline3/console/console_attributes.py" = ["D100"]
 "src/pyreadline3/console/consolebase.py" = ["D100", "D101", "D102", "D403", "UP004"]
 "src/pyreadline3/console/event.py" = ["D100", "UP004", "UP031"]
@@ -258,7 +258,7 @@ disable_error_code = ["assignment", "import-not-found", "no-untyped-call", "no-u
 
 [[tool.mypy.overrides]]
 module = "pyreadline3.console.console"
-disable_error_code = ["arg-type", "assignment", "attr-defined", "comparison-overlap", "misc", "name-defined", "no-redef", "no-untyped-call", "no-untyped-def", "unreachable"]
+disable_error_code = ["arg-type", "assignment", "attr-defined", "comparison-overlap", "misc", "name-defined", "no-untyped-call", "no-untyped-def", "unreachable"]
 
 [[tool.mypy.overrides]]
 module = "pyreadline3.console.consolebase"

@@ -2,7 +2,7 @@
   "pyreadline3": {
     "BaseReadline": "pyreadline3.rlmain.BaseReadline",
     "GetSetError": "pyreadline3.error.GetSetError",
-    "MockConsole": "pyreadline3.rlmain.MockConsole (deprecated, now in pyreadline3.console)",
+    "MockConsole": "pyreadline3.rlmain.MockConsole (deprecated, now in pyreadline3.mock_console)",
     "MockConsoleError": "pyreadline3.rlmain.MockConsoleError (deprecated, now in pyreadline3.errors)",
     "Readline": "pyreadline3.rlmain.Readline",
     "ReadlineError": "pyreadline3.error.ReadlineError",
@@ -74,7 +74,6 @@
     "MOUSE_EVENT": "2",
     "MOUSE_EVENT_RECORD": "pyreadline3.console.console.MOUSE_EVENT_RECORD",
     "MOUSE_MOVED": "1",
-    "MockConsole": "pyreadline3.rlmain.MockConsole",
     "SMALL_RECT": "pyreadline3.console.console.SMALL_RECT",
     "STD_INPUT_HANDLE": "-10",
     "STD_OUTPUT_HANDLE": "-11",
@@ -98,7 +97,7 @@
     "split_block": "pyreadline3.console.console.split_block"
   },
   "pyreadline3.console.ansi": {
-    "AnsiState": "pyreadline3.console.ansi.AnsiState (deprecated, now in pyreadline3.console)",
+    "AnsiState": "pyreadline3.console.ansi.AnsiState (deprecated, now in pyreadline3.console.ansi_state)",
     "AnsiWriter": "pyreadline3.console.ansi.AnsiWriter",
     "defaultstate": "<pyreadline3.console.ansi.AnsiState>",
     "write_color": "pyreadline3.console.ansi.write_color",
@@ -106,6 +105,13 @@
   },
   "pyreadline3.console.ansi_state": {
     "AnsiState": "pyreadline3.console.ansi.AnsiState"
+  },
+  "pyreadline3.console.char_info": {
+    "CHAR_INFO": "pyreadline3.console.console.CHAR_INFO",
+    "CHAR_UNION": "pyreadline3.console.console.CHAR_UNION"
+  },
+  "pyreadline3.console.char_union": {
+    "CHAR_UNION": "pyreadline3.console.console.CHAR_UNION"
   },
   "pyreadline3.console.console": {
     "AnsiState": "pyreadline3.console.ansi.AnsiState",
@@ -174,15 +180,55 @@
     "FOREGROUND_INTENSITY": "8",
     "FOREGROUND_RED": "4"
   },
+  "pyreadline3.console.console_cursor_info": {
+    "CONSOLE_CURSOR_INFO": "pyreadline3.console.console.CONSOLE_CURSOR_INFO"
+  },
+  "pyreadline3.console.console_screen_buffer_info": {
+    "CONSOLE_SCREEN_BUFFER_INFO": "pyreadline3.console.console.CONSOLE_SCREEN_BUFFER_INFO",
+    "COORD": "pyreadline3.console.console.COORD",
+    "SMALL_RECT": "pyreadline3.console.console.SMALL_RECT"
+  },
   "pyreadline3.console.consolebase": {
     "baseconsole": "pyreadline3.console.consolebase.baseconsole"
+  },
+  "pyreadline3.console.coord": {
+    "COORD": "pyreadline3.console.console.COORD"
   },
   "pyreadline3.console.event": {
     "Event": "pyreadline3.console.event.Event"
   },
-  "pyreadline3.console.mock_console": {
-    "MockConsole": "pyreadline3.rlmain.MockConsole",
-    "MockConsoleError": "pyreadline3.rlmain.MockConsoleError"
+  "pyreadline3.console.focus_event_record": {
+    "FOCUS_EVENT_RECORD": "pyreadline3.console.console.FOCUS_EVENT_RECORD"
+  },
+  "pyreadline3.console.input_record": {
+    "INPUT_RECORD": "pyreadline3.console.console.INPUT_RECORD",
+    "INPUT_UNION": "pyreadline3.console.console.INPUT_UNION"
+  },
+  "pyreadline3.console.input_union": {
+    "FOCUS_EVENT_RECORD": "pyreadline3.console.console.FOCUS_EVENT_RECORD",
+    "INPUT_UNION": "pyreadline3.console.console.INPUT_UNION",
+    "KEY_EVENT_RECORD": "pyreadline3.console.console.KEY_EVENT_RECORD",
+    "MENU_EVENT_RECORD": "pyreadline3.console.console.MENU_EVENT_RECORD",
+    "MOUSE_EVENT_RECORD": "pyreadline3.console.console.MOUSE_EVENT_RECORD",
+    "WINDOW_BUFFER_SIZE_RECORD": "pyreadline3.console.console.WINDOW_BUFFER_SIZE_RECORD"
+  },
+  "pyreadline3.console.key_event_record": {
+    "CHAR_UNION": "pyreadline3.console.console.CHAR_UNION",
+    "KEY_EVENT_RECORD": "pyreadline3.console.console.KEY_EVENT_RECORD"
+  },
+  "pyreadline3.console.menu_event_record": {
+    "MENU_EVENT_RECORD": "pyreadline3.console.console.MENU_EVENT_RECORD"
+  },
+  "pyreadline3.console.mouse_event_record": {
+    "COORD": "pyreadline3.console.console.COORD",
+    "MOUSE_EVENT_RECORD": "pyreadline3.console.console.MOUSE_EVENT_RECORD"
+  },
+  "pyreadline3.console.small_rect": {
+    "SMALL_RECT": "pyreadline3.console.console.SMALL_RECT"
+  },
+  "pyreadline3.console.window_buffer_size_record": {
+    "COORD": "pyreadline3.console.console.COORD",
+    "WINDOW_BUFFER_SIZE_RECORD": "pyreadline3.console.console.WINDOW_BUFFER_SIZE_RECORD"
   },
   "pyreadline3.error": {
     "GetSetError": "pyreadline3.error.GetSetError (deprecated, now in pyreadline3.errors)",
@@ -415,23 +461,6 @@
     "VK_ZOOM": "251"
   },
   "pyreadline3.lineeditor": {
-    "CurrentWord": "<pyreadline3.lineeditor.lineobj.CurrentWord>",
-    "EndOfLine": "<pyreadline3.lineeditor.lineobj.EndOfLine>",
-    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner",
-    "LineSlice": "pyreadline3.lineeditor.lineobj.LineSlice",
-    "Mark": "pyreadline3.lineeditor.lineobj.Mark",
-    "NextChar": "<pyreadline3.lineeditor.lineobj.NextChar>",
-    "NextWordEnd": "<pyreadline3.lineeditor.lineobj.NextWordEnd>",
-    "NextWordStart": "<pyreadline3.lineeditor.lineobj.NextWordStart>",
-    "Point": "<pyreadline3.lineeditor.lineobj.Point>",
-    "PointSlice": "<pyreadline3.lineeditor.lineobj.PointSlice>",
-    "PrevChar": "<pyreadline3.lineeditor.lineobj.PrevChar>",
-    "PrevSpace": "<pyreadline3.lineeditor.lineobj.PrevSpace>",
-    "PrevWordEnd": "<pyreadline3.lineeditor.lineobj.PrevWordEnd>",
-    "PrevWordStart": "<pyreadline3.lineeditor.lineobj.PrevWordStart>",
-    "StartOfLine": "<pyreadline3.lineeditor.lineobj.StartOfLine>",
-    "WordEnd": "<pyreadline3.lineeditor.lineobj.WordEnd>",
-    "WordStart": "<pyreadline3.lineeditor.lineobj.WordStart>"
   },
   "pyreadline3.lineeditor.current_word": {
     "CurrentWord": "<pyreadline3.lineeditor.lineobj.CurrentWord>",
@@ -457,28 +486,28 @@
     "LineSlice": "pyreadline3.lineeditor.lineobj.LineSlice"
   },
   "pyreadline3.lineeditor.lineobj": {
-    "CurrentWord": "<pyreadline3.lineeditor.lineobj.CurrentWord> (deprecated, now in pyreadline3.lineeditor)",
-    "EndOfLine": "<pyreadline3.lineeditor.lineobj.EndOfLine> (deprecated, now in pyreadline3.lineeditor)",
-    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner (deprecated, now in pyreadline3.lineeditor)",
-    "LineSlice": "pyreadline3.lineeditor.lineobj.LineSlice (deprecated, now in pyreadline3.lineeditor)",
-    "Mark": "pyreadline3.lineeditor.lineobj.Mark (deprecated, now in pyreadline3.lineeditor)",
-    "NextChar": "<pyreadline3.lineeditor.lineobj.NextChar> (deprecated, now in pyreadline3.lineeditor)",
+    "CurrentWord": "<pyreadline3.lineeditor.lineobj.CurrentWord> (deprecated, now in pyreadline3.lineeditor.current_word)",
+    "EndOfLine": "<pyreadline3.lineeditor.lineobj.EndOfLine> (deprecated, now in pyreadline3.lineeditor.end_of_line)",
+    "LinePositioner": "pyreadline3.lineeditor.lineobj.LinePositioner (deprecated, now in pyreadline3.lineeditor.line_positioner)",
+    "LineSlice": "pyreadline3.lineeditor.lineobj.LineSlice (deprecated, now in pyreadline3.lineeditor.line_slice)",
+    "Mark": "pyreadline3.lineeditor.lineobj.Mark (deprecated, now in pyreadline3.lineeditor.mark)",
+    "NextChar": "<pyreadline3.lineeditor.lineobj.NextChar> (deprecated, now in pyreadline3.lineeditor.next_char)",
     "NextWord": "<pyreadline3.lineeditor.lineobj.NextWord>",
-    "NextWordEnd": "<pyreadline3.lineeditor.lineobj.NextWordEnd> (deprecated, now in pyreadline3.lineeditor)",
-    "NextWordStart": "<pyreadline3.lineeditor.lineobj.NextWordStart> (deprecated, now in pyreadline3.lineeditor)",
+    "NextWordEnd": "<pyreadline3.lineeditor.lineobj.NextWordEnd> (deprecated, now in pyreadline3.lineeditor.next_word_end)",
+    "NextWordStart": "<pyreadline3.lineeditor.lineobj.NextWordStart> (deprecated, now in pyreadline3.lineeditor.next_word_start)",
     "NotAWordError": "pyreadline3.lineeditor.lineobj.NotAWordError (deprecated, now in pyreadline3.errors)",
-    "Point": "<pyreadline3.lineeditor.lineobj.Point> (deprecated, now in pyreadline3.lineeditor)",
-    "PointSlice": "<pyreadline3.lineeditor.lineobj.PointSlice> (deprecated, now in pyreadline3.lineeditor)",
-    "PrevChar": "<pyreadline3.lineeditor.lineobj.PrevChar> (deprecated, now in pyreadline3.lineeditor)",
-    "PrevSpace": "<pyreadline3.lineeditor.lineobj.PrevSpace> (deprecated, now in pyreadline3.lineeditor)",
+    "Point": "<pyreadline3.lineeditor.lineobj.Point> (deprecated, now in pyreadline3.lineeditor.point)",
+    "PointSlice": "<pyreadline3.lineeditor.lineobj.PointSlice> (deprecated, now in pyreadline3.lineeditor.point_slice)",
+    "PrevChar": "<pyreadline3.lineeditor.lineobj.PrevChar> (deprecated, now in pyreadline3.lineeditor.prev_char)",
+    "PrevSpace": "<pyreadline3.lineeditor.lineobj.PrevSpace> (deprecated, now in pyreadline3.lineeditor.prev_space)",
     "PrevWord": "<pyreadline3.lineeditor.lineobj.PrevWord>",
-    "PrevWordEnd": "<pyreadline3.lineeditor.lineobj.PrevWordEnd> (deprecated, now in pyreadline3.lineeditor)",
-    "PrevWordStart": "<pyreadline3.lineeditor.lineobj.PrevWordStart> (deprecated, now in pyreadline3.lineeditor)",
+    "PrevWordEnd": "<pyreadline3.lineeditor.lineobj.PrevWordEnd> (deprecated, now in pyreadline3.lineeditor.prev_word_end)",
+    "PrevWordStart": "<pyreadline3.lineeditor.lineobj.PrevWordStart> (deprecated, now in pyreadline3.lineeditor.prev_word_start)",
     "ReadLineTextBuffer": "pyreadline3.lineeditor.lineobj.ReadLineTextBuffer",
-    "StartOfLine": "<pyreadline3.lineeditor.lineobj.StartOfLine> (deprecated, now in pyreadline3.lineeditor)",
+    "StartOfLine": "<pyreadline3.lineeditor.lineobj.StartOfLine> (deprecated, now in pyreadline3.lineeditor.start_of_line)",
     "TextLine": "pyreadline3.lineeditor.lineobj.TextLine",
-    "WordEnd": "<pyreadline3.lineeditor.lineobj.WordEnd> (deprecated, now in pyreadline3.lineeditor)",
-    "WordStart": "<pyreadline3.lineeditor.lineobj.WordStart> (deprecated, now in pyreadline3.lineeditor)",
+    "WordEnd": "<pyreadline3.lineeditor.lineobj.WordEnd> (deprecated, now in pyreadline3.lineeditor.word_end)",
+    "WordStart": "<pyreadline3.lineeditor.lineobj.WordStart> (deprecated, now in pyreadline3.lineeditor.word_start)",
     "biter": "pyreadline3.unicode_helper.biter",
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
     "k": "<pyreadline3.lineeditor.lineobj.Mark>",
@@ -595,6 +624,10 @@
     "SocketStream": "pyreadline3.logger.socket_stream.SocketStream",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str"
   },
+  "pyreadline3.mock_console": {
+    "MockConsole": "pyreadline3.rlmain.MockConsole",
+    "MockConsoleError": "pyreadline3.rlmain.MockConsoleError"
+  },
   "pyreadline3.modes": {
   },
   "pyreadline3.modes.basemode": {
@@ -676,7 +709,7 @@
   "pyreadline3.rlmain": {
     "BaseReadline": "pyreadline3.rlmain.BaseReadline",
     "GetSetError": "pyreadline3.error.GetSetError",
-    "MockConsole": "pyreadline3.rlmain.MockConsole (deprecated, now in pyreadline3.console)",
+    "MockConsole": "pyreadline3.rlmain.MockConsole (deprecated, now in pyreadline3.mock_console)",
     "MockConsoleError": "pyreadline3.rlmain.MockConsoleError (deprecated, now in pyreadline3.errors)",
     "Readline": "pyreadline3.rlmain.Readline",
     "ReadlineError": "pyreadline3.error.ReadlineError",
