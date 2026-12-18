@@ -27,6 +27,9 @@ Fixed
   the bottom of the window. Each time the window scrolled to keep a free line
   below the prompt, its top line was dropped instead of moving to the
   scrollback, see :issue:`40`.
+* **Ctrl+L** redraws the prompt and the line at the top of the cleared screen,
+  as GNU readline does. It drew them where they were before, so typing went on
+  at the bottom of an empty window, see :issue:`43`.
 
 Versions
 --------

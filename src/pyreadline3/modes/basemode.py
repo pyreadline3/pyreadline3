@@ -438,9 +438,9 @@ class BaseMode(object):
     # #######
 
     def clear_screen(self, e):  # (C-l)
-        """Clear the screen and redraw the current line, leaving the current
-        line at the top of the screen."""
+        """Clear the screen and redraw the current line at its top."""
         self.console.page()
+        self.rlobj.prompt_begin_pos = (0, 0)
         self.finalize()
 
     def redraw_current_line(self, e):  # ()
