@@ -66,6 +66,8 @@ Fixed
 * **Ctrl+R and Ctrl+S pressed again** stay on the last match when no line
   further on matches, as in GNU readline. They went to a line which did not
   match, and :kbd:`Enter` took it.
+* **Ctrl+R** shows the prompt ``reverse-i-search``. It showed
+  ``forward-i-search``, although it searched backward.
 
 Versions
 --------

@@ -93,7 +93,7 @@ class IncrementalSearchPromptMode(object):  # noqa: D101, no docstring: __doc__ 
         ):
             self.subsearch_query = self.l_buffer[0:Point].get_line_text()
 
-        if self.subsearch_fun == self.reverse_search_history:
+        if self.subsearch_fun == self._history.reverse_search_history:
             self.subsearch_prompt = "reverse-i-search%d`%s': "
         else:
             self.subsearch_prompt = "forward-i-search%d`%s': "

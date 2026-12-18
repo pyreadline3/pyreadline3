@@ -55,11 +55,6 @@ def test_incremental_search_prompt_shows_the_query() -> None:
     assert "`tw'" in mode.prompt
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Control-r shows the forward-i-search prompt because the history "
-    "method is compared with the mode method",
-)
 def test_reverse_search_prompt_says_reverse() -> None:
     mode = with_history("one", "two")
     press(mode, "Control-r")
