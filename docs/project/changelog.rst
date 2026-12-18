@@ -68,6 +68,8 @@ Fixed
   match, and :kbd:`Enter` took it.
 * **Ctrl+R** shows the prompt ``reverse-i-search``. It showed
   ``forward-i-search``, although it searched backward.
+* **Alt+P and Alt+N** search the history for a text which you type. They
+  failed at once with a ``TypeError``, and the line was lost.
 
 Versions
 --------
