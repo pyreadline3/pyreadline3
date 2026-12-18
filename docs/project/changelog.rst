@@ -58,6 +58,8 @@ Fixed
   lines with ``\n``, as Python's own prompt of 3.13 and later does. That
   prompt read a file ending its lines with ``\r\n`` as one multi-line entry.
   Files with either line end are still read.
+* **Ctrl+Y** inserts the text which :kbd:`Ctrl+K` or :kbd:`Escape` killed, as
+  in GNU readline. It failed with a ``TypeError``, and the line was lost.
 
 Versions
 --------
