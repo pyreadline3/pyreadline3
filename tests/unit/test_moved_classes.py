@@ -131,8 +131,10 @@ def test_mock_console_classes_are_the_same_in_both_modules() -> None:
     rlmain = importlib.import_module("pyreadline3.rlmain")
     console = importlib.import_module("pyreadline3.mock_console")
     error = importlib.import_module("pyreadline3.errors")
-    assert console.MockConsole is rlmain.MockConsole
-    assert error.MockConsoleError is rlmain.MockConsoleError
-    assert console.MockConsoleError is rlmain.MockConsoleError
-    with pytest.raises(rlmain.MockConsoleError):
-        rlmain.MockConsole().size = 1
+    with pytest.warns(DeprecationWarning, match="rlmain.MockConsole is deprecated"):
+        assert console.MockConsole is rlmain.MockConsole
+    with pytest.warns(DeprecationWarning, match="MockConsoleError is deprecated"):
+        assert error.MockConsoleError is rlmain.MockConsoleError
+    assert console.MockConsoleError is error.MockConsoleError
+    with pytest.raises(error.MockConsoleError):
+        console.MockConsole().size = 1

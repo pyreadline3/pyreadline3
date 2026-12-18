@@ -2,8 +2,8 @@
   "pyreadline3": {
     "BaseReadline": "pyreadline3.rlmain.BaseReadline",
     "GetSetError": "pyreadline3.error.GetSetError",
-    "MockConsole": "pyreadline3.rlmain.MockConsole",
-    "MockConsoleError": "pyreadline3.rlmain.MockConsoleError",
+    "MockConsole": "pyreadline3.rlmain.MockConsole (deprecated, now in pyreadline3.mock_console)",
+    "MockConsoleError": "pyreadline3.rlmain.MockConsoleError (deprecated, now in pyreadline3.errors)",
     "Readline": "pyreadline3.rlmain.Readline",
     "ReadlineError": "pyreadline3.error.ReadlineError",
     "default_prompt": "<builtins.str>",
@@ -552,8 +552,8 @@
   "pyreadline3.rlmain": {
     "BaseReadline": "pyreadline3.rlmain.BaseReadline",
     "GetSetError": "pyreadline3.error.GetSetError",
-    "MockConsole": "pyreadline3.rlmain.MockConsole",
-    "MockConsoleError": "pyreadline3.rlmain.MockConsoleError",
+    "MockConsole": "pyreadline3.rlmain.MockConsole (deprecated, now in pyreadline3.mock_console)",
+    "MockConsoleError": "pyreadline3.rlmain.MockConsoleError (deprecated, now in pyreadline3.errors)",
     "Readline": "pyreadline3.rlmain.Readline",
     "ReadlineError": "pyreadline3.error.ReadlineError",
     "default_prompt": "<builtins.str>",

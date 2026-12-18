@@ -13,20 +13,32 @@ import os
 import re
 import sys
 import time
+import typing
 from glob import glob
 
 import pyreadline3
 
 from . import clipboard, console, logger
+from ._moved import moved_names as _moved_names
 from .errors import GetSetError, ReadlineError
-from .errors import MockConsoleError as MockConsoleError
 from .keysyms import make_key_press_from_key_description
 from .lineeditor import history, lineobj
 from .logger import log
-from .mock_console import MockConsole as MockConsole
+from .mock_console import MockConsole as _MockConsole
 from .modes import editingmodes
 from .py3k_compat import execfile, is_callable, is_ironpython
 from .unicode_helper import ensure_str, ensure_unicode
+
+_MOVED = {
+    "MockConsole": "pyreadline3.mock_console",
+    "MockConsoleError": "pyreadline3.errors",
+}
+
+if typing.TYPE_CHECKING:
+    from .errors import MockConsoleError as MockConsoleError
+    from .mock_console import MockConsole as MockConsole
+else:
+    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 # an attempt to implement readline for Python in Python using ctypes
 
@@ -46,7 +58,7 @@ class BaseReadline(object):
         self.debug = False
         self.bell_style = "none"
         self.mark = -1
-        self.console = MockConsole()
+        self.console = _MockConsole()
         self.disable_readline = False
         # this code needs to follow l_buffer and history creation
         self.editingmodes = [mode(self) for mode in editingmodes]
