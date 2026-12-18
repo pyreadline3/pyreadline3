@@ -25,5 +25,8 @@ if typing.TYPE_CHECKING:
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
-# Every name moved, and a deprecated name is never in __all__.
-__all__: "list[str]" = []
+# Everything moved: a star import still gives the names it gave before, each
+# with its DeprecationWarning, until 4.0.
+__all__ = [
+    "baseconsole",
+]
