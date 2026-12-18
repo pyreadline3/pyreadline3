@@ -149,8 +149,3 @@ def set_clipboard_text(text: Union[str, bytes]) -> None:
         EmptyClipboard()
         SetClipboardData(CF_UNICODETEXT, h_global_mem)
         CloseClipboard()
-
-
-if __name__ == "__main__":
-    txt = get_clipboard_text()  # display last text clipped
-    print(txt)

@@ -815,24 +815,3 @@ def install_readline(hook):
     func_start = c_void_p.from_address(addressof(readline_ref)).value
     # write the function address into PyOS_ReadlineFunctionPointer
     PyOS_RFP.value = func_start
-
-
-if __name__ == "__main__":
-    import sys
-    import time
-
-    def p(char):
-        return chr(VkKeyScan(ord(char)) & 0xFF)
-
-    c = Console(0)
-    sys.stdout = c
-    sys.stderr = c
-    c.page()
-    print(p("d"), p("D"))
-    c.pos(5, 10)
-    c.write("hi there")
-    print("some printed output")
-    for i in range(10):
-        q = c.getkeypress()
-        print(q)
-    del c
