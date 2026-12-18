@@ -14,12 +14,14 @@ so that ``repr()``, tracebacks and pickles stay the same.
 
 from .escape_history import EscapeHistory
 from .get_set_error import GetSetError
+from .leave_mode_try_next import LeaveModeTryNext
 from .mock_console_error import MockConsoleError
 from .readline_error import ReadlineError
 
 __all__ = [
     "EscapeHistory",
     "GetSetError",
+    "LeaveModeTryNext",
     "MockConsoleError",
     "ReadlineError",
 ]

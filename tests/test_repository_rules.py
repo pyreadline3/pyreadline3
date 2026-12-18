@@ -47,7 +47,6 @@ GRANDFATHERED_CLASSES: Dict[str, int] = {
     "src/pyreadline3/console/console.py": 15,
     "src/pyreadline3/console/ironpython_console.py": 2,
     "src/pyreadline3/lineeditor/lineobj.py": 22,
-    "src/pyreadline3/modes/emacs.py": 5,
     "src/pyreadline3/modes/vi.py": 5,
     "src/pyreadline3/rlmain.py": 2,
     "tests/common.py": 3,

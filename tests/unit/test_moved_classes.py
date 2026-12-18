@@ -15,6 +15,7 @@ from pyreadline3.console import AnsiState, MockConsole
 from pyreadline3.errors import (
     EscapeHistory,
     GetSetError,
+    LeaveModeTryNext,
     MockConsoleError,
     ReadlineError,
 )
@@ -25,6 +26,7 @@ MOVED = [
     (GetSetError, "pyreadline3.error"),
     (EscapeHistory, "pyreadline3.lineeditor.history"),
     (MockConsoleError, "pyreadline3.rlmain"),
+    (LeaveModeTryNext, "pyreadline3.modes.emacs"),
 ]
 
 
@@ -137,3 +139,53 @@ def test_mock_console_classes_are_the_same_in_both_modules() -> None:
     assert console.MockConsoleError is error.MockConsoleError
     with pytest.raises(error.MockConsoleError):
         console.MockConsole().size = 1
+
+
+EMACS_HELPERS = {
+    "DigitArgumentMode": "pyreadline3.modes.digit_argument_mode",
+    "IncrementalSearchPromptMode": "pyreadline3.modes.incremental_search_prompt_mode",
+    "LeaveModeTryNext": "pyreadline3.errors",
+    "SearchPromptMode": "pyreadline3.modes.search_prompt_mode",
+}
+
+
+@pytest.mark.parametrize("name", sorted(EMACS_HELPERS))
+def test_emacs_helpers_name_their_old_module(name: str) -> None:
+    cls = getattr(importlib.import_module("pyreadline3.modes.emacs"), name)
+    assert cls.__module__ == "pyreadline3.modes.emacs"
+    assert cls.__qualname__ == name
+    assert repr(cls) == f"<class 'pyreadline3.modes.emacs.{name}'>"
+    assert cls.__doc__ is None
+
+
+@pytest.mark.parametrize("name", sorted(EMACS_HELPERS))
+def test_emacs_helpers_are_the_same_in_both_modules(name: str) -> None:
+    emacs = importlib.import_module("pyreadline3.modes.emacs")
+    new = importlib.import_module(EMACS_HELPERS[name])
+    assert getattr(new, name) is getattr(emacs, name)
+
+
+def test_emacs_mode_keeps_its_bases_and_mro() -> None:
+    emacs = importlib.import_module("pyreadline3.modes.emacs")
+    basemode = importlib.import_module("pyreadline3.modes.basemode")
+    assert emacs.EmacsMode.__bases__ == (
+        emacs.DigitArgumentMode,
+        emacs.IncrementalSearchPromptMode,
+        emacs.SearchPromptMode,
+        basemode.BaseMode,
+    )
+    assert [c.__name__ for c in emacs.EmacsMode.__mro__] == [
+        "EmacsMode",
+        "DigitArgumentMode",
+        "IncrementalSearchPromptMode",
+        "SearchPromptMode",
+        "BaseMode",
+        "object",
+    ]
+    assert emacs.DigitArgumentMode.__mro__ == (emacs.DigitArgumentMode, object)
+    assert emacs.LeaveModeTryNext.__mro__ == (
+        emacs.LeaveModeTryNext,
+        Exception,
+        BaseException,
+        object,
+    )

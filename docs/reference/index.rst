@@ -156,3 +156,8 @@ from the package: ``from pyreadline3.errors import ReadlineError``. Their
 .. py:exception:: MockConsoleError
 
    Raised by the stand-in console when something tries to change it.
+
+.. py:exception:: LeaveModeTryNext
+
+   Raised by a key prompt of the Emacs mode to leave and pass the key to
+   the mode below.
