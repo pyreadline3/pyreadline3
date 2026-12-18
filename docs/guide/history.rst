@@ -69,9 +69,10 @@ Which lines are kept
 * ``get_history_item(index)`` counts from 1, as in CPython. An index after
   the last line raises ``IndexError``, and 0 or a negative index counts from
   the end of the history, where CPython returns ``None``.
-* The file holds one line of text per history line, in UTF-8, as Python's own
-  prompt of 3.13 and later writes it. A line which is not UTF-8, as older
-  versions wrote in the code page of Windows, is read in that code page.
+* The file holds one line of text per history line, in UTF-8 and ending in
+  ``\n``, as Python's own prompt of 3.13 and later writes it. Lines ending in
+  ``\r\n`` are read too. A line which is not UTF-8, as older versions wrote in
+  the code page of Windows, is read in that code page.
 * ``clear_history()`` empties the history in memory only.
 
 When the file does not exist

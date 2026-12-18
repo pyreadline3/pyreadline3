@@ -14,10 +14,6 @@ Bugs
   scrolls for the prompt.
 * The ``notemacs`` editing mode stops at the first key with "Readline internal
   error": it has no ``process_keyevent``.
-* The history file ends its lines with ``\r\n``. Python's own prompt of 3.13
-  and later, which shares ``~/.python_history``, takes a line ending in
-  ``\r`` for part of a multi-line entry, so it reads the whole file as one
-  entry. It writes ``\n``.
 * ``set_mode("vi")`` in the settings file does not make ``bind_key`` bind in
   the vi mode.
 * The vi command ``v`` passes ``EDITOR`` and the name of the file to the shell
