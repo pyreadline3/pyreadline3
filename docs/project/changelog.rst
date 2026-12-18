@@ -70,6 +70,9 @@ Fixed
   ``forward-i-search``, although it searched backward.
 * **Alt+P and Alt+N** search the history for a text which you type. They
   failed at once with a ``TypeError``, and the line was lost.
+* **Alt+P or Alt+N and then Enter without a text** search again for the
+  previous text, as in GNU readline, or keep the line if there was none. They
+  failed with an ``UnboundLocalError``, and the line was lost.
 
 Versions
 --------

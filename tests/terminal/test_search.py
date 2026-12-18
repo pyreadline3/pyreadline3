@@ -70,3 +70,31 @@ def test_alt_p_searches_without_a_traceback(start: Start) -> None:
     session.press("\r")
     session.wait_for("got 'twin'")
     assert "Traceback" not in "\n".join(session.scrollback + session.screen)
+
+
+def test_alt_p_with_an_empty_query_keeps_the_line(start: Start) -> None:
+    session = start(PROGRAM.format(history=["one", "two"]))
+    session.wait_for("ready> ")
+    session.press("draft\x1bp")
+    session.wait_for("ready> :")
+    session.press("\r")
+    session.wait_until(lambda: session.screen[0] == "ready> draft")
+    session.press("\r")
+    session.wait_for("got ")
+    screen = "\n".join(session.scrollback + session.screen)
+    assert "Traceback" not in screen
+    assert "got 'draft'" in screen
+
+
+def test_alt_p_with_an_empty_query_repeats_the_last_search(start: Start) -> None:
+    session = start(PROGRAM.format(history=["two", "one", "twin"]))
+    session.wait_for("ready> ")
+    session.press("\x1bptw\r")
+    session.wait_until(lambda: session.screen[0] == "ready> twin")
+    session.press("\x1bp")
+    session.wait_for("ready> :")
+    session.press("\r")
+    session.wait_until(lambda: session.screen[0] != "ready> :")
+    session.press("\r")
+    session.wait_for("got ")
+    assert "got 'two'" in "\n".join(session.scrollback + session.screen)
