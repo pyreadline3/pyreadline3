@@ -151,7 +151,7 @@ EMACS_HELPERS = {
 
 @pytest.mark.parametrize("name", sorted(EMACS_HELPERS))
 def test_emacs_helpers_name_their_old_module(name: str) -> None:
-    cls = getattr(importlib.import_module("pyreadline3.modes.emacs"), name)
+    cls = getattr(importlib.import_module(EMACS_HELPERS[name]), name)
     assert cls.__module__ == "pyreadline3.modes.emacs"
     assert cls.__qualname__ == name
     assert repr(cls) == f"<class 'pyreadline3.modes.emacs.{name}'>"
@@ -162,16 +162,23 @@ def test_emacs_helpers_name_their_old_module(name: str) -> None:
 def test_emacs_helpers_are_the_same_in_both_modules(name: str) -> None:
     emacs = importlib.import_module("pyreadline3.modes.emacs")
     new = importlib.import_module(EMACS_HELPERS[name])
-    assert getattr(new, name) is getattr(emacs, name)
+    with pytest.warns(DeprecationWarning, match=f"emacs.{name} is deprecated"):
+        assert getattr(new, name) is getattr(emacs, name)
 
 
 def test_emacs_mode_keeps_its_bases_and_mro() -> None:
     emacs = importlib.import_module("pyreadline3.modes.emacs")
+    digit = importlib.import_module("pyreadline3.modes.digit_argument_mode")
+    isearch = importlib.import_module(
+        "pyreadline3.modes.incremental_search_prompt_mode"
+    )
+    search = importlib.import_module("pyreadline3.modes.search_prompt_mode")
+    leave = importlib.import_module("pyreadline3.errors")
     basemode = importlib.import_module("pyreadline3.modes.basemode")
     assert emacs.EmacsMode.__bases__ == (
-        emacs.DigitArgumentMode,
-        emacs.IncrementalSearchPromptMode,
-        emacs.SearchPromptMode,
+        digit.DigitArgumentMode,
+        isearch.IncrementalSearchPromptMode,
+        search.SearchPromptMode,
         basemode.BaseMode,
     )
     assert [c.__name__ for c in emacs.EmacsMode.__mro__] == [
@@ -182,9 +189,9 @@ def test_emacs_mode_keeps_its_bases_and_mro() -> None:
         "BaseMode",
         "object",
     ]
-    assert emacs.DigitArgumentMode.__mro__ == (emacs.DigitArgumentMode, object)
-    assert emacs.LeaveModeTryNext.__mro__ == (
-        emacs.LeaveModeTryNext,
+    assert digit.DigitArgumentMode.__mro__ == (digit.DigitArgumentMode, object)
+    assert leave.LeaveModeTryNext.__mro__ == (
+        leave.LeaveModeTryNext,
         Exception,
         BaseException,
         object,

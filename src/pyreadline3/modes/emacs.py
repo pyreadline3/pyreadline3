@@ -9,28 +9,48 @@
 # *****************************************************************************
 
 
-from ..errors import LeaveModeTryNext as LeaveModeTryNext
+import typing
+
+from .._moved import moved_names as _moved_names
+from ..errors import LeaveModeTryNext as _LeaveModeTryNext
 from ..lineeditor import lineobj
 from ..lineeditor.lineobj import Point as Point
 from ..logger import log
 from . import basemode
-from .digit_argument_mode import DigitArgumentMode as DigitArgumentMode
+from .digit_argument_mode import DigitArgumentMode as _DigitArgumentMode
 from .incremental_search_prompt_mode import (
-    IncrementalSearchPromptMode as IncrementalSearchPromptMode,
+    IncrementalSearchPromptMode as _IncrementalSearchPromptMode,
 )
-from .search_prompt_mode import SearchPromptMode as SearchPromptMode
+from .search_prompt_mode import SearchPromptMode as _SearchPromptMode
+
+_MOVED = {
+    "DigitArgumentMode": "pyreadline3.modes.digit_argument_mode",
+    "IncrementalSearchPromptMode": "pyreadline3.modes.incremental_search_prompt_mode",
+    "LeaveModeTryNext": "pyreadline3.errors",
+    "SearchPromptMode": "pyreadline3.modes.search_prompt_mode",
+}
+
+if typing.TYPE_CHECKING:
+    from ..errors import LeaveModeTryNext as LeaveModeTryNext
+    from .digit_argument_mode import DigitArgumentMode as DigitArgumentMode
+    from .incremental_search_prompt_mode import (
+        IncrementalSearchPromptMode as IncrementalSearchPromptMode,
+    )
+    from .search_prompt_mode import SearchPromptMode as SearchPromptMode
+else:
+    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 
 class EmacsMode(
-    DigitArgumentMode, IncrementalSearchPromptMode, SearchPromptMode, basemode.BaseMode
+    _DigitArgumentMode, _IncrementalSearchPromptMode, _SearchPromptMode, basemode.BaseMode
 ):
     mode = "emacs"
 
     def __init__(self, rlobj):
         basemode.BaseMode.__init__(self, rlobj)
-        IncrementalSearchPromptMode.__init__(self, rlobj)
-        SearchPromptMode.__init__(self, rlobj)
-        DigitArgumentMode.__init__(self, rlobj)
+        _IncrementalSearchPromptMode.__init__(self, rlobj)
+        _SearchPromptMode.__init__(self, rlobj)
+        _DigitArgumentMode.__init__(self, rlobj)
         self._keylog = lambda x, y: None
         self.previous_func = None
         self.prompt = ">>> "
@@ -49,7 +69,7 @@ class EmacsMode(
     def process_keyevent(self, keyinfo):
         try:
             r = self.process_keyevent_queue[-1](keyinfo)
-        except LeaveModeTryNext:
+        except _LeaveModeTryNext:
             self.process_keyevent_queue = self.process_keyevent_queue[:-1]
             r = self.process_keyevent(keyinfo)
         if r:
