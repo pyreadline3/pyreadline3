@@ -33,6 +33,8 @@ import sys
 import warnings
 from typing import Callable, Dict, List, Tuple
 
+__all__ = ["moved_names"]
+
 
 def moved_names(
     module: str, moved: Dict[str, str]

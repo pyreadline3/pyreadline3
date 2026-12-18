@@ -10,6 +10,9 @@
 
 """The list of the vi mode which refuses negative indexes."""
 
+__all__ = ["vi_list"]
+
+
 # The class is moved unchanged from pyreadline3.modes.vi, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D400

@@ -53,6 +53,19 @@ if is_ironpython:  # ironpython does not provide a prompt string to readline
 else:
     default_prompt = ""
 
+__all__ = ["Readline"]
+
+# fmt: off
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = [
+    "BaseReadline", "GetSetError", "ReadlineError", "clipboard", "console",
+    "default_prompt", "editingmodes", "ensure_str", "ensure_unicode", "execfile",
+    "history", "is_callable", "is_ironpython", "lineobj", "log", "logger",
+    "make_key_press_from_key_description", "pyreadline3",
+]
+# fmt: on
+__all__ += _KEPT_FOR_STAR_IMPORT
+
 
 class BaseReadline(object):
     def __init__(self):

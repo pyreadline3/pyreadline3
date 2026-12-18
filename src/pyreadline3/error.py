@@ -23,3 +23,5 @@ if typing.TYPE_CHECKING:
     from pyreadline3.errors import ReadlineError as ReadlineError
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
+
+__all__: "list[str]" = []

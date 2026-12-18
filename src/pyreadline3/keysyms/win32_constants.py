@@ -261,3 +261,12 @@ CODE_TO_SYM_MAP = {
     VK_SUBTRACT: "subtract",
     VK_DECIMAL: "vk_decimal",
 }
+
+
+__all__ = ["CF_UNICODETEXT", "CODE_TO_SYM_MAP", "GHND"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = [
+    name for name in dir() if not name.startswith("_") and name not in __all__
+]
+__all__ += _KEPT_FOR_STAR_IMPORT

@@ -10,6 +10,9 @@
 
 """The stand-in key event which the vi mode passes to its own commands."""
 
+__all__ = ["ViEvent"]
+
+
 # The class is moved unchanged from pyreadline3.modes.vi, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
 # mypy: disable-error-code="no-untyped-def"

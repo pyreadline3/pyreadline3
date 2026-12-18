@@ -11,6 +11,8 @@
 
 from ctypes import Structure, c_short
 
+__all__ = ["COORD"]
+
 
 class COORD(Structure):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.console.console before, and still importable

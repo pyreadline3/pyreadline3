@@ -3,6 +3,13 @@ import textwrap
 
 from .py3k_compat import is_callable
 
+__all__: "list[str]" = []
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["get_doc", "get_rest", "is_callable", "rl"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
+
 rlmain = sys.modules["readline"]
 rl = rlmain.rl
 

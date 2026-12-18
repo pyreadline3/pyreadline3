@@ -13,6 +13,13 @@ import System
 from .ironpython_constants import CODE_TO_SYMBOL_MAP
 from .key_press import KeyPress
 
+__all__ = ["make_key_press", "make_key_symbol"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["Alt", "CODE_TO_SYMBOL_MAP", "Control", "KeyPress", "Shift"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
+
 Shift = System.ConsoleModifiers.Shift
 Control = System.ConsoleModifiers.Control
 Alt = System.ConsoleModifiers.Alt

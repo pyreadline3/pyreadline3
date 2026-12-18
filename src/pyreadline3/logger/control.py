@@ -15,6 +15,25 @@ from typing import Optional
 from .logger import LOGGER
 from .socket_stream import SocketStream
 
+__all__ = [
+    "start_file_log",
+    "start_socket_log",
+    "stop_file_log",
+    "stop_logging",
+    "stop_socket_log",
+]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = [
+    "DEFAULT_TCP_LOGGING_PORT",
+    "FILE_HANDLER",
+    "LOGGER",
+    "SOCKET_HANDLER",
+    "SocketStream",
+]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
+
 _default_formatter_str = os.environ.get("PYREADLINE_FORMATTER", "%(message)s")
 
 SOCKET_HANDLER: Optional["StreamHandler[SocketStream]"] = None

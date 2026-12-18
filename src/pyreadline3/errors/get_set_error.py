@@ -10,6 +10,12 @@
 
 from .readline_error import ReadlineError
 
+__all__ = ["GetSetError"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["ReadlineError"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
 
 class GetSetError(ReadlineError):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.error before, and still importable from there.

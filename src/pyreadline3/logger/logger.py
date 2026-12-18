@@ -12,6 +12,13 @@ import os
 
 from .null_handler import NULLHandler
 
+__all__ = ["LOGGER"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["NULLHandler"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
+
 _default_log_level = os.environ.get("PYREADLINE_LOG", "DEBUG")
 
 LOGGER = logging.getLogger("PYREADLINE")

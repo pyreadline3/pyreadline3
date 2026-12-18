@@ -14,6 +14,13 @@ from ctypes import windll
 from .key_press import KeyPress
 from .win32_constants import CODE_TO_SYM_MAP
 
+__all__ = ["make_key_press", "make_key_symbol"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["CODE_TO_SYM_MAP", "KeyPress", "VkKeyScan"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
+
 # table for translating virtual keys to X windows key symbols
 
 

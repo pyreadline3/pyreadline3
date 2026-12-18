@@ -11,6 +11,8 @@
 
 from ctypes import Structure, c_byte, c_int
 
+__all__ = ["CONSOLE_CURSOR_INFO"]
+
 
 class CONSOLE_CURSOR_INFO(Structure):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.console.console before, and still importable

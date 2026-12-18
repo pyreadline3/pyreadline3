@@ -11,6 +11,12 @@ from typing import Any, List
 
 from .api import set_clipboard_text
 
+__all__: "list[str]" = []
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["set_clipboard_text"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
 
 def _make_tab(lists: List[Any]) -> str:
     if hasattr(lists, "tolist"):

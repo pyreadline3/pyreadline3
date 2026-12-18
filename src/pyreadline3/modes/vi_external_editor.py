@@ -17,6 +17,8 @@
 
 import os
 
+__all__ = ["ViExternalEditor"]
+
 
 class ViExternalEditor:  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.modes.vi before, and still importable

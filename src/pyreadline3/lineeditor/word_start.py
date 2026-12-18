@@ -18,6 +18,12 @@ from .line_positioner import LinePositioner
 from .point import Point
 from .prev_word_start import PrevWordStart
 
+__all__ = ["WordStart"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["LinePositioner", "NotAWordError", "Point", "PrevWordStart"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
 
 class WordStart(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.lineeditor.lineobj before, and still importable

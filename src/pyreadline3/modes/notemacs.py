@@ -18,6 +18,16 @@ from pyreadline3.logger import log
 
 from . import basemode
 
+__all__ = ["NotEmacsMode"]
+
+# fmt: off
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = [
+    "basemode", "commonprefix", "history", "lineobj", "log", "logger",
+]
+# fmt: on
+__all__ += _KEPT_FOR_STAR_IMPORT
+
 
 class NotEmacsMode(basemode.BaseMode):
     mode = "notemacs"

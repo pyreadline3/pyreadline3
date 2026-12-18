@@ -10,6 +10,12 @@
 from ..unicode_helper import ensure_str
 from .logger import LOGGER
 
+__all__ = ["log"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["LOGGER", "ensure_str"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
 
 def log(record: str) -> None:
     s = ensure_str(record)

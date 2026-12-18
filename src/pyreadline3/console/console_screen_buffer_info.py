@@ -14,6 +14,12 @@ from ctypes import Structure, c_short
 from .coord import COORD
 from .small_rect import SMALL_RECT
 
+__all__ = ["CONSOLE_SCREEN_BUFFER_INFO"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+_KEPT_FOR_STAR_IMPORT = ["COORD", "SMALL_RECT"]
+__all__ += _KEPT_FOR_STAR_IMPORT
+
 
 class CONSOLE_SCREEN_BUFFER_INFO(Structure):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.console.console before, and still importable
