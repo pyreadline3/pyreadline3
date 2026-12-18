@@ -19,6 +19,14 @@ Deprecated
 
   * ``pyreadline3.console.ansi``: ``AnsiState`` from
     ``pyreadline3.console.ansi_state``.
+  * ``pyreadline3.console.console`` and ``pyreadline3.console``: the ctypes
+    structures ``CHAR_INFO``, ``CHAR_UNION``, ``CONSOLE_CURSOR_INFO``,
+    ``CONSOLE_SCREEN_BUFFER_INFO``, ``COORD``, ``FOCUS_EVENT_RECORD``,
+    ``INPUT_RECORD``, ``INPUT_UNION``, ``KEY_EVENT_RECORD``,
+    ``MENU_EVENT_RECORD``, ``MOUSE_EVENT_RECORD``, ``SMALL_RECT`` and
+    ``WINDOW_BUFFER_SIZE_RECORD``, each from the module of the same name in
+    lowercase in ``pyreadline3.console``, such as
+    ``pyreadline3.console.coord``.
   * ``pyreadline3.error``: ``ReadlineError`` and ``GetSetError`` from
     ``pyreadline3.errors``.
   * ``pyreadline3.lineeditor.history``: ``EscapeHistory`` from
