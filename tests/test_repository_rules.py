@@ -28,9 +28,9 @@ EXEMPT = frozenset({"uv.lock", "tests/public_names.json"})
 # BEGIN GRANDFATHERED LINES
 GRANDFATHERED_LINES: Dict[str, int] = {
     "pyproject.toml": 353,
-    "src/pyreadline3/console/console.py": 867,
-    "src/pyreadline3/console/ironpython_console.py": 469,
-    "src/pyreadline3/lineeditor/lineobj.py": 769,
+    "src/pyreadline3/console/console.py": 846,
+    "src/pyreadline3/console/ironpython_console.py": 446,
+    "src/pyreadline3/lineeditor/lineobj.py": 756,
     "src/pyreadline3/modes/basemode.py": 582,
     "src/pyreadline3/modes/emacs.py": 552,
     "src/pyreadline3/modes/notemacs.py": 612,
