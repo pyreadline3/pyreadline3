@@ -177,6 +177,21 @@
     "GetSetError": "pyreadline3.error.GetSetError",
     "ReadlineError": "pyreadline3.error.ReadlineError"
   },
+  "pyreadline3.errors": {
+    "EscapeHistory": "pyreadline3.lineeditor.history.EscapeHistory",
+    "GetSetError": "pyreadline3.error.GetSetError",
+    "ReadlineError": "pyreadline3.error.ReadlineError"
+  },
+  "pyreadline3.errors.escape_history": {
+    "EscapeHistory": "pyreadline3.lineeditor.history.EscapeHistory"
+  },
+  "pyreadline3.errors.get_set_error": {
+    "GetSetError": "pyreadline3.error.GetSetError",
+    "ReadlineError": "pyreadline3.error.ReadlineError"
+  },
+  "pyreadline3.errors.readline_error": {
+    "ReadlineError": "pyreadline3.error.ReadlineError"
+  },
   "pyreadline3.get_doc": {
     "get_doc": "pyreadline3.get_doc.get_doc",
     "get_rest": "pyreadline3.get_doc.get_rest",

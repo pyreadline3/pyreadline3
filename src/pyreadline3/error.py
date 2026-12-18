@@ -7,10 +7,5 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-
-class ReadlineError(Exception):
-    pass
-
-
-class GetSetError(ReadlineError):
-    pass
+from pyreadline3.errors import GetSetError as GetSetError
+from pyreadline3.errors import ReadlineError as ReadlineError

@@ -116,6 +116,17 @@ its home.
 A fix comes with a test which fails without it. The coverage requirement
 only goes up.
 
+Other projects import from the submodules. ``tests/public_names.json``
+records every public name of every module and where it is defined, and
+``tests/test_public_names.py`` checks that it still holds. A refactoring may
+only add to the file; ``uv run python -m tests.test_public_names`` writes it
+again. A class moved to a module of its own sets ``__module__`` to its old
+module, so that its ``repr()``, tracebacks and pickles stay the same.
+
+Every exception class of the package has a module of its own in the
+``pyreadline3.errors`` package, which imports them all and lists them in
+its ``__all__``; code imports them from ``pyreadline3.errors``.
+
 Documentation
 -------------
 
