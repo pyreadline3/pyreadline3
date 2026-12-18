@@ -49,5 +49,19 @@ if typing.TYPE_CHECKING:
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
-# Every name moved, and a deprecated name is never in __all__.
-__all__: "list[str]" = []
+# Everything moved: a star import still gives the names it gave before, each
+# with its DeprecationWarning, until 4.0.
+__all__ = [
+    "BaseMode",
+    "ReadlineError",
+    "clipboard",
+    "commonprefix",
+    "ensure_str",
+    "ensure_unicode",
+    "history",
+    "is_callable",
+    "is_ironpython",
+    "lineobj",
+    "log",
+    "make_key_press_from_key_description",
+]
