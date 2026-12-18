@@ -14,6 +14,7 @@ import math
 import os
 import re
 import sys
+from contextlib import suppress
 
 import pyreadline3.clipboard as clipboard
 import pyreadline3.lineeditor.history as history
@@ -121,11 +122,8 @@ class BaseMode(object):
         if self.first_prompt:
             self.first_prompt = False
             if self.startup_hook:
-                try:
+                with suppress(BaseException):
                     self.startup_hook()
-                except BaseException:
-                    print("startup hook failed")
-                    traceback.print_exc()
 
         self.l_buffer.reset_line()
         self.prompt = prompt
@@ -134,8 +132,6 @@ class BaseMode(object):
             try:
                 self.pre_input_hook()
             except BaseException:
-                print("pre_input_hook failed")
-                traceback.print_exc()
                 self.pre_input_hook = None
 
     # ###################################
