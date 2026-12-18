@@ -19,9 +19,11 @@ import pyreadline3
 
 from . import clipboard, console, logger
 from .errors import GetSetError, ReadlineError
+from .errors import MockConsoleError as MockConsoleError
 from .keysyms import make_key_press_from_key_description
 from .lineeditor import history, lineobj
 from .logger import log
+from .mock_console import MockConsole as MockConsole
 from .modes import editingmodes
 from .py3k_compat import execfile, is_callable, is_ironpython
 from .unicode_helper import ensure_str, ensure_unicode
@@ -34,22 +36,6 @@ if is_ironpython:  # ironpython does not provide a prompt string to readline
     default_prompt = ">>> "
 else:
     default_prompt = ""
-
-
-class MockConsoleError(Exception):
-    pass
-
-
-class MockConsole(object):
-    """object used during refactoring. Should raise errors when someone tries
-    to use it.
-    """
-
-    def __setattr__(self, _name, _value):
-        raise MockConsoleError("Should not try to get attributes from MockConsole")
-
-    def cursor(self, size=50):
-        pass
 
 
 class BaseReadline(object):
