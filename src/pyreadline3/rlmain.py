@@ -387,10 +387,10 @@ class BaseReadline(object):
         }
 
         def set_prompt_color(color):
-            self.prompt_color = self._color_trtable.get(color.lower(), 7)
+            self.prompt_color = _color_trtable.get(color.lower(), 7)
 
         def set_input_color(color):
-            self.command_color = self._color_trtable.get(color.lower(), 7)
+            self.command_color = _color_trtable.get(color.lower(), 7)
 
         loc = {
             "version": pyreadline3.__version__,
@@ -438,12 +438,12 @@ class Readline(BaseReadline):
     """Baseclass for readline based on a console"""
 
     def __init__(self):
+        self.command_color = None
+        self.prompt_color = None
         super().__init__()
 
         self.console = console.Console()
         self.selection_color = self.console.saveattr << 4
-        self.command_color = None
-        self.prompt_color = None
         self.size = self.console.size()
 
         # variables you can control with parse_and_bind
