@@ -186,6 +186,7 @@
   "pyreadline3.errors": {
     "EscapeHistory": "pyreadline3.lineeditor.history.EscapeHistory",
     "GetSetError": "pyreadline3.error.GetSetError",
+    "MockConsoleError": "pyreadline3.rlmain.MockConsoleError",
     "ReadlineError": "pyreadline3.error.ReadlineError"
   },
   "pyreadline3.errors.escape_history": {
@@ -194,6 +195,9 @@
   "pyreadline3.errors.get_set_error": {
     "GetSetError": "pyreadline3.error.GetSetError",
     "ReadlineError": "pyreadline3.error.ReadlineError"
+  },
+  "pyreadline3.errors.mock_console_error": {
+    "MockConsoleError": "pyreadline3.rlmain.MockConsoleError"
   },
   "pyreadline3.errors.readline_error": {
     "ReadlineError": "pyreadline3.error.ReadlineError"
@@ -485,6 +489,10 @@
     "SOCK_DGRAM": "<SocketKind.SOCK_DGRAM: 2>",
     "SocketStream": "pyreadline3.logger.socket_stream.SocketStream",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str"
+  },
+  "pyreadline3.mock_console": {
+    "MockConsole": "pyreadline3.rlmain.MockConsole",
+    "MockConsoleError": "pyreadline3.rlmain.MockConsoleError"
   },
   "pyreadline3.modes": {
   },

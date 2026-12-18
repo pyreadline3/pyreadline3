@@ -4,6 +4,7 @@ Their old places serve them until 4.0, with a ``DeprecationWarning``.
 """
 
 import importlib
+import inspect
 import pickle
 import warnings
 from typing import Dict, List, Tuple, Type
@@ -11,13 +12,20 @@ from typing import Dict, List, Tuple, Type
 import pytest
 
 from pyreadline3.console.ansi_state import AnsiState
-from pyreadline3.errors import EscapeHistory, GetSetError, ReadlineError
+from pyreadline3.errors import (
+    EscapeHistory,
+    GetSetError,
+    MockConsoleError,
+    ReadlineError,
+)
+from pyreadline3.mock_console import MockConsole
 from tests.test_public_names import module_names
 
 MOVED = [
     (ReadlineError, "pyreadline3.error"),
     (GetSetError, "pyreadline3.error"),
     (EscapeHistory, "pyreadline3.lineeditor.history"),
+    (MockConsoleError, "pyreadline3.rlmain"),
 ]
 
 
@@ -105,3 +113,26 @@ def test_an_ansi_state_survives_pickling() -> None:
         copy = pickle.loads(pickle.dumps(state))
     assert type(copy) is AnsiState
     assert repr(copy) == repr(state)
+
+
+def test_mock_console_names_its_old_module() -> None:
+    assert MockConsole.__module__ == "pyreadline3.rlmain"
+    assert MockConsole.__qualname__ == "MockConsole"
+    assert repr(MockConsole) == "<class 'pyreadline3.rlmain.MockConsole'>"
+    # Python 3.13 removes the indentation of docstrings when it compiles them.
+    assert inspect.cleandoc(MockConsole.__doc__ or "") == (
+        "object used during refactoring. Should raise errors when someone tries\n"
+        "to use it."
+    )
+    assert MockConsole.__mro__ == (MockConsole, object)
+
+
+def test_mock_console_classes_are_the_same_in_both_modules() -> None:
+    rlmain = importlib.import_module("pyreadline3.rlmain")
+    console = importlib.import_module("pyreadline3.mock_console")
+    error = importlib.import_module("pyreadline3.errors")
+    assert console.MockConsole is rlmain.MockConsole
+    assert error.MockConsoleError is rlmain.MockConsoleError
+    assert console.MockConsoleError is rlmain.MockConsoleError
+    with pytest.raises(rlmain.MockConsoleError):
+        rlmain.MockConsole().size = 1
