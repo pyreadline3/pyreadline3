@@ -32,7 +32,7 @@ GRANDFATHERED_LINES: Dict[str, int] = {
     "src/pyreadline3/console/ironpython_console.py": 469,
     "src/pyreadline3/lineeditor/lineobj.py": 866,
     "src/pyreadline3/modes/basemode.py": 582,
-    "src/pyreadline3/modes/emacs.py": 532,
+    "src/pyreadline3/modes/emacs.py": 552,
     "src/pyreadline3/modes/notemacs.py": 612,
     "src/pyreadline3/modes/vi.py": 1279,
     "src/pyreadline3/rlmain.py": 629,

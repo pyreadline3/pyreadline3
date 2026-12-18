@@ -517,12 +517,12 @@
     "log": "pyreadline3.logger.log.log"
   },
   "pyreadline3.modes.emacs": {
-    "DigitArgumentMode": "pyreadline3.modes.emacs.DigitArgumentMode",
+    "DigitArgumentMode": "pyreadline3.modes.emacs.DigitArgumentMode (deprecated, now in pyreadline3.modes.digit_argument_mode)",
     "EmacsMode": "pyreadline3.modes.emacs.EmacsMode",
-    "IncrementalSearchPromptMode": "pyreadline3.modes.emacs.IncrementalSearchPromptMode",
-    "LeaveModeTryNext": "pyreadline3.modes.emacs.LeaveModeTryNext",
+    "IncrementalSearchPromptMode": "pyreadline3.modes.emacs.IncrementalSearchPromptMode (deprecated, now in pyreadline3.modes.incremental_search_prompt_mode)",
+    "LeaveModeTryNext": "pyreadline3.modes.emacs.LeaveModeTryNext (deprecated, now in pyreadline3.errors)",
     "Point": "<pyreadline3.lineeditor.lineobj.Point>",
-    "SearchPromptMode": "pyreadline3.modes.emacs.SearchPromptMode",
+    "SearchPromptMode": "pyreadline3.modes.emacs.SearchPromptMode (deprecated, now in pyreadline3.modes.search_prompt_mode)",
     "commonprefix": "pyreadline3.modes.emacs.commonprefix",
     "log": "pyreadline3.logger.log.log"
   },

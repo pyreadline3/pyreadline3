@@ -23,6 +23,12 @@ Deprecated
     ``pyreadline3.errors``.
   * ``pyreadline3.lineeditor.history``: ``EscapeHistory`` from
     ``pyreadline3.errors``.
+  * ``pyreadline3.modes.emacs``: ``LeaveModeTryNext`` from
+    ``pyreadline3.errors``; ``DigitArgumentMode``,
+    ``IncrementalSearchPromptMode`` and
+    ``SearchPromptMode``, each from the module of the same name in snake case
+    in ``pyreadline3.modes``, such as
+    ``pyreadline3.modes.digit_argument_mode``.
   * ``pyreadline3.rlmain`` and ``pyreadline3``: ``MockConsole`` from
     ``pyreadline3.mock_console``, ``MockConsoleError`` from
     ``pyreadline3.errors``.
