@@ -8,7 +8,6 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-
 from .event import Event
 
 """Cursor control and color for the Windows console.
@@ -24,7 +23,8 @@ import sys
 import traceback
 
 import pyreadline3.unicode_helper as unicode_helper
-from pyreadline3.console.ansi import AnsiState, AnsiWriter
+from pyreadline3.console.ansi import AnsiWriter
+from pyreadline3.console.ansi_state import AnsiState
 from pyreadline3.keysyms import KeyPress, make_key_press
 from pyreadline3.logger import log
 from pyreadline3.unicode_helper import ensure_str, ensure_unicode

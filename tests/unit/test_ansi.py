@@ -1,8 +1,14 @@
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 import pytest
 
-from pyreadline3.console.ansi import AnsiState, AnsiWriter, write_color
+from pyreadline3.console.ansi import (
+    AnsiWriter,
+    defaultstate,
+    write_color,
+    write_color_old,
+)
+from pyreadline3.console.ansi_state import AnsiState
 
 BOLD = 0x0008
 INVERSE = 0x4000
@@ -128,3 +134,70 @@ def test_state_copy_is_independent() -> None:
 
 def test_state_representation_shows_the_attribute_value() -> None:
     assert repr(AnsiState()).endswith("# 0x7")
+
+
+def test_state_defaults_to_white_on_black() -> None:
+    state = AnsiState()
+    assert (state.bold, state.inverse, state.backgroundbold) == (False,) * 3
+    assert (state.color, state.background) == ("white", "black")
+
+
+def test_state_tables_map_names_to_windows_color_bits() -> None:
+    assert AnsiState.trtable == {
+        "black": 0,
+        "red": 4,
+        "green": 2,
+        "yellow": 6,
+        "blue": 1,
+        "magenta": 5,
+        "cyan": 3,
+        "white": 7,
+    }
+    assert AnsiState.revtable == {v: k for k, v in AnsiState.trtable.items()}
+
+
+def test_state_full_representation() -> None:
+    assert repr(AnsiState(True, True, "red", "blue", True)) == (
+        'AnsiState(bold=True,inverse=True,color=    "red",'
+        'background=   "blue",backgroundbold=True)# 0x409c'
+    )
+
+
+def test_setting_winattr_ignores_bits_outside_the_known_ones() -> None:
+    state = AnsiState()
+    state.winattr = 0xFF | 0x0100
+    assert state.winattr == 0xFF
+    assert (state.color, state.background) == ("white", "white")
+
+
+def test_state_copy_keeps_every_field_and_the_class() -> None:
+    state = AnsiState(True, True, "red", "blue", True)
+    clone = state.copy()
+    assert type(clone) is AnsiState
+    assert clone is not state
+    assert repr(clone) == repr(state)
+
+
+def test_module_default_state_is_white_on_black() -> None:
+    assert type(defaultstate) is AnsiState
+    assert defaultstate.winattr == 7
+
+
+def test_writer_default_is_the_module_default_state() -> None:
+    assert AnsiWriter().defaultstate is defaultstate
+
+
+@pytest.mark.parametrize(
+    ("text", "attr", "expected"),
+    [
+        ("plain", None, [("0xf", "plain")]),
+        ("\x1b[1;31mab\x1b[0mc", None, [("0xc", "ab"), ("0x0", "c")]),
+        ("\x1b[7;44mx", 0, [("0x4010", "x")]),
+        ("\x1b[4mx", None, [("0xf", "x")]),
+        ("", None, []),
+    ],
+)
+def test_old_write_color_returns_hexadecimal_attributes(
+    text: str, attr: Optional[int], expected: List[Tuple[str, str]]
+) -> None:
+    assert write_color_old(text, attr) == expected

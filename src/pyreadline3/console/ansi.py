@@ -4,84 +4,23 @@
 import os
 import re
 import sys
+import typing
+
+from pyreadline3._moved import moved_names as _moved_names
+from pyreadline3.console.ansi_state import AnsiState as _AnsiState
+
+_MOVED = {"AnsiState": "pyreadline3.console.ansi_state"}
+
+if typing.TYPE_CHECKING:
+    from pyreadline3.console.ansi_state import AnsiState as AnsiState
+else:
+    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 terminal_escape = re.compile("(\001?\033\\[[0-9;]*m\002?)")
 escape_parts = re.compile("\001?\033\\[([0-9;]*)m\002?")
 
 
-class AnsiState(object):
-    def __init__(
-        self,
-        bold=False,
-        inverse=False,
-        color="white",
-        background="black",
-        backgroundbold=False,
-    ):
-        self.bold = bold
-        self.inverse = inverse
-        self.color = color
-        self.background = background
-        self.backgroundbold = backgroundbold
-
-    trtable = {
-        "black": 0,
-        "red": 4,
-        "green": 2,
-        "yellow": 6,
-        "blue": 1,
-        "magenta": 5,
-        "cyan": 3,
-        "white": 7,
-    }
-    revtable = dict(zip(trtable.values(), trtable.keys()))
-
-    def get_winattr(self):
-        attr = 0
-        if self.bold:
-            attr |= 0x0008
-        if self.backgroundbold:
-            attr |= 0x0080
-        if self.inverse:
-            attr |= 0x4000
-        attr |= self.trtable[self.color]
-        attr |= self.trtable[self.background] << 4
-        return attr
-
-    def set_winattr(self, attr):
-        self.bold = bool(attr & 0x0008)
-        self.backgroundbold = bool(attr & 0x0080)
-        self.inverse = bool(attr & 0x4000)
-        self.color = self.revtable[attr & 0x0007]
-        self.background = self.revtable[(attr & 0x0070) >> 4]
-
-    winattr = property(get_winattr, set_winattr)
-
-    def __repr__(self):
-        return (
-            "AnsiState(bold=%s,inverse=%s,color=%9s,"
-            "background=%9s,backgroundbold=%s)# 0x%x"
-            % (
-                self.bold,
-                self.inverse,
-                '"%s"' % self.color,
-                '"%s"' % self.background,
-                self.backgroundbold,
-                self.winattr,
-            )
-        )
-
-    def copy(self):
-        x = AnsiState()
-        x.bold = self.bold
-        x.inverse = self.inverse
-        x.color = self.color
-        x.background = self.background
-        x.backgroundbold = self.backgroundbold
-        return x
-
-
-defaultstate = AnsiState(False, False, "white")
+defaultstate = _AnsiState(False, False, "white")
 
 trtable = {
     0: "black",
@@ -97,10 +36,10 @@ trtable = {
 
 class AnsiWriter(object):
     def __init__(self, default=defaultstate):
-        if isinstance(defaultstate, AnsiState):
+        if isinstance(defaultstate, _AnsiState):
             self.defaultstate = default
         else:
-            self.defaultstate = AnsiState()
+            self.defaultstate = _AnsiState()
             self.defaultstate.winattr = defaultstate
 
     def write_color(self, text, attr=None):
@@ -108,12 +47,12 @@ class AnsiWriter(object):
 
         return the number of characters written.
         """
-        if isinstance(attr, AnsiState):
+        if isinstance(attr, _AnsiState):
             defaultstate = attr
         elif attr is None:  # use attribute form initial console
             attr = self.defaultstate.copy()
         else:
-            defaultstate = AnsiState()
+            defaultstate = _AnsiState()
             defaultstate.winattr = attr
             attr = defaultstate
         chunks = terminal_escape.split(text)

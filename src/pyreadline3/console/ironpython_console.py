@@ -15,7 +15,7 @@ import re
 import IronPythonConsole
 import System
 
-from pyreadline3.console.ansi import AnsiState
+from pyreadline3.console.ansi_state import AnsiState
 from pyreadline3.keysyms import (
     make_key_press,
     make_key_press_from_key_description,

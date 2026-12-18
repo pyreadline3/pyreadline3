@@ -17,6 +17,8 @@ Deprecated
   import these names from their new modules. Every exception of the
   package imports from ``pyreadline3.errors``.
 
+  * ``pyreadline3.console.ansi``: ``AnsiState`` from
+    ``pyreadline3.console.ansi_state``.
   * ``pyreadline3.error``: ``ReadlineError`` and ``GetSetError`` from
     ``pyreadline3.errors``.
   * ``pyreadline3.lineeditor.history``: ``EscapeHistory`` from
