@@ -13,6 +13,7 @@ import os
 import re
 import sys
 import time
+import traceback
 from glob import glob
 
 import pyreadline3
@@ -421,14 +422,13 @@ class BaseReadline(object):
             try:
                 execfile(inputrcpath, loc, loc)
             except Exception as x:
-                raise
-                import traceback
-
-                print("Error reading .pyinputrc", file=sys.stderr)
-                filepath, lineno = traceback.extract_tb(sys.exc_info()[2])[1][:2]
-                print("Line: %s in file %s" % (lineno, filepath), file=sys.stderr)
-                print(x, file=sys.stderr)
-                raise ReadlineError("Error reading .pyinputrc")
+                path = os.fsdecode(inputrcpath)
+                tb = traceback.extract_tb(sys.exc_info()[2])
+                lines = [f.lineno for f in tb if f.filename == path]
+                lineno = lines[-1] if lines else getattr(x, "lineno", "?")
+                error = "%s: %s" % (type(x).__name__, x)
+                path = os.path.normpath(path)
+                print("%s: line %s: %s" % (path, lineno, error), file=sys.stderr)
 
     def redisplay(self):
         pass
