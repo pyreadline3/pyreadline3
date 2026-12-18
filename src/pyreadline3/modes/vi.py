@@ -10,12 +10,15 @@
 # *****************************************************************************
 
 
-import os
+import os as os
 
 import pyreadline3.lineeditor.lineobj as lineobj
 from pyreadline3.logger import log
 
 from . import basemode
+from .vi_event import ViEvent as ViEvent
+from .vi_external_editor import ViExternalEditor as ViExternalEditor
+from .vi_list import vi_list as vi_list
 
 
 class ViMode(basemode.BaseMode):
@@ -1018,53 +1021,6 @@ class ViCommand:
             )
 
 
-class ViExternalEditor:
-    def __init__(self, line):
-        if isinstance(line, type([])):
-            line = "".join(line)
-        file_tmp = self.get_tempfile()
-        fp_tmp = self.file_open(file_tmp, "w")
-        fp_tmp.write(line)
-        fp_tmp.close()
-        self.run_editor(file_tmp)
-        fp_tmp = self.file_open(file_tmp, "r")
-        self.result = fp_tmp.read()
-        fp_tmp.close()
-        self.file_remove(file_tmp)
-
-    def get_tempfile(self):
-        import tempfile
-
-        return tempfile.mktemp(prefix="readline-", suffix=".py")
-
-    def file_open(self, filename, mode):
-        return open(filename, mode)
-
-    def file_remove(self, filename):
-        os.remove(filename)
-
-    def get_editor(self):
-        try:
-            return os.environ["EDITOR"]
-        except KeyError:
-            return "notepad"  # ouch
-
-    def run_editor(self, filename):
-        cmd = "%s %s" % (
-            self.get_editor(),
-            filename,
-        )
-        self.run_command(cmd)
-
-    def run_command(self, command):
-        os.system(command)
-
-
-class ViEvent:
-    def __init__(self, char):
-        self.char = char
-
-
 # vi standalone functions
 
 
@@ -1147,18 +1103,6 @@ def vi_pos_end_long(line, index=0, count=1):
         return index - 1
     except IndexError:
         return max(0, len(line) - 1)
-
-
-class vi_list(list):
-    """This is a list that cannot have a negative index"""
-
-    def __getitem__(self, key):
-        try:
-            if int(key) < 0:
-                raise IndexError
-        except ValueError:
-            pass
-        return list.__getitem__(self, key)
 
 
 def vi_pos_back_short(line, index=0, count=1):

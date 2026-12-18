@@ -187,7 +187,7 @@ convention = "pep257"
 "src/pyreadline3/modes/basemode.py" = ["D100", "D101", "D102", "D202", "D205", "D209", "D300", "D301", "D400", "D401", "D403", "E501", "F821", "F841", "T201", "UP004", "UP009", "UP031"]
 "src/pyreadline3/modes/emacs.py" = ["D100", "D101", "D102", "D205", "D209", "D300", "D400", "D401", "D403", "E501", "UP009", "UP031"]
 "src/pyreadline3/modes/notemacs.py" = ["D100", "D101", "D202", "D205", "D209", "D300", "D400", "D401", "F401", "F821", "T201", "UP009", "UP031"]
-"src/pyreadline3/modes/vi.py" = ["B007", "D100", "D101", "D102", "D103", "D400", "D403", "S306", "S605", "UP009", "UP031"]
+"src/pyreadline3/modes/vi.py" = ["B007", "D100", "D101", "D102", "D103", "D400", "D403", "UP009", "UP031"]
 "src/pyreadline3/py3k_compat.py" = ["D100", "D103", "S102", "UP015"]
 "src/pyreadline3/rlmain.py" = ["B008", "B904", "D100", "D101", "D102", "D205", "D209", "D400", "D401", "D403", "E501", "F401", "F811", "T201", "UP004", "UP009", "UP031"]
 "src/pyreadline3/unicode_helper.py" = ["D100", "D103", "D202", "D400", "D401", "D403", "UP009"]
@@ -314,7 +314,7 @@ disable_error_code = ["attr-defined", "call-arg", "comparison-overlap", "has-typ
 
 [[tool.mypy.overrides]]
 module = "pyreadline3.modes.vi"
-disable_error_code = ["assignment", "call-arg", "comparison-overlap", "no-untyped-call", "no-untyped-def", "operator", "truthy-function", "type-arg", "unreachable"]
+disable_error_code = ["assignment", "call-arg", "comparison-overlap", "no-untyped-call", "no-untyped-def", "operator", "truthy-function", "unreachable"]
 
 [[tool.mypy.overrides]]
 module = "pyreadline3.py3k_compat"
