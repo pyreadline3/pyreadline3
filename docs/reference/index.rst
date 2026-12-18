@@ -161,3 +161,8 @@ from the package: ``from pyreadline3.errors import ReadlineError``. Their
 
    Raised by a key prompt of the Emacs mode to leave and pass the key to
    the mode below.
+
+.. py:exception:: NotAWordError
+
+   An :exc:`IndexError` which a positioner raises when the point is not in
+   a word.

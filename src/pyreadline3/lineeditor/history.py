@@ -15,6 +15,7 @@ from pyreadline3.logger import log
 from pyreadline3.unicode_helper import ensure_str, ensure_unicode
 
 from . import lineobj
+from .end_of_line import EndOfLine as _EndOfLine
 
 _MOVED = {"EscapeHistory": "pyreadline3.errors"}
 
@@ -126,7 +127,7 @@ class LineHistory(object):
         if self.history_cursor > 0:
             self.history_cursor -= 1
             current.set_line(self.history[self.history_cursor].get_line_text())
-            current.point = lineobj.EndOfLine
+            current.point = _EndOfLine
 
     def next_history(self, current):  # (C-n)
         """Move forward through the history list, fetching the next command."""

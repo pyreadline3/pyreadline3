@@ -8,12 +8,12 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-
 import typing
 
-import pyreadline3.lineeditor.lineobj as lineobj
+import pyreadline3.lineeditor.lineobj as lineobj  # noqa: F401, modes.emacs.lineobj
 from pyreadline3._moved import moved_names as _moved_names
-from pyreadline3.lineeditor.lineobj import Point as Point
+from pyreadline3.lineeditor.end_of_line import EndOfLine as _EndOfLine
+from pyreadline3.lineeditor.point import Point as Point
 from pyreadline3.logger import log
 
 from ..errors import LeaveModeTryNext as _LeaveModeTryNext
@@ -98,9 +98,9 @@ class EmacsMode(
             return False
 
         if keytuple in self.exit_dispatch:
-            pars = (self.l_buffer, lineobj.EndOfLine(self.l_buffer))
+            pars = (self.l_buffer, _EndOfLine(self.l_buffer))
             log("exit_dispatch:<%s, %s>" % pars)
-            if lineobj.EndOfLine(self.l_buffer) == 0:
+            if _EndOfLine(self.l_buffer) == 0:
                 raise EOFError
         if keyinfo.key_name or keyinfo.control or keyinfo.meta:
             default = nop
@@ -124,7 +124,7 @@ class EmacsMode(
         """Move back through the history list, fetching the previous
         command."""
         self._history.previous_history(self.l_buffer)
-        self.l_buffer.point = lineobj.EndOfLine
+        self.l_buffer.point = _EndOfLine
         self.finalize()
 
     def next_history(self, e):  # (C-n)
