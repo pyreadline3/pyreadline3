@@ -70,87 +70,19 @@ GENERIC_WRITE = 0x40000000
 # Windows structures we'll need later
 
 
-class COORD(Structure):
-    _fields_ = [("X", c_short), ("Y", c_short)]
-
-
-class SMALL_RECT(Structure):
-    _fields_ = [
-        ("Left", c_short),
-        ("Top", c_short),
-        ("Right", c_short),
-        ("Bottom", c_short),
-    ]
-
-
-class CONSOLE_SCREEN_BUFFER_INFO(Structure):
-    _fields_ = [
-        ("dwSize", COORD),
-        ("dwCursorPosition", COORD),
-        ("wAttributes", c_short),
-        ("srWindow", SMALL_RECT),
-        ("dwMaximumWindowSize", COORD),
-    ]
-
-
-class CHAR_UNION(Union):
-    _fields_ = [("UnicodeChar", c_wchar), ("AsciiChar", c_char)]
-
-
-class CHAR_INFO(Structure):
-    _fields_ = [("Char", CHAR_UNION), ("Attributes", c_short)]
-
-
-class KEY_EVENT_RECORD(Structure):
-    _fields_ = [
-        ("bKeyDown", c_byte),
-        ("pad2", c_byte),
-        ("pad1", c_short),
-        ("wRepeatCount", c_short),
-        ("wVirtualKeyCode", c_short),
-        ("wVirtualScanCode", c_short),
-        ("uChar", CHAR_UNION),
-        ("dwControlKeyState", c_int),
-    ]
-
-
-class MOUSE_EVENT_RECORD(Structure):
-    _fields_ = [
-        ("dwMousePosition", COORD),
-        ("dwButtonState", c_int),
-        ("dwControlKeyState", c_int),
-        ("dwEventFlags", c_int),
-    ]
-
-
-class WINDOW_BUFFER_SIZE_RECORD(Structure):
-    _fields_ = [("dwSize", COORD)]
-
-
-class MENU_EVENT_RECORD(Structure):
-    _fields_ = [("dwCommandId", c_uint)]
-
-
-class FOCUS_EVENT_RECORD(Structure):
-    _fields_ = [("bSetFocus", c_byte)]
-
-
-class INPUT_UNION(Union):
-    _fields_ = [
-        ("KeyEvent", KEY_EVENT_RECORD),
-        ("MouseEvent", MOUSE_EVENT_RECORD),
-        ("WindowBufferSizeEvent", WINDOW_BUFFER_SIZE_RECORD),
-        ("MenuEvent", MENU_EVENT_RECORD),
-        ("FocusEvent", FOCUS_EVENT_RECORD),
-    ]
-
-
-class INPUT_RECORD(Structure):
-    _fields_ = [("EventType", c_short), ("Event", INPUT_UNION)]
-
-
-class CONSOLE_CURSOR_INFO(Structure):
-    _fields_ = [("dwSize", c_int), ("bVisible", c_byte)]
+from .coord import COORD as COORD
+from .small_rect import SMALL_RECT as SMALL_RECT
+from .console_screen_buffer_info import CONSOLE_SCREEN_BUFFER_INFO as CONSOLE_SCREEN_BUFFER_INFO
+from .char_union import CHAR_UNION as CHAR_UNION
+from .char_info import CHAR_INFO as CHAR_INFO
+from .key_event_record import KEY_EVENT_RECORD as KEY_EVENT_RECORD
+from .mouse_event_record import MOUSE_EVENT_RECORD as MOUSE_EVENT_RECORD
+from .window_buffer_size_record import WINDOW_BUFFER_SIZE_RECORD as WINDOW_BUFFER_SIZE_RECORD
+from .menu_event_record import MENU_EVENT_RECORD as MENU_EVENT_RECORD
+from .focus_event_record import FOCUS_EVENT_RECORD as FOCUS_EVENT_RECORD
+from .input_union import INPUT_UNION as INPUT_UNION
+from .input_record import INPUT_RECORD as INPUT_RECORD
+from .console_cursor_info import CONSOLE_CURSOR_INFO as CONSOLE_CURSOR_INFO
 
 
 # I didn't want to have to individually import these so I made a list, they are
