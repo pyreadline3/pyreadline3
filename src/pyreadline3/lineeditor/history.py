@@ -147,7 +147,7 @@ class LineHistory(object):
 
         result = lineobj.ReadLineTextBuffer("")
 
-        for idx, line in list(enumerate(self.history))[startpos:0:-1]:
+        for idx, line in list(enumerate(self.history))[startpos::-1]:
             if searchfor in line:
                 startpos = idx
                 break
@@ -156,7 +156,7 @@ class LineHistory(object):
         # someone pushed ctrl-r and we should find the next match
         if self.last_search_for == searchfor and startpos > 0:
             startpos -= 1
-            for idx, line in list(enumerate(self.history))[startpos:0:-1]:
+            for idx, line in list(enumerate(self.history))[startpos::-1]:
                 if searchfor in line:
                     startpos = idx
                     break

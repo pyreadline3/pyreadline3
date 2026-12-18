@@ -60,6 +60,9 @@ Fixed
   Files with either line end are still read.
 * **Ctrl+Y** inserts the text which :kbd:`Ctrl+K` or :kbd:`Escape` killed, as
   in GNU readline. It failed with a ``TypeError``, and the line was lost.
+* **Ctrl+R** searches the first line of the history too. When only that line
+  matched, it failed with an ``IndexError`` and the line was lost; pressed
+  again, it stopped at the line after it, which did not match.
 
 Versions
 --------
