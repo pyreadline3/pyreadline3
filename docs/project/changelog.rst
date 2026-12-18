@@ -26,10 +26,14 @@ Deprecated
 * Names which moved to modules of their own still import from their old
   places, with a ``DeprecationWarning``. Version 4.0 removes the old places:
   import these names from their new modules. Every exception of the
-  package imports from ``pyreadline3.errors``.
+  package imports from ``pyreadline3.errors``. A star import of a module
+  whose names all moved, such as ``pyreadline3.error``, still gives them,
+  each with its warning.
 
   * ``pyreadline3.console.ansi``: ``AnsiState`` from
-    ``pyreadline3.console.ansi_state``.
+    ``pyreadline3.console.ansi_state``. The module is renamed after its
+    class: every other name of it, ``AnsiWriter``, ``defaultstate``,
+    ``write_color`` and the rest, from ``pyreadline3.console.ansi_writer``.
   * ``pyreadline3.console.console`` and ``pyreadline3.console``: the ctypes
     structures ``CHAR_INFO``, ``CHAR_UNION``, ``CONSOLE_CURSOR_INFO``,
     ``CONSOLE_SCREEN_BUFFER_INFO``, ``COORD``, ``FOCUS_EVENT_RECORD``,

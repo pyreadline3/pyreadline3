@@ -98,13 +98,19 @@
   },
   "pyreadline3.console.ansi": {
     "AnsiState": "pyreadline3.console.ansi.AnsiState (deprecated, now in pyreadline3.console.ansi_state)",
+    "AnsiWriter": "pyreadline3.console.ansi.AnsiWriter (deprecated, now in pyreadline3.console.ansi_writer)",
+    "defaultstate": "<pyreadline3.console.ansi.AnsiState> (deprecated, now in pyreadline3.console.ansi_writer)",
+    "write_color": "pyreadline3.console.ansi.write_color (deprecated, now in pyreadline3.console.ansi_writer)",
+    "write_color_old": "pyreadline3.console.ansi.write_color_old (deprecated, now in pyreadline3.console.ansi_writer)"
+  },
+  "pyreadline3.console.ansi_state": {
+    "AnsiState": "pyreadline3.console.ansi.AnsiState"
+  },
+  "pyreadline3.console.ansi_writer": {
     "AnsiWriter": "pyreadline3.console.ansi.AnsiWriter",
     "defaultstate": "<pyreadline3.console.ansi.AnsiState>",
     "write_color": "pyreadline3.console.ansi.write_color",
     "write_color_old": "pyreadline3.console.ansi.write_color_old"
-  },
-  "pyreadline3.console.ansi_state": {
-    "AnsiState": "pyreadline3.console.ansi.AnsiState"
   },
   "pyreadline3.console.char_info": {
     "CHAR_INFO": "pyreadline3.console.console.CHAR_INFO",

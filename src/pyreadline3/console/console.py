@@ -25,7 +25,7 @@ import typing
 
 import pyreadline3.unicode_helper as unicode_helper
 from pyreadline3._moved import moved_names as _moved_names
-from pyreadline3.console.ansi import AnsiWriter
+from pyreadline3.console.ansi_writer import AnsiWriter
 from pyreadline3.console.ansi_state import AnsiState
 from pyreadline3.keysyms import KeyPress, make_key_press
 from pyreadline3.logger import log
