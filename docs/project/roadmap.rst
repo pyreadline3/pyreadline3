@@ -5,6 +5,17 @@ What is known to be wrong or missing, in the rough order of the work. Each
 item is a pull request of its own. What is finished moves to the
 :doc:`changelog`.
 
+Order of the releases
+---------------------
+
+1. **3.x**: the refactoring, which changes no behavior. Names which move to
+   modules of their own stay importable from their old place, with a
+   ``DeprecationWarning``.
+2. **4.0**: the reorganization of the package, and the break of its API: the
+   deprecated names are removed.
+3. **4.x**: the bug fixes, after the break of the API. Their pull requests
+   wait until then.
+
 Bugs
 ----
 
@@ -69,6 +80,12 @@ Structure
   ``tests/test_repository_rules.py`` lists them.
 * Raise the test coverage, the console code first.
 * Type hints for the older modules, which ``mypy`` skips for now.
+* One public function per module; its helpers stay in it, with a leading
+  underscore. 18 modules have several public functions, among them the
+  clipboard and key backends, which pair functions such as
+  ``get_clipboard_text`` and ``set_clipboard_text``, and so need a design
+  first. Maybe before 4.0, with a ``DeprecationWarning`` on the old names,
+  which 4.0 removes.
 
 Version 4.0
 -----------
