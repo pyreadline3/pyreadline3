@@ -197,3 +197,37 @@ def test_emacs_mode_keeps_its_bases_and_mro() -> None:
         BaseException,
         object,
     )
+
+
+VI_HELPERS = {
+    "ViEvent": ("vi_event", None),
+    "ViExternalEditor": ("vi_external_editor", None),
+    "vi_list": ("vi_list", "This is a list that cannot have a negative index"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(VI_HELPERS))
+def test_vi_helpers_name_their_old_module(name: str) -> None:
+    cls = getattr(importlib.import_module("pyreadline3.modes.vi"), name)
+    assert cls.__module__ == "pyreadline3.modes.vi"
+    assert cls.__qualname__ == name
+    assert repr(cls) == f"<class 'pyreadline3.modes.vi.{name}'>"
+    assert cls.__doc__ == VI_HELPERS[name][1]
+
+
+@pytest.mark.parametrize("name", sorted(VI_HELPERS))
+def test_vi_helpers_are_the_same_in_both_modules(name: str) -> None:
+    vi = importlib.import_module("pyreadline3.modes.vi")
+    new = importlib.import_module("pyreadline3.modes." + VI_HELPERS[name][0])
+    assert getattr(new, name) is getattr(vi, name)
+
+
+def test_vi_helpers_keep_their_bases() -> None:
+    vi = importlib.import_module("pyreadline3.modes.vi")
+    assert vi.ViEvent.__mro__ == (vi.ViEvent, object)
+    assert vi.ViExternalEditor.__mro__ == (vi.ViExternalEditor, object)
+    assert vi.vi_list.__mro__ == (vi.vi_list, list, object)
+    assert vi.ViEvent("x").char == "x"
+    assert vi.vi_list("ab")[1] == "b"
+    with pytest.raises(IndexError):
+        vi.vi_list("ab")[-1]
