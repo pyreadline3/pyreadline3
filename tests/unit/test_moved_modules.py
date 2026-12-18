@@ -19,6 +19,11 @@ import pytest
 #: The old module, the new module and the class which names it.
 RENAMED: List[Tuple[str, str, str]] = [
     ("pyreadline3.console.ansi", "pyreadline3.console.ansi_writer", "AnsiWriter"),
+    (
+        "pyreadline3.console.consolebase",
+        "pyreadline3.console.baseconsole",
+        "baseconsole",
+    ),
 ]
 
 
@@ -33,10 +38,13 @@ def test_the_class_names_its_old_module(old: str, new: str, name: str) -> None:
 @pytest.mark.parametrize("old, new, name", RENAMED)
 def test_the_functions_name_their_old_module(old: str, new: str, name: str) -> None:
     module = importlib.import_module(new)
+    # Python 3.14 adds __annotate__ to a module with annotations.
     functions = [
         value
-        for value in vars(module).values()
-        if inspect.isfunction(value) and value.__module__ in (old, new)
+        for key, value in vars(module).items()
+        if inspect.isfunction(value)
+        and value.__module__ in (old, new)
+        and not key.startswith("__")
     ]
     assert [f.__name__ for f in functions if f.__module__ != old] == []
 

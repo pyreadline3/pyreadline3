@@ -42,6 +42,8 @@ Deprecated
     ``WINDOW_BUFFER_SIZE_RECORD``, each from the module of the same name in
     lowercase in ``pyreadline3.console``, such as
     ``pyreadline3.console.coord``.
+  * ``pyreadline3.console.consolebase``: the module is renamed after its
+    class, ``baseconsole`` imports from ``pyreadline3.console.baseconsole``.
   * ``pyreadline3.error``: ``ReadlineError`` and ``GetSetError`` from
     ``pyreadline3.errors``.
   * ``pyreadline3.lineeditor.history``: ``EscapeHistory`` from
