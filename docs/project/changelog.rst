@@ -54,6 +54,10 @@ Fixed
   an ``AttributeError`` when the package is copied into a folder, vendored or
   zipped, so that Python finds no installed distribution. ``__version__`` is
   then ``"0+unknown"``.
+* **History shared with Python's own prompt**: the history file ends its
+  lines with ``\n``, as Python's own prompt of 3.13 and later does. That
+  prompt read a file ending its lines with ``\r\n`` as one multi-line entry.
+  Files with either line end are still read.
 
 Versions
 --------
