@@ -1,166 +1,43 @@
-# -*- coding: ISO-8859-1 -*-
+# *****************************************************************************
+#       Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
+#       Copyright (C) 2020 Bassem Girgis. <brgirgis@gmail.com>
+#
+#  Distributed under the terms of the BSD License.  The full license is in
+#  the file COPYING, distributed as part of this software.
+# *****************************************************************************
 
+"""The old place of ``pyreadline3.console.ansi_writer``, until 4.0.
 
-import os
-import re
-import sys
+Every name of the module moved; importing one from here gives the same object,
+with a ``DeprecationWarning``.
+"""
+
 import typing
 
 from pyreadline3._moved import moved_names as _moved_names
-from pyreadline3.console.ansi_state import AnsiState as _AnsiState
 
-_MOVED = {"AnsiState": "pyreadline3.console.ansi_state"}
+_MOVED = {
+    "AnsiState": "pyreadline3.console.ansi_state",
+    "AnsiWriter": "pyreadline3.console.ansi_writer",
+    "defaultstate": "pyreadline3.console.ansi_writer",
+    "escape_parts": "pyreadline3.console.ansi_writer",
+    "terminal_escape": "pyreadline3.console.ansi_writer",
+    "trtable": "pyreadline3.console.ansi_writer",
+    "write_color": "pyreadline3.console.ansi_writer",
+    "write_color_old": "pyreadline3.console.ansi_writer",
+}
 
 if typing.TYPE_CHECKING:
     from pyreadline3.console.ansi_state import AnsiState as AnsiState
+    from pyreadline3.console.ansi_writer import AnsiWriter as AnsiWriter
+    from pyreadline3.console.ansi_writer import defaultstate as defaultstate
+    from pyreadline3.console.ansi_writer import escape_parts as escape_parts
+    from pyreadline3.console.ansi_writer import terminal_escape as terminal_escape
+    from pyreadline3.console.ansi_writer import trtable as trtable
+    from pyreadline3.console.ansi_writer import write_color as write_color
+    from pyreadline3.console.ansi_writer import write_color_old as write_color_old
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
-__all__ = ["AnsiWriter"]
-
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-_KEPT_FOR_STAR_IMPORT = [
-    "defaultstate",
-    "escape_parts",
-    "terminal_escape",
-    "trtable",
-    "write_color",
-    "write_color_old",
-]
-__all__ += _KEPT_FOR_STAR_IMPORT
-
-
-terminal_escape = re.compile("(\001?\033\\[[0-9;]*m\002?)")
-escape_parts = re.compile("\001?\033\\[([0-9;]*)m\002?")
-
-
-defaultstate = _AnsiState(False, False, "white")
-
-trtable = {
-    0: "black",
-    1: "red",
-    2: "green",
-    3: "yellow",
-    4: "blue",
-    5: "magenta",
-    6: "cyan",
-    7: "white",
-}
-
-
-class AnsiWriter(object):
-    def __init__(self, default=defaultstate):
-        if isinstance(defaultstate, _AnsiState):
-            self.defaultstate = default
-        else:
-            self.defaultstate = _AnsiState()
-            self.defaultstate.winattr = defaultstate
-
-    def write_color(self, text, attr=None):
-        """write text at current cursor position and interpret color escapes.
-
-        return the number of characters written.
-        """
-        if isinstance(attr, _AnsiState):
-            defaultstate = attr
-        elif attr is None:  # use attribute form initial console
-            attr = self.defaultstate.copy()
-        else:
-            defaultstate = _AnsiState()
-            defaultstate.winattr = attr
-            attr = defaultstate
-        chunks = terminal_escape.split(text)
-        n = 0  # count the characters we actually write, omitting the escapes
-        res = []
-        for chunk in chunks:
-            m = escape_parts.match(chunk)
-            if m:
-                parts = m.group(1).split(";")
-                if len(parts) == 1 and parts[0] == "0":
-                    attr = self.defaultstate.copy()
-                    continue
-                for part in parts:
-                    if part == "0":  # No text attribute
-                        attr = self.defaultstate.copy()
-                        attr.bold = False
-                    elif part == "7":  # switch on reverse
-                        attr.inverse = True
-                    # switch on bold (i.e. intensify foreground color)
-                    elif part == "1":
-                        attr.bold = True
-                    elif len(part) == 2:
-                        if part == "22":  # Normal foreground color
-                            attr.bold = False
-                        elif "30" <= part <= "37":  # set foreground color
-                            attr.color = trtable[int(part) - 30]
-                        elif part == "39":  # Default foreground color
-                            attr.color = self.defaultstate.color
-                        elif "40" <= part <= "47":  # set background color
-                            attr.background = trtable[int(part) - 40]
-                        elif part == "49":  # Default background color
-                            attr.background = self.defaultstate.background
-                continue
-            n += len(chunk)
-
-            res.append((attr.copy(), chunk))
-
-        return n, res
-
-    def parse_color(self, text, attr=None):
-        n, res = self.write_color(text, attr)
-        return n, [attr.winattr for attr, text in res]
-
-
-def write_color(text, attr=None):
-    a = AnsiWriter(defaultstate)
-    return a.write_color(text, attr)
-
-
-def write_color_old(text, attr=None):
-    """write text at current cursor position and interpret color escapes.
-
-    return the number of characters written.
-    """
-    res = []
-    chunks = terminal_escape.split(text)
-    n = 0  # count the characters we actually write, omitting the escapes
-    if attr is None:  # use attribute from initial console
-        attr = 15
-    for chunk in chunks:
-        m = escape_parts.match(chunk)
-        if m:
-            for part in m.group(1).split(";"):
-                if part == "0":  # No text attribute
-                    attr = 0
-                elif part == "7":  # switch on reverse
-                    attr |= 0x4000
-                # switch on bold (i.e. intensify foreground color)
-                if part == "1":
-                    attr |= 0x08
-                elif len(part) == 2 and "30" <= part <= "37":  # set foreground color
-                    part = int(part) - 30
-                    # we have to mirror bits
-                    attr = (
-                        (attr & ~0x07)
-                        | ((part & 0x1) << 2)
-                        | (part & 0x2)
-                        | ((part & 0x4) >> 2)
-                    )
-                elif len(part) == 2 and "40" <= part <= "47":  # set background color
-                    part = int(part) - 40
-                    # we have to mirror bits
-                    attr = (
-                        (attr & ~0x70)
-                        | ((part & 0x1) << 6)
-                        | ((part & 0x2) << 4)
-                        | ((part & 0x4) << 2)
-                    )
-                # ignore blink, underline and anything we don't understand
-            continue
-        n += len(chunk)
-        if chunk:
-            res.append(("0x%x" % attr, chunk))
-    return res
-
-
-# trtable={0:"black",1:"red",2:"green",3:"yellow",4:"blue",5:"magenta",6:"cyan",7:"white"}
+# Every name moved, and a deprecated name is never in __all__.
+__all__: "list[str]" = []
