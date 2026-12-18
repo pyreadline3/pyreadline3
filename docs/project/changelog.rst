@@ -42,6 +42,10 @@ Fixed
   ``set_startup_hook`` or ``set_pre_input_hook`` is ignored, as in CPython,
   and ``input()`` goes on. It printed the error, then a ``NameError``, and
   ``input()`` returned an empty line at once.
+* **Any character in the history file**: the history is saved in UTF-8, the
+  encoding of Python's own prompt of 3.13 and later. Characters outside the
+  code page of Windows, such as Chinese ones on a Western system, were saved
+  as ``?``. Files of older versions still load, see :issue:`3`.
 
 Versions
 --------

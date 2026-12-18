@@ -74,8 +74,12 @@ class LineHistory(object):
         if filename is None:
             filename = self.history_filename
         try:
-            with io.open(filename, "rt", errors="replace") as fd:
-                for line in fd:
+            with io.open(filename, "rb") as fd:
+                for data in fd.read().splitlines():
+                    try:
+                        line = data.decode("utf-8")
+                    except UnicodeDecodeError:  # older versions wrote the code page
+                        line = data.decode("mbcs", "replace")
                     self.add_history(lineobj.ReadLineTextBuffer(line.rstrip()))
         except IOError:
             self.history = []
@@ -85,7 +89,7 @@ class LineHistory(object):
         """Save a readline history file."""
         if filename is None:
             filename = self.history_filename
-        with io.open(filename, "wt", errors="replace") as fp:
+        with io.open(filename, "wt", encoding="utf-8", errors="replace") as fp:
             fp.writelines(
                 tuple(
                     line.get_line_text()+"\n"
