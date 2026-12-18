@@ -16,7 +16,8 @@ import re
 import sys
 
 import pyreadline3.clipboard as clipboard
-import pyreadline3.lineeditor.history as history
+import pyreadline3.lineeditor.history as history  # noqa: F401, star import
+import pyreadline3.lineeditor.line_history as _line_history
 import pyreadline3.lineeditor.lineobj as lineobj
 from pyreadline3.errors import ReadlineError
 from pyreadline3.keysyms import make_key_press_from_key_description
@@ -48,7 +49,7 @@ class BaseMode(object):
         self.argument = 1
         self.prevargument = None
         self.l_buffer = lineobj.ReadLineTextBuffer("")
-        self._history = history.LineHistory()
+        self._history = _line_history.LineHistory()
         self.completer_delims = " \t\n\"\\'`@$><=;|&{("
         self.show_all_if_ambiguous = "on"
         self.mark_directories = "on"
@@ -124,7 +125,6 @@ class BaseMode(object):
     _update_prompt_pos = property(_g("_update_prompt_pos"))
 
     # not used in basemode or emacs
-
     def process_keyevent(self, keyinfo):
         raise NotImplementedError
 

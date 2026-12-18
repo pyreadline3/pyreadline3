@@ -5,7 +5,7 @@ import unittest
 
 import pyreadline3.logger
 from pyreadline3.lineeditor import lineobj
-from pyreadline3.lineeditor.history import LineHistory
+from pyreadline3.lineeditor.line_history import LineHistory
 
 sys.path.append("../..")
 
