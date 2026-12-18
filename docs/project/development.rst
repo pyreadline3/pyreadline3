@@ -92,6 +92,11 @@ Rules for the code
   enums and exceptions included. ``tests/test_repository_rules.py`` checks
   both; older files which break the rules are listed in that test, and the
   list only shrinks.
+* Text files have Windows line endings, CRLF, on every machine: git stores
+  them with LF and ``.gitattributes`` checks them out with CRLF; only the
+  ``Makefile`` keeps LF, for GNU make on Linux. ``tests/test_line_endings.py``
+  checks the checkout, and ``make check-line-endings`` the built
+  distributions.
 * Functions of ``readline`` behave as in CPython. Names of the internal
   modules are used by other projects, so a moved name stays importable from
   where it was.

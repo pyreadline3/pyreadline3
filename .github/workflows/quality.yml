@@ -78,6 +78,9 @@ jobs:
       - name: Build the distributions
         run: make build
 
+      - name: Check that the text files end lines with CRLF
+        run: make check-line-endings
+
       - name: Check the contents of the wheel
         run: |
           uv run --no-project python -m zipfile -l dist/*.whl > contents.txt

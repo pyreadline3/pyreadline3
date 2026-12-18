@@ -1,0 +1,9 @@
+# pyreadline3 runs only on Windows: every text file is checked out with
+# Windows line endings (CRLF), on any machine, and git stores it with LF.
+# tests/test_line_endings.py checks both.
+* text=auto eol=crlf
+
+# GNU make on the Linux runners of the workflows needs LF.
+Makefile text eol=lf
+
+*.png binary

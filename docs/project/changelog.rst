@@ -9,6 +9,12 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
+Changed
+~~~~~~~
+
+* **Line endings**: every text file of the wheel and of the source
+  distribution ends its lines with CRLF, as on Windows. Most had LF before.
+
 Deprecated
 ~~~~~~~~~~
 
