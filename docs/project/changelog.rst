@@ -23,6 +23,9 @@ Deprecated
     ``pyreadline3.errors``.
   * ``pyreadline3.lineeditor.history``: ``EscapeHistory`` from
     ``pyreadline3.errors``.
+  * ``pyreadline3.rlmain`` and ``pyreadline3``: ``MockConsole`` from
+    ``pyreadline3.mock_console``, ``MockConsoleError`` from
+    ``pyreadline3.errors``.
 
 Fixed
 ~~~~~
