@@ -106,10 +106,6 @@ def test_control_z_on_an_empty_line_signals_end_of_file() -> None:
         press(new(), "Control-z")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Control-k Control-y raises TypeError: yank inserts a TextLine",
-)
 def test_kill_line_then_yank_restores_the_text() -> None:
     mode = new("foo bar", 3)
     press(mode, "Control-k", "Control-y")

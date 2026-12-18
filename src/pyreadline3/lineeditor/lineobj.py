@@ -674,7 +674,7 @@ class ReadLineTextBuffer(TextLine):
 
     def paste_from_kill_ring(self):
         if self.kill_ring:
-            self.insert_text(self.kill_ring[0])
+            self.insert_text(self.kill_ring[0].get_line_text())
 
 
 ##################################################################
