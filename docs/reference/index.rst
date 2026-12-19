@@ -152,3 +152,7 @@ from the package: ``from pyreadline3.errors import ReadlineError``. Their
 .. py:exception:: EscapeHistory
 
    An exception of the history, which nothing raises at present.
+
+.. py:exception:: MockConsoleError
+
+   Raised by the stand-in console when something tries to change it.

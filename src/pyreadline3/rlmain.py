@@ -13,11 +13,14 @@ import os
 import re
 import sys
 import time
+import typing
 from glob import glob
 
 import pyreadline3
 
 from . import clipboard, console, logger
+from ._moved import moved_names as _moved_names
+from .console import MockConsole as _MockConsole
 from .errors import GetSetError, ReadlineError
 from .keysyms import make_key_press_from_key_description
 from .lineeditor import history, lineobj
@@ -25,6 +28,17 @@ from .logger import log
 from .modes import editingmodes
 from .py3k_compat import execfile, is_callable, is_ironpython
 from .unicode_helper import ensure_str, ensure_unicode
+
+_MOVED = {
+    "MockConsole": "pyreadline3.console",
+    "MockConsoleError": "pyreadline3.errors",
+}
+
+if typing.TYPE_CHECKING:
+    from .console import MockConsole as MockConsole
+    from .errors import MockConsoleError as MockConsoleError
+else:
+    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 # an attempt to implement readline for Python in Python using ctypes
 
@@ -36,22 +50,6 @@ else:
     default_prompt = ""
 
 
-class MockConsoleError(Exception):
-    pass
-
-
-class MockConsole(object):
-    """object used during refactoring. Should raise errors when someone tries
-    to use it.
-    """
-
-    def __setattr__(self, _name, _value):
-        raise MockConsoleError("Should not try to get attributes from MockConsole")
-
-    def cursor(self, size=50):
-        pass
-
-
 class BaseReadline(object):
     def __init__(self):
         self.allow_ctrl_c = False
@@ -60,7 +58,7 @@ class BaseReadline(object):
         self.debug = False
         self.bell_style = "none"
         self.mark = -1
-        self.console = MockConsole()
+        self.console = _MockConsole()
         self.disable_readline = False
         # this code needs to follow l_buffer and history creation
         self.editingmodes = [mode(self) for mode in editingmodes]
@@ -603,7 +601,7 @@ class Readline(BaseReadline):
         return self.get_line_buffer() + "\n"
 
     def handle_ctrl_c(self):
-        from .console.event import Event
+        from .console import Event
         from .keysyms import KeyPress
 
         log("KBDIRQ")
