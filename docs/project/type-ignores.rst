@@ -41,24 +41,6 @@ request which fixes it removes the ignore, and its entry here.
 * ``src/pyreadline3/rlmain.py``, ``BaseReadline.read_inputrc``, ``unreachable``: ``raise`` stands before the report of the error (:pr:`65`)
 * ``src/pyreadline3/rlmain.py``, ``Readline.event_available``, ``attr-defined``: the editing mode has this attribute, not ``Readline`` (:pr:`109`)
 
-Known bugs, without a fix
--------------------------
-
-``mypy`` is right here too. The ``notemacs`` mode uses modules which it does
-not import and methods which do not exist, so most of its commands fail. It is
-to be repaired or deprecated; the ignores go with it.
-
-* ``src/pyreadline3/modes/not_emacs_mode.py``, ``NotEmacsMode.readline``, ``name-defined``, 2 times: uses a name which is not imported or does not exist
-* ``src/pyreadline3/modes/not_emacs_mode.py``, ``NotEmacsMode.readline``, ``attr-defined``: uses an attribute or a method which does not exist
-* ``src/pyreadline3/modes/not_emacs_mode.py``, ``NotEmacsMode._i_search``, ``attr-defined``: uses an attribute or a method which does not exist
-* ``src/pyreadline3/modes/not_emacs_mode.py``, ``NotEmacsMode._i_search``, ``name-defined``: uses a name which is not imported or does not exist
-* ``src/pyreadline3/modes/not_emacs_mode.py``, ``NotEmacsMode.non_incremental_reverse_search_history``, ``attr-defined``: uses an attribute or a method which does not exist
-* ``src/pyreadline3/modes/not_emacs_mode.py``, ``NotEmacsMode.non_incremental_forward_search_history``, ``attr-defined``: uses an attribute or a method which does not exist
-* ``src/pyreadline3/modes/not_emacs_mode.py``, ``NotEmacsMode.copy_region_to_clipboard``, ``name-defined``: uses a name which is not imported or does not exist
-* ``src/pyreadline3/modes/not_emacs_mode.py``, ``NotEmacsMode.paste``, ``name-defined``: uses a name which is not imported or does not exist
-* ``src/pyreadline3/modes/not_emacs_mode.py``, ``NotEmacsMode.paste_mulitline_code``, ``name-defined``, 2 times: uses a name which is not imported or does not exist
-* ``src/pyreadline3/modes/not_emacs_mode.py``, ``NotEmacsMode.ipython_paste``, ``name-defined``: uses a name which is not imported or does not exist
-
 IronPython only
 ---------------
 
@@ -81,7 +63,6 @@ because the type hints change no code; adding the ``return None`` removes it.
 * ``src/pyreadline3/modes/base_mode.py``, ``BaseMode.paste_mulitline_code``, ``return``: the clipboard is switched off
 * ``src/pyreadline3/modes/digit_argument_mode.py``, ``DigitArgumentMode._process_digit_argument_keyevent``, ``return``: the mode waits for another key
 * ``src/pyreadline3/modes/incremental_search_prompt_mode.py``, ``IncrementalSearchPromptMode._process_incremental_search_keyevent``, ``return``: the mode waits for another key
-* ``src/pyreadline3/modes/not_emacs_mode.py``, ``NotEmacsMode.paste_mulitline_code``, ``return``: the clipboard is switched off
 * ``src/pyreadline3/modes/search_prompt_mode.py``, ``SearchPromptMode._process_non_incremental_search_keyevent``, ``return``: the mode waits for another key
 
 Windows functions through ``ctypes``
@@ -160,7 +141,6 @@ The tests give the code stand-ins, or wrong values on purpose.
 * ``tests/modes/emacs/test_emacs_keys.py``, ``test_abort_rings_the_bell``, ``attr-defined``: the attribute is a mock, which has the ``assert_called`` methods
 * ``tests/modes/emacs/test_emacs_search.py``, ``test_incremental_search_escape_restores_the_original_line``, ``attr-defined``: the attribute is a mock, which has the ``assert_called`` methods
 * ``tests/modes/emacs/test_emacs_search_keys.py``, ``test_incremental_search_backspace_to_an_empty_query_clears_the_line``, ``attr-defined``: the attribute is a mock, which has the ``assert_called`` methods
-* ``tests/modes/notemacs/test_notemacs.py``, ``test_self_insert_inserts_a_character``, ``arg-type``: a stand-in, or a wrong value on purpose
 * ``tests/modes/vi/common_vi_mode.py``, ``ViModeTest.__init__``, ``arg-type``: a stand-in, or a wrong value on purpose
 * ``tests/modes/vi/test_vi_keys.py``, ``test_escape_in_command_mode_rings_the_bell``, ``attr-defined``: the attribute is a mock, which has the ``assert_called`` methods
 * ``tests/modes/vi/test_vi_keys.py``, ``test_unknown_command_key_rings_the_bell``, ``attr-defined``: the attribute is a mock, which has the ``assert_called`` methods
@@ -216,7 +196,6 @@ and file. ``make typecheck`` fails when there is one more or one less, see
 * ``reportMissingImports``, ``src/pyreadline3/keysyms/ironpython_constants.py``: runs on IronPython only
 * ``reportMissingImports``, ``src/pyreadline3/keysyms/ironpython_keysyms.py``: runs on IronPython only
 * ``reportOperatorIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 4 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
-* ``reportOperatorIssue``, ``src/pyreadline3/modes/not_emacs_mode.py``: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportOptionalOperand``, ``src/pyreadline3/lineeditor/line_history.py``, 4 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportOptionalOperand``, ``src/pyreadline3/modes/vi.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportPossiblyUnboundVariable``, ``src/pyreadline3/modes/search_prompt_mode.py``: a known bug, :kbd:`Alt+P` and :kbd:`Enter` without a text fails (:pr:`77`)

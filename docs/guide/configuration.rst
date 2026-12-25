@@ -37,8 +37,9 @@ Editing mode
 ------------
 
 ``set_mode(name)``
-   Select the editing mode: ``"emacs"`` (the default), ``"notemacs"`` or
-   ``"vi"``. See :doc:`key-bindings`. The bindings made with ``bind_key``
+   Select the editing mode: ``"emacs"`` (the default) or ``"vi"``. See
+   :doc:`key-bindings`. The mode ``"notemacs"`` is gone in 4.0: a settings
+   file which selects it gets ``"emacs"`` and a message. The bindings made with ``bind_key``
    always go to the ``emacs`` mode, whatever ``set_mode`` selected.
 
 Key bindings

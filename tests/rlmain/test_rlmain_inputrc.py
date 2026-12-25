@@ -5,6 +5,7 @@ import pytest
 
 from pyreadline3.keysyms import make_key_press_from_key_description
 from pyreadline3.lineeditor import lineobj
+from pyreadline3.modes.emacs_mode import EmacsMode
 from pyreadline3.modes.vi import ViMode
 from tests.rlmain.rlmain_support import make_readline
 
@@ -86,6 +87,22 @@ def test_set_mode_switches_the_active_editing_mode(
 ) -> None:
     load(readline, tmp_path, 'set_mode("vi")\n')
     assert isinstance(readline.mode, ViMode)
+
+
+def test_the_removed_notemacs_mode_gives_emacs_and_says_so(
+    readline: Any, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    load(readline, tmp_path, 'set_mode("notemacs")\n')
+    assert isinstance(readline.mode, EmacsMode)
+    assert '"notemacs" is gone, using "emacs"' in capsys.readouterr().err
+
+
+def test_the_removed_mode_works_without_a_standard_error(
+    readline: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("sys.stderr", None)  # as in pythonw
+    load(readline, tmp_path, 'set_mode("notemacs")\n')
+    assert isinstance(readline.mode, EmacsMode)
 
 
 def test_mode_settings_are_stored(readline: Any, tmp_path: Path) -> None:

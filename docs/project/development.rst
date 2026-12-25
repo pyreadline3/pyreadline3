@@ -80,7 +80,7 @@ Layout
    src/pyreadline3/
        rlmain.py            the Readline class and the settings file
        console/             the Windows console, through ctypes
-       modes/               the editing modes: emacs, notemacs, vi
+       modes/               the editing modes: emacs, vi
        lineeditor/          the line buffer and the history
        keysyms/             key names and key presses
        clipboard/           the Windows clipboard
