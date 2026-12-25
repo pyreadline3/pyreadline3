@@ -114,7 +114,7 @@ class ReadLineTextBuffer(TextLine):
             self.forward_word_end(-argument)
         self.selection_mark = -1
         for _ in range(argument):
-            self.point = NextWordEnd
+            self.point = PrevWordEnd
 
     # Movement select
     def beginning_of_line_extend_selection(self) -> None:

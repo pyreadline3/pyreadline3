@@ -202,10 +202,6 @@ def test_forward_word_end_extends_the_selection() -> None:
     assert (mode.l_buffer.selection_mark, mode.l_buffer.point) == (3, 7)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="backward_word_end_extend_selection calls the forward variant",
-)
 def test_backward_word_end_extends_the_selection_backward() -> None:
     mode = make_mode(EmacsMode, "foo bar baz")
     mode.l_buffer.point = 7

@@ -48,10 +48,6 @@ def test_movement_stops_at_the_ends_of_the_line() -> None:
     assert buffer.point == 0
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="backward_word_end moves with NextWordEnd, so it never goes back",
-)
 def test_backward_word_end_moves_to_the_end_of_the_previous_word() -> None:
     buffer = buf("foo bar baz", 11)
     buffer.backward_word_end()
