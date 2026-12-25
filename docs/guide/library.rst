@@ -29,8 +29,12 @@ Differences from CPython:
   name of a method of the current editing mode, written with ``-``
   instead of ``_``: ``kill-line``, not ``kill_line``. A line with ``_``, or
   with an unknown command, is ignored without a message.
-  A ``set`` line sets the attribute of that name on the editing mode, with
-  ``-`` written as ``_``; a name the mode does not use has no effect.
+  A ``set`` line knows the variables ``bell-style``,
+  ``show-all-if-ambiguous`` and ``mark-directories`` of GNU Readline, and as
+  its own ``allow-ctrl-c``, ``complete-filesystem``, ``completer-delims``,
+  ``ctrl-c-tap-time-interval``, ``enable-ipython-paste-for-paths``,
+  ``enable-ipython-paste-list-of-lists``, ``enable-win32-clipboard`` and
+  ``tabstop``. Other variables are ignored.
 * ``get_history_item()`` raises ``IndexError`` for an index after the last
   line, and counts from the end for 0 and below, where CPython returns
   ``None``.

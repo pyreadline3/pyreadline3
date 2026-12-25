@@ -25,6 +25,7 @@
     "is_callable": "pyreadline3.py3k_compat.is_callable",
     "log": "pyreadline3.logger.log.log",
     "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description",
+    "set_variable": "pyreadline3.set_variable.set_variable",
     "settings_file": "pyreadline3.settings_file.settings_file",
     "switch_editing_mode": "pyreadline3.editing_mode.switch_editing_mode"
   },
@@ -756,6 +757,10 @@
   },
   "pyreadline3.rlmain": {
     "default_prompt": "<builtins.str>"
+  },
+  "pyreadline3.set_variable": {
+    "log": "pyreadline3.logger.log.log",
+    "set_variable": "pyreadline3.set_variable.set_variable"
   },
   "pyreadline3.settings_file": {
     "settings_file": "pyreadline3.settings_file.settings_file"

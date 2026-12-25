@@ -27,6 +27,7 @@ from .lineeditor import TextLine
 from .logger import log
 from .modes import editingmodes, mode_name
 from .py3k_compat import execfile, is_callable
+from .set_variable import set_variable
 from .settings_file import settings_file
 from .unicode_helper import ensure_str as ensure_str
 from .unicode_helper import ensure_unicode
@@ -70,10 +71,7 @@ class BaseReadline:
                 if m:
                     var_name = m.group(1)
                     val = m.group(2)
-                    try:
-                        setattr(self.mode, var_name.replace("-", "_"), val)
-                    except AttributeError:
-                        log('unknown var="%s" val="%s"' % (var_name, val))
+                    set_variable(self, var_name, val)
                 else:
                     log('bad set "%s"' % string)
                 return

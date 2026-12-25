@@ -36,6 +36,12 @@ Fixed
 * **Visible bell**: with ``bell_style("visible")`` in the settings file, the
   audible bell rings, as in GNU readline in a terminal without a visible one. It
   failed with a ``NotImplementedError``, and the line was lost.
+* **parse_and_bind("set ...")**: ``set bell-style audible`` works; it was
+  ignored. ``off`` switches off what is on or off, such as
+  ``set allow-ctrl-c off``, and numbers are numbers: some settings took any text
+  as on, or failed later. A line with the name of something else, such as
+  ``set complete on``, is ignored. It replaced that part of the editing mode,
+  and the next :kbd:`Tab` failed.
 
 Versions
 --------
