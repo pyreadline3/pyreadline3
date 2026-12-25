@@ -15,22 +15,22 @@ from .._moved import moved_names as _moved_names
 from ..errors import NotAWordError as _NotAWordError
 from ..unicode_helper import biter, ensure_unicode
 from . import wordmatcher
-from .current_word import CurrentWord as _CurrentWord
-from .end_of_line import EndOfLine as _EndOfLine
+from .current_word_line_slice import CurrentWord as _CurrentWord
+from .end_of_line_positioner import EndOfLine as _EndOfLine
 from .line_positioner import LinePositioner as _LinePositioner
 from .line_slice import LineSlice as _LineSlice
 from .mark import Mark as _Mark
-from .next_char import NextChar as _NextChar
-from .next_word_end import NextWordEnd as _NextWordEnd
-from .next_word_start import NextWordStart as _NextWordStart
-from .point import Point as _Point
-from .prev_char import PrevChar as _PrevChar
-from .prev_space import PrevSpace as _PrevSpace
-from .prev_word_end import PrevWordEnd as _PrevWordEnd
-from .prev_word_start import PrevWordStart as _PrevWordStart
-from .start_of_line import StartOfLine as _StartOfLine
-from .word_end import WordEnd as _WordEnd  # noqa: F401, for all_positioners
-from .word_start import WordStart as _WordStart  # noqa: F401, for all_positioners
+from .next_char_positioner import NextChar as _NextChar
+from .next_word_end_positioner import NextWordEnd as _NextWordEnd
+from .next_word_start_positioner import NextWordStart as _NextWordStart
+from .point_positioner import Point as _Point
+from .prev_char_positioner import PrevChar as _PrevChar
+from .prev_space_positioner import PrevSpace as _PrevSpace
+from .prev_word_end_positioner import PrevWordEnd as _PrevWordEnd
+from .prev_word_start_positioner import PrevWordStart as _PrevWordStart
+from .start_of_line_positioner import StartOfLine as _StartOfLine
+from .word_end_positioner import WordEnd as _WordEnd  # noqa: F401, for all_positioners
+from .word_start_positioner import WordStart as _WordStart  # noqa: F401, for all_positioners
 
 _MOVED = {
     "CurrentWord": "pyreadline3.lineeditor",
@@ -55,23 +55,23 @@ _MOVED = {
 
 if typing.TYPE_CHECKING:
     from ..errors import NotAWordError as NotAWordError
-    from .current_word import CurrentWord as CurrentWord
-    from .end_of_line import EndOfLine as EndOfLine
+    from .current_word_line_slice import CurrentWord as CurrentWord
+    from .end_of_line_positioner import EndOfLine as EndOfLine
     from .line_positioner import LinePositioner as LinePositioner
     from .line_slice import LineSlice as LineSlice
     from .mark import Mark as Mark
-    from .next_char import NextChar as NextChar
-    from .next_word_end import NextWordEnd as NextWordEnd
-    from .next_word_start import NextWordStart as NextWordStart
-    from .point import Point as Point
-    from .point_slice import PointSlice as PointSlice
-    from .prev_char import PrevChar as PrevChar
-    from .prev_space import PrevSpace as PrevSpace
-    from .prev_word_end import PrevWordEnd as PrevWordEnd
-    from .prev_word_start import PrevWordStart as PrevWordStart
-    from .start_of_line import StartOfLine as StartOfLine
-    from .word_end import WordEnd as WordEnd
-    from .word_start import WordStart as WordStart
+    from .next_char_positioner import NextChar as NextChar
+    from .next_word_end_positioner import NextWordEnd as NextWordEnd
+    from .next_word_start_positioner import NextWordStart as NextWordStart
+    from .point_line_slice import PointSlice as PointSlice
+    from .point_positioner import Point as Point
+    from .prev_char_positioner import PrevChar as PrevChar
+    from .prev_space_positioner import PrevSpace as PrevSpace
+    from .prev_word_end_positioner import PrevWordEnd as PrevWordEnd
+    from .prev_word_start_positioner import PrevWordStart as PrevWordStart
+    from .start_of_line_positioner import StartOfLine as StartOfLine
+    from .word_end_positioner import WordEnd as WordEnd
+    from .word_start_positioner import WordStart as WordStart
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
@@ -79,9 +79,9 @@ __all__ = ["ReadLineTextBuffer", "kill_ring_to_clipboard"]
 
 # Not the interface, but star imports of this module gave them; 4.0 drops them.
 __all__ += [
-    "NextWord", "PrevWord", "TextLine", "all_positioners", "biter", "clipboard",
-    "ensure_unicode", "k", "q", "quote_char", "show_pos", "test_positioner",
-    "wordmatcher",
+    "NextWord", "NextWordLineSlice", "PrevWord", "PrevWordLineSlice", "TextLine",
+    "all_positioners", "biter", "clipboard", "ensure_unicode", "k", "q", "quote_char",
+    "show_pos", "test_positioner", "wordmatcher",
 ]
 
 
@@ -101,7 +101,7 @@ k = _Mark()
 
 all_positioners = sorted(
     [
-        (value.__class__.__name__, value)
+        (value.__class__.__name__.replace("Positioner", ""), value)
         for key, value in globals().items()
         if isinstance(value, _LinePositioner)
     ]
@@ -110,7 +110,7 @@ all_positioners = sorted(
 # ############## LineSlice #################
 
 
-class NextWord(_LineSlice):
+class NextWordLineSlice(_LineSlice):
     def __call__(self, line):
         work = TextLine(line)
         work.point = _NextWordStart
@@ -119,10 +119,10 @@ class NextWord(_LineSlice):
         return slice(start, stop)
 
 
-NextWord = NextWord()
+NextWord = NextWordLineSlice()
 
 
-class PrevWord(_LineSlice):
+class PrevWordLineSlice(_LineSlice):
     def __call__(self, line):
         work = TextLine(line)
         work.point = _PrevWordEnd
@@ -131,7 +131,7 @@ class PrevWord(_LineSlice):
         return slice(start, stop)
 
 
-PrevWord = PrevWord()
+PrevWord = PrevWordLineSlice()
 
 
 # ##############  TextLine  ######################

@@ -8,27 +8,23 @@
 
 """The positioner of the end of the word at the point."""
 
-# The class is moved unchanged from pyreadline3.lineeditor.lineobj, which is a
-# legacy file, and keeps its exemptions here: pyproject.toml may not grow.
+# The class comes from pyreadline3.lineeditor.lineobj, which is a legacy file,
+# and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D102
-# mypy: disable-error-code="assignment, call-arg, misc, no-untyped-def, operator"
+# mypy: disable-error-code="no-untyped-def, operator"
 
 from ..errors import NotAWordError
 from .line_positioner import LinePositioner
-from .next_word_end import NextWordEnd
-from .point import Point
+from .next_word_end_positioner import NextWordEnd
+from .point_positioner import Point
 
-__all__ = ["WordEnd"]
+__all__ = ["WordEnd", "WordEndPositioner"]
 
 # Not the interface, but star imports of this module gave them; 4.0 drops them.
 __all__ += ["LinePositioner", "NextWordEnd", "NotAWordError", "Point"]
 
 
-class WordEnd(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.lineeditor.lineobj before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.lineeditor.lineobj"
-
+class WordEndPositioner(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
     def __call__(self, line):
         if line.is_word_token(line.get_line_text()[Point(line) : Point(line) + 1]):
             if line.is_word_token(
@@ -41,4 +37,4 @@ class WordEnd(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
             raise NotAWordError("Point is not in a word")
 
 
-WordEnd = WordEnd()
+WordEnd = WordEndPositioner()

@@ -17,7 +17,7 @@ import sys
 from ..logger import log
 from ..unicode_helper import ensure_str, ensure_unicode
 from . import lineobj
-from .end_of_line import EndOfLine as _EndOfLine
+from .end_of_line_positioner import EndOfLine as _EndOfLine
 
 __all__ = ["LineHistory"]
 

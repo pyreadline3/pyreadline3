@@ -8,28 +8,24 @@
 
 """The slice of the word at the point."""
 
-# The class is moved unchanged from pyreadline3.lineeditor.lineobj, which is a
-# legacy file, and keeps its exemptions here: pyproject.toml may not grow.
+# The class comes from pyreadline3.lineeditor.lineobj, which is a legacy file,
+# and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D102
-# mypy: disable-error-code="assignment, call-arg, misc, no-untyped-def"
+# mypy: disable-error-code="no-untyped-def"
 
 from .line_slice import LineSlice
-from .word_end import WordEnd
-from .word_start import WordStart
+from .word_end_positioner import WordEnd
+from .word_start_positioner import WordStart
 
-__all__ = ["CurrentWord"]
+__all__ = ["CurrentWord", "CurrentWordLineSlice"]
 
 # Not the interface, but star imports of this module gave them; 4.0 drops them.
 __all__ += ["LineSlice", "WordEnd", "WordStart"]
 
 
-class CurrentWord(LineSlice):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.lineeditor.lineobj before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.lineeditor.lineobj"
-
+class CurrentWordLineSlice(LineSlice):  # noqa: D101, no docstring: __doc__ stays None
     def __call__(self, line):
         return slice(WordStart(line), WordEnd(line), None)
 
 
-CurrentWord = CurrentWord()
+CurrentWord = CurrentWordLineSlice()
