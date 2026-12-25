@@ -19,7 +19,7 @@ class EmacsModeTest(EmacsMode):
     tested_commands = {}
 
     def __init__(self):
-        super().__init__(MockReadline())
+        super().__init__(MockReadline())  # type: ignore[arg-type]
         self.mock_console = MockConsole()
         self.init_editing_mode(None)
         self.lst_completions = []

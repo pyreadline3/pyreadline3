@@ -9,13 +9,23 @@
 
 """The numeric argument prompt of the Emacs mode (Meta-digit)."""
 
+from __future__ import annotations
+
 # The class is moved unchanged from pyreadline3.modes.emacs, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D400, E712, F841, UP004, UP031
-# mypy: disable-error-code="attr-defined, has-type, no-untyped-def"
+import typing
 
 from ..errors import LeaveModeTryNext
 from ..logger import log
+
+if typing.TYPE_CHECKING:
+    from collections.abc import Callable
+    from typing import Any
+
+    from ..keysyms import KeyPress
+    from ..lineeditor.lineobj import ReadLineTextBuffer
+    from ..rlmain import BaseReadline
 
 __all__ = ["DigitArgumentMode"]
 
@@ -28,10 +38,19 @@ class DigitArgumentMode(object):  # noqa: D101, no docstring: __doc__ stays None
     # from there. Keeping its old place keeps repr() and pickles unchanged.
     __module__ = "pyreadline3.modes.emacs"
 
-    def __init__(self, rlobj):
+    # What the mode has which this class is a part of.
+    argument: int
+    console: Any
+    l_buffer: ReadLineTextBuffer
+    process_keyevent_queue: list[Callable[[KeyPress], bool | None]]
+    prompt: str | bytes
+    # What it keeps while the prompt is open.
+    _digit_argument_oldprompt: str | bytes
+
+    def __init__(self, rlobj: BaseReadline) -> None:
         pass
 
-    def _process_digit_argument_keyevent(self, keyinfo):
+    def _process_digit_argument_keyevent(self, keyinfo: KeyPress) -> bool | None:  # type: ignore[return]
         log("DigitArgumentMode.keyinfo %s" % keyinfo)
         keytuple = keyinfo.tuple()
         log("DigitArgumentMode.keytuple %s %s" % (keyinfo, keytuple))
@@ -53,7 +72,7 @@ class DigitArgumentMode(object):  # noqa: D101, no docstring: __doc__ stays None
             raise LeaveModeTryNext
         self.prompt = "(arg: %s) " % self.argument
 
-    def _init_digit_argument(self, keyinfo):
+    def _init_digit_argument(self, keyinfo: KeyPress) -> None:
         """Initialize search prompt"""
         c = self.console
         line = self.l_buffer.get_line_text()

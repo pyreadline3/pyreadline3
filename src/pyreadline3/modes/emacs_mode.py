@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #       Copyright (C) 2003-2006 Gary Bishop.
 #       Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
@@ -7,6 +6,10 @@
 #  Distributed under the terms of the BSD License.  The full license is in
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
+
+from __future__ import annotations
+
+import typing
 
 from ..errors import LeaveModeTryNext as _LeaveModeTryNext
 from ..lineeditor import EndOfLine as _EndOfLine
@@ -20,6 +23,8 @@ from .incremental_search_prompt_mode import (
 )
 from .search_prompt_mode import SearchPromptMode as _SearchPromptMode
 
+if typing.TYPE_CHECKING:
+    from .._types import Any, BaseReadline, Callable, Command, KeyPress
 __all__ = ["EmacsMode"]
 
 # Not the interface, but star imports of pyreadline3.modes.emacs, the old place
@@ -37,27 +42,26 @@ class EmacsMode(
 
     mode = "emacs"
 
-    def __init__(self, rlobj):
+    def __init__(self, rlobj: BaseReadline) -> None:
         base_mode.BaseMode.__init__(self, rlobj)
         _IncrementalSearchPromptMode.__init__(self, rlobj)
         _SearchPromptMode.__init__(self, rlobj)
         _DigitArgumentMode.__init__(self, rlobj)
-        self._keylog = lambda x, y: None
-        self.previous_func = None
+        self._keylog: Callable[[Any, Any], object] = lambda x, y: None
+        self.previous_func: Command | None = None
         self.prompt = ">>> "
         self._insert_verbatim = False
         self.next_meta = False  # True to force meta on next character
-
         self.process_keyevent_queue = [self._process_keyevent]
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return "<EmacsMode>"
 
-    def add_key_logger(self, logfun):
+    def add_key_logger(self, logfun: Callable[[Any, Any], object]) -> None:
         """logfun should be function that takes disp_fun and line_""" """buffer object """
         self._keylog = logfun
 
-    def process_keyevent(self, keyinfo):
+    def process_keyevent(self, keyinfo: KeyPress) -> bool | None:
         try:
             r = self.process_keyevent_queue[-1](keyinfo)
         except _LeaveModeTryNext:
@@ -68,21 +72,19 @@ class EmacsMode(
             return True
         return False
 
-    def _process_keyevent(self, keyinfo):
+    def _process_keyevent(self, keyinfo: KeyPress) -> bool | None:
         """return True when line is final"""
         # Process exit keys. Only exit on empty line
         log("_process_keyevent <%s>" % keyinfo)
 
-        def nop(e):
+        def nop(e: object) -> None:
             pass
-
         if self.next_meta:
             self.next_meta = False
-            keyinfo.meta = True
+            keyinfo.meta = True  # type: ignore[misc]
         keytuple = keyinfo.tuple()
-
         if self._insert_verbatim:
-            self.insert_text(keyinfo)
+            self.insert_text(keyinfo)  # type: ignore[arg-type]
             self._insert_verbatim = False
             self.argument = 0
             return False
@@ -93,15 +95,15 @@ class EmacsMode(
             if _EndOfLine(self.l_buffer) == 0:
                 raise EOFError
         if keyinfo.key_name or keyinfo.control or keyinfo.meta:
-            default = nop
+            default: Callable[[Any], None] = nop
         else:
             default = self.self_insert
-        dispatch_func = self.key_dispatch.get(keytuple, default)
+        dispatch_func: Command | None = self.key_dispatch.get(keytuple, default)
 
         log("readline from keyboard:<%s,%s>" % (keytuple, dispatch_func))
 
         r = None
-        if dispatch_func:  # type: ignore[truthy-function]
+        if dispatch_func:
             r = dispatch_func(keyinfo)
             self._keylog(dispatch_func, self.l_buffer)
             self.l_buffer.push_undo()
@@ -110,38 +112,38 @@ class EmacsMode(
         return r
 
     # History commands
-    def previous_history(self, e):  # (C-p)
+    def previous_history(self, e: object) -> None:  # (C-p)
         """Move back through the history list, fetching the previous
         command."""
         self._history.previous_history(self.l_buffer)
         self.l_buffer.point = _EndOfLine
         self.finalize()
 
-    def next_history(self, e):  # (C-n)
+    def next_history(self, e: object) -> None:  # (C-n)
         """Move forward through the history list, fetching the next
         command."""
         self._history.next_history(self.l_buffer)
         self.finalize()
 
-    def beginning_of_history(self, e):  # (M-<)
+    def beginning_of_history(self, e: object) -> None:  # (M-<)
         """Move to the first line in the history."""
         self._history.beginning_of_history()
         self.finalize()
 
-    def end_of_history(self, e):  # (M->)
+    def end_of_history(self, e: object) -> None:  # (M->)
         """Move to the end of the input history, i.e., the line currently
         being entered."""
         self._history.end_of_history(self.l_buffer)
         self.finalize()
 
-    def reverse_search_history(self, e):  # (C-r)
+    def reverse_search_history(self, e: KeyPress) -> None:  # (C-r)
         """Search backward starting at the current line and moving up
         through the history as necessary. This is an incremental search."""
         log("rev_search_history")
         self._init_incremental_search(self._history.reverse_search_history, e)
         self.finalize()
 
-    def forward_search_history(self, e):  # (C-s)
+    def forward_search_history(self, e: KeyPress) -> None:  # (C-s)
         """Search forward starting at the current line and moving down
         through the the history as necessary. This is an incremental
         search."""
@@ -149,7 +151,7 @@ class EmacsMode(
         self._init_incremental_search(self._history.forward_search_history, e)
         self.finalize()
 
-    def history_search_forward(self, e):  # ()
+    def history_search_forward(self, e: object) -> None:  # ()
         """Search forward through the history for the string of characters
         between the start of the current line and the point. This is a
         non-incremental search. By default, this command is unbound."""
@@ -164,7 +166,7 @@ class EmacsMode(
         self.l_buffer.point = q.point
         self.finalize()
 
-    def history_search_backward(self, e):  # ()
+    def history_search_backward(self, e: object) -> None:  # ()
         """Search backward through the history for the string of characters
         between the start of the current line and the point. This is a
         non-incremental search. By default, this command is unbound."""
@@ -179,7 +181,7 @@ class EmacsMode(
         self.l_buffer.point = q.point
         self.finalize()
 
-    def yank_nth_arg(self, e):  # (M-C-y)
+    def yank_nth_arg(self, e: object) -> None:  # (M-C-y)
         """Insert the first argument to the previous command (usually the
         second word on the previous line) at point. With an argument n,
         insert the nth word from the previous command (the words in the
@@ -187,33 +189,33 @@ class EmacsMode(
         nth word from the end of the previous command."""
         self.finalize()
 
-    def yank_last_arg(self, e):  # (M-. or M-_)
+    def yank_last_arg(self, e: object) -> None:  # (M-. or M-_)
         """Insert last argument to the previous command (the last word of
         the previous history entry). With an argument, behave exactly like
         yank-nth-arg. Successive calls to yank-last-arg move back through
         the history list, inserting the last argument of each line in turn."""
         self.finalize()
 
-    def forward_backward_delete_char(self, e):  # ()
+    def forward_backward_delete_char(self, e: object) -> None:  # ()
         """Delete the character under the cursor, unless the cursor is at
         the end of the line, in which case the character behind the cursor
         is deleted. By default, this is not bound to a key."""
         self.finalize()
 
-    def quoted_insert(self, e):  # (C-q or C-v)
+    def quoted_insert(self, e: object) -> None:  # (C-q or C-v)
         """Add the next character typed to the line verbatim. This is how to
         insert key sequences like C-q, for example."""
         self._insert_verbatim = True
         self.finalize()
 
-    def tab_insert(self, e):  # (M-TAB)
+    def tab_insert(self, e: object) -> None:  # (M-TAB)
         """Insert a tab character."""
         cursor = min(self.l_buffer.point, len(self.l_buffer.line_buffer))
         ws = " " * (self.tabstop - (cursor % self.tabstop))
         self.insert_text(ws)
         self.finalize()
 
-    def transpose_chars(self, e):  # (C-t)
+    def transpose_chars(self, e: object) -> None:  # (C-t)
         """Drag the character before the cursor forward over the character
         at the cursor, moving the cursor forward as well. If the insertion
         point is at the end of the line, then this transposes the last two
@@ -221,14 +223,14 @@ class EmacsMode(
         self.l_buffer.transpose_chars()
         self.finalize()
 
-    def transpose_words(self, e):  # (M-t)
+    def transpose_words(self, e: object) -> None:  # (M-t)
         """Drag the word before point past the word after point, moving
         point past that word as well. If the insertion point is at the end
         of the line, this transposes the last two words on the line."""
         self.l_buffer.transpose_words()
         self.finalize()
 
-    def overwrite_mode(self, e):  # ()
+    def overwrite_mode(self, e: object) -> None:  # ()
         """Toggle overwrite mode. With an explicit positive numeric
         argument, switches to overwrite mode. With an explicit non-positive
         numeric argument, switches to insert mode. This command affects only
@@ -239,30 +241,30 @@ class EmacsMode(
         replace the character before point with a space."""
         self.finalize()
 
-    def kill_line(self, e):  # (C-k)
+    def kill_line(self, e: object) -> None:  # (C-k)
         """Kill the text from point to the end of the line."""
         self.l_buffer.kill_line()
         self.finalize()
 
-    def backward_kill_line(self, e):  # (C-x Rubout)
+    def backward_kill_line(self, e: object) -> None:  # (C-x Rubout)
         """Kill backward to the beginning of the line."""
         self.l_buffer.backward_kill_line()
         self.finalize()
 
-    def unix_line_discard(self, e):  # (C-u)
+    def unix_line_discard(self, e: object) -> None:  # (C-u)
         """Kill backward from the cursor to the beginning of the current
         line."""
         # how is this different from backward_kill_line?
         self.l_buffer.unix_line_discard()
         self.finalize()
 
-    def kill_whole_line(self, e):  # ()
+    def kill_whole_line(self, e: object) -> None:  # ()
         """Kill all characters on the current line, no matter where point
         is. By default, this is unbound."""
         self.l_buffer.kill_whole_line()
         self.finalize()
 
-    def kill_word(self, e):  # (M-d)
+    def kill_word(self, e: object) -> None:  # (M-d)
         """Kill from point to the end of the current word, or if between
         words, to the end of the next word. Word boundaries are the same as
         forward-word."""
@@ -271,133 +273,133 @@ class EmacsMode(
 
     forward_kill_word = kill_word
 
-    def backward_kill_word(self, e):  # (M-DEL)
+    def backward_kill_word(self, e: object) -> None:  # (M-DEL)
         """Kill the word behind point. Word boundaries are the same as
         backward-word."""
         self.l_buffer.backward_kill_word()
         self.finalize()
 
-    def unix_word_rubout(self, e):  # (C-w)
+    def unix_word_rubout(self, e: object) -> None:  # (C-w)
         """Kill the word behind point, using white space as a word
         boundary. The killed text is saved on the kill-ring."""
         self.l_buffer.unix_word_rubout()
         self.finalize()
 
-    def kill_region(self, e):  # ()
+    def kill_region(self, e: object) -> None:  # ()
         """Kill the text in the current region. By default, this command is
         unbound."""
         self.finalize()
 
-    def copy_region_as_kill(self, e):  # ()
+    def copy_region_as_kill(self, e: object) -> None:  # ()
         """Copy the text in the region to the kill buffer, so it can be
         yanked right away. By default, this command is unbound."""
         self.finalize()
 
-    def copy_backward_word(self, e):  # ()
+    def copy_backward_word(self, e: object) -> None:  # ()
         """Copy the word before point to the kill buffer. The word
         boundaries are the same as backward-word. By default, this command
         is unbound."""
         self.finalize()
 
-    def copy_forward_word(self, e):  # ()
+    def copy_forward_word(self, e: object) -> None:  # ()
         """Copy the word following point to the kill buffer. The word
         boundaries are the same as forward-word. By default, this command is
         unbound."""
         self.finalize()
 
-    def yank(self, e):  # (C-y)
+    def yank(self, e: object) -> None:  # (C-y)
         """Yank the top of the kill ring into the buffer at point."""
         self.l_buffer.yank()
         self.finalize()
 
-    def yank_pop(self, e):  # (M-y)
+    def yank_pop(self, e: object) -> None:  # (M-y)
         """Rotate the kill-ring, and yank the new top. You can only do this
         if the prior command is yank or yank-pop."""
         self.l_buffer.yank_pop()
         self.finalize()
 
-    def delete_char_or_list(self, e):  # ()
+    def delete_char_or_list(self, e: object) -> None:  # ()
         """Deletes the character under the cursor if not at the beginning or
         end of the line (like delete-char). If at the end of the line,
         behaves identically to possible-completions. This command is unbound
         by default."""
         self.finalize()
 
-    def start_kbd_macro(self, e):  # (C-x ()
+    def start_kbd_macro(self, e: object) -> None:  # (C-x ()
         """Begin saving the characters typed into the current keyboard
         macro."""
         self.finalize()
 
-    def end_kbd_macro(self, e):  # (C-x ))
+    def end_kbd_macro(self, e: object) -> None:  # (C-x ))
         """Stop saving the characters typed into the current keyboard macro
         and save the definition."""
         self.finalize()
 
-    def call_last_kbd_macro(self, e):  # (C-x e)
+    def call_last_kbd_macro(self, e: object) -> None:  # (C-x e)
         """Re-execute the last keyboard macro defined, by making the
         characters in the macro appear as if typed at the keyboard."""
         self.finalize()
 
-    def re_read_init_file(self, e):  # (C-x C-r)
+    def re_read_init_file(self, e: object) -> None:  # (C-x C-r)
         """Read in the contents of the inputrc file, and incorporate any
         bindings or variable assignments found there."""
         self.finalize()
 
-    def abort(self, e):  # (C-g)
+    def abort(self, e: object) -> None:  # (C-g)
         """Abort the current editing command and ring the terminals bell
         (subject to the setting of bell-style)."""
         self._bell()
         self.finalize()
 
-    def do_uppercase_version(self, e):  # (M-a, M-b, M-x, ...)
+    def do_uppercase_version(self, e: object) -> None:  # (M-a, M-b, M-x, ...)
         """If the metafied character x is lowercase, run the command that is
         bound to the corresponding uppercase character."""
         self.finalize()
 
-    def prefix_meta(self, e):  # (ESC)
+    def prefix_meta(self, e: object) -> None:  # (ESC)
         """Metafy the next character typed. This is for keyboards without a
         meta key. Typing ESC f is equivalent to typing M-f."""
         self.next_meta = True
         self.finalize()
 
-    def undo(self, e):  # (C-_ or C-x C-u)
+    def undo(self, e: object) -> None:  # (C-_ or C-x C-u)
         """Incremental undo, separately remembered for each line."""
         self.l_buffer.pop_undo()
         self.finalize()
 
-    def revert_line(self, e):  # (M-r)
+    def revert_line(self, e: object) -> None:  # (M-r)
         """Undo all changes made to this line. This is like executing the
         undo command enough times to get back to the beginning."""
         self.finalize()
 
-    def tilde_expand(self, e):  # (M-~)
+    def tilde_expand(self, e: object) -> None:  # (M-~)
         """Perform tilde expansion on the current word."""
         self.finalize()
 
-    def set_mark(self, e):  # (C-@)
+    def set_mark(self, e: object) -> None:  # (C-@)
         """Set the mark to the point. If a numeric argument is supplied, the
         mark is set to that position."""
         self.l_buffer.set_mark()
         self.finalize()
 
-    def exchange_point_and_mark(self, e):  # (C-x C-x)
+    def exchange_point_and_mark(self, e: object) -> None:  # (C-x C-x)
         """Swap the point with the mark. The current cursor position is set
         to the saved position, and the old cursor position is saved as the
         mark."""
         self.finalize()
 
-    def character_search(self, e):  # (C-])
+    def character_search(self, e: object) -> None:  # (C-])
         """A character is read and point is moved to the next occurrence of
         that character. A negative count searches for previous occurrences."""
         self.finalize()
 
-    def character_search_backward(self, e):  # (M-C-])
+    def character_search_backward(self, e: object) -> None:  # (M-C-])
         """A character is read and point is moved to the previous occurrence
         of that character. A negative count searches for subsequent
         occurrences."""
         self.finalize()
 
-    def insert_comment(self, e):  # (M-#)
+    def insert_comment(self, e: object) -> None:  # (M-#)
         """Without a numeric argument, the value of the comment-begin
         variable is inserted at the beginning of the current line. If a
         numeric argument is supplied, this command acts as a toggle: if the
@@ -407,27 +409,27 @@ class EmacsMode(
         case, the line is accepted as if a newline had been typed."""
         self.finalize()
 
-    def dump_variables(self, e):  # ()
+    def dump_variables(self, e: object) -> None:  # ()
         """Print all of the settable variables and their values to the
         Readline output stream. If a numeric argument is supplied, the
         output is formatted in such a way that it can be made part of an
         inputrc file. This command is unbound by default."""
         self.finalize()
 
-    def dump_macros(self, e):  # ()
+    def dump_macros(self, e: object) -> None:  # ()
         """Print all of the Readline key sequences bound to macros and the
         strings they output. If a numeric argument is supplied, the output
         is formatted in such a way that it can be made part of an inputrc
         file. This command is unbound by default."""
         self.finalize()
 
-    def digit_argument(self, e):  # (M-0, M-1, ... M--)
+    def digit_argument(self, e: KeyPress) -> None:  # (M-0, M-1, ... M--)
         """Add this digit to the argument already accumulating, or start a
         new argument. M-- starts a negative argument."""
         self._init_digit_argument(e)
         # Should not finalize
 
-    def universal_argument(self, e):  # ()
+    def universal_argument(self, e: object) -> None:  # ()
         """This is another way to specify an argument. If this command is
         followed by one or more digits, optionally with a leading minus
         sign, those digits define the argument. If the command is followed
@@ -442,7 +444,7 @@ class EmacsMode(
         # Should not finalize
 
     # Create key bindings:
-    def init_editing_mode(self, e):  # (C-e)
+    def init_editing_mode(self, e: object) -> None:  # (C-e)
         """When in vi command mode, this causes a switch to emacs editing
         mode."""
         self._bind_exit_key("Control-d")
@@ -488,14 +490,12 @@ class EmacsMode(
         self._bind_key("Meta-d", self.kill_word)
         self._bind_key("Control-Delete", self.forward_delete_word)
         self._bind_key("Control-w", self.unix_word_rubout)
-        # self._bind_key('Control-Shift-v',   self.quoted_insert)
         self._bind_key("Control-v", self.paste)
         self._bind_key("Alt-v", self.ipython_paste)
         self._bind_key("Control-y", self.yank)
         self._bind_key("Control-k", self.kill_line)
         self._bind_key("Control-m", self.set_mark)
         self._bind_key("Control-q", self.copy_region_to_clipboard)
-        #        self._bind_key('Control-shift-k',  self.kill_whole_line)
         self._bind_key("Control-Shift-v", self.paste_mulitline_code)
         self._bind_key("Control-Right", self.forward_word_end)
         self._bind_key("Control-Left", self.backward_word)
@@ -527,7 +527,7 @@ class EmacsMode(
 
 
 # make it case insensitive
-def commonprefix(m):
+def commonprefix(m: list[str]) -> str:
     "Given a list of pathnames, returns the longest common leading component"
     if not m:
         return ""
