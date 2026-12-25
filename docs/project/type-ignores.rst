@@ -169,8 +169,8 @@ and file. ``make typecheck`` fails when there is one more or one less, see
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``
 * ``reportCallIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportIncompatibleVariableOverride``, ``src/pyreadline3/modes/emacs_mode.py``: the prompt is ``bytes`` in some of its base classes and text in others
-* ``reportOperatorIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 4 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
-* ``reportOptionalOperand``, ``src/pyreadline3/lineeditor/line_history.py``, 4 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
+* ``reportOperatorIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
+* ``reportOptionalOperand``, ``src/pyreadline3/lineeditor/line_history.py``, 6 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportOptionalOperand``, ``src/pyreadline3/modes/vi_mode.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportPossiblyUnboundVariable``, ``src/pyreadline3/modes/search_prompt_mode.py``: a known bug, :kbd:`Alt+P` and :kbd:`Enter` without a text fails (:pr:`77`)
 * ``reportRedeclaration``, ``src/pyreadline3/base_readline.py``: ``setbellstyle`` is defined twice, with the same body; one can go

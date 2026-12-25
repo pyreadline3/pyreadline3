@@ -111,6 +111,14 @@ def test_repeated_reverse_search_goes_to_the_next_older_match() -> None:
     assert history.reverse_search_history("al") == "alpha"
 
 
+def test_repeated_search_stays_on_the_last_match_when_none_is_left() -> None:
+    history = make("beta", "alpha", "gamma")
+    assert history.reverse_search_history("al") == "alpha"
+    assert history.reverse_search_history("al") == "alpha"
+    assert history.forward_search_history("al") == "alpha"
+    assert history.history_cursor == 1
+
+
 def test_reverse_search_can_find_the_first_entry() -> None:
     assert make("alpha", "beta", "gamma").reverse_search_history("alp") == "alpha"
 
