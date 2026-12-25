@@ -110,6 +110,8 @@ Rules for the code
 * Code outside a subpackage, such as ``pyreadline3.console``, imports what
   the subpackage exports from the subpackage itself, not from the module
   inside it. ``tests/test_package_imports.py`` checks it.
+* A module of the package which defines one class is named after it, in
+  snake case: ``AnsiState`` lives in ``ansi_state.py``.
 * Functions of ``readline`` behave as in CPython. Names of the internal
   modules are used by other projects, so a moved name stays importable from
   where it was.
