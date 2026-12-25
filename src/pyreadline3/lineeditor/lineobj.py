@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #       Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
 #       Copyright (C) 2020 Bassem Girgis. <brgirgis@gmail.com>
@@ -7,6 +6,8 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
+
+from __future__ import annotations
 
 import typing
 
@@ -54,6 +55,9 @@ _MOVED = {
 }
 
 if typing.TYPE_CHECKING:
+    from typing_extensions import Self
+
+    from .._types import Any, Iterable
     from ..errors import NotAWordError as NotAWordError
     from .current_word_line_slice import CurrentWord as CurrentWord
     from .end_of_line_positioner import EndOfLine as EndOfLine
@@ -72,6 +76,9 @@ if typing.TYPE_CHECKING:
     from .start_of_line_positioner import StartOfLine as StartOfLine
     from .word_end_positioner import WordEnd as WordEnd
     from .word_start_positioner import WordStart as WordStart
+
+    _Key = int | slice | LineSlice | LinePositioner
+    _Text = typing.Union[str, list[str], "TextLine"]
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
@@ -89,12 +96,9 @@ __all__ += [
 kill_ring_to_clipboard = False
 
 
-def quote_char(c):
+def quote_char(c: str) -> str | None:  # type: ignore[return]
     if ord(c) > 0:
         return c
-
-
-# ############# Line positioner ########################
 
 
 k = _Mark()
@@ -107,11 +111,8 @@ all_positioners = sorted(
     ]
 )
 
-# ############## LineSlice #################
-
-
 class NextWordLineSlice(_LineSlice):
-    def __call__(self, line):
+    def __call__(self, line: TextLine) -> slice:
         work = TextLine(line)
         work.point = _NextWordStart
         start = work.point
@@ -123,7 +124,7 @@ NextWord = NextWordLineSlice()
 
 
 class PrevWordLineSlice(_LineSlice):
-    def __call__(self, line):
+    def __call__(self, line: TextLine) -> slice:
         work = TextLine(line)
         work.point = _PrevWordEnd
         stop = work.point
@@ -134,15 +135,14 @@ class PrevWordLineSlice(_LineSlice):
 PrevWord = PrevWordLineSlice()
 
 
-# ##############  TextLine  ######################
-
-
 class TextLine(object):
-    def __init__(self, txtstr, point=None, mark=None):
-        self.line_buffer = []
+    def __init__(
+        self, txtstr: _Text, point: int | None = None, mark: int | None = None
+    ) -> None:
+        self.line_buffer: list[str] = []
         self._point = 0
         self.mark = -1
-        self.undo_stack = []
+        self.undo_stack: list[TextLine] = []
         self.overwrite = False
         if isinstance(txtstr, TextLine):  # copy
             self.line_buffer = txtstr.line_buffer[:]
@@ -164,21 +164,20 @@ class TextLine(object):
                 self.mark = -1
             else:
                 self.mark = mark
-
         self.is_word_token = wordmatcher.is_word_token
         self.next_start_segment = wordmatcher.next_start_segment
         self.next_end_segment = wordmatcher.next_end_segment
         self.prev_start_segment = wordmatcher.prev_start_segment
         self.prev_end_segment = wordmatcher.prev_end_segment
 
-    def push_undo(self):
+    def push_undo(self) -> None:
         l_text = self.get_line_text()
         if self.undo_stack and l_text == self.undo_stack[-1].get_line_text():
             self.undo_stack[-1].point = self.point
         else:
             self.undo_stack.append(self.copy())
 
-    def pop_undo(self):
+    def pop_undo(self) -> None:
         if len(self.undo_stack) >= 2:
             self.undo_stack.pop()
             self.set_top_undo()
@@ -187,7 +186,7 @@ class TextLine(object):
             self.reset_line()
             self.undo_stack = []
 
-    def set_top_undo(self):
+    def set_top_undo(self) -> None:
         if self.undo_stack:
             undo = self.undo_stack[-1]
             self.line_buffer = undo.line_buffer
@@ -196,17 +195,17 @@ class TextLine(object):
         else:
             pass
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return 'TextLine("%s",point=%s,mark=%s)' % (
             self.line_buffer,
             self.point,
             self.mark,
         )
 
-    def copy(self):
+    def copy(self) -> Self:
         return self.__class__(self)
 
-    def set_point(self, value):
+    def set_point(self, value: int | LinePositioner) -> None:
         if isinstance(value, _LinePositioner):
             value = value(self)
         assert value <= len(self.line_buffer)
@@ -214,50 +213,56 @@ class TextLine(object):
             value = len(self.line_buffer)
         self._point = value
 
-    def get_point(self):
+    def get_point(self) -> int:
         return self._point
 
-    point = property(get_point, set_point)
+    if typing.TYPE_CHECKING:
 
-    def visible_line_width(self, position=_Point):
+        @property
+        def point(self) -> int: ...
+        @point.setter
+        def point(self, value: int | LinePositioner) -> None: ...
+    else:
+        point = property(get_point, set_point)
+
+    def visible_line_width(self, position: int | LinePositioner = _Point) -> int:
         """Return the visible width of the text up to position."""
         extra_char_width = len(
             [None for c in self[:position].line_buffer if 0x2013 <= ord(c) <= 0xFFFD]
         )
-        return (
+        return (  # type: ignore[no-any-return]
             len(self[:position].quoted_text())
             + self[:position].line_buffer.count("\t") * 7
             + extra_char_width
         )
 
-    def quoted_text(self):
+    def quoted_text(self) -> str:
         quoted = [quote_char(c) for c in self.line_buffer]
-        return "".join(map(ensure_unicode, quoted))
+        return "".join(map(ensure_unicode, quoted))  # type: ignore[arg-type]
 
-    def get_line_text(self):
+    def get_line_text(self) -> str:
         buf = self.line_buffer
         buf = list(map(ensure_unicode, buf))
         return "".join(buf)
 
-    def set_line(self, text, cursor=None):
+    def set_line(self, text: str, cursor: int | None = None) -> None:
         self.line_buffer = [c for c in str(text)]
         if cursor is None:
             self.point = len(self.line_buffer)
         else:
             self.point = cursor
 
-    def reset_line(self):
+    def reset_line(self) -> None:
         self.line_buffer = []
         self.point = 0
 
-    def end_of_line(self):
+    def end_of_line(self) -> None:
         self.point = len(self.line_buffer)
 
-    def _insert_text(self, text, argument=1):
+    def _insert_text(self, text: str | list[str], argument: int = 1) -> None:
         text = text * argument
         if self.overwrite:
             for c in biter(text):
-                # if self.point:
                 self.line_buffer[self.point] = c
                 self.point += 1
         else:
@@ -265,7 +270,7 @@ class TextLine(object):
                 self.line_buffer.insert(self.point, c)
                 self.point += 1
 
-    def __getitem__(self, key):
+    def __getitem__(self, key: _Key | tuple[Any, ...]) -> Any:
         # Check if key is LineSlice, convert to regular slice
         # and continue processing
         if isinstance(key, _LineSlice):
@@ -294,10 +299,9 @@ class TextLine(object):
             # Multiple slice not allowed
             raise IndexError("Cannot use step in line buffer indexing")
         else:
-            # return TextLine(self.line_buffer[key])
             return self.line_buffer[key]
 
-    def __delitem__(self, key):
+    def __delitem__(self, key: _Key) -> None:
         point = self.point
         if isinstance(key, _LineSlice):
             key = key(self)
@@ -326,7 +330,7 @@ class TextLine(object):
         elif point >= start and point <= stop:
             self.point = start
 
-    def __setitem__(self, key, value):
+    def __setitem__(self, key: _Key, value: _Text) -> None:
         if isinstance(key, _LineSlice):
             key = key(self)
         if isinstance(key, slice):
@@ -346,41 +350,42 @@ class TextLine(object):
             self.point = len(self)
         self.line_buffer = out
 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self.line_buffer)
 
-    def upper(self):
+    def upper(self) -> Self:
         self.line_buffer = [x.upper() for x in self.line_buffer]
         return self
 
-    def lower(self):
+    def lower(self) -> Self:
         self.line_buffer = [x.lower() for x in self.line_buffer]
         return self
 
-    def capitalize(self):
+    def capitalize(self) -> Self:
         self.set_line(self.get_line_text().capitalize(), self.point)
         return self
 
-    def startswith(self, txt):
+    def startswith(self, txt: str) -> bool:
         return self.get_line_text().startswith(txt)
 
-    def endswith(self, txt):
+    def endswith(self, txt: str) -> bool:
         return self.get_line_text().endswith(txt)
 
-    def __contains__(self, txt):
+    def __contains__(self, txt: str) -> bool:
         return txt in self.get_line_text()
 
 
 class ReadLineTextBuffer(TextLine):
-    def __init__(self, txtstr, point=None, mark=None):
+    def __init__(
+        self, txtstr: _Text, point: int | None = None, mark: int | None = None
+    ) -> None:
         super().__init__(txtstr, point, mark)
-
         self.enable_win32_clipboard = True
         self.selection_mark = -1
         self.enable_selection = True
-        self.kill_ring = []
+        self.kill_ring: list[TextLine] = []
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return "ReadLineTextBuffer" '("%s",point=%s,mark=%s,selection_mark=%s)' % (
             self.line_buffer,
             self.point,
@@ -388,61 +393,60 @@ class ReadLineTextBuffer(TextLine):
             self.selection_mark,
         )
 
-    def insert_text(self, char, argument=1):
+    def insert_text(self, char: str | list[str], argument: int = 1) -> None:
         self.delete_selection()
         self.selection_mark = -1
         self._insert_text(char, argument)
 
-    def to_clipboard(self):
+    def to_clipboard(self) -> None:
         if self.enable_win32_clipboard:
             clipboard.set_clipboard_text(self.get_line_text())
 
     # Movement
-
-    def beginning_of_line(self):
+    def beginning_of_line(self) -> None:
         self.selection_mark = -1
         self.point = _StartOfLine
 
-    def end_of_line(self):
+    def end_of_line(self) -> None:
         self.selection_mark = -1
         self.point = _EndOfLine
 
-    def forward_char(self, argument=1):
+    def forward_char(self, argument: int = 1) -> None:
         if argument < 0:
             self.backward_char(-argument)
         self.selection_mark = -1
         for _ in range(argument):
             self.point = _NextChar
 
-    def backward_char(self, argument=1):
+    def backward_char(self, argument: int = 1) -> None:
         if argument < 0:
             self.forward_char(-argument)
         self.selection_mark = -1
         for _ in range(argument):
             self.point = _PrevChar
 
-    def forward_word(self, argument=1):
+    def forward_word(self, argument: int = 1) -> None:
         if argument < 0:
             self.backward_word(-argument)
         self.selection_mark = -1
         for _ in range(argument):
             self.point = _NextWordStart
 
-    def backward_word(self, argument=1):
+    def backward_word(self, argument: int = 1) -> None:
         if argument < 0:
             self.forward_word(-argument)
         self.selection_mark = -1
         for _ in range(argument):
             self.point = _PrevWordStart
 
-    def forward_word_end(self, argument=1):
+    def forward_word_end(self, argument: int = 1) -> None:
         if argument < 0:
             self.backward_word_end(-argument)
         self.selection_mark = -1
         for _ in range(argument):
             self.point = _NextWordEnd
 
-    def backward_word_end(self, argument=1):
+    def backward_word_end(self, argument: int = 1) -> None:
         if argument < 0:
             self.forward_word_end(-argument)
         self.selection_mark = -1
@@ -450,17 +454,17 @@ class ReadLineTextBuffer(TextLine):
             self.point = _NextWordEnd
 
     # Movement select
-    def beginning_of_line_extend_selection(self):
+    def beginning_of_line_extend_selection(self) -> None:
         if self.enable_selection and self.selection_mark < 0:
             self.selection_mark = self.point
         self.point = _StartOfLine
 
-    def end_of_line_extend_selection(self):
+    def end_of_line_extend_selection(self) -> None:
         if self.enable_selection and self.selection_mark < 0:
             self.selection_mark = self.point
         self.point = _EndOfLine
 
-    def forward_char_extend_selection(self, argument=1):
+    def forward_char_extend_selection(self, argument: int = 1) -> None:
         if argument < 0:
             self.backward_char_extend_selection(-argument)
         if self.enable_selection and self.selection_mark < 0:
@@ -468,7 +472,7 @@ class ReadLineTextBuffer(TextLine):
         for _ in range(argument):
             self.point = _NextChar
 
-    def backward_char_extend_selection(self, argument=1):
+    def backward_char_extend_selection(self, argument: int = 1) -> None:
         if argument < 0:
             self.forward_char_extend_selection(-argument)
         if self.enable_selection and self.selection_mark < 0:
@@ -476,7 +480,7 @@ class ReadLineTextBuffer(TextLine):
         for _ in range(argument):
             self.point = _PrevChar
 
-    def forward_word_extend_selection(self, argument=1):
+    def forward_word_extend_selection(self, argument: int = 1) -> None:
         if argument < 0:
             self.backward_word_extend_selection(-argument)
         if self.enable_selection and self.selection_mark < 0:
@@ -484,7 +488,7 @@ class ReadLineTextBuffer(TextLine):
         for _ in range(argument):
             self.point = _NextWordStart
 
-    def backward_word_extend_selection(self, argument=1):
+    def backward_word_extend_selection(self, argument: int = 1) -> None:
         if argument < 0:
             self.forward_word_extend_selection(-argument)
         if self.enable_selection and self.selection_mark < 0:
@@ -492,7 +496,7 @@ class ReadLineTextBuffer(TextLine):
         for _ in range(argument):
             self.point = _PrevWordStart
 
-    def forward_word_end_extend_selection(self, argument=1):
+    def forward_word_end_extend_selection(self, argument: int = 1) -> None:
         if argument < 0:
             self.backward_word_end_extend_selection(-argument)
         if self.enable_selection and self.selection_mark < 0:
@@ -500,7 +504,7 @@ class ReadLineTextBuffer(TextLine):
         for _ in range(argument):
             self.point = _NextWordEnd
 
-    def backward_word_end_extend_selection(self, argument=1):
+    def backward_word_end_extend_selection(self, argument: int = 1) -> None:
         if argument < 0:
             self.forward_word_end_extend_selection(-argument)
         if self.enable_selection and self.selection_mark < 0:
@@ -509,8 +513,7 @@ class ReadLineTextBuffer(TextLine):
             self.point = _PrevWordEnd
 
     # delete
-
-    def delete_selection(self):
+    def delete_selection(self) -> bool:
         if self.enable_selection and self.selection_mark >= 0:
             if self.selection_mark < self.point:
                 del self[self.selection_mark : self.point]
@@ -523,7 +526,7 @@ class ReadLineTextBuffer(TextLine):
             self.selection_mark = -1
             return False
 
-    def delete_char(self, argument=1):
+    def delete_char(self, argument: int = 1) -> None:
         if argument < 0:
             self.backward_delete_char(-argument)
         if self.delete_selection():
@@ -531,7 +534,7 @@ class ReadLineTextBuffer(TextLine):
         for _ in range(argument):
             del self[_Point]
 
-    def backward_delete_char(self, argument=1):
+    def backward_delete_char(self, argument: int = 1) -> None:
         if argument < 0:
             self.delete_char(-argument)
         if self.delete_selection():
@@ -541,7 +544,7 @@ class ReadLineTextBuffer(TextLine):
                 self.backward_char()
                 self.delete_char()
 
-    def forward_delete_word(self, argument=1):
+    def forward_delete_word(self, argument: int = 1) -> None:
         if argument < 0:
             self.backward_delete_word(-argument)
         if self.delete_selection():
@@ -549,7 +552,7 @@ class ReadLineTextBuffer(TextLine):
         for _ in range(argument):
             del self[_Point:_NextWordStart]
 
-    def backward_delete_word(self, argument=1):
+    def backward_delete_word(self, argument: int = 1) -> None:
         if argument < 0:
             self.forward_delete_word(-argument)
         if self.delete_selection():
@@ -557,19 +560,18 @@ class ReadLineTextBuffer(TextLine):
         for _ in range(argument):
             del self[_PrevWordStart:_Point]
 
-    def delete_current_word(self):
+    def delete_current_word(self) -> None:
         if not self.delete_selection():
             del self[_CurrentWord]
         self.selection_mark = -1
 
-    def delete_horizontal_space(self):
+    def delete_horizontal_space(self) -> None:
         if self[_Point] in " \t":
             del self[_PrevWordEnd:_NextWordStart]
         self.selection_mark = -1
 
     # Case
-
-    def upcase_word(self):
+    def upcase_word(self) -> None:
         p = self.point
         try:
             self[_CurrentWord] = self[_CurrentWord].upper()
@@ -577,7 +579,7 @@ class ReadLineTextBuffer(TextLine):
         except _NotAWordError:
             pass
 
-    def downcase_word(self):
+    def downcase_word(self) -> None:
         p = self.point
         try:
             self[_CurrentWord] = self[_CurrentWord].lower()
@@ -585,7 +587,7 @@ class ReadLineTextBuffer(TextLine):
         except _NotAWordError:
             pass
 
-    def capitalize_word(self):
+    def capitalize_word(self) -> None:
         p = self.point
         try:
             self[_CurrentWord] = self[_CurrentWord].capitalize()
@@ -594,8 +596,7 @@ class ReadLineTextBuffer(TextLine):
             pass
 
     # Transpose
-
-    def transpose_chars(self):
+    def transpose_chars(self) -> None:
         p2 = _Point(self)
         if p2 == 0:
             return
@@ -605,7 +606,7 @@ class ReadLineTextBuffer(TextLine):
         self[p2], self[p1] = self[p1], self[p2]
         self.point = p2 + 1
 
-    def transpose_words(self):
+    def transpose_words(self) -> None:
         word1 = TextLine(self)
         word2 = TextLine(self)
         if self.point == len(self):
@@ -623,69 +624,67 @@ class ReadLineTextBuffer(TextLine):
         self.point = stop2
 
     # Kill
-
-    def kill_line(self):
+    def kill_line(self) -> None:
         self.add_to_kill_ring(self[self.point :])
         del self.line_buffer[self.point :]
 
-    def kill_whole_line(self):
+    def kill_whole_line(self) -> None:
         self.add_to_kill_ring(self[:])
         del self[:]
 
-    def backward_kill_line(self):
+    def backward_kill_line(self) -> None:
         del self[_StartOfLine:_Point]
 
-    def unix_line_discard(self):
+    def unix_line_discard(self) -> None:
         del self[_StartOfLine:_Point]
 
-    def kill_word(self):
+    def kill_word(self) -> None:
         """Kills to next word ending"""
         del self[_Point:_NextWordEnd]
 
-    def backward_kill_word(self):
+    def backward_kill_word(self) -> None:
         """Kills to next word ending"""
         if not self.delete_selection():
             del self[_PrevWordStart:_Point]
         self.selection_mark = -1
 
-    def forward_kill_word(self):
+    def forward_kill_word(self) -> None:
         """Kills to next word ending"""
         if not self.delete_selection():
             del self[_Point:_NextWordEnd]
         self.selection_mark = -1
 
-    def unix_word_rubout(self):
+    def unix_word_rubout(self) -> None:
         if not self.delete_selection():
             del self[_PrevSpace:_Point]
         self.selection_mark = -1
 
-    def kill_region(self):
+    def kill_region(self) -> None:
         pass
 
-    def copy_region_as_kill(self):
+    def copy_region_as_kill(self) -> None:
         pass
 
-    def copy_backward_word(self):
+    def copy_backward_word(self) -> None:
         pass
 
-    def copy_forward_word(self):
+    def copy_forward_word(self) -> None:
         pass
 
-    def yank(self):
+    def yank(self) -> None:
         self.paste_from_kill_ring()
 
-    def yank_pop(self):
+    def yank_pop(self) -> None:
         pass
 
     # Mark
-
-    def set_mark(self):
+    def set_mark(self) -> None:
         self.mark = self.point
 
-    def exchange_point_and_mark(self):
+    def exchange_point_and_mark(self) -> None:
         pass
 
-    def copy_region_to_clipboard(self):  # ()
+    def copy_region_to_clipboard(self) -> None:  # ()
         """Copy the text in the region to the windows clipboard."""
         if self.enable_win32_clipboard:
             mark = min(self.mark, len(self.line_buffer))
@@ -697,7 +696,7 @@ class ReadLineTextBuffer(TextLine):
             toclipboard = "".join(self.line_buffer[begin:end])
             clipboard.set_clipboard_text(toclipboard)
 
-    def copy_selection_to_clipboard(self):  # ()
+    def copy_selection_to_clipboard(self) -> None:  # ()
         """Copy the text in the region to the windows clipboard."""
         if (
             self.enable_win32_clipboard
@@ -713,45 +712,41 @@ class ReadLineTextBuffer(TextLine):
             toclipboard = "".join(self.line_buffer[begin:end])
             clipboard.set_clipboard_text(toclipboard)
 
-    def cut_selection_to_clipboard(self):  # ()
+    def cut_selection_to_clipboard(self) -> None:  # ()
         self.copy_selection_to_clipboard()
         self.delete_selection()
 
-    # Paste
-
-    # Kill ring
-
-    def add_to_kill_ring(self, txt):
+    # Paste from the kill ring
+    def add_to_kill_ring(self, txt: TextLine) -> None:
         self.kill_ring = [txt]
         if kill_ring_to_clipboard:
             clipboard.set_clipboard_text(txt.get_line_text())
 
-    def paste_from_kill_ring(self):
+    def paste_from_kill_ring(self) -> None:
         if self.kill_ring:
-            self.insert_text(self.kill_ring[0])
+            self.insert_text(self.kill_ring[0])  # type: ignore[arg-type]
 
 
-##################################################################
-q = ReadLineTextBuffer("asff asFArw  ewrWErhg", point=8)
+q: TextLine = ReadLineTextBuffer("asff asFArw  ewrWErhg", point=8)
 q = TextLine("asff asFArw  ewrWErhg", point=8)
 
 
-def show_pos(buff, pos, chr="."):
+def show_pos(buff: TextLine, pos: int, chr: str = ".") -> str:
     l_n = len(buff.line_buffer)
 
-    def choice(is_bool):
+    def choice(is_bool: bool) -> str:
         if is_bool:
             return chr
         else:
             return " "
-
     return "".join([choice(pos == idx) for idx in range(l_n + 1)])
 
 
-def test_positioner(buff, points, positioner):
+def test_positioner(
+    buff: TextLine, points: Iterable[int], positioner: LinePositioner
+) -> None:
     print((" %s " % positioner.__class__.__name__).center(40, "-"))
     buffstr = buff.line_buffer
-
     print('"%s"' % (buffstr))
     for point in points:
         b = TextLine(buff, point=point)

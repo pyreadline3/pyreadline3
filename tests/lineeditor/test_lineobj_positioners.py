@@ -94,7 +94,7 @@ def test_line_slice_selects_word(
     line_slice: Callable[[TextLine], slice], point: int, expected: str
 ) -> None:
     line = at("foo bar baz", point)
-    assert line[line_slice].get_line_text() == expected
+    assert line[line_slice].get_line_text() == expected  # type: ignore[index]
 
 
 @pytest.mark.parametrize(

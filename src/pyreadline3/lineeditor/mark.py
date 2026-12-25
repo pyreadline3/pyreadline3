@@ -8,12 +8,17 @@
 
 """The positioner of the mark."""
 
+from __future__ import annotations
+
 # The class is moved unchanged from pyreadline3.lineeditor.lineobj, which is a
 # legacy file, and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D102
-# mypy: disable-error-code="no-untyped-def"
+import typing
 
 from .line_positioner import LinePositioner
+
+if typing.TYPE_CHECKING:
+    from .lineobj import TextLine
 
 __all__ = ["Mark"]
 
@@ -26,5 +31,5 @@ class Mark(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
     # from there. Keeping its old place keeps repr() and pickles unchanged.
     __module__ = "pyreadline3.lineeditor.lineobj"
 
-    def __call__(self, line):
+    def __call__(self, line: TextLine) -> int:
         return line.mark

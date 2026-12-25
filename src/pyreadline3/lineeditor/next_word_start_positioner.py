@@ -8,12 +8,18 @@
 
 """The positioner of the start of the next word."""
 
+from __future__ import annotations
+
 # The class comes from pyreadline3.lineeditor.lineobj, which is a legacy file,
 # and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D102
-# mypy: disable-error-code="no-untyped-def"
+# No docstrings: __doc__ stays None.
+# ruff: noqa: D101, D102
+import typing
 
 from .line_positioner import LinePositioner
+
+if typing.TYPE_CHECKING:
+    from .lineobj import TextLine
 
 __all__ = ["NextWordStart", "NextWordStartPositioner"]
 
@@ -21,8 +27,8 @@ __all__ = ["NextWordStart", "NextWordStartPositioner"]
 __all__ += ["LinePositioner"]
 
 
-class NextWordStartPositioner(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
-    def __call__(self, line):
+class NextWordStartPositioner(LinePositioner):
+    def __call__(self, line: TextLine) -> int:
         return line.next_start_segment(line.line_buffer, line.is_word_token)[line.point]
 
 

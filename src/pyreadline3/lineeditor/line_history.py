@@ -7,17 +7,24 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
+from __future__ import annotations
+
 import io
 import operator
 import os
 import re
 import string
 import sys
+import typing
 
 from ..logger import log
 from ..unicode_helper import ensure_str, ensure_unicode
 from . import lineobj
 from .end_of_line_positioner import EndOfLine as _EndOfLine
+
+if typing.TYPE_CHECKING:
+    from .._types import Any, Callable, Filename
+    from .lineobj import ReadLineTextBuffer, TextLine
 
 __all__ = ["LineHistory"]
 
@@ -32,17 +39,17 @@ class LineHistory(object):
     # from there. Keeping its old place keeps repr() and pickles unchanged.
     __module__ = "pyreadline3.lineeditor.history"
 
-    def __init__(self):
-        self.history = []
+    def __init__(self) -> None:
+        self.history: list[ReadLineTextBuffer] = []
         self._history_length = 100
         self._history_cursor = 0
         # Cannot expand unicode strings correctly on python2.4
         self.history_filename = os.path.expanduser(ensure_str("~/.history"))
-        self.lastcommand = None
+        self.lastcommand: Callable[..., Any] | None = None
         self.query = ""
         self.last_search_for = ""
 
-    def get_current_history_length(self):
+    def get_current_history_length(self) -> int:
         """Return the number of lines currently in the history.
         (This is different from get_history_length(), which returns
         the maximum number of lines that will be written to a history file.)"""
@@ -50,41 +57,41 @@ class LineHistory(object):
         log("get_current_history_length:%d" % value)
         return value
 
-    def get_history_length(self):
+    def get_history_length(self) -> int:
         """Return the desired length of the history file. Negative values imply
         unlimited history file size."""
         value = self._history_length
         log("get_history_length:%d" % value)
         return value
 
-    def get_history_item(self, index):
+    def get_history_item(self, index: int) -> str:
         """Return the current contents of history item at index (starts with index 1)."""
         item = self.history[index - 1]
         log("get_history_item: index:%d item:%r" % (index, item))
         return item.get_line_text()
 
-    def set_history_length(self, value):
+    def set_history_length(self, value: int) -> None:
         log("set_history_length: old:%d new:%d" % (self._history_length, value))
         self._history_length = value
 
-    def get_history_cursor(self):
+    def get_history_cursor(self) -> int:
         value = self._history_cursor
         log("get_history_cursor:%d" % value)
         return value
 
-    def set_history_cursor(self, value):
+    def set_history_cursor(self, value: int) -> None:
         log("set_history_cursor: old:%d new:%d" % (self._history_cursor, value))
         self._history_cursor = value
 
     history_length = property(get_history_length, set_history_length)
     history_cursor = property(get_history_cursor, set_history_cursor)
 
-    def clear_history(self):
+    def clear_history(self) -> None:
         """Clear readline history."""
         self.history[:] = []
         self.history_cursor = 0
 
-    def read_history_file(self, filename=None):
+    def read_history_file(self, filename: Filename | None = None) -> None:
         """Load a readline history file."""
         if filename is None:
             filename = self.history_filename
@@ -96,7 +103,7 @@ class LineHistory(object):
             self.history = []
             self.history_cursor = 0
 
-    def write_history_file(self, filename=None):
+    def write_history_file(self, filename: Filename | None = None) -> None:
         """Save a readline history file."""
         if filename is None:
             filename = self.history_filename
@@ -108,9 +115,9 @@ class LineHistory(object):
                 )
             )
 
-    def add_history(self, line):
+    def add_history(self, line: str | bytes | TextLine) -> None:
         """Append a line to the history buffer, as if it was the last line typed."""
-        line = ensure_unicode(line)
+        line = ensure_unicode(line)  # type: ignore[arg-type]
         if not hasattr(line, "get_line_text"):
             line = lineobj.ReadLineTextBuffer(line)
         if not line.get_line_text():
@@ -121,10 +128,10 @@ class LineHistory(object):
         ):
             pass
         else:
-            self.history.append(line)
+            self.history.append(line)  # type: ignore[arg-type]
         self.history_cursor = len(self.history)
 
-    def previous_history(self, current):  # (C-p)
+    def previous_history(self, current: ReadLineTextBuffer) -> None:  # (C-p)
         """Move back through the history list, fetching the previous command."""
         if self.history_cursor == len(self.history):
             # do not use add_history since we do not want to increment cursor
@@ -135,30 +142,30 @@ class LineHistory(object):
             current.set_line(self.history[self.history_cursor].get_line_text())
             current.point = _EndOfLine
 
-    def next_history(self, current):  # (C-n)
+    def next_history(self, current: ReadLineTextBuffer) -> None:  # (C-n)
         """Move forward through the history list, fetching the next command."""
         if self.history_cursor < len(self.history) - 1:
             self.history_cursor += 1
             current.set_line(self.history[self.history_cursor].get_line_text())
 
-    def beginning_of_history(self):  # (M-<)
+    def beginning_of_history(self) -> None:  # (M-<)
         """Move to the first line in the history."""
         self.history_cursor = 0
         if len(self.history) > 0:
             self.l_buffer = self.history[0]
 
-    def end_of_history(self, current):  # (M->)
+    def end_of_history(self, current: ReadLineTextBuffer) -> None:  # (M->)
         """Move to the end of the input history, i.e., the line currently
         being entered."""
         self.history_cursor = len(self.history)
         current.set_line(self.history[-1].get_line_text())
 
-    def reverse_search_history(self, searchfor, startpos=None):
+    def reverse_search_history(self, searchfor: str, startpos: int | None = None) -> str:
         if startpos is None:
             startpos = self.history_cursor
         origpos = startpos
 
-        result = lineobj.ReadLineTextBuffer("")
+        result: ReadLineTextBuffer | str = lineobj.ReadLineTextBuffer("")
 
         for idx, line in list(enumerate(self.history))[startpos:0:-1]:
             if searchfor in line:
@@ -186,14 +193,14 @@ class LineHistory(object):
         )
         return result
 
-    def forward_search_history(self, searchfor, startpos=None):
+    def forward_search_history(self, searchfor: str, startpos: int | None = None) -> str:
         if startpos is None:
             startpos = min(
                 self.history_cursor, max(0, self.get_current_history_length() - 1)
             )
         # origpos = startpos
 
-        result = lineobj.ReadLineTextBuffer("")
+        result: ReadLineTextBuffer | str = lineobj.ReadLineTextBuffer("")
 
         for idx, line in list(enumerate(self.history))[startpos:]:
             if searchfor in line:
@@ -220,7 +227,9 @@ class LineHistory(object):
         self.last_search_for = searchfor
         return result
 
-    def _search(self, direction, partial):
+    def _search(
+        self, direction: int, partial: ReadLineTextBuffer
+    ) -> ReadLineTextBuffer:
         try:
             if (
                 self.lastcommand != self.history_search_forward
@@ -268,13 +277,17 @@ class LineHistory(object):
         except IndexError:
             raise
 
-    def history_search_forward(self, partial):  # ()
+    def history_search_forward(  # ()
+        self, partial: ReadLineTextBuffer
+    ) -> ReadLineTextBuffer:
         """Search forward through the history for the string of characters
         between the start of the current line and the point. This is a
         non-incremental search. By default, this command is unbound."""
         return self._search(1, partial)
 
-    def history_search_backward(self, partial):  # ()
+    def history_search_backward(  # ()
+        self, partial: ReadLineTextBuffer
+    ) -> ReadLineTextBuffer:
         """Search backward through the history for the string of characters
         between the start of the current line and the point. This is a
         non-incremental search. By default, this command is unbound."""
