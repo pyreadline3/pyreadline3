@@ -28,8 +28,8 @@ from .._moved import moved_names as _moved_names
 from ..keysyms import KeyPress, make_key_press
 from ..logger import log
 from ..unicode_helper import ensure_str, ensure_unicode
-from .ansi import AnsiWriter
 from .ansi_state import AnsiState
+from .ansi_writer import AnsiWriter
 
 try:
     import ctypes.util

@@ -13,9 +13,10 @@ if is_ironpython:
         ) from x
 else:
     try:
+        from . import ansi  # noqa: F401, the old place stays an attribute
         from . import console as _console
-        from .ansi import AnsiWriter
         from .ansi_state import AnsiState
+        from .ansi_writer import AnsiWriter
         from .console import *
         from .console import Console, install_readline
         from .event import Event

@@ -24,4 +24,6 @@ if typing.TYPE_CHECKING:
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
-__all__: "list[str]" = []
+# Everything moved: a star import still gives the names it gave before, each
+# with its DeprecationWarning, until 4.0.
+__all__ = ["GetSetError", "ReadlineError"]

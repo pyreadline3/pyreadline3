@@ -15,6 +15,9 @@ name and then where to import it from now::
     "ReadlineError": "pyreadline3.error.ReadlineError (deprecated, now in
     pyreadline3.errors)"
 
+As for any other name, a moved name whose value is not recorded, such as a
+module or a regular expression, is not recorded under its old place either.
+
 A change of the file shows in the review of a pull request. A refactoring may
 add names, or mark one as deprecated, never remove or change one otherwise.
 After a deliberate change, write the file again with
@@ -102,7 +105,8 @@ def public_names() -> Dict[str, Dict[str, str]]:
         for attribute, new_module in moved.items():
             value = getattr(importlib.import_module(new_module), attribute)
             origin = describe(value)
-            attributes[attribute] = f"{origin} (deprecated, now in {new_module})"
+            if origin is not None:
+                attributes[attribute] = f"{origin} (deprecated, now in {new_module})"
         found[name] = dict(sorted(attributes.items()))
     return found
 

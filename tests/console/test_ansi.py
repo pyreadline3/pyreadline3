@@ -3,7 +3,7 @@ from typing import List, Optional, Tuple
 import pytest
 
 from pyreadline3.console import AnsiState, AnsiWriter
-from pyreadline3.console.ansi import (
+from pyreadline3.console.ansi_writer import (
     defaultstate,
     write_color,
     write_color_old,

@@ -26,6 +26,14 @@ Changed
 Deprecated
 ~~~~~~~~~~
 
+* ``pyreadline3.console.ansi``: the module is renamed after its class.
+  ``AnsiWriter`` imports from ``pyreadline3.console``, which exports it;
+  ``defaultstate``, ``write_color`` and the rest from
+  ``pyreadline3.console.ansi_writer``. The old place warns until 4.0 removes
+  it. A star import of such a module, whose names all moved, still gives
+  them, each with its warning; ``pyreadline3.error`` is another. Assigning to
+  a name of an old module no longer changes what the package uses; assign it
+  in the new module.
 * ``pyreadline3.console.console``: the ctypes structures ``CHAR_INFO``,
   ``CHAR_UNION``, ``CONSOLE_CURSOR_INFO``, ``CONSOLE_SCREEN_BUFFER_INFO``,
   ``COORD``, ``FOCUS_EVENT_RECORD``, ``INPUT_RECORD``, ``INPUT_UNION``,
