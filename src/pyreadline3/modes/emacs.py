@@ -40,6 +40,12 @@ if typing.TYPE_CHECKING:
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
+__all__ = ["EmacsMode"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += ["Point", "basemode", "commonprefix", "lineobj", "log"]
+
+
 
 class EmacsMode(
     _DigitArgumentMode, _IncrementalSearchPromptMode, _SearchPromptMode, basemode.BaseMode

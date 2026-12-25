@@ -7,6 +7,9 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
+__all__ = ["ESCAPE_SEQUENCE_TO_SPECIAL_KEY", "VALID_KEYS"]
+
+
 VALID_KEYS = set(
     [
         "cancel",

@@ -9,6 +9,9 @@
 
 from logging import Handler, LogRecord
 
+__all__ = ["NULLHandler"]
+
+
 
 class NULLHandler(Handler):
 

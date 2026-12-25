@@ -23,6 +23,17 @@ from ..logger import log
 from ..py3k_compat import is_callable, is_ironpython
 from ..unicode_helper import ensure_str, ensure_unicode
 
+__all__ = ["BaseMode"]
+
+# fmt: off
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += [
+    "ReadlineError", "clipboard", "commonprefix", "ensure_str", "ensure_unicode",
+    "history", "is_callable", "is_ironpython", "lineobj", "log",
+    "make_key_press_from_key_description",
+]
+# fmt: on
+
 
 class BaseMode(object):
     mode = "base"

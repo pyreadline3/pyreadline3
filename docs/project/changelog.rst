@@ -15,6 +15,13 @@ Changed
 * The ``DeprecationWarning`` of ``pyreadline3.console.ansi.AnsiState`` says
   to import it from ``pyreadline3.console``, which exports it, instead of
   ``pyreadline3.console.ansi_state``. Both give the same class.
+* Every module of the package lists its interface in ``__all__``. A
+  ``from module import *`` still gives every name of the package which it
+  gave before, until 4.0, except the names which moved to another module,
+  see "Deprecated". It no longer gives the names which a module only
+  imported, such as standard modules and the names of ``ctypes`` and
+  ``typing``; they stay attributes of the module. ``import readline`` and
+  the names of ``readline`` are unchanged.
 
 Deprecated
 ~~~~~~~~~~

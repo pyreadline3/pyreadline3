@@ -13,6 +13,11 @@ from ctypes import Structure, c_short
 
 from .input_union import INPUT_UNION
 
+__all__ = ["INPUT_RECORD"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += ["INPUT_UNION"]
+
 
 class INPUT_RECORD(Structure):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.console.console before, and still importable

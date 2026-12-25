@@ -7,6 +7,12 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
+__all__ = ["get_clipboard_text", "set_clipboard_text"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += ["GLOBAL_CLIPBOARD_BUFFER"]
+
+
 GLOBAL_CLIPBOARD_BUFFER = ""
 
 

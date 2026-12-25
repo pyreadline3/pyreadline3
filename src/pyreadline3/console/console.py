@@ -28,8 +28,8 @@ from .._moved import moved_names as _moved_names
 from ..keysyms import KeyPress, make_key_press
 from ..logger import log
 from ..unicode_helper import ensure_str, ensure_unicode
-from .ansi import AnsiWriter as AnsiWriter
-from .ansi_state import AnsiState as AnsiState
+from .ansi import AnsiWriter
+from .ansi_state import AnsiState
 
 try:
     import ctypes.util
@@ -38,6 +38,21 @@ try:
     from ctypes.wintypes import *
 except ImportError:
     raise ImportError("You need ctypes to run this code")
+
+__all__ = ["Console", "install_readline"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += [
+    "AnsiState", "AnsiWriter", "BLACK", "ENABLE_MOUSE_INPUT", "ENABLE_PROCESSED_INPUT",
+    "ENABLE_WINDOW_INPUT", "Event", "FARPROC", "FOCUS_EVENT", "GENERIC_READ",
+    "GENERIC_WRITE", "HOOKFUNC23", "KEY_EVENT", "KeyPress", "LPCVOID", "LPDWORD",
+    "LPVOID", "MENU_EVENT", "MOUSE_EVENT", "MOUSE_MOVED", "STD_INPUT_HANDLE",
+    "STD_OUTPUT_HANDLE", "VK_CONTROL", "VK_MENU", "VK_SHIFT", "VkKeyScan", "WHITE",
+    "WINDOW_BUFFER_SIZE_EVENT", "ensure_str", "ensure_unicode", "event", "func",
+    "funcs", "getconsole", "hook_wrapper_23", "key_modifiers", "log", "make_key_press",
+    "nolog", "readline_hook", "readline_ref", "split_block", "unicode_helper",
+]
+
 
 
 def nolog(string):

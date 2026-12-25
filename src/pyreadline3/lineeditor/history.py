@@ -28,6 +28,12 @@ if typing.TYPE_CHECKING:
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
+__all__ = ["LineHistory"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += ["ensure_str", "ensure_unicode", "lineobj", "log"]
+
+
 
 class LineHistory(object):
     def __init__(self):
