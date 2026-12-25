@@ -122,14 +122,13 @@ def test_console_module_does_not_give_the_structures(name: str) -> None:
     assert not hasattr(console, name)
 
 
-@pytest.mark.parametrize("name", ["Console", "ConsoleEvent"])
-def test_package_exports_the_console_classes(name: str) -> None:
-    assert getattr(pyreadline3.console, name) is getattr(console, name)
+def test_package_exports_the_console_class() -> None:
+    assert pyreadline3.console.Console is console.Console
 
 
 def test_an_input_record_reads_a_key_event() -> None:
     record = INPUT_RECORD()
-    record.EventType = console.KEY_EVENT
+    record.EventType = pyreadline3.console.KEY_EVENT
     record.Event.KeyEvent.bKeyDown = 1
     record.Event.KeyEvent.uChar.UnicodeChar = "a"
     record.Event.KeyEvent.wVirtualKeyCode = 0x41

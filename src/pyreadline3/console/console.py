@@ -9,8 +9,6 @@
 
 from __future__ import annotations
 
-from .event import Event
-
 """Cursor control and color for the Windows console.
 
 This was modeled after the C extension of the same name by Fredrik Lundh.
@@ -30,6 +28,15 @@ from ..logger import log
 from ..unicode_helper import ensure_str, ensure_unicode
 from .ansi_state import AnsiState
 from .ansi_writer import AnsiWriter
+from .console_event import (
+    FOCUS_EVENT,
+    KEY_EVENT,
+    MENU_EVENT,
+    MOUSE_EVENT,
+    MOUSE_MOVED,
+    WINDOW_BUFFER_SIZE_EVENT,
+    ConsoleEvent,
+)
 
 try:
     import ctypes.util
@@ -57,13 +64,6 @@ ENABLE_MOUSE_INPUT = 0x0010
 ENABLE_PROCESSED_INPUT = 0x0001
 WHITE = 0x7
 BLACK = 0
-MENU_EVENT = 0x0008
-KEY_EVENT = 0x0001
-MOUSE_MOVED = 0x0001
-MOUSE_EVENT = 0x0002
-WINDOW_BUFFER_SIZE_EVENT = 0x0004
-FOCUS_EVENT = 0x0010
-MENU_EVENT = 0x0008
 VK_SHIFT = 0x10
 VK_CONTROL = 0x11
 VK_MENU = 0x12
@@ -684,56 +684,6 @@ Console.WriteFile.argtypes = [HANDLE, LPCVOID, DWORD, LPDWORD, c_void_p]
 
 
 VkKeyScan = windll.user32.VkKeyScanA
-
-
-class ConsoleEvent(Event):
-    """Represent events from the console."""
-
-    def __init__(self, console: Console, input: _INPUT_RECORD) -> None:
-        """Initialize an event from the Windows input structure."""
-        self.type = "??"
-        self.serial = console.next_serial()
-        self.width = 0
-        self.height = 0
-        self.x = 0
-        self.y = 0
-        self.char = ""
-        self.keycode = 0
-        self.keysym = "??"
-        # a tuple with (control, meta, shift, keycode) for dispatch
-        self.keyinfo = None  # type: ignore[assignment]
-        self.width = None
-
-        if input.EventType == KEY_EVENT:
-            if input.Event.KeyEvent.bKeyDown:
-                self.type = "KeyPress"
-            else:
-                self.type = "KeyRelease"
-            self.char = input.Event.KeyEvent.uChar.UnicodeChar
-            self.keycode = input.Event.KeyEvent.wVirtualKeyCode
-            self.state = input.Event.KeyEvent.dwControlKeyState
-            self.keyinfo = make_key_press(self.char, self.state, self.keycode)
-
-        elif input.EventType == MOUSE_EVENT:
-            if input.Event.MouseEvent.dwEventFlags & MOUSE_MOVED:
-                self.type = "Motion"
-            else:
-                self.type = "Button"
-            self.x = input.Event.MouseEvent.dwMousePosition.X
-            self.y = input.Event.MouseEvent.dwMousePosition.Y
-            self.state = input.Event.MouseEvent.dwButtonState
-        elif input.EventType == WINDOW_BUFFER_SIZE_EVENT:
-            self.type = "Configure"
-            self.width = input.Event.WindowBufferSizeEvent.dwSize.X
-            self.height = input.Event.WindowBufferSizeEvent.dwSize.Y
-        elif input.EventType == FOCUS_EVENT:
-            if input.Event.FocusEvent.bSetFocus:
-                self.type = "FocusIn"
-            else:
-                self.type = "FocusOut"
-        elif input.EventType == MENU_EVENT:
-            self.type = "Menu"
-            self.state = input.Event.MenuEvent.dwCommandId
 
 
 def getconsole(buffer: int = 1) -> Console:

@@ -8,6 +8,7 @@ from typing import Any
 
 import pytest
 
+import pyreadline3.console
 from pyreadline3.console import console
 
 OLD = "pyreadline3.console.console"
@@ -56,7 +57,7 @@ def test_fields_use_the_structures_of_the_package(name: str) -> None:
 
 def test_structures_survive_pickling() -> None:
     record = moved("INPUT_RECORD")()
-    record.EventType = console.KEY_EVENT
+    record.EventType = pyreadline3.console.KEY_EVENT
     record.Event.KeyEvent.wVirtualKeyCode = 0x41
     with warnings.catch_warnings():
         warnings.simplefilter("error")
@@ -66,6 +67,9 @@ def test_structures_survive_pickling() -> None:
     assert ctypes.sizeof(copy) == ctypes.sizeof(moved("INPUT_RECORD"))
 
 
-def test_event_and_console_stay_in_the_console_module() -> None:
-    assert console.ConsoleEvent.__module__ == OLD
+def test_the_console_and_its_event_name_their_modules() -> None:
+    assert (
+        pyreadline3.console.ConsoleEvent.__module__
+        == "pyreadline3.console.console_event"
+    )
     assert console.Console.__module__ == OLD
