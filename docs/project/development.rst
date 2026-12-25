@@ -125,9 +125,10 @@ Tests
 
 * ``tests/``: unit tests, in the same directories as the code which they test:
   ``tests/lineeditor`` tests ``src/pyreadline3/lineeditor``, and
-  ``tests/rlmain`` tests ``rlmain.py``. The tests of the small top-level
-  modules, of ``import readline`` and of the rules of the repository are in
-  ``tests/`` itself.
+  ``tests/rlmain`` tests ``rlmain.py``. Each editing mode has a directory of
+  its own in ``tests/modes``, next to the helpers which they share.
+  The tests of the small top-level modules, of ``import readline`` and of the
+  rules of the repository are in ``tests/`` itself.
 * ``tests/terminal``: tests which start Python in a real Windows pseudo
   console, press keys and read the screen, with the ``pyte`` terminal
   emulator. Console behavior is tested this way, because a stand-in for the

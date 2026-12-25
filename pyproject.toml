@@ -332,7 +332,7 @@ module = ["tests.modes.common_event", "tests.modes.common_mock_console", "tests.
 disable_error_code = ["no-untyped-call", "no-untyped-def"]
 
 [[tool.mypy.overrides]]
-module = ["tests.modes.common_emacs_mode", "tests.modes.test_emacs_delete", "tests.modes.test_emacs_history", "tests.modes.test_emacs_keyinfo", "tests.modes.test_emacs_movement", "tests.modes.test_emacs_selection"]
+module = ["tests.modes.emacs.common_emacs_mode", "tests.modes.emacs.test_emacs_delete", "tests.modes.emacs.test_emacs_history", "tests.modes.emacs.test_emacs_keyinfo", "tests.modes.emacs.test_emacs_movement", "tests.modes.emacs.test_emacs_selection"]
 disable_error_code = ["assignment", "attr-defined", "no-untyped-call", "no-untyped-def", "var-annotated"]
 
 [[tool.mypy.overrides]]
@@ -348,6 +348,6 @@ module = "tests.test_misc"
 disable_error_code = ["no-untyped-def"]
 
 [[tool.mypy.overrides]]
-module = ["tests.modes.common_vi_editor", "tests.modes.common_vi_mode", "tests.modes.test_vi_part1", "tests.modes.test_vi_part2", "tests.modes.test_vi_part3", "tests.modes.test_vi_part4", "tests.modes.test_vi_part5", "tests.modes.test_vi_part6", "tests.modes.test_vi_part7", "tests.modes.test_vi_part8"]
+module = ["tests.modes.vi.common_vi_editor", "tests.modes.vi.common_vi_mode", "tests.modes.vi.test_vi_part1", "tests.modes.vi.test_vi_part2", "tests.modes.vi.test_vi_part3", "tests.modes.vi.test_vi_part4", "tests.modes.vi.test_vi_part5", "tests.modes.vi.test_vi_part6", "tests.modes.vi.test_vi_part7", "tests.modes.vi.test_vi_part8"]
 disable_error_code = ["assignment", "no-untyped-call", "no-untyped-def", "var-annotated"]
 # END LEGACY MYPY

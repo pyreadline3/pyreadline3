@@ -2,7 +2,7 @@
 
 import unittest
 
-from .common_event import keytext_to_keyinfo_and_event
+from ..common_event import keytext_to_keyinfo_and_event
 
 
 class TestsKeyinfo(unittest.TestCase):

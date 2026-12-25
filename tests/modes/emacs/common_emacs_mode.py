@@ -7,9 +7,9 @@ import pyreadline3.logger as logger
 from pyreadline3.logger import log
 from pyreadline3.modes.emacs import EmacsMode
 
-from .common_event import keytext_to_keyinfo_and_event
-from .common_mock_console import MockConsole
-from .common_mock_readline import MockReadline
+from ..common_event import keytext_to_keyinfo_and_event
+from ..common_mock_console import MockConsole
+from ..common_mock_readline import MockReadline
 
 logger.sock_silent = True
 logger.show_event = ["debug"]

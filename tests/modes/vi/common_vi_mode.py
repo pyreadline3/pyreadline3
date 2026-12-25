@@ -5,9 +5,9 @@
 
 from pyreadline3.modes.vi import ViMode
 
-from .common_event import keytext_to_keyinfo_and_event
-from .common_mock_console import MockConsole
-from .common_mock_readline import MockReadline
+from ..common_event import keytext_to_keyinfo_and_event
+from ..common_mock_console import MockConsole
+from ..common_mock_readline import MockReadline
 
 
 class ViModeTest(ViMode):

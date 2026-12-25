@@ -16,7 +16,7 @@ from pyreadline3.modes.vi import (
     vi_pos_word_short,
 )
 
-from .common_event import keytext_to_keyinfo_and_event
+from ..common_event import keytext_to_keyinfo_and_event
 from .common_vi_mode import ViModeTest
 
 
