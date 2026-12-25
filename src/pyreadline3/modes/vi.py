@@ -16,7 +16,7 @@ from .. import lineeditor
 from .._moved import moved_names as _moved_names
 from ..lineeditor import lineobj  # noqa: F401, modes.vi.lineobj
 from ..logger import log
-from . import basemode
+from . import base_mode, basemode  # noqa: F401, basemode: star import
 from .vi_event import ViEvent as _ViEvent
 from .vi_external_editor import ViExternalEditor as _ViExternalEditor
 from .vi_list import vi_list as _vi_list
@@ -49,7 +49,7 @@ __all__ += [
 # fmt: on
 
 
-class ViMode(basemode.BaseMode):
+class ViMode(base_mode.BaseMode):
     mode = "vi"
 
     def __init__(self, rlobj):

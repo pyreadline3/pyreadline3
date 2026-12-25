@@ -16,7 +16,7 @@ from ..lineeditor import EndOfLine as _EndOfLine
 from ..lineeditor import Point as Point
 from ..lineeditor import lineobj  # noqa: F401, modes.emacs.lineobj
 from ..logger import log
-from . import basemode
+from . import base_mode, basemode  # noqa: F401, basemode: star import
 from .digit_argument_mode import DigitArgumentMode as _DigitArgumentMode
 from .incremental_search_prompt_mode import (
     IncrementalSearchPromptMode as _IncrementalSearchPromptMode,
@@ -48,12 +48,12 @@ __all__ += ["Point", "basemode", "commonprefix", "lineobj", "log"]
 
 
 class EmacsMode(
-    _DigitArgumentMode, _IncrementalSearchPromptMode, _SearchPromptMode, basemode.BaseMode
+    _DigitArgumentMode, _IncrementalSearchPromptMode, _SearchPromptMode, base_mode.BaseMode
 ):
     mode = "emacs"
 
     def __init__(self, rlobj):
-        basemode.BaseMode.__init__(self, rlobj)
+        base_mode.BaseMode.__init__(self, rlobj)
         _IncrementalSearchPromptMode.__init__(self, rlobj)
         _SearchPromptMode.__init__(self, rlobj)
         _DigitArgumentMode.__init__(self, rlobj)

@@ -14,7 +14,7 @@ from .. import logger
 from ..lineeditor import EndOfLine as _EndOfLine
 from ..lineeditor import history, lineobj
 from ..logger import log
-from . import basemode
+from . import base_mode, basemode  # noqa: F401, basemode: star import
 
 __all__ = ["NotEmacsMode"]
 
@@ -26,7 +26,7 @@ __all__ += [
 # fmt: on
 
 
-class NotEmacsMode(basemode.BaseMode):
+class NotEmacsMode(base_mode.BaseMode):
     mode = "notemacs"
 
     def __init__(self, rlobj):
