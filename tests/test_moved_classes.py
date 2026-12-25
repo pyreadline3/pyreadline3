@@ -105,7 +105,8 @@ def test_ansi_state_is_the_same_class_in_both_modules() -> None:
     new = importlib.import_module("pyreadline3.console.ansi_state")
     with pytest.warns(DeprecationWarning, match="ansi.AnsiState is deprecated"):
         assert new.AnsiState is ansi.AnsiState
-    assert type(ansi.defaultstate) is new.AnsiState
+    writer = importlib.import_module("pyreadline3.console.ansi_writer")
+    assert type(writer.defaultstate) is new.AnsiState
 
 
 def test_an_ansi_state_survives_pickling() -> None:

@@ -166,7 +166,10 @@ the package import from it, what the documentation describes and what other
 projects are known to import. A new public name goes into ``__all__``, and a
 deprecated one never does. The other names which a star import of the module
 gave before it had ``__all__`` are added to it below, as a literal list, which
-type checkers can read, until 4.0; ``tests/test_module_all.py`` checks both.
+type checkers can read, until 4.0; ``tests/test_module_all.py`` checks both. A shim, an old module whose
+whole content moved, is the exception: its ``__all__`` lists the moved names
+which its star import gave before, so that the star import still gives them,
+each with its ``DeprecationWarning``.
 
 Documentation
 -------------
