@@ -12,8 +12,9 @@ Order of the releases
    modules of their own stay importable from their old place, with a
    ``DeprecationWarning``.
 2. **4.0**: the reorganization of the package, and the break of its API: the
-   deprecated names are removed. It needs Python 3.11 or newer: 3.8, 3.9 and
-   3.10 are past their support, and the last 3.x release stays for them.
+   deprecated names are removed, see :doc:`migration-4.0`. It needs Python
+   3.11 or newer: 3.8, 3.9 and 3.10 are past their support, and the last 3.x
+   release stays for them.
 3. **4.x**: the bug fixes, after the break of the API. Their pull requests
    wait until then.
 
@@ -90,7 +91,5 @@ Structure
 Version 4.0
 -----------
 
-* Remove the old places of the names which moved to modules of their own:
-  they warn since 3.6.0 or 3.7.0, see the :doc:`changelog`.
 * Drop the names which ``__all__`` keeps only for star imports, so that ``from module import *``
   gives only the interface of a module, its ``__all__``.

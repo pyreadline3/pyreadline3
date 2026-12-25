@@ -20,27 +20,17 @@ from glob import glob
 import pyreadline3
 
 from . import clipboard, console, logger
-from ._moved import moved_names as _moved_names
 from .console import MockConsole as _MockConsole
 from .errors import GetSetError, ReadlineError
 from .keysyms import make_key_press_from_key_description
-from .lineeditor import history, lineobj
+from .lineeditor import lineobj
 from .logger import log
 from .modes import editingmodes, mode_name
 from .py3k_compat import execfile, is_callable, is_ironpython
 from .unicode_helper import ensure_str, ensure_unicode
 
-_MOVED = {
-    "MockConsole": "pyreadline3.console",
-    "MockConsoleError": "pyreadline3.errors",
-}
-
 if typing.TYPE_CHECKING:
     from ._types import Any, Callable, Completer, Event, Filename, Hook, KeyPress
-    from .console import MockConsole as MockConsole
-    from .errors import MockConsoleError as MockConsoleError
-else:
-    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 # an attempt to implement readline for Python in Python using ctypes
 
@@ -58,7 +48,7 @@ __all__ = ["Readline"]
 __all__ += [
     "BaseReadline", "GetSetError", "ReadlineError", "clipboard", "console",
     "default_prompt", "editingmodes", "ensure_str", "ensure_unicode", "execfile",
-    "history", "is_callable", "is_ironpython", "lineobj", "log", "logger",
+    "is_callable", "is_ironpython", "lineobj", "log", "logger",
     "make_key_press_from_key_description", "pyreadline3",
 ]
 # fmt: on

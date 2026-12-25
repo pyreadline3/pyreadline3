@@ -1,6 +1,6 @@
-from . import emacs, emacs_mode, mode_name, vi  # noqa: F401, rlmain uses mode_name
+from . import emacs_mode, mode_name, vi  # noqa: F401, rlmain uses mode_name
 
-__all__ = ["emacs", "vi"]
+__all__ = ["emacs_mode", "vi"]
 
 editingmodes = [emacs_mode.EmacsMode, vi.ViMode]
 

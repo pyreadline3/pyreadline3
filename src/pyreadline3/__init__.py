@@ -32,20 +32,7 @@ from . import (
     rlmain,
     unicode_helper,
 )
-from ._moved import moved_names as _moved_names
 from .rlmain import *
-
-# The star import copies no name which rlmain serves with a warning.
-_MOVED = {
-    "MockConsole": "pyreadline3.console",
-    "MockConsoleError": "pyreadline3.errors",
-}
-
-if typing.TYPE_CHECKING:
-    from .console import MockConsole as MockConsole
-    from .errors import MockConsoleError as MockConsoleError
-else:
-    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 __all__ = [
     "clipboard",
@@ -72,7 +59,6 @@ __all__ += [
     "errors",
     "execfile",
     "glob",
-    "history",
     "is_callable",
     "is_ironpython",
     "keysyms",

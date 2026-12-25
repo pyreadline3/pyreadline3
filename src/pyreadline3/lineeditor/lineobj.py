@@ -12,7 +12,6 @@ from __future__ import annotations
 import typing
 
 from .. import clipboard
-from .._moved import moved_names as _moved_names
 from ..errors import NotAWordError as _NotAWordError
 from ..unicode_helper import biter, ensure_unicode
 from . import wordmatcher
@@ -33,54 +32,15 @@ from .start_of_line_positioner import StartOfLine as _StartOfLine
 from .word_end_positioner import WordEnd as _WordEnd  # noqa: F401, for all_positioners
 from .word_start_positioner import WordStart as _WordStart  # noqa: F401, for all_positioners
 
-_MOVED = {
-    "CurrentWord": "pyreadline3.lineeditor",
-    "EndOfLine": "pyreadline3.lineeditor",
-    "LinePositioner": "pyreadline3.lineeditor",
-    "LineSlice": "pyreadline3.lineeditor",
-    "Mark": "pyreadline3.lineeditor",
-    "NextChar": "pyreadline3.lineeditor",
-    "NextWordEnd": "pyreadline3.lineeditor",
-    "NextWordStart": "pyreadline3.lineeditor",
-    "NotAWordError": "pyreadline3.errors",
-    "Point": "pyreadline3.lineeditor",
-    "PointSlice": "pyreadline3.lineeditor",
-    "PrevChar": "pyreadline3.lineeditor",
-    "PrevSpace": "pyreadline3.lineeditor",
-    "PrevWordEnd": "pyreadline3.lineeditor",
-    "PrevWordStart": "pyreadline3.lineeditor",
-    "StartOfLine": "pyreadline3.lineeditor",
-    "WordEnd": "pyreadline3.lineeditor",
-    "WordStart": "pyreadline3.lineeditor",
-}
-
 if typing.TYPE_CHECKING:
     from typing_extensions import Self
 
     from .._types import Any, Iterable
-    from ..errors import NotAWordError as NotAWordError
-    from .current_word_line_slice import CurrentWord as CurrentWord
-    from .end_of_line_positioner import EndOfLine as EndOfLine
-    from .line_positioner import LinePositioner as LinePositioner
-    from .line_slice import LineSlice as LineSlice
-    from .mark import Mark as Mark
-    from .next_char_positioner import NextChar as NextChar
-    from .next_word_end_positioner import NextWordEnd as NextWordEnd
-    from .next_word_start_positioner import NextWordStart as NextWordStart
-    from .point_line_slice import PointSlice as PointSlice
-    from .point_positioner import Point as Point
-    from .prev_char_positioner import PrevChar as PrevChar
-    from .prev_space_positioner import PrevSpace as PrevSpace
-    from .prev_word_end_positioner import PrevWordEnd as PrevWordEnd
-    from .prev_word_start_positioner import PrevWordStart as PrevWordStart
-    from .start_of_line_positioner import StartOfLine as StartOfLine
-    from .word_end_positioner import WordEnd as WordEnd
-    from .word_start_positioner import WordStart as WordStart
+    from .line_positioner import LinePositioner
+    from .line_slice import LineSlice
 
     _Key = int | slice | LineSlice | LinePositioner
     _Text = typing.Union[str, list[str], "TextLine"]
-else:
-    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 __all__ = ["ReadLineTextBuffer", "kill_ring_to_clipboard"]
 

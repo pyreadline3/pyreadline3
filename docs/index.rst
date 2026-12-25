@@ -68,5 +68,6 @@ need it.
    project/development
    project/type-ignores
    project/changelog
+   project/migration-4.0
    project/roadmap
    project/license

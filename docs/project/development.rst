@@ -147,30 +147,19 @@ only goes up.
 Other projects import from the submodules. ``tests/public_names.json``
 records every public name of every module and where it is defined, and
 ``tests/test_public_names.py`` checks that it still holds. A refactoring may
-only add to the file, or mark a name as deprecated;
+only add to the file;
 ``uv run python -m tests.test_public_names`` writes it again.
 
 Every exception class of the package has a module of its own in the
 ``pyreadline3.errors`` package, which imports them all and lists them in
 its ``__all__``; code imports them from ``pyreadline3.errors``.
 
-A moved name stays importable from its old place, with a
-``DeprecationWarning``, until 4.0. The old module lists it in ``_MOVED``,
-which ``pyreadline3._moved`` turns into a module ``__getattr__``; the package
-itself imports every name from its new place, so that ``import readline``
-does not warn. A module which copies the names of an old module with
-``from ... import *`` needs a ``_MOVED`` of its own, as the star import does
-not copy the names which ``__getattr__`` serves.
-
 Every module lists its interface in ``__all__``: what the other modules of
 the package import from it, what the documentation describes and what other
-projects are known to import. A new public name goes into ``__all__``, and a
-deprecated one never does. The other names which a star import of the module
-gave before it had ``__all__`` are added to it below, as a literal list, which
-type checkers can read, until 4.0; ``tests/test_module_all.py`` checks both. A shim, an old module whose
-whole content moved, is the exception: its ``__all__`` lists the moved names
-which its star import gave before, so that the star import still gives them,
-each with its ``DeprecationWarning``.
+projects are known to import. A new public name goes into ``__all__``. The
+other names which a star import of the module gave before it had ``__all__``
+are added to it below, as a literal list, which type checkers can read, until
+4.0; ``tests/test_module_all.py`` checks both.
 
 Documentation
 -------------

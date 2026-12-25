@@ -7,7 +7,7 @@ import importlib
 import inspect
 import pickle
 import warnings
-from typing import Dict, List, Tuple, Type
+from typing import Type
 
 import pytest
 
@@ -19,7 +19,6 @@ from pyreadline3.errors import (
     MockConsoleError,
     ReadlineError,
 )
-from tests.test_public_names import module_names
 
 MOVED = [
     (ReadlineError, "pyreadline3.errors.readline_error"),
@@ -50,48 +49,6 @@ def test_get_set_error_is_still_a_readline_error() -> None:
     assert issubclass(GetSetError, ReadlineError)
 
 
-def moved_names() -> List[Tuple[str, str, str]]:
-    """Return the old module, the name and the new module of each moved name."""
-    found: List[Tuple[str, str, str]] = []
-    for name in module_names():
-        moved: Dict[str, str] = getattr(importlib.import_module(name), "_MOVED", {})
-        found.extend((name, attribute, new) for attribute, new in moved.items())
-    return found
-
-
-MOVED_NAMES = moved_names()
-
-
-def test_the_moved_names_are_found() -> None:
-    assert ("pyreadline3.error", "ReadlineError", "pyreadline3.errors") in (MOVED_NAMES)
-
-
-@pytest.mark.parametrize("old, name, new", MOVED_NAMES)
-def test_the_old_place_warns_once(old: str, name: str, new: str) -> None:
-    message = f"^{old}.{name} is deprecated and will be removed in 4.0; "
-    message += f"import it from {new}$"
-    with pytest.warns(DeprecationWarning, match=message.replace(".", r"\.")) as got:
-        value = getattr(importlib.import_module(old), name)
-    assert len(got) == 1
-    assert got[0].filename == __file__
-    assert value is getattr(importlib.import_module(new), name)
-    assert name in dir(importlib.import_module(old))
-
-
-@pytest.mark.parametrize("old, name, new", MOVED_NAMES)
-def test_the_new_place_does_not_warn(old: str, name: str, new: str) -> None:
-    with warnings.catch_warnings():
-        warnings.simplefilter("error")
-        exec(f"from {new} import {name}", {})
-
-
-@pytest.mark.parametrize("old", sorted({old for old, _, _ in MOVED_NAMES}))
-def test_an_unknown_name_is_still_missing(old: str) -> None:
-    module = importlib.import_module(old)
-    with pytest.raises(AttributeError, match=f"^module '{old}' has no attribute 'x'$"):
-        module.x  # noqa: B018
-
-
 def test_ansi_state_names_its_module() -> None:
     assert AnsiState.__module__ == "pyreadline3.console.ansi_state"
     assert AnsiState.__qualname__ == "AnsiState"
@@ -100,13 +57,9 @@ def test_ansi_state_names_its_module() -> None:
     assert AnsiState.__mro__ == (AnsiState, object)
 
 
-def test_ansi_state_is_the_same_class_in_both_modules() -> None:
-    ansi = importlib.import_module("pyreadline3.console.ansi")
-    new = importlib.import_module("pyreadline3.console.ansi_state")
-    with pytest.warns(DeprecationWarning, match="ansi.AnsiState is deprecated"):
-        assert new.AnsiState is ansi.AnsiState
+def test_the_default_state_is_an_ansi_state() -> None:
     writer = importlib.import_module("pyreadline3.console.ansi_writer")
-    assert type(writer.defaultstate) is new.AnsiState
+    assert type(writer.defaultstate) is AnsiState
 
 
 def test_an_ansi_state_survives_pickling() -> None:
@@ -130,17 +83,9 @@ def test_mock_console_names_its_module() -> None:
     assert MockConsole.__mro__ == (MockConsole, object)
 
 
-def test_mock_console_classes_are_the_same_in_both_modules() -> None:
-    rlmain = importlib.import_module("pyreadline3.rlmain")
-    console = importlib.import_module("pyreadline3.console.mock_console")
-    error = importlib.import_module("pyreadline3.errors")
-    with pytest.warns(DeprecationWarning, match="rlmain.MockConsole is deprecated"):
-        assert console.MockConsole is rlmain.MockConsole
-    with pytest.warns(DeprecationWarning, match="MockConsoleError is deprecated"):
-        assert error.MockConsoleError is rlmain.MockConsoleError
-    assert console.MockConsoleError is error.MockConsoleError
-    with pytest.raises(error.MockConsoleError):
-        console.MockConsole().size = 1
+def test_mock_console_raises_the_error_of_the_errors_package() -> None:
+    with pytest.raises(MockConsoleError):
+        MockConsole().size = 1
 
 
 EMACS_HELPERS = {
@@ -158,14 +103,6 @@ def test_emacs_helpers_name_their_module(name: str) -> None:
     assert cls.__qualname__ == name
     assert repr(cls) == f"<class '{EMACS_HELPERS[name]}.{name}'>"
     assert cls.__doc__ is None
-
-
-@pytest.mark.parametrize("name", sorted(EMACS_HELPERS))
-def test_emacs_helpers_are_the_same_in_both_modules(name: str) -> None:
-    emacs = importlib.import_module("pyreadline3.modes.emacs")
-    new = importlib.import_module(EMACS_HELPERS[name])
-    with pytest.warns(DeprecationWarning, match=f"emacs.{name} is deprecated"):
-        assert getattr(new, name) is getattr(emacs, name)
 
 
 def test_emacs_mode_keeps_its_bases_and_mro() -> None:
@@ -215,14 +152,6 @@ def test_vi_helpers_name_their_module(name: str) -> None:
     assert cls.__qualname__ == name
     assert repr(cls) == f"<class '{module}.{name}'>"
     assert cls.__doc__ == VI_HELPERS[name][1]
-
-
-@pytest.mark.parametrize("name", sorted(VI_HELPERS))
-def test_vi_helpers_are_the_same_in_both_modules(name: str) -> None:
-    vi = importlib.import_module("pyreadline3.modes.vi")
-    new = importlib.import_module("pyreadline3.modes." + VI_HELPERS[name][0])
-    with pytest.warns(DeprecationWarning, match=f"vi.{name} is deprecated"):
-        assert getattr(new, name) is getattr(vi, name)
 
 
 def test_vi_helpers_keep_their_bases() -> None:
