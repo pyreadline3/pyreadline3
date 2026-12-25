@@ -24,7 +24,9 @@ with its drive, the defaults apply. The file is read once, when
 ``readline`` is imported; changes need a new Python process. The path cannot
 be changed.
 
-Despite its extension, the file is a Python script. The functions of this page
+Despite its extension, the file is a Python script. Save it in UTF-8, with or
+without a byte order mark; in another encoding, characters outside ASCII are
+reported as an error. The functions of this page
 are available in it as global names, with no ``import``. A sample file is installed
 with the package, as ``pyreadline3/configuration/pyreadlineconfig.ini``
 in ``site-packages``. Copy it to your home folder and
