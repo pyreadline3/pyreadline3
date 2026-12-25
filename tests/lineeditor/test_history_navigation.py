@@ -118,6 +118,20 @@ def test_reverse_search_can_find_the_first_entry() -> None:
     assert make("alpha", "beta", "gamma").reverse_search_history("alp") == "alpha"
 
 
+def test_search_without_a_match_keeps_the_position() -> None:
+    history = make("alpha", "beta")
+    assert history.reverse_search_history("x") == ""
+    assert history.forward_search_history("x") == ""
+    assert history.history_cursor == 2
+
+
+def test_new_search_for_the_same_text_finds_the_newest_match_again() -> None:
+    history = make("alpha", "beta", "alpine")
+    history.reverse_search_history("al")
+    history.add_history("gamma")
+    assert history.reverse_search_history("al") == "alpine"
+
+
 def test_reverse_search_of_empty_history_gives_empty_text() -> None:
     assert LineHistory().reverse_search_history("a") == ""
 

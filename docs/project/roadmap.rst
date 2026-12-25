@@ -32,8 +32,6 @@ Bugs
   without quotes, so a temporary folder with a space in its path breaks it.
 * The startup hook runs only before the first input, and a pre-input hook
   which raises is removed. In CPython both run before every input.
-* :kbd:`Ctrl+R` fails with an ``IndexError`` when no line of the history
-  matches.
 * In the vi mode, :kbd:`Ctrl+D` ends the input although the line has text, and
   ``dd`` does nothing.
 

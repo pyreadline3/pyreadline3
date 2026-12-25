@@ -123,6 +123,14 @@ Fixed
   line buffer itself, which goes on changing with the next line.
 * **Ctrl+Shift+V** with a clipboard which is empty or has only blank lines
   does nothing. It failed with an ``IndexError``, and the line was lost.
+* **A search without a match** keeps the line, as in GNU readline.
+  :kbd:`Ctrl+R`, and :kbd:`Alt+P` or :kbd:`Alt+N` with :kbd:`Enter` or
+  :kbd:`Escape`, failed with an ``IndexError`` when no line of the history
+  matched, and the line was lost.
+* **A new search for the same text** finds the newest line again.
+  :kbd:`Ctrl+R` or :kbd:`Alt+P` skipped it when the search before was for the
+  same text. :kbd:`Alt+P` and :kbd:`Enter` without a text, again and again,
+  go on to every match; they stopped at the second one.
 
 Versions
 --------

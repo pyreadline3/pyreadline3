@@ -1,3 +1,5 @@
+import pytest
+
 from pyreadline3.modes.emacs_mode import EmacsMode
 from tests.modes.helpers import line_of, make_mode, press, type_text
 
@@ -108,3 +110,52 @@ def test_non_incremental_forward_search_starts_from_the_cursor() -> None:
     non_incremental(mode, "Alt-n", "tw")
     press(mode, "Return")
     assert line_of(mode) == "two"
+
+
+def test_incremental_search_without_a_match_keeps_the_line_shown() -> None:
+    mode = with_history("one", "two", text="draft")
+    mode.l_buffer.point = 0
+    press(mode, "Control-r")
+    type_text(mode, "x")
+    assert line_of(mode) == "draft"
+    press(mode, "BackSpace")
+    type_text(mode, "tx")
+    assert line_of(mode) == "two"
+
+
+@pytest.mark.parametrize("key", ["Control-r", "Control-s"])
+def test_search_for_the_typed_text_without_a_match_keeps_it(key: str) -> None:
+    mode = with_history("one", "two", text="draft")
+    press(mode, key, "F5")
+    assert line_of(mode) == "draft"
+
+
+@pytest.mark.parametrize("key", ["Alt-p", "Alt-n"])
+@pytest.mark.parametrize("end", ["Return", "Escape"])
+def test_non_incremental_search_without_a_match_keeps_the_line(
+    key: str, end: str
+) -> None:
+    mode = with_history("one", "two", text="draft")
+    mode.l_buffer.point = 2
+    non_incremental(mode, key, "xyz")
+    press(mode, end)
+    assert (line_of(mode), mode.l_buffer.point) == ("draft", 2)
+    assert mode.prompt == ">>> "
+
+
+def test_non_incremental_search_keeps_the_kill_ring() -> None:
+    mode = with_history("one", text="draft")
+    press(mode, "Escape", "Alt-p", "Escape", "Control-y")
+    assert line_of(mode) == "draft"
+
+
+def test_repeated_non_incremental_search_goes_on_to_every_match() -> None:
+    mode = with_history("tw1", "tw2", "one", "tw3", text="draft")
+    seen = []
+    for query in ("tw", "", ""):
+        non_incremental(mode, "Alt-p", query)
+        press(mode, "Return")
+        seen.append(line_of(mode))
+    assert seen == ["tw3", "tw2", "tw1"]
+    press(mode, "Alt->")
+    assert line_of(mode) == "draft"

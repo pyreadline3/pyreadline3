@@ -133,15 +133,8 @@ Findings of ``pyright``
 and file. ``make typecheck`` fails when there is one more or one less, see
 ``.github/scripts/check_pyright.py``.
 
-* ``reportArgumentType``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/configuration/startup.py``, 4 times: takes ``readline`` for the module of Unix, which Windows lacks; it is ours
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/console/console.py``, 91 times: the Windows functions become attributes of ``Console`` in a loop
-* ``reportCallIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportIncompatibleVariableOverride``, ``src/pyreadline3/modes/emacs_mode.py``: the prompt is ``bytes`` in some of its base classes and text in others
-* ``reportOperatorIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
-* ``reportOptionalOperand``, ``src/pyreadline3/lineeditor/line_history.py``, 6 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
-* ``reportOptionalOperand``, ``src/pyreadline3/modes/vi_mode.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
-* ``reportPossiblyUnboundVariable``, ``src/pyreadline3/modes/search_prompt_mode.py``: ``res`` is used only when there is a text to search, and then it is set; ``pyright`` does not see that both conditions are the same
-* ``reportReturnType``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``
 * ``reportUnsupportedDunderAll``, ``src/pyreadline3/lineeditor/__init__.py``, 3 times: names submodules, which exist once they are imported
 * ``reportWildcardImportFromLibrary``, ``src/pyreadline3/console/console.py``, 2 times: imports everything from ``ctypes``, which other projects import from here

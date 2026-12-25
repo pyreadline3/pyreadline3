@@ -59,18 +59,22 @@ class SearchPromptMode:  # noqa: D101, no docstring: __doc__ stays None
             if keyinfo.key_name == "return":
                 self.non_inc_query = self.non_inc_query or self.non_inc_last_query
                 self.non_inc_last_query = self.non_inc_query
-            if self.non_inc_query:
+            res = None
+            if self.non_inc_query and keyinfo.key_name == "return":
                 if self.non_inc_direction == -1:
                     res = history.reverse_search_history(self.non_inc_query)
                 else:
                     res = history.forward_search_history(self.non_inc_query)
+                if self.non_inc_query not in res:
+                    res = None
 
             self._bell()
             self.prompt = self.non_inc_oldprompt
             self.process_keyevent_queue = self.process_keyevent_queue[:-1]
-            self._history.history_cursor = len(self._history.history)
-            if keyinfo.key_name == "escape" or not self.non_inc_query:
-                self.l_buffer = self.non_inc_oldline
+            if res is None:
+                self.l_buffer.set_line(
+                    self.non_inc_oldline.get_line_text(), self.non_inc_oldline.point
+                )
             else:
                 self.l_buffer.set_line(res)
             return False
@@ -87,6 +91,7 @@ class SearchPromptMode:  # noqa: D101, no docstring: __doc__ stays None
         self.non_inc_query = ""
         self.non_inc_oldprompt = self.prompt
         self.non_inc_oldline = self.l_buffer.copy()
+        self._history.keep_typed_line(self.l_buffer)
         self.l_buffer.reset_line()
         # Python gives the prompt as bytes, which "+" does not take.
         self.prompt = _ensure_unicode(self.non_inc_oldprompt) + ":"
