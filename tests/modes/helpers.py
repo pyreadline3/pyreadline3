@@ -5,7 +5,7 @@ from typing import Any, Optional, Type, TypeVar
 from unittest import mock
 
 from pyreadline3.keysyms import KeyPress, make_key_press_from_key_description
-from pyreadline3.modes.basemode import BaseMode
+from pyreadline3.modes.base_mode import BaseMode
 
 ModeT = TypeVar("ModeT", bound=BaseMode)
 

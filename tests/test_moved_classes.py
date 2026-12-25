@@ -175,7 +175,7 @@ def test_emacs_mode_keeps_its_bases_and_mro() -> None:
     )
     search = importlib.import_module("pyreadline3.modes.search_prompt_mode")
     leave = importlib.import_module("pyreadline3.errors")
-    basemode = importlib.import_module("pyreadline3.modes.basemode")
+    basemode = importlib.import_module("pyreadline3.modes.base_mode")
     assert emacs.EmacsMode.__bases__ == (
         digit.DigitArgumentMode,
         isearch.IncrementalSearchPromptMode,
