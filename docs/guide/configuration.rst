@@ -7,8 +7,12 @@ Configuration
    the user who runs Python, every time the ``readline`` module is first
    imported. Anyone who can write the file can run code in every Python
    program of that user. Keep it in your home folder, do not copy one from a
-   source you do not trust, and do not make it writable by others. An error
-   in the file, such as a typo, raises an exception from ``import readline``.
+   source you do not trust, and do not make it writable by others.
+
+An error in the file, such as a typo, is reported on the standard error with
+the file and the line, as GNU readline does for ``~/.inputrc``. The lines
+before the error take effect, the rest of the file does not, and
+``import readline`` goes on.
 
 The file
 --------

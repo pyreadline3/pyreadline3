@@ -16,6 +16,10 @@ Fixed
   ``set_input_color`` color the prompt and the text typed. They raised
   ``AttributeError``, which made ``import readline`` fail, and the colors
   they set were reset afterwards.
+* **Errors in the settings file** are reported on the standard error with the
+  file and the line, and ``import readline`` goes on with the lines before
+  the error, as GNU readline does. Any error, such as a typo, made
+  ``import readline`` fail, and with it the interactive prompt.
 
 Versions
 --------
