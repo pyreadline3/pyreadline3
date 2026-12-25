@@ -147,15 +147,20 @@ def test_control_d_on_an_empty_line_signals_end_of_file() -> None:
         press(make_mode(ViMode), "Control-d")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Control-d raises EOFError even when the line holds text",
-)
-def test_control_d_on_text_does_not_signal_end_of_file() -> None:
-    # GNU readline accepts the line, as Return does.
+@pytest.mark.parametrize("key", ["Control-d", "Control-z"])
+def test_end_of_file_keys_accept_a_line_with_text(key: str) -> None:
+    # GNU readline does so with Ctrl+D.
     mode = make_mode(ViMode)
     type_text(mode, "abc")
-    assert press(mode, "Control-d") is True
+    assert press(mode, key) is True
+    assert line_of(mode) == "abc"
+    assert mode._history.get_history_item(1) == "abc"
+
+
+def test_control_d_in_command_mode() -> None:
+    assert press(command_mode("abc"), "Control-d") is True
+    with pytest.raises(EOFError):
+        press(command_mode(""), "Control-d")
 
 
 def test_backspace_in_insert_mode_deletes_the_previous_character() -> None:
