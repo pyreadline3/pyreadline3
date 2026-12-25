@@ -224,3 +224,19 @@ def test_base_positioner_is_abstract() -> None:
 def test_word_end_is_the_same_from_every_letter_of_a_word() -> None:
     end_of_word: Any = WordEnd
     assert end_of_word(at("foo bar baz", 6)) == end_of_word(at("foo bar baz", 4))
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("Point", "     ^      "),
+        ("StartOfLine", "^           "),
+        ("EndOfLine", "           ^"),
+        ("NextWordStart", "        ^   "),
+        ("PrevWordStart", "    ^       "),
+    ],
+)
+def test_show_pos_marks_the_position(name: str, expected: str) -> None:
+    line = at("foo bar baz", 5)
+    positioner = dict(lineobj.all_positioners)[name]
+    assert lineobj.show_pos(line, positioner(line), "^") == expected

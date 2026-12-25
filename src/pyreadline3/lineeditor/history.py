@@ -278,17 +278,3 @@ class LineHistory(object):
         non-incremental search. By default, this command is unbound."""
 
         return self._search(-1, partial)
-
-
-if __name__ == "__main__":
-    q = LineHistory()
-    r = LineHistory()
-    s = LineHistory()
-    RL = lineobj.ReadLineTextBuffer
-    q.add_history(RL("aaaa"))
-    q.add_history(RL("aaba"))
-    q.add_history(RL("aaca"))
-    q.add_history(RL("akca"))
-    q.add_history(RL("bbb"))
-    q.add_history(RL("ako"))
-    r.add_history(RL("ako"))

@@ -44,6 +44,18 @@ def test_escape_sets_the_windows_attribute(escape: str, attribute: int) -> None:
     assert colored(f"\x1b[{escape}mx") == (1, [(attribute, "x")])
 
 
+@pytest.mark.parametrize(
+    ("style", "extra"),
+    [("0", 0), ("1", BOLD), ("0;7", INVERSE), ("1;7", BOLD | INVERSE)],
+)
+def test_a_line_of_all_colors(style: str, extra: int) -> None:
+    names = ["red", "green", "yellow", "blue", "magenta", "cyan", "white"]
+    text = "".join(f"\x1b[{style};{31 + n}m{name}" for n, name in enumerate(names))
+    colors = [4, 2, 6, 1, 5, 3, 7]
+    expected = [(color | extra, name) for color, name in zip(colors, names)]
+    assert colored(text + "\x1b[0m") == (len("".join(names)), expected)
+
+
 def test_reset_returns_to_the_default_state() -> None:
     assert colored("\x1b[31mred\x1b[0m!") == (4, [(4, "red"), (7, "!")])
 

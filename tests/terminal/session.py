@@ -3,7 +3,7 @@
 import os
 import sys
 import time
-from typing import Callable, Dict, List, Optional
+from typing import Callable, Dict, List, Optional, Tuple
 
 import pyte
 
@@ -60,6 +60,18 @@ class Session:
         """The column and the line of the cursor, from zero."""
         self.update()
         return (self._screen.cursor.x, self._screen.cursor.y)
+
+    def colors(self, line: int, columns: int) -> List[Tuple[str, str]]:
+        """The start of a line as runs of text with one color, with it."""
+        self.update()
+        runs: List[Tuple[str, str]] = []
+        for x in range(columns):
+            cell = self._screen.buffer[line][x]
+            if runs and runs[-1][1] == cell.fg:
+                runs[-1] = (runs[-1][0] + cell.data, cell.fg)
+            else:
+                runs.append((cell.data, cell.fg))
+        return runs
 
     def wait_until(self, condition: Callable[[], bool], seconds: float = 15) -> None:
         """Wait until the condition holds, and fail with the screen if it never does."""
