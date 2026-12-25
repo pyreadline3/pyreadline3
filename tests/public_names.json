@@ -25,7 +25,8 @@
     "is_callable": "pyreadline3.py3k_compat.is_callable",
     "log": "pyreadline3.logger.log.log",
     "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description",
-    "settings_file": "pyreadline3.settings_file.settings_file"
+    "settings_file": "pyreadline3.settings_file.settings_file",
+    "switch_editing_mode": "pyreadline3.editing_mode.switch_editing_mode"
   },
   "pyreadline3.clipboard": {
     "get_clipboard_text_and_convert": "pyreadline3.clipboard.get_clipboard_text_and_convert.get_clipboard_text_and_convert",
@@ -212,6 +213,9 @@
   "pyreadline3.console.window_buffer_size_record": {
     "COORD": "pyreadline3.console.coord.COORD",
     "WINDOW_BUFFER_SIZE_RECORD": "pyreadline3.console.window_buffer_size_record.WINDOW_BUFFER_SIZE_RECORD"
+  },
+  "pyreadline3.editing_mode": {
+    "switch_editing_mode": "pyreadline3.editing_mode.switch_editing_mode"
   },
   "pyreadline3.errors": {
     "EscapeHistory": "pyreadline3.errors.escape_history.EscapeHistory",

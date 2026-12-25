@@ -21,6 +21,7 @@ import pyreadline3
 
 from . import logger
 from .console import MockConsole
+from .editing_mode import switch_editing_mode
 from .keysyms import make_key_press_from_key_description
 from .lineeditor import TextLine
 from .logger import log
@@ -272,30 +273,30 @@ class BaseReadline:
         mode = self.editingmodes[0].mode
 
         def setmode(name: str) -> None:
-            self.mode = modes[mode_name.present_mode_name(name)]
+            switch_editing_mode(self, mode_name.present_mode_name(name))
 
         def bind_key(key: str, name: str | Callable[..., Any]) -> None:
             import types
 
             if is_callable(name):
-                modes[mode]._bind_key(key, types.MethodType(name, modes[mode]))  # type: ignore[arg-type]
-            elif hasattr(modes[mode], name):  # type: ignore[arg-type]
-                modes[mode]._bind_key(key, getattr(modes[mode], name))  # type: ignore[arg-type]
+                self.mode._bind_key(key, types.MethodType(name, self.mode))  # type: ignore[arg-type]
+            elif hasattr(self.mode, name):  # type: ignore[arg-type]
+                self.mode._bind_key(key, getattr(self.mode, name))  # type: ignore[arg-type]
             else:
                 print("Trying to bind unknown command '%s' to key '%s'" % (name, key))
 
         def un_bind_key(key: str) -> None:
             keyinfo = make_key_press_from_key_description(key).tuple()
-            if keyinfo in modes[mode].key_dispatch:
-                del modes[mode].key_dispatch[keyinfo]
+            if keyinfo in self.mode.key_dispatch:
+                del self.mode.key_dispatch[keyinfo]
 
         def bind_exit_key(key: str) -> None:
-            modes[mode]._bind_exit_key(key)
+            self.mode._bind_exit_key(key)
 
         def un_bind_exit_key(key: str) -> None:
             keyinfo = make_key_press_from_key_description(key).tuple()
-            if keyinfo in modes[mode].exit_dispatch:
-                del modes[mode].exit_dispatch[keyinfo]
+            if keyinfo in self.mode.exit_dispatch:
+                del self.mode.exit_dispatch[keyinfo]
 
         def setkill_ring_to_clipboard(killring: bool) -> None:
             from .lineeditor import lineobj as _lineobj
@@ -307,9 +308,6 @@ class BaseReadline:
                 os.path.expanduser(filename)
             )
 
-        def setbellstyle(mode: str) -> None:
-            self.bell_style = mode
-
         def disable_readline(mode: bool) -> None:
             self.disable_readline = mode
 
@@ -320,7 +318,7 @@ class BaseReadline:
             log("allow_ctrl_c:%s:%s" % (self.allow_ctrl_c, mode))
             self.allow_ctrl_c = mode
 
-        def setbellstyle(mode: str) -> None:  # type: ignore[no-redef]
+        def setbellstyle(mode: str) -> None:
             self.bell_style = mode
 
         def show_all_if_ambiguous(mode: str) -> None:
