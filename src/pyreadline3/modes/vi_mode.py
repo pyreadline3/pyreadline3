@@ -43,6 +43,10 @@ class ViMode(ViUndo):
             if lineeditor.EndOfLine(self.l_buffer) == 0:
                 raise EOFError
         dispatch_func: Command = self.key_dispatch.get(keytuple, self.vi_key)
+        if self._vi_command and self._vi_command.is_pending:
+            # Another key, such as an arrow, ends a command which waits for one.
+            if dispatch_func not in (self.vi_key, self.vi_escape, self.vi_backspace):
+                self._vi_command.cancel()
         log("readline from keyboard:%s->%s" % (keytuple, dispatch_func))
         r = dispatch_func(keyinfo)
         command = self._vi_command
@@ -116,8 +120,8 @@ class ViMode(ViUndo):
                 self._vi_command = ViCommand(self)
             self.vi_set_insert_mode(False)
             self.l_buffer.point = lineeditor.PrevChar
-        elif self._vi_command and self._vi_command.is_replace_one:
-            self._vi_command.add_char(e.char)
+        elif self._vi_command and self._vi_command.is_pending:
+            self._vi_command.cancel()
         else:
             self.vi_error()
 

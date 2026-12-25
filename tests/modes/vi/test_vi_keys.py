@@ -3,18 +3,7 @@ import pytest
 from pyreadline3.modes import ViMode
 from tests.modes.helpers import line_of, make_mode, press, type_text
 
-
-def command_mode(text: str, point: int = 0) -> ViMode:
-    """Type text in insert mode, leave it with Escape and go to point."""
-    mode = make_mode(ViMode)
-    type_text(mode, text)
-    press(mode, "Escape")
-    mode.l_buffer.point = point
-    return mode
-
-
-def state(mode: ViMode) -> tuple[str, int]:
-    return line_of(mode), mode.l_buffer.point
+from .command_mode import command_mode, state
 
 
 def test_mode_starts_in_insert_mode_and_inserts_typed_text() -> None:

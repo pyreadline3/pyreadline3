@@ -175,6 +175,11 @@ Fixed
   ``x`` on an empty line, no longer clears the text kept before.
 * **After R in the vi mode**, ``p`` and ``P`` insert the text. They wrote it over
   the line, and failed with an ``IndexError`` at its end.
+* **Canceled commands in the vi mode**: :kbd:`Escape`, an arrow key or a key
+  which makes no sense there ends a command such as ``d``, ``3`` or ``f`` which
+  waits for more, and so does a motion which fails, such as ``fz`` without a
+  ``z``. The command went on with the next keys: ``d``, :kbd:`Escape`, ``w``
+  deleted a word.
 
 Versions
 --------

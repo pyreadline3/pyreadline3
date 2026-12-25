@@ -88,6 +88,9 @@ class ViEditKeys(ViMotionKeys):
         self.readline.l_buffer.point = len(self.readline.l_buffer.line_buffer)
 
     def start_action(self, action: Callable[[], None]) -> None:
+        if self.action not in (self.movement, action):
+            self.error()
+            return
         if self.action != action:
             self.is_edit = action != self.yank
             self.state = VI_ACTION
@@ -159,6 +162,7 @@ class ViEditKeys(ViMotionKeys):
 
     def key_p(self, char: str) -> None:
         if not self.readline._vi_yank_buffer:
+            self.error()
             return
         self.is_edit = True
         self.readline.vi_save_line()
@@ -172,6 +176,7 @@ class ViEditKeys(ViMotionKeys):
 
     def key_P(self, char: str) -> None:
         if not self.readline._vi_yank_buffer:
+            self.error()
             return
         self.is_edit = True
         self.readline.vi_save_line()
