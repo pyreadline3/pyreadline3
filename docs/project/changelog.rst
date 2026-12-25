@@ -110,6 +110,12 @@ Fixed
   first key of the next line, so :kbd:`Alt+3`, :kbd:`Enter` and :kbd:`x` typed
   ``xxx``. The arrow keys, :kbd:`Backspace`, :kbd:`Space` and other keys with
   a name take the count. They did nothing.
+* **The line being typed** comes back with :kbd:`Down`, :kbd:`Ctrl+N` and
+  :kbd:`Alt+>` after a look at the history. :kbd:`Down` stayed on the last
+  line which it found, or emptied the line, and :kbd:`Alt+>` gave the last
+  line of the history, or failed with an ``IndexError`` and lost the line when
+  the history was empty. :kbd:`Ctrl+P` no longer leaves the unfinished line
+  in the history.
 
 Versions
 --------
