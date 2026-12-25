@@ -228,7 +228,7 @@ show_error_codes = true
 
 # The older modules have no annotations yet, and the tests have to call them.
 [[tool.mypy.overrides]]
-module = "tests.unit.*"
+module = ["tests.console.*", "tests.lineeditor.*", "tests.modes.*", "tests.rlmain_support", "tests.test_moved_classes", "tests.test_rlmain_mock_console"]
 disallow_untyped_calls = false
 
 # BEGIN LEGACY MYPY
@@ -328,19 +328,19 @@ module = "readline"
 disable_error_code = ["no-untyped-call", "no-untyped-def", "unused-ignore"]
 
 [[tool.mypy.overrides]]
-module = ["tests.common_event", "tests.common_mock_console", "tests.common_mock_readline"]
+module = ["tests.modes.common_event", "tests.modes.common_mock_console", "tests.modes.common_mock_readline"]
 disable_error_code = ["no-untyped-call", "no-untyped-def"]
 
 [[tool.mypy.overrides]]
-module = ["tests.common_emacs_mode", "tests.test_emacs_delete", "tests.test_emacs_history", "tests.test_emacs_keyinfo", "tests.test_emacs_movement", "tests.test_emacs_selection"]
+module = ["tests.modes.common_emacs_mode", "tests.modes.test_emacs_delete", "tests.modes.test_emacs_history", "tests.modes.test_emacs_keyinfo", "tests.modes.test_emacs_movement", "tests.modes.test_emacs_selection"]
 disable_error_code = ["assignment", "attr-defined", "no-untyped-call", "no-untyped-def", "var-annotated"]
 
 [[tool.mypy.overrides]]
-module = ["tests.test_history_empty_search", "tests.test_history_prev_next", "tests.test_history_prev_next1", "tests.test_history_search_incr"]
+module = ["tests.lineeditor.test_history_empty_search", "tests.lineeditor.test_history_prev_next", "tests.lineeditor.test_history_prev_next1", "tests.lineeditor.test_history_search_incr"]
 disable_error_code = ["attr-defined", "no-untyped-call", "no-untyped-def"]
 
 [[tool.mypy.overrides]]
-module = ["tests.test_lineeditor_copy", "tests.test_lineeditor_linepos", "tests.test_lineeditor_linepos2", "tests.test_lineeditor_linepos3", "tests.test_lineeditor_movement"]
+module = ["tests.lineeditor.test_lineeditor_copy", "tests.lineeditor.test_lineeditor_linepos", "tests.lineeditor.test_lineeditor_linepos2", "tests.lineeditor.test_lineeditor_linepos3", "tests.lineeditor.test_lineeditor_movement"]
 disable_error_code = ["call-arg", "no-untyped-call", "no-untyped-def"]
 
 [[tool.mypy.overrides]]
@@ -348,6 +348,6 @@ module = "tests.test_misc"
 disable_error_code = ["no-untyped-def"]
 
 [[tool.mypy.overrides]]
-module = ["tests.common_vi_editor", "tests.common_vi_mode", "tests.test_vi_part1", "tests.test_vi_part2", "tests.test_vi_part3", "tests.test_vi_part4", "tests.test_vi_part5", "tests.test_vi_part6", "tests.test_vi_part7", "tests.test_vi_part8"]
+module = ["tests.modes.common_vi_editor", "tests.modes.common_vi_mode", "tests.modes.test_vi_part1", "tests.modes.test_vi_part2", "tests.modes.test_vi_part3", "tests.modes.test_vi_part4", "tests.modes.test_vi_part5", "tests.modes.test_vi_part6", "tests.modes.test_vi_part7", "tests.modes.test_vi_part8"]
 disable_error_code = ["assignment", "no-untyped-call", "no-untyped-def", "var-annotated"]
 # END LEGACY MYPY

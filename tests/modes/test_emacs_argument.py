@@ -1,7 +1,7 @@
 import pytest
 
 from pyreadline3.modes.emacs import EmacsMode
-from tests.unit.helpers import line_of, make_mode, press, type_text
+from tests.modes.helpers import line_of, make_mode, press, type_text
 
 
 def new(text: str = "") -> EmacsMode:

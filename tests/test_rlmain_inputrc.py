@@ -6,7 +6,7 @@ import pytest
 from pyreadline3.keysyms import make_key_press_from_key_description
 from pyreadline3.lineeditor import lineobj
 from pyreadline3.modes.vi import ViMode
-from tests.unit.rlmain_support import make_readline
+from tests.rlmain_support import make_readline
 
 
 @pytest.fixture

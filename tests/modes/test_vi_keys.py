@@ -3,7 +3,7 @@ from typing import Tuple
 import pytest
 
 from pyreadline3.modes.vi import ViMode
-from tests.unit.helpers import line_of, make_mode, press, type_text
+from tests.modes.helpers import line_of, make_mode, press, type_text
 
 
 def command_mode(text: str, point: int = 0) -> ViMode:

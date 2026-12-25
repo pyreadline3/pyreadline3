@@ -6,7 +6,7 @@ import pytest
 
 from pyreadline3.modes import basemode
 from pyreadline3.modes.emacs import EmacsMode
-from tests.unit.helpers import line_of, make_mode
+from tests.modes.helpers import line_of, make_mode
 
 
 def completer_for(words: List[str]) -> Any:

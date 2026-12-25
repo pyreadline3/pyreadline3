@@ -4,7 +4,7 @@ import pytest
 
 from pyreadline3.keysyms import KeyPress
 from pyreadline3.modes.emacs import EmacsMode
-from tests.unit.helpers import key_event, line_of, make_mode, press, type_text
+from tests.modes.helpers import key_event, line_of, make_mode, press, type_text
 
 
 def new(text: str = "", point: Optional[int] = None) -> EmacsMode:

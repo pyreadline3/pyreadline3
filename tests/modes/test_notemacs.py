@@ -4,7 +4,7 @@ from typing import Any
 import pytest
 
 from pyreadline3.modes.notemacs import NotEmacsMode
-from tests.unit.helpers import key_event, line_of, make_mode
+from tests.modes.helpers import key_event, line_of, make_mode
 
 
 def event(description: str) -> Any:
