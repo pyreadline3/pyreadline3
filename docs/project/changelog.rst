@@ -17,6 +17,7 @@ Versions
 .. toctree::
    :maxdepth: 2
 
+   changelog/5.0
    changelog/4.0
    changelog/3.8
    changelog/3.7

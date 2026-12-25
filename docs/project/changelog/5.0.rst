@@ -1,0 +1,21 @@
+5.0
+===
+
+5.0.0 (2026-12-25)
+------------------
+
+:release:`5.0.0`
+
+Removes the old places of the names which moved in 4.0, and changes nothing
+else. Code which uses only ``import readline`` needs no change. For code which
+imports from inside ``pyreadline3``, see :doc:`/project/migration-5.0`.
+
+Removed
+~~~~~~~
+
+* The old places of the names which moved in 4.0, and which warned since:
+  ``TextLine``, ``ReadLineTextBuffer``, ``NextWord``, ``PrevWord`` and others
+  in ``lineeditor.lineobj``, ``ViMode`` and ``ViCommand`` in ``modes.vi``, and
+  ``Readline``, ``BaseReadline`` and others in ``rlmain``. The modules stay.
+  :doc:`/project/migration-5.0` lists the new place of each. ``import readline`` and
+  its names are unchanged.

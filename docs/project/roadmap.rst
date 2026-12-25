@@ -15,7 +15,8 @@ Order of the releases
    deprecated names are removed, see :doc:`migration-4.0`. It needs Python
    3.11 or newer: 3.8, 3.9 and 3.10 are past their support, and the last 3.x
    release stays for them.
-3. **5.0**: the old places of the classes which moved in 4.0 are removed.
+3. **5.0**: the old places of the classes which moved in 4.0 are removed, see
+   :doc:`migration-5.0`.
 4. **5.x**: the bug fixes, after the breaks of the API. Their pull requests
    wait until then.
 

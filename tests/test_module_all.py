@@ -79,8 +79,7 @@ def test_every_name_in_all_exists(name: str) -> None:
     module = importlib.import_module(name)
     names: list[str] = module.__all__
     assert len(names) == len(set(names))
-    served = set(getattr(module, "_MOVED", {}))  # with a DeprecationWarning
-    assert [n for n in names if n not in vars(module) and n not in served] == []
+    assert [n for n in names if n not in vars(module)] == []
 
 
 def assignments_to_all(path: Path) -> int:
@@ -102,8 +101,6 @@ def test_the_interface_is_one_list(name: str) -> None:
         assert assignments_to_all(SRC / name) == 1
 
 
-# A star import of an old place warns; ``test_moved_names`` checks that.
-@pytest.mark.filterwarnings("ignore:.* will be removed in 5.0:DeprecationWarning")
 @pytest.mark.parametrize(
     "module, name",
     [
