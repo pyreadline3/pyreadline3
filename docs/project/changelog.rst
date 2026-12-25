@@ -188,6 +188,8 @@ Fixed
 * **Characters such as ² in the vi command mode** ring the bell, as other keys
   without a meaning do. They were taken for a count, and the next command
   failed with a ``ValueError``, which lost the line.
+* **Backspace in the vi command mode** moves to the left, as ``h`` does, also
+  after a command such as ``x``. There it ran that command again.
 
 Versions
 --------

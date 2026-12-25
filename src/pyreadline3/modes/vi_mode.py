@@ -127,7 +127,7 @@ class ViMode(ViUndo):
 
     def vi_backspace(self, e: KeyPress) -> None:
         if self._vi_command:
-            self._vi_command.add_char(e.char)
+            self.vi_key(e)
         else:
             self._vi_do_backspace(self._vi_command)
 
