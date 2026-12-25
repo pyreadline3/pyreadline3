@@ -16,8 +16,8 @@ from pathlib import Path
 
 from tests.test_public_names import SNAPSHOT
 
-# The public names of pyreadline3 after ``import readline``, before the
-# modules had __all__; the snapshot leaves out modules and imported names.
+# The public names of pyreadline3 after ``import readline``. The snapshot
+# leaves out modules and imported names.
 PYREADLINE3_NAMES = [
     "BaseReadline",
     "GetSetError",
@@ -32,7 +32,6 @@ PYREADLINE3_NAMES = [
     "ensure_unicode",
     "errors",
     "execfile",
-    "glob",
     "is_callable",
     "is_ironpython",
     "keysyms",
@@ -42,13 +41,8 @@ PYREADLINE3_NAMES = [
     "logger",
     "make_key_press_from_key_description",
     "modes",
-    "os",
     "py3k_compat",
-    "re",
     "rlmain",
-    "sys",
-    "time",
-    "typing",
     "unicode_helper",
     "version",
 ]

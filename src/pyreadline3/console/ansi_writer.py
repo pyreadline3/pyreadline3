@@ -3,9 +3,7 @@
 
 from __future__ import annotations
 
-import os
 import re
-import sys
 import typing
 
 from .ansi_state import AnsiState as _AnsiState

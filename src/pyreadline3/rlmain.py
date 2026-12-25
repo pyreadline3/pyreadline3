@@ -15,7 +15,6 @@ import re
 import sys
 import time
 import typing
-from glob import glob
 
 import pyreadline3
 
