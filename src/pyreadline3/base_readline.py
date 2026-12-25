@@ -41,8 +41,8 @@ class BaseReadline:
         self.debug = False
         self.bell_style = "none"
         self.mark = -1
-        # Readline replaces the stand-in with a real console.
-        self.console: Any = MockConsole()
+        self.console: Any = MockConsole()  # Readline has a real console
+        self.prompt_begin_pos = (0, 0)  # Readline sets it with each prompt
         self.disable_readline = False
         # this code needs to follow l_buffer and history creation
         self.editingmodes = [mode(self) for mode in editingmodes]
