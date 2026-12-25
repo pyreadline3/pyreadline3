@@ -98,7 +98,7 @@ class LineHistory:
         lines = self.history
         if self.history_length >= 0:  # a negative length is no limit
             lines = lines[max(0, len(lines) - self.history_length) :]
-        with open(filename, "w", encoding="utf-8", errors="replace") as fp:
+        with open(filename, "w", encoding="utf-8", errors="replace", newline="\n") as fp:
             fp.writelines(line.get_line_text() + "\n" for line in lines)
 
     def add_history(self, line: str | bytes | TextLine) -> None:

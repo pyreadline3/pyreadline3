@@ -28,10 +28,6 @@ Bugs
   output reaches the bottom of the terminal (:issue:`45`). Not reproduced yet;
   check it again since the fix of :issue:`40`, which changed how the window
   scrolls for the prompt.
-* The history file ends its lines with ``\r\n``. Python's own prompt of 3.13
-  and later, which shares ``~/.python_history``, takes a line ending in
-  ``\r`` for part of a multi-line entry, so it reads the whole file as one
-  entry. It writes ``\n``.
 * ``set_mode("vi")`` in the settings file does not make ``bind_key`` bind in
   the vi mode.
 * The vi command ``v`` passes ``EDITOR`` and the name of the file to the shell
