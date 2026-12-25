@@ -24,5 +24,5 @@ __all__ = ["LineSlice"]
 
 
 class LineSlice:  # noqa: D101, no docstring: __doc__ stays None
-    def __call__(self, line: TextLine) -> slice:  # type: ignore[return]
-        NotImplementedError("Base class !!!")  # noqa: PLW0133, a known bug
+    def __call__(self, line: TextLine) -> slice:
+        raise NotImplementedError("Base class !!!")

@@ -8,6 +8,7 @@ from pyreadline3.lineeditor import (
     CurrentWord,
     EndOfLine,
     LinePositioner,
+    LineSlice,
     NextChar,
     NextWord,
     NextWordEnd,
@@ -207,13 +208,14 @@ def test_quoted_text_survives_a_nul_character() -> None:
     assert (line.quoted_text(), line.get_line_text()) == ("ab", "a\0b")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="the base positioner builds NotImplementedError but never raises it",
-)
 def test_base_positioner_is_abstract() -> None:
     with pytest.raises(NotImplementedError):
         LinePositioner()(at("a", 0))
+
+
+def test_base_slice_is_abstract() -> None:
+    with pytest.raises(NotImplementedError):
+        LineSlice()(at("a", 0))
 
 
 @pytest.mark.xfail(

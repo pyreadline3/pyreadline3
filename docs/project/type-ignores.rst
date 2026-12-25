@@ -17,8 +17,6 @@ Known bugs, with a fix ready
 ``mypy`` is right: the line fails or does nothing when it runs. The pull
 request which fixes it removes the ignore, and its entry here.
 
-* ``src/pyreadline3/lineeditor/line_positioner.py``, ``LinePositioner.__call__``, ``return``: creates ``NotImplementedError`` without raising it (:pr:`113`)
-* ``src/pyreadline3/lineeditor/line_slice.py``, ``LineSlice.__call__``, ``return``: creates ``NotImplementedError`` without raising it (:pr:`113`)
 
 A function which ends without a value
 -------------------------------------
@@ -132,8 +130,6 @@ a known bug, with a ``noqa`` in the line. An entry names the rule and the file.
 
 * ``PLE0605``, ``src/pyreadline3/keysyms/win32_constants.py``: adds a computed list to ``__all__``, which ``ruff`` cannot read
 * ``PLW0120``, ``src/pyreadline3/lineeditor/line_history.py``: an ``else`` of a loop without a ``break``, which always runs; it can lose its ``else``
-* ``PLW0133``, ``src/pyreadline3/lineeditor/line_positioner.py``: a known bug, creates ``NotImplementedError`` without raising it (:pr:`113`)
-* ``PLW0133``, ``src/pyreadline3/lineeditor/line_slice.py``: a known bug, creates ``NotImplementedError`` without raising it (:pr:`113`)
 * ``PLW0603``, ``src/pyreadline3/clipboard/no_clipboard.py``: keeps the text of the clipboard in a global, since there is no other clipboard
 * ``PLW0603``, ``src/pyreadline3/console/console.py``: keeps the hook of Python in a global, so that it stays alive as long as Python calls it
 * ``PLW0603``, ``src/pyreadline3/logger/control.py``: keeps the handlers of the log in globals, to remove them when the log stops
