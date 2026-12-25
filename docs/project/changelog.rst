@@ -62,6 +62,9 @@ Fixed
 * **Long lines with wide characters**, such as Chinese ones, taken from the
   history at the bottom of the window no longer leave a second prompt on the
   screen.
+* **A second Console object** no longer takes the console from the program when
+  it is deleted, or when it replaces the first one. Output and ``input()``
+  failed after that.
 
 Versions
 --------

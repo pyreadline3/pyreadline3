@@ -137,6 +137,7 @@ class Console:
         newbuffer=1 will allocate a new buffer so the old content will be restored
         on exit.
         """
+        self._newbuffer = newbuffer
         if newbuffer:
             self.hout = self.CreateConsoleScreenBuffer(
                 GENERIC_READ | GENERIC_WRITE, 0, None, 1, None
@@ -176,10 +177,11 @@ class Console:
 
     def __del__(self) -> None:
         """Cleanup the console when finished."""
-        # I don't think this ever gets called
+        # The process keeps its console: others use it, as sys.stdout does.
         self.SetConsoleTextAttribute(self.hout, self.saveattr)
         self.SetConsoleMode(self.hin, self.inmode)
-        self.FreeConsole()
+        if self._newbuffer:
+            windll.kernel32.CloseHandle(HANDLE(self.hout))  # shows the old one
 
     def _get_top_bot(self) -> tuple[int, int]:
         info = _CONSOLE_SCREEN_BUFFER_INFO()
@@ -239,8 +241,7 @@ class Console:
         "0": None,
     }
 
-    # This pattern should match all characters that change the cursor position differently
-    # than a normal character.
+    # The characters which move the cursor differently than a normal one.
     motion_char_re = re.compile("([\n\r\t\010\007])")
 
     def write_scrolling(self, text: str | bytes, attr: int | AnsiState | None = None) -> int:
@@ -692,7 +693,6 @@ def hook_wrapper_23(stdin: Any, stdout: Any, prompt: bytes) -> Any:
     try:
         # call the Python hook
         res = ensure_str(readline_hook(prompt))  # type: ignore[misc]
-        # make sure it returned the right sort of thing
         if res and not isinstance(res, bytes):
             raise TypeError("readline must return a string.")
     except KeyboardInterrupt:
