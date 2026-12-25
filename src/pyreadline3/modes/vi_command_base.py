@@ -52,6 +52,10 @@ class ViCommandBase(ViMotions):
         self.skip_multipler = False
         self.tabstop = 4
 
+    def char_isprint(self, char: str) -> bool:
+        # Everything but the control characters, chr(127) to chr(159) among them.
+        return char >= " " and not "\x7f" <= char <= "\x9f"
+
     def error(self) -> None:
         self.readline._bell()
         self.is_error = True

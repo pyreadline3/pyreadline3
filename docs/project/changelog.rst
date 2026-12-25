@@ -193,6 +193,9 @@ Fixed
 * **cw in the vi mode** on a word of one letter, or on the last letter of a
   word, changes only that. It changed the next word too. On a space, it changes
   that space.
+* **r in the vi mode** takes only a character. A function key put a NUL character
+  into the line. ``5rx`` replaces up to the end of the line and does not make it
+  longer, and ``rx`` on an empty line does nothing.
 
 Versions
 --------
