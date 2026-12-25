@@ -16,7 +16,8 @@ Deprecated
   They give the names with a ``DeprecationWarning`` until 5.0:
   ``TextLine``, ``ReadLineTextBuffer``, ``NextWord`` and ``PrevWord`` in
   ``lineeditor.lineobj``, now in ``lineeditor``, and ``ViMode`` and
-  ``ViCommand`` in ``modes.vi``. :doc:`migration-4.0` lists the new places.
+  ``ViCommand`` in ``modes.vi``, and ``Readline`` and ``BaseReadline`` in
+  ``rlmain``. :doc:`migration-4.0` lists the new places.
 
 Removed
 ~~~~~~~

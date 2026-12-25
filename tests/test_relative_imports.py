@@ -72,4 +72,6 @@ def test_the_rule_skips_files_outside_a_package() -> None:
     names = [path.name for path in package_modules()]
     assert "rlmain.py" in names
     assert "startup.py" not in names
-    assert "readline.py" not in names
+    assert Path("src/readline.py").resolve() not in {
+        p.resolve() for p in package_modules()
+    }

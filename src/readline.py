@@ -3,7 +3,7 @@
 # of a readline module
 
 
-from pyreadline3.rlmain import Readline
+from pyreadline3 import Readline
 
 # Backend identifier for CPython compatibility (used by cmd.py, pdb, etc.)
 backend = "pyreadline"
