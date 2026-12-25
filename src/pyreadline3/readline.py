@@ -34,6 +34,7 @@ class Readline(BaseReadline):
         self.console = console.Console()
         self.selection_color = self.console.saveattr << 4
         self.size = self.console.size()
+        self.ctrl_c_timeout = 0.0  # the time of the last Ctrl+C
 
     #  To export as readline interface
 

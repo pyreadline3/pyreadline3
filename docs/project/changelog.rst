@@ -49,6 +49,9 @@ Fixed
   :kbd:`Enter` and ``"\e"`` for :kbd:`Escape`, as GNU readline does. It ignores a
   key which it does not know, such as ``"\e[1;5C"``, as it does an unknown
   command. All of these raised an ``IndexError``.
+* **Ctrl+C in the callback interface**: with ``allow_ctrl_c(True)``, the first
+  :kbd:`Ctrl+C` is a key, as in ``input()``. It failed with an
+  ``AttributeError`` when no ``input()`` had run before.
 
 Versions
 --------
