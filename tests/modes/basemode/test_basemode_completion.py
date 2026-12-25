@@ -161,3 +161,10 @@ def test_filesystem_completion_is_skipped_when_completer_matches(
     mode = mode_with("cat notes", ["notes_custom"])
     mode.complete_filesystem = "on"
     assert mode._get_completions() == ["notes_custom"]
+
+
+def test_get_completions_stops_at_something_other_than_text() -> None:
+    results: list[Any] = ["a1", 5, "a2"]
+    mode = make_mode(EmacsMode, "a")
+    mode.completer = lambda text, state: results[state]
+    assert mode._get_completions() == ["a1"]
