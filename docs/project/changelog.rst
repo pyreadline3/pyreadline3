@@ -22,6 +22,8 @@ Fixed
   ``AttributeError`` when there was none.
 * **Console functions**: ``Console.getchar()`` and ``Console.write_plain()``
   work. They always failed with a ``NameError``.
+* **Default color as a number**: ``AnsiWriter(0x4F)`` works. Its
+  ``write_color`` failed with an ``AttributeError``.
 
 Versions
 --------
