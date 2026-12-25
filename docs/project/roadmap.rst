@@ -34,8 +34,7 @@ Bugs
   without quotes, so a temporary folder with a space in its path breaks it.
 * The startup hook runs only before the first input, and a pre-input hook
   which raises is removed. In CPython both run before every input.
-* :kbd:`Ctrl+Y` after :kbd:`Ctrl+K` fails with a ``TypeError`` and loses the
-  line. Killing a word does not keep it for :kbd:`Ctrl+Y`.
+* Killing a word does not keep it for :kbd:`Ctrl+Y`.
 * :kbd:`Ctrl+R` fails with an ``IndexError`` when only the first line of the
   history matches. Pressed again, it stops at lines which do not match, and it
   shows the prompt of the forward search.

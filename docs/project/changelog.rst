@@ -9,7 +9,11 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
-Nothing yet.
+Fixed
+~~~~~
+
+* **Ctrl+Y** inserts the text which :kbd:`Ctrl+K` or :kbd:`Escape` killed, as
+  in GNU readline. It failed with a ``TypeError``, and the line was lost.
 
 Versions
 --------

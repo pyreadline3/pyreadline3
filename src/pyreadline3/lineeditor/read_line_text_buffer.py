@@ -387,4 +387,4 @@ class ReadLineTextBuffer(TextLine):
 
     def paste_from_kill_ring(self) -> None:
         if self.kill_ring:
-            self.insert_text(self.kill_ring[0])  # type: ignore[arg-type]
+            self.insert_text(self.kill_ring[0].get_line_text())
