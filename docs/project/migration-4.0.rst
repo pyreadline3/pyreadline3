@@ -34,8 +34,22 @@ the class ``NotEmacsMode``. It failed at the first key. Remove
 ``set_mode("notemacs")`` from your settings file; until then you get the
 ``emacs`` mode and a message.
 
-Modules which are gone
-----------------------
+Code which nothing used
+-----------------------
+
+These are gone without a replacement, as nothing in the package used them:
+
+* the modules ``pyreadline3.clipboard.obsolete``, ``pyreadline3.get_doc`` and
+  ``pyreadline3.console.console_attributes``
+* the base class ``baseconsole``, with its modules
+  ``pyreadline3.console.baseconsole`` and ``pyreadline3.console.consolebase``
+* ``write_color_old`` of ``pyreadline3.console.ansi_writer`` and
+  ``pyreadline3.console.ansi``; ``write_color`` is still there
+* ``show_pos``, ``test_positioner`` and the sample ``q`` of
+  ``pyreadline3.lineeditor.lineobj``
+
+Modules which have a new name
+-----------------------------
 
 .. list-table::
    :header-rows: 1
@@ -45,8 +59,6 @@ Modules which are gone
      - New module
    * - ``pyreadline3.console.ansi``
      - ``pyreadline3.console.ansi_writer``
-   * - ``pyreadline3.console.consolebase``
-     - ``pyreadline3.console.baseconsole``
    * - ``pyreadline3.error``
      - ``pyreadline3.errors``
    * - ``pyreadline3.lineeditor.history``
@@ -87,8 +99,6 @@ one, which is gone too: follow this table.
      - ``from pyreadline3.console.ansi_writer import trtable``
    * - ``from pyreadline3.console.ansi import write_color``
      - ``from pyreadline3.console.ansi_writer import write_color``
-   * - ``from pyreadline3.console.ansi import write_color_old``
-     - ``from pyreadline3.console.ansi_writer import write_color_old``
    * - ``from pyreadline3.console.console import COORD``
      - ``from pyreadline3.console import COORD``
    * - ``from pyreadline3.console.console import SMALL_RECT``
@@ -115,8 +125,6 @@ one, which is gone too: follow this table.
      - ``from pyreadline3.console import INPUT_RECORD``
    * - ``from pyreadline3.console.console import CONSOLE_CURSOR_INFO``
      - ``from pyreadline3.console import CONSOLE_CURSOR_INFO``
-   * - ``from pyreadline3.console.consolebase import baseconsole``
-     - ``from pyreadline3.console.baseconsole import baseconsole``
    * - ``from pyreadline3.error import GetSetError``
      - ``from pyreadline3.errors import GetSetError``
    * - ``from pyreadline3.error import ReadlineError``

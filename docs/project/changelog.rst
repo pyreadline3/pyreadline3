@@ -12,6 +12,10 @@ Unreleased
 Removed
 ~~~~~~~
 
+* Code which nothing in the package used: the modules ``clipboard.obsolete``,
+  ``get_doc``, ``console.console_attributes`` and ``console.baseconsole``, and
+  the functions ``write_color_old``, ``show_pos`` and ``test_positioner``, see
+  :doc:`migration-4.0`.
 * The code for **IronPython**: the modules ``console.ironpython_console``,
   ``clipboard.ironpython_clipboard``, ``keysyms.ironpython_constants`` and
   ``keysyms.ironpython_keysyms``. The newest IronPython runs the language of

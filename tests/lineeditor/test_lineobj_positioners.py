@@ -237,7 +237,7 @@ def test_word_end_is_the_same_from_every_letter_of_a_word() -> None:
         ("PrevWordStart", "    ^       "),
     ],
 )
-def test_show_pos_marks_the_position(name: str, expected: str) -> None:
+def test_a_positioner_of_the_list_gives_the_position(name: str, expected: str) -> None:
     line = at("foo bar baz", 5)
     positioner = dict(lineobj.all_positioners)[name]
-    assert lineobj.show_pos(line, positioner(line), "^") == expected
+    assert positioner(line) == expected.index("^")
