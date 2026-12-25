@@ -490,7 +490,8 @@ class ViCommand:
             return
         self.is_edit = True
         self.readline.vi_save_line()
-        self.readline.l_buffer.point += 1
+        if self.readline.l_buffer.line_buffer:
+            self.readline.l_buffer.point += 1
         self.readline.l_buffer.insert_text(
             self.readline._vi_yank_buffer * self.get_multiplier()
         )
@@ -675,10 +676,8 @@ class ViCommand:
             self.end()
 
     def movement(self) -> None:
-        if self.pos_motion <= len(self.readline.l_buffer.line_buffer):
-            self.readline.l_buffer.point = self.pos_motion
-        else:
-            self.readline.l_buffer.point = len(self.readline.l_buffer.line_buffer) - 1
+        end = len(self.readline.l_buffer.line_buffer)
+        self.readline.l_buffer.point = min(self.pos_motion, end)
 
     def motion_range(self) -> tuple[int, int]:
         point = self.readline.l_buffer.point
@@ -737,7 +736,8 @@ class ViCommand:
 
     def end(self) -> None:
         self.state = _VI_END
-        if self.readline.l_buffer.point >= len(self.readline.l_buffer.line_buffer):
-            self.readline.l_buffer.point = max(
-                0, len(self.readline.l_buffer.line_buffer) - 1
-            )
+        self.keep_on_a_character()
+
+    def keep_on_a_character(self) -> None:
+        last = max(0, len(self.readline.l_buffer.line_buffer) - 1)
+        self.readline.l_buffer.point = min(self.readline.l_buffer.point, last)

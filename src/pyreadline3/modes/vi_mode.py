@@ -41,12 +41,13 @@ class ViMode(BaseMode):
         if keytuple in self.exit_dispatch:
             if lineeditor.EndOfLine(self.l_buffer) == 0:
                 raise EOFError
-        dispatch_func: Command | None = self.key_dispatch.get(keytuple, self.vi_key)
+        dispatch_func: Command = self.key_dispatch.get(keytuple, self.vi_key)
         log("readline from keyboard:%s->%s" % (keytuple, dispatch_func))
-        r = None
-        if dispatch_func:
-            r = dispatch_func(keyinfo)
-            self.l_buffer.push_undo()
+        r = dispatch_func(keyinfo)
+        command = self._vi_command
+        if command and not self.vi_is_insert_mode and not command.is_search:
+            command.keep_on_a_character()
+        self.l_buffer.push_undo()
         self.previous_func = dispatch_func
         if r:
             self._update_line()
@@ -287,7 +288,6 @@ class ViMode(BaseMode):
             self._vi_current = None
         else:
             self.vi_error()
-            return
 
     def vi_arrow_up(self, e: object) -> None:
         self.vi_set_insert_mode(True)
