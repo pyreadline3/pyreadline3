@@ -60,8 +60,22 @@ def test_meta_minus_starts_a_negative_argument() -> None:
     assert mode.prompt == "(arg: -1) "
 
 
-def test_return_ends_the_argument_without_running_a_command() -> None:
+def test_return_accepts_the_line_and_drops_the_argument() -> None:
     mode = new("abc")
-    press(mode, "Alt-2", "Return")
+    assert press(mode, "Alt-2", "Return") is True
     assert mode.prompt == ">>> "
     assert line_of(mode) == "abc"
+    assert mode.argument == 0
+
+
+@pytest.mark.parametrize(
+    ("key", "expected"),
+    [("Left", ("abcd", 2)), ("BackSpace", ("ab", 2)), ("space", ("abcd  ", 6))],
+)
+def test_a_key_with_a_name_gets_the_argument(
+    key: str, expected: "tuple[str, int]"
+) -> None:
+    mode = new("abcd")
+    press(mode, "Alt-2", key)
+    assert (line_of(mode), mode.l_buffer.point) == expected
+    assert mode.prompt == ">>> "
