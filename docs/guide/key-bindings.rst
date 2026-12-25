@@ -212,6 +212,7 @@ makes sense:
   character
 * change and delete: ``x`` ``X`` ``d`` ``D`` ``s`` ``S`` ``c`` ``C`` ``~``
 * copy: ``y`` ``Y`` ``p`` ``P``
+* the whole line: ``dd`` ``cc`` ``yy``
 * ``u`` undo, ``U`` undo all changes of the line, ``.`` repeat the last
   edit
 * ``/`` search the history, ``n`` and ``N`` repeat the search

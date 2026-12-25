@@ -407,10 +407,23 @@ class ViCommand:
         self.readline.vi_set_insert_mode(True)
         self.readline.l_buffer.point = len(self.readline.l_buffer.line_buffer)
 
+    def start_action(self, action: Callable[[], None]) -> None:
+        if self.action != action:
+            self.is_edit = action != self.yank
+            self.state = _VI_ACTION
+            self.action = action
+            return
+        # The same key twice, as in dd: the whole line
+        cursor = self.readline.l_buffer.point
+        self.readline.l_buffer.point = 0
+        self.pos_motion = len(self.readline.l_buffer.line_buffer)
+        self.action()
+        if self.state != _VI_TEXT:
+            self.readline.l_buffer.point = cursor if action == self.yank else 0
+            self.end()
+
     def key_d(self, char: str) -> None:
-        self.is_edit = True
-        self.state = _VI_ACTION
-        self.action = self.delete
+        self.start_action(self.delete)
 
     def key_D(self, char: str) -> None:
         self.is_edit = True
@@ -447,9 +460,7 @@ class ViCommand:
         self.state = _VI_TEXT
 
     def key_c(self, char: str) -> None:
-        self.is_edit = True
-        self.state = _VI_ACTION
-        self.action = self.change
+        self.start_action(self.change)
 
     def key_C(self, char: str) -> None:
         self.is_edit = True
@@ -468,8 +479,7 @@ class ViCommand:
         self.state = _VI_TEXT
 
     def key_y(self, char: str) -> None:
-        self.state = _VI_ACTION
-        self.action = self.yank
+        self.start_action(self.yank)
 
     def key_Y(self, char: str) -> None:
         self.readline._vi_yank_buffer = self.readline.l_buffer.get_line_text()
@@ -670,33 +680,22 @@ class ViCommand:
         else:
             self.readline.l_buffer.point = len(self.readline.l_buffer.line_buffer) - 1
 
+    def motion_range(self) -> tuple[int, int]:
+        point = self.readline.l_buffer.point
+        if self.pos_motion > point:
+            return point, self.pos_motion + self.delete_right
+        return max(0, self.pos_motion - self.delete_left), point + self.delete_right
+
     def yank(self) -> None:
-        if self.pos_motion > self.readline.l_buffer.point:
-            s = self.readline.l_buffer.line_buffer[
-                self.readline.l_buffer.point : self.pos_motion + self.delete_right
-            ]
-        else:
-            index = max(0, self.pos_motion - self.delete_left)
-            s = self.readline.l_buffer.line_buffer[
-                index : self.readline.l_buffer.point + self.delete_right
-            ]
-        self.readline._vi_yank_buffer = s
+        start, end = self.motion_range()
+        self.readline._vi_yank_buffer = self.readline.l_buffer.line_buffer[start:end]
 
     def delete(self) -> None:
         self.readline.vi_save_line()
         self.yank()
-        if self.pos_motion > self.readline.l_buffer.point:
-            del self.readline.l_buffer.line_buffer[
-                self.readline.l_buffer.point : self.pos_motion + self.delete_right
-            ]
-            if self.readline.l_buffer.point > len(self.readline.l_buffer.line_buffer):
-                self.readline.l_buffer.point = len(self.readline.l_buffer.line_buffer)
-        else:
-            index = max(0, self.pos_motion - self.delete_left)
-            del self.readline.l_buffer.line_buffer[
-                index : self.readline.l_buffer.point + self.delete_right
-            ]
-            self.readline.l_buffer.point = index
+        start, end = self.motion_range()
+        del self.readline.l_buffer.line_buffer[start:end]
+        self.readline.l_buffer.point = start
 
     def delete_end_of_line(self) -> None:
         self.readline.vi_save_line()

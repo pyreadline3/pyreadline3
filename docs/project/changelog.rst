@@ -163,6 +163,8 @@ Fixed
   ended it, so the line was lost and the interactive prompt closed.
 * **Counts of a yank in the vi mode**: ``2y2w`` yanks 4 words, as ``2d2w``
   deletes 4. It yanked 22.
+* **The whole line in the vi mode**: ``dd`` deletes it, ``yy`` yanks it and
+  ``cc`` changes it, as in vi. They did nothing.
 
 Versions
 --------
