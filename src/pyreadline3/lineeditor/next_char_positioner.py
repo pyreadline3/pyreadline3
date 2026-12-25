@@ -8,12 +8,18 @@
 
 """The positioner of the character after the point."""
 
+from __future__ import annotations
+
 # The class comes from pyreadline3.lineeditor.lineobj, which is a legacy file,
 # and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D102
-# mypy: disable-error-code="no-untyped-def"
+# No docstrings: __doc__ stays None.
+# ruff: noqa: D101, D102
+import typing
 
 from .line_positioner import LinePositioner
+
+if typing.TYPE_CHECKING:
+    from .lineobj import TextLine
 
 __all__ = ["NextChar", "NextCharPositioner"]
 
@@ -21,8 +27,8 @@ __all__ = ["NextChar", "NextCharPositioner"]
 __all__ += ["LinePositioner"]
 
 
-class NextCharPositioner(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
-    def __call__(self, line):
+class NextCharPositioner(LinePositioner):
+    def __call__(self, line: TextLine) -> int:
         if line.point < len(line.line_buffer):
             return line.point + 1
         else:

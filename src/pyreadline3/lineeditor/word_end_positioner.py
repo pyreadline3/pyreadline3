@@ -8,15 +8,21 @@
 
 """The positioner of the end of the word at the point."""
 
+from __future__ import annotations
+
 # The class comes from pyreadline3.lineeditor.lineobj, which is a legacy file,
 # and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D102
-# mypy: disable-error-code="no-untyped-def, operator"
+# No docstrings: __doc__ stays None.
+# ruff: noqa: D101, D102
+import typing
 
 from ..errors import NotAWordError
 from .line_positioner import LinePositioner
 from .next_word_end_positioner import NextWordEnd
 from .point_positioner import Point
+
+if typing.TYPE_CHECKING:
+    from .lineobj import TextLine
 
 __all__ = ["WordEnd", "WordEndPositioner"]
 
@@ -24,8 +30,8 @@ __all__ = ["WordEnd", "WordEndPositioner"]
 __all__ += ["LinePositioner", "NextWordEnd", "NotAWordError", "Point"]
 
 
-class WordEndPositioner(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
-    def __call__(self, line):
+class WordEndPositioner(LinePositioner):
+    def __call__(self, line: TextLine) -> int:
         if line.is_word_token(line.get_line_text()[Point(line) : Point(line) + 1]):
             if line.is_word_token(
                 line.get_line_text()[Point(line) + 1 : Point(line) + 2]

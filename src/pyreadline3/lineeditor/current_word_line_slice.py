@@ -8,14 +8,20 @@
 
 """The slice of the word at the point."""
 
+from __future__ import annotations
+
 # The class comes from pyreadline3.lineeditor.lineobj, which is a legacy file,
 # and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D102
-# mypy: disable-error-code="no-untyped-def"
+# No docstrings: __doc__ stays None.
+# ruff: noqa: D101, D102
+import typing
 
 from .line_slice import LineSlice
 from .word_end_positioner import WordEnd
 from .word_start_positioner import WordStart
+
+if typing.TYPE_CHECKING:
+    from .lineobj import TextLine
 
 __all__ = ["CurrentWord", "CurrentWordLineSlice"]
 
@@ -23,8 +29,8 @@ __all__ = ["CurrentWord", "CurrentWordLineSlice"]
 __all__ += ["LineSlice", "WordEnd", "WordStart"]
 
 
-class CurrentWordLineSlice(LineSlice):  # noqa: D101, no docstring: __doc__ stays None
-    def __call__(self, line):
+class CurrentWordLineSlice(LineSlice):
+    def __call__(self, line: TextLine) -> slice:
         return slice(WordStart(line), WordEnd(line), None)
 
 

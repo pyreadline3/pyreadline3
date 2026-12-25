@@ -8,13 +8,19 @@
 
 """The slice of the character at the point."""
 
+from __future__ import annotations
+
 # The class comes from pyreadline3.lineeditor.lineobj, which is a legacy file,
 # and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D102
-# mypy: disable-error-code="no-untyped-def, operator"
+# No docstrings: __doc__ stays None.
+# ruff: noqa: D101, D102
+import typing
 
 from .line_slice import LineSlice
 from .point_positioner import Point
+
+if typing.TYPE_CHECKING:
+    from .lineobj import TextLine
 
 __all__ = ["PointLineSlice", "PointSlice"]
 
@@ -22,8 +28,8 @@ __all__ = ["PointLineSlice", "PointSlice"]
 __all__ += ["LineSlice", "Point"]
 
 
-class PointLineSlice(LineSlice):  # noqa: D101, no docstring: __doc__ stays None
-    def __call__(self, line):
+class PointLineSlice(LineSlice):
+    def __call__(self, line: TextLine) -> slice:
         return slice(Point(line), Point(line) + 1, None)
 
 
