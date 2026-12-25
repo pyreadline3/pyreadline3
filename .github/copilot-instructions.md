@@ -28,6 +28,7 @@ This is the only file for agent instructions; `CLAUDE.md` just includes it. Put 
 ## Code
 
 - At most 300 lines per file and one class (enums and exceptions too) per module, checked by `tests/test_repository_rules.py`. Its list of older exceptions only shrinks.
+- A new public name goes into the `__all__` of its module.
 - Exception classes live in `pyreadline3.errors`, one module each.
 - Outside a subpackage, import what it exports from the subpackage: `from pyreadline3.console import AnsiState`, not from `ansi_state`. Checked by `tests/test_package_imports.py`.
 - Split an older file only once tests cover it.

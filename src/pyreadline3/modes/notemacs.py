@@ -16,6 +16,15 @@ from ..lineeditor import history, lineobj
 from ..logger import log
 from . import basemode
 
+__all__ = ["NotEmacsMode"]
+
+# fmt: off
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += [
+    "basemode", "commonprefix", "history", "lineobj", "log", "logger",
+]
+# fmt: on
+
 
 class NotEmacsMode(basemode.BaseMode):
     mode = "notemacs"

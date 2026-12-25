@@ -15,6 +15,11 @@
 
 from .line_positioner import LinePositioner
 
+__all__ = ["Point"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += ["LinePositioner"]
+
 
 class Point(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.lineeditor.lineobj before, and still importable

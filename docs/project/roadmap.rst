@@ -92,3 +92,5 @@ Version 4.0
 
 * Remove the old places of the names which moved to modules of their own:
   they warn since 3.6.0, see the :doc:`changelog`.
+* Drop the names which ``__all__`` keeps only for star imports, so that ``from module import *``
+  gives only the interface of a module, its ``__all__``.

@@ -2,6 +2,9 @@ import sys
 from collections.abc import Callable
 from typing import Any, Dict, Optional
 
+__all__ = ["execfile", "is_callable", "is_ironpython"]
+
+
 is_ironpython = "IronPython" in sys.version
 
 

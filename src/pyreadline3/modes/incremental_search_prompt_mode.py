@@ -17,6 +17,11 @@
 from ..lineeditor import Point
 from ..logger import log
 
+__all__ = ["IncrementalSearchPromptMode"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += ["Point", "log"]
+
 
 class IncrementalSearchPromptMode(object):  # noqa: D101, no docstring: __doc__ stays None
     # Defined in pyreadline3.modes.emacs before, and still importable

@@ -11,6 +11,9 @@
 import clr
 import System.Windows.Forms.Clipboard as cb
 
+__all__ = ["get_clipboard_text", "set_clipboard_text"]
+
+
 clr.AddReferenceByPartialName("System.Windows.Forms")
 
 

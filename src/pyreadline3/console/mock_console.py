@@ -16,6 +16,11 @@
 
 from ..errors import MockConsoleError
 
+__all__ = ["MockConsole"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += ["MockConsoleError"]
+
 
 class MockConsole(object):
     """object used during refactoring. Should raise errors when someone tries

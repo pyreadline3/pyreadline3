@@ -16,6 +16,19 @@ if typing.TYPE_CHECKING:
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
+__all__ = ["AnsiWriter"]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += [
+    "defaultstate",
+    "escape_parts",
+    "terminal_escape",
+    "trtable",
+    "write_color",
+    "write_color_old",
+]
+
+
 terminal_escape = re.compile("(\001?\033\\[[0-9;]*m\002?)")
 escape_parts = re.compile("\001?\033\\[([0-9;]*)m\002?")
 

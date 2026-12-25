@@ -10,6 +10,27 @@
 
 import re
 
+__all__ = [
+    "is_word_token",
+    "next_end_segment",
+    "next_start_segment",
+    "prev_end_segment",
+    "prev_start_segment",
+]
+
+# Not the interface, but star imports of this module gave them; 4.0 drops them.
+__all__ += [
+    "is_non_word_token",
+    "mark_end_segment",
+    "mark_end_segment_index",
+    "mark_start_segment",
+    "mark_start_segment_index",
+    "markwords",
+    "split_words",
+    "str_find_all",
+    "word_pattern",
+]
+
 
 def str_find_all(in_str, ch):
     result = []
