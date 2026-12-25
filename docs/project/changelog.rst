@@ -15,8 +15,8 @@ Deprecated
 * The old places of the classes which move to modules of their own in 4.0.
   They give the names with a ``DeprecationWarning`` until 5.0:
   ``TextLine``, ``ReadLineTextBuffer``, ``NextWord`` and ``PrevWord`` in
-  ``lineeditor.lineobj``, now in ``lineeditor``. :doc:`migration-4.0` lists
-  them.
+  ``lineeditor.lineobj``, now in ``lineeditor``, and ``ViMode`` and
+  ``ViCommand`` in ``modes.vi``. :doc:`migration-4.0` lists the new places.
 
 Removed
 ~~~~~~~

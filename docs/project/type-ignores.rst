@@ -76,11 +76,11 @@ line runs.
 * ``src/pyreadline3/console/console_event.py``, ``ConsoleEvent.__init__``, ``assignment``: set right after, for the events which have a key
 * ``src/pyreadline3/console/console.py``, ``hook_wrapper_23``, ``misc``: Python calls it only after the hook is installed
 * ``src/pyreadline3/console/event.py``, ``Event.__repr__``, ``str-format``: an event of this type always has a size
-* ``src/pyreadline3/modes/vi.py``, ``ViCommand.__init__``, ``assignment``: every command which reads it moves first
-* ``src/pyreadline3/modes/vi.py``, ``ViCommand.motion_find_char_forward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
-* ``src/pyreadline3/modes/vi.py``, ``ViCommand.motion_find_char_backward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
-* ``src/pyreadline3/modes/vi.py``, ``ViCommand.motion_to_char_forward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
-* ``src/pyreadline3/modes/vi.py``, ``ViCommand.motion_to_char_backward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
+* ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.__init__``, ``assignment``: every command which reads it moves first
+* ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.motion_find_char_forward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
+* ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.motion_find_char_backward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
+* ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.motion_to_char_forward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
+* ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.motion_to_char_backward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
 * ``src/pyreadline3/rlmain.py``, ``BaseReadline.callback_read_char``, ``misc``: the callback is set by ``callback_handler_install``
 * ``src/pyreadline3/rlmain.py``, ``Readline.callback_read_char``, ``misc``: the callback is set by ``callback_handler_install``
 
@@ -177,7 +177,7 @@ and file. ``make typecheck`` fails when there is one more or one less, see
 * ``reportIncompatibleVariableOverride``, ``src/pyreadline3/modes/emacs_mode.py``: the prompt is ``bytes`` in some of its base classes and text in others
 * ``reportOperatorIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 4 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportOptionalOperand``, ``src/pyreadline3/lineeditor/line_history.py``, 4 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
-* ``reportOptionalOperand``, ``src/pyreadline3/modes/vi.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
+* ``reportOptionalOperand``, ``src/pyreadline3/modes/vi_mode.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportPossiblyUnboundVariable``, ``src/pyreadline3/modes/search_prompt_mode.py``: a known bug, :kbd:`Alt+P` and :kbd:`Enter` without a text fails (:pr:`77`)
 * ``reportRedeclaration``, ``src/pyreadline3/rlmain.py``: ``setbellstyle`` is defined twice, with the same body; one can go
 * ``reportReturnType``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``

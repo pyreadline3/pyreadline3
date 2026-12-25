@@ -76,6 +76,9 @@ names the new one. Version 5.0 removes the old places.
   ``pyreadline3.lineeditor``.
 * ``biter`` and ``ensure_unicode`` of ``pyreadline3.lineeditor.lineobj`` are
   in ``pyreadline3.unicode_helper``, where they always were.
+* ``ViMode`` of ``pyreadline3.modes.vi`` is in ``pyreadline3.modes``.
+* ``ViCommand`` of ``pyreadline3.modes.vi`` is in
+  ``pyreadline3.modes.vi_command``.
 
 The setting ``pyreadline3.lineeditor.lineobj.kill_ring_to_clipboard`` stays.
 
