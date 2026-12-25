@@ -9,12 +9,12 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-
 import os as os
 import typing
 
+from .. import lineeditor
 from .._moved import moved_names as _moved_names
-from ..lineeditor import lineobj
+from ..lineeditor import lineobj  # noqa: F401, modes.vi.lineobj
 from ..logger import log
 from . import basemode
 from .vi_event import ViEvent as _ViEvent
@@ -54,7 +54,7 @@ class ViMode(basemode.BaseMode):
 
         # Process exit keys. Only exit on empty line
         if keytuple in self.exit_dispatch:
-            if lineobj.EndOfLine(self.l_buffer) == 0:
+            if lineeditor.EndOfLine(self.l_buffer) == 0:
                 raise EOFError
 
         dispatch_func = self.key_dispatch.get(keytuple, self.vi_key)
@@ -139,7 +139,7 @@ class ViMode(basemode.BaseMode):
             else:
                 self._vi_command = ViCommand(self)
             self.vi_set_insert_mode(False)
-            self.l_buffer.point = lineobj.PrevChar
+            self.l_buffer.point = lineeditor.PrevChar
         elif self._vi_command and self._vi_command.is_replace_one:
             self._vi_command.add_char(e.char)
         else:

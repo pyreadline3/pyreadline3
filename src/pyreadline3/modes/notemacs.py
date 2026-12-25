@@ -8,10 +8,10 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-
 import os
 
 from .. import logger
+from ..lineeditor import EndOfLine as _EndOfLine
 from ..lineeditor import history, lineobj
 from ..logger import log
 from . import basemode
@@ -38,7 +38,7 @@ class NotEmacsMode(basemode.BaseMode):
 
             # Process exit keys. Only exit on empty line
             if event.keyinfo in self.exit_dispatch:
-                if lineobj.EndOfLine(self.l_buffer) == 0:
+                if _EndOfLine(self.l_buffer) == 0:
                     raise EOFError
 
             dispatch_func = self.key_dispatch.get(event.keyinfo, self.self_insert)

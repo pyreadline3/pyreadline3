@@ -4,7 +4,21 @@
 import sys
 import unittest
 
-from pyreadline3.lineeditor import lineobj
+from pyreadline3.errors import NotAWordError
+from pyreadline3.lineeditor import (
+    EndOfLine,
+    NextChar,
+    NextWordEnd,
+    NextWordStart,
+    Point,
+    PrevChar,
+    PrevWordEnd,
+    PrevWordStart,
+    StartOfLine,
+    WordEnd,
+    WordStart,
+    lineobj,
+)
 
 sys.path.append("../..")
 
@@ -38,9 +52,9 @@ class Test_linepos(unittest.TestCase):
         t_line = lineobj.ReadLineTextBuffer(t)
         for i in range(len(t)):
             self.assertEqual(i, t_line.point)
-            t_line.point = lineobj.NextChar
+            t_line.point = NextChar
         # advance past end of buffer
-        t_line.point = lineobj.NextChar
+        t_line.point = NextChar
         self.assertEqual(len(t), t_line.point)
 
     def test_PrevChar(self):
@@ -48,9 +62,9 @@ class Test_linepos(unittest.TestCase):
         t_line = lineobj.ReadLineTextBuffer(t, point=len(t))
         for i in range(len(t)):
             self.assertEqual(len(t) - i, t_line.point)
-            t_line.point = lineobj.PrevChar
+            t_line.point = PrevChar
         # advance past beginning of buffer
-        t_line.point = lineobj.PrevChar
+        t_line.point = PrevChar
         self.assertEqual(0, t_line.point)
 
     def test_EndOfLine(self):
@@ -58,7 +72,7 @@ class Test_linepos(unittest.TestCase):
         t_line = lineobj.ReadLineTextBuffer(t, point=len(t))
         for i in range(len(t)):
             t_line.point = i
-            t_line.point = lineobj.EndOfLine
+            t_line.point = EndOfLine
             self.assertEqual(len(t), t_line.point)
 
     def test_StartOfLine(self):
@@ -66,7 +80,7 @@ class Test_linepos(unittest.TestCase):
         t_line = lineobj.ReadLineTextBuffer(t, point=len(t))
         for i in range(len(t)):
             t_line.point = i
-            t_line.point = lineobj.StartOfLine
+            t_line.point = StartOfLine
             self.assertEqual(0, t_line.point)
 
 
@@ -80,7 +94,7 @@ class Tests_linepos3(Test_linepos):
 
 class Test_movement(unittest.TestCase):
     def test_NextChar(self):
-        cmd = lineobj.NextChar
+        cmd = NextChar
         tests = [
             # "First"
             (cmd, "First", "#     ", " #    "),
@@ -93,7 +107,7 @@ class Test_movement(unittest.TestCase):
             self.assertEqual(get_point_pos(expected_point), t_line.point)
 
     def test_PrevChar(self):
-        cmd = lineobj.PrevChar
+        cmd = PrevChar
         tests = [
             # "First"
             (cmd, "First", "     #", "    # "),
@@ -106,7 +120,7 @@ class Test_movement(unittest.TestCase):
             self.assertEqual(get_point_pos(expected_point), t_line.point)
 
     def test_PrevWordStart(self):
-        cmd = lineobj.PrevWordStart
+        cmd = PrevWordStart
         tests = [
             # "First Second Third"
             (cmd, "First Second Third", "                  #", "             #     "),
@@ -120,7 +134,7 @@ class Test_movement(unittest.TestCase):
             self.assertEqual(get_point_pos(expected_point), t_line.point)
 
     def test_NextWordStart(self):
-        cmd = lineobj.NextWordStart
+        cmd = NextWordStart
         tests = [
             # "First Second Third"
             (cmd, "First Second Third", "#                 ", "      #           "),
@@ -134,7 +148,7 @@ class Test_movement(unittest.TestCase):
             self.assertEqual(get_point_pos(expected_point), t_line.point)
 
     def test_NextWordEnd(self):
-        cmd = lineobj.NextWordEnd
+        cmd = NextWordEnd
         tests = [
             # "First Second Third"
             (cmd, "First Second Third", "#                 ", "     #            "),
@@ -148,7 +162,7 @@ class Test_movement(unittest.TestCase):
             self.assertEqual(get_point_pos(expected_point), t_line.point)
 
     def test_PrevWordEnd(self):
-        cmd = lineobj.PrevWordEnd
+        cmd = PrevWordEnd
         tests = [
             # "First Second Third"
             (cmd, "First Second Third", "                  #", "            #      "),
@@ -162,7 +176,7 @@ class Test_movement(unittest.TestCase):
             self.assertEqual(get_point_pos(expected_point), t_line.point)
 
     def test_WordEnd_1(self):
-        cmd = lineobj.WordEnd
+        cmd = WordEnd
         tests = [
             # "First Second Third"
             (cmd, "First Second Third", "#                  ", "     #             "),
@@ -175,7 +189,7 @@ class Test_movement(unittest.TestCase):
             self.assertEqual(get_point_pos(expected_point), t_line.point)
 
     def test_WordEnd_2(self):
-        cmd = lineobj.WordEnd
+        cmd = WordEnd
         tests = [
             # "First Second Third"
             (cmd, "First Second Third", "     #             "),
@@ -185,10 +199,10 @@ class Test_movement(unittest.TestCase):
 
         for cmd, text, init_point in tests:
             t_line = lineobj.ReadLineTextBuffer(text, get_point_pos(init_point))
-            self.assertRaises(lineobj.NotAWordError, cmd, t_line)
+            self.assertRaises(NotAWordError, cmd, t_line)
 
     def test_WordStart_1(self):
-        cmd = lineobj.WordStart
+        cmd = WordStart
         tests = [
             # "First Second Third"
             (cmd, "First Second Third", "#                  ", "#                  "),
@@ -201,7 +215,7 @@ class Test_movement(unittest.TestCase):
             self.assertEqual(get_point_pos(expected_point), t_line.point)
 
     def test_WordStart_2(self):
-        cmd = lineobj.WordStart
+        cmd = WordStart
         tests = [
             # "First Second Third"
             (cmd, "First Second Third", "     #             "),
@@ -211,10 +225,10 @@ class Test_movement(unittest.TestCase):
 
         for cmd, text, init_point in tests:
             t_line = lineobj.ReadLineTextBuffer(text, get_point_pos(init_point))
-            self.assertRaises(lineobj.NotAWordError, cmd, t_line)
+            self.assertRaises(NotAWordError, cmd, t_line)
 
     def test_StartOfLine(self):
-        cmd = lineobj.StartOfLine
+        cmd = StartOfLine
         tests = [
             # "First Second Third"
             (cmd, "First Second Third", "#                 ", "#                 "),
@@ -227,7 +241,7 @@ class Test_movement(unittest.TestCase):
             self.assertEqual(get_point_pos(expected_point), t_line.point)
 
     def test_EndOfLine(self):
-        cmd = lineobj.EndOfLine
+        cmd = EndOfLine
         tests = [
             # "First Second Third"
             (cmd, "First Second Third", "#                 ", "                  #"),
@@ -240,7 +254,7 @@ class Test_movement(unittest.TestCase):
             self.assertEqual(get_point_pos(expected_point), t_line.point)
 
     def test_Point(self):
-        cmd = lineobj.Point
+        cmd = Point
         tests = [
             # "First Second Third"
             (cmd, "First Second Third", 0),
