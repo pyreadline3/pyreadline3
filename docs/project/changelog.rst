@@ -9,7 +9,12 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
-Nothing yet.
+Changed
+~~~~~~~
+
+* Every function and method of the package has type hints, and the package
+  passes a strict ``mypy``. Type checkers of projects which use it, and
+  editors, read them.
 
 Versions
 --------

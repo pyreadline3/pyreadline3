@@ -25,10 +25,10 @@ else:
     # Override completer from rlcompleter to disable automatic ( on callable
     completer_obj = rlcompleter.Completer()
 
-    def nop(val, word):
+    def nop(val: object, word: str) -> str:
         return word
 
-    completer_obj._callable_postfix = nop
+    completer_obj._callable_postfix = nop  # type: ignore[attr-defined]
     readline.set_completer(completer_obj.complete)
 
     # activate tab completion

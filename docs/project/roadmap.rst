@@ -80,7 +80,6 @@ Structure
 * Split the files which are longer than 300 lines or hold several classes.
   ``tests/test_repository_rules.py`` lists them.
 * Raise the test coverage, the console code first.
-* Type hints for the older modules, which ``mypy`` skips for now.
 * One public function per module; its helpers stay in it, with a leading
   underscore. 18 modules have several public functions, among them the
   clipboard and key backends, which pair functions such as
