@@ -14,7 +14,7 @@ class ViModeTest(ViMode):
     tested_commands = {}
 
     def __init__(self):
-        super().__init__(MockReadline())
+        super().__init__(MockReadline())  # type: ignore[arg-type]
         self.mock_console = MockConsole()
         self.init_editing_mode(None)
         self.vi_set_insert_mode(True)
