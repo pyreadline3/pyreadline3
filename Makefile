@@ -29,8 +29,9 @@ format:  ## Format the code and apply the safe lint fixes
 	uv run ruff check --fix .
 	uv run ruff format .
 
-typecheck:  ## Check the types with mypy, as for Windows
+typecheck:  ## Check the types with mypy and pyright, as for Windows
 	uv run mypy src tests .github/scripts
+	uv run python .github/scripts/check_pyright.py
 
 test:  ## Run the tests
 	uv run pytest

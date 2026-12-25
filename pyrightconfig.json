@@ -1,0 +1,7 @@
+{
+  // As in the settings of mypy. .github/scripts/check_pyright.py runs it.
+  "include": ["src"],
+  "pythonVersion": "3.10",
+  "pythonPlatform": "Windows",
+  "typeCheckingMode": "standard"
+}
