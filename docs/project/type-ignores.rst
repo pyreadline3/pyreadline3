@@ -158,7 +158,6 @@ a known bug, with a ``noqa`` in the line. An entry names the rule and the file.
 * ``PLW0603``, ``src/pyreadline3/clipboard/no_clipboard.py``: keeps the text of the clipboard in a global, since there is no other clipboard
 * ``PLW0603``, ``src/pyreadline3/console/console.py``: keeps the hook of Python in a global, so that it stays alive as long as Python calls it
 * ``PLW0603``, ``src/pyreadline3/logger/control.py``: keeps the handlers of the log in globals, to remove them when the log stops
-* ``PLW0603``, ``scripts/**``: an example, kept short with globals
 * ``PLW1641``, ``src/pyreadline3/keysyms/key_press.py``: defines ``__eq__`` without ``__hash__``, so a key cannot be in a ``set``; nothing puts it there
 * ``PLW2901``, ``src/pyreadline3/console/ansi_writer.py``: gives the variable of a loop a new value on purpose
 
