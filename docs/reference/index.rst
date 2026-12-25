@@ -120,8 +120,8 @@ Package ``pyreadline3``
 .. py:data:: __version__
    :type: str
 
-   The installed version of the package. The attribute is missing when the
-   package is not installed as a distribution.
+   The installed version of the package. It is ``"0+unknown"`` when the
+   package is not installed as a distribution, as in a copy of the folder.
 
 Importing the package on a system other than Windows raises
 :exc:`RuntimeError`. The other modules (``pyreadline3.rlmain``,
