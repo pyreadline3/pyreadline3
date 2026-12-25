@@ -16,7 +16,14 @@ def filled(*lines: str) -> LineHistory:
 
 @pytest.mark.parametrize(
     "length, saved",
-    [(2, "two\nthree\n"), (3, "one\ntwo\nthree\n"), (9, "one\ntwo\nthree\n")],
+    [
+        (2, "two\nthree\n"),
+        (3, "one\ntwo\nthree\n"),
+        (9, "one\ntwo\nthree\n"),
+        (0, ""),
+        (-1, "one\ntwo\nthree\n"),
+        (-5, "one\ntwo\nthree\n"),
+    ],
 )
 def test_the_newest_lines_are_saved(tmp_path: Path, length: int, saved: str) -> None:
     history = filled("one", "two", "three")

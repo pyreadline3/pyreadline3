@@ -52,8 +52,8 @@ Length
 
 The default length is 100. ``readline.get_history_length()`` returns it, and
 ``readline.set_history_length(n)`` or ``history_length(n)`` in the settings
-file change it. Do not use -1 for "no limit", although the sample file says
-so: at present it drops the oldest line at every save.
+file change it. As in CPython, a negative length, such as -1, means no limit,
+and 0 saves no line.
 
 The length limits one thing only: the number of lines which
 ``write_history_file()`` saves, the newest ones. The history in memory is not

@@ -16,6 +16,10 @@ Fixed
   encoding of Python's own prompt of 3.13 and later. Characters outside the
   code page of Windows, such as Chinese ones on a Western system, were saved
   as ``?``. Files of older versions still load, see :issue:`3`.
+* **History length**: a negative length, such as the -1 of
+  ``set_history_length(-1)``, saves the whole history, and a length of 0
+  saves no line, as in CPython. -1 dropped the oldest line at every save, other
+  negative lengths saved too few lines, and 0 saved everything.
 
 Versions
 --------

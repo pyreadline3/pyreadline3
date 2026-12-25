@@ -95,11 +95,11 @@ class LineHistory:
         """Save a readline history file."""
         if filename is None:
             filename = self.history_filename
+        lines = self.history
+        if self.history_length >= 0:  # a negative length is no limit
+            lines = lines[max(0, len(lines) - self.history_length) :]
         with open(filename, "w", encoding="utf-8", errors="replace") as fp:
-            fp.writelines(
-                line.get_line_text() + "\n"
-                for line in self.history[-self.history_length :]
-            )
+            fp.writelines(line.get_line_text() + "\n" for line in lines)
 
     def add_history(self, line: str | bytes | TextLine) -> None:
         """Append a line to the history buffer, as if it was the last line typed."""
