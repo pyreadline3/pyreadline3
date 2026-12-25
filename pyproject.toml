@@ -127,6 +127,10 @@ select = [
   "S",   # flake8-bandit
   "T20", # flake8-print
   "D",   # pydocstyle
+  "PGH", # pygrep-hooks: a type ignore or a noqa names what it ignores
+  "PLE", # pylint errors
+  "PLW", # pylint warnings
+  "RUF100", # a noqa which ignores nothing
 ]
 ignore = [
   "D105", # magic methods need no docstring
@@ -141,7 +145,7 @@ convention = "pep257"
 "tests/**" = ["D", "S"]
 "docs/conf.py" = ["D"]
 # Example scripts, which are not part of the package. The codes of UP only shrink.
-"scripts/**" = ["D", "T20", "S", "UP009", "UP031"]
+"scripts/**" = ["D", "T20", "S", "UP009", "UP031", "PLW0603"]
 ".github/scripts/*.py" = ["T20", "S603", "S607"]
 # BEGIN LEGACY RUFF
 # Legacy files. This list only shrinks: fix a file, then remove its entry.
@@ -151,13 +155,13 @@ convention = "pep257"
 "src/pyreadline3/clipboard/api.py" = ["D100", "UP009"]
 "src/pyreadline3/clipboard/get_clipboard_text_and_convert.py" = ["D100", "D202", "D205", "D209", "D400", "UP009", "UP031"]
 "src/pyreadline3/clipboard/ironpython_clipboard.py" = ["D100", "D103", "UP009"]
-"src/pyreadline3/clipboard/no_clipboard.py" = ["D100", "D103", "UP009"]
+"src/pyreadline3/clipboard/no_clipboard.py" = ["D100", "D103", "PLW0603", "UP009"]
 "src/pyreadline3/clipboard/obsolete.py" = ["D100", "UP009", "UP031"]
 "src/pyreadline3/clipboard/win32_clipboard.py" = ["D100", "D103", "UP009"]
 "src/pyreadline3/configuration/startup.py" = ["D100", "D103", "F401", "T201"]
 "src/pyreadline3/console/__init__.py" = ["D104", "F403"]
-"src/pyreadline3/console/ansi_writer.py" = ["D100", "D101", "D102", "D103", "D403", "E501", "F401", "UP004", "UP031"]
-"src/pyreadline3/console/console.py" = ["B010", "B904", "D100", "D102", "D103", "D202", "D205", "D209", "D403", "E402", "E501", "E741", "F401", "F403", "F405", "F811", "T201", "UP004", "UP009", "UP018", "UP031"]
+"src/pyreadline3/console/ansi_writer.py" = ["D100", "D101", "D102", "D103", "D403", "E501", "F401", "PLW2901", "UP004", "UP031"]
+"src/pyreadline3/console/console.py" = ["B010", "B904", "D100", "D102", "D103", "D202", "D205", "D209", "D403", "E402", "E501", "E741", "F401", "F403", "F405", "F811", "PLW0603", "T201", "UP004", "UP009", "UP018", "UP031"]
 "src/pyreadline3/console/console_attributes.py" = ["D100"]
 "src/pyreadline3/console/baseconsole.py" = ["D100", "D101", "D102", "D403", "UP004"]
 "src/pyreadline3/console/event.py" = ["D100", "UP004", "UP031"]
@@ -169,16 +173,16 @@ convention = "pep257"
 "src/pyreadline3/keysyms/constant_values.py" = ["D100", "UP009"]
 "src/pyreadline3/keysyms/ironpython_constants.py" = ["D100", "UP009"]
 "src/pyreadline3/keysyms/ironpython_keysyms.py" = ["D100", "D103", "UP009"]
-"src/pyreadline3/keysyms/key_press.py" = ["D100", "D101", "D102", "UP009", "UP031"]
+"src/pyreadline3/keysyms/key_press.py" = ["D100", "D101", "D102", "PLW1641", "UP009", "UP031"]
 "src/pyreadline3/keysyms/keysyms.py" = ["D100", "D103", "T201", "UP009"]
 "src/pyreadline3/keysyms/make_key_press_from_key_description.py" = ["D100", "D103", "UP009"]
-"src/pyreadline3/keysyms/win32_constants.py" = ["D100", "UP009"]
+"src/pyreadline3/keysyms/win32_constants.py" = ["D100", "PLE0605", "UP009"]
 "src/pyreadline3/lineeditor/__init__.py" = ["D104"]
-"src/pyreadline3/lineeditor/line_history.py" = ["D100", "D101", "D102", "D202", "D205", "D209", "D400", "E501", "F401", "UP004", "UP009", "UP020", "UP024", "UP031"]
+"src/pyreadline3/lineeditor/line_history.py" = ["D100", "D101", "D102", "D202", "D205", "D209", "D400", "E501", "F401", "PLW0120", "UP004", "UP009", "UP020", "UP024", "UP031"]
 "src/pyreadline3/lineeditor/lineobj.py" = ["D100", "D101", "D102", "D103", "D400", "S101", "T201", "UP004", "UP009", "UP031"]
 "src/pyreadline3/lineeditor/wordmatcher.py" = ["D100", "D103", "UP009"]
 "src/pyreadline3/logger/__init__.py" = ["D104", "UP009"]
-"src/pyreadline3/logger/control.py" = ["D100", "D103", "UP009"]
+"src/pyreadline3/logger/control.py" = ["D100", "D103", "PLW0603", "UP009"]
 "src/pyreadline3/logger/log.py" = ["D100", "D103", "UP009"]
 "src/pyreadline3/logger/logger.py" = ["D100", "UP009"]
 "src/pyreadline3/logger/null_handler.py" = ["D100", "D101", "D102", "UP009"]

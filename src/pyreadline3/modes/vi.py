@@ -15,9 +15,9 @@ import typing
 
 from .. import lineeditor
 from .._moved import moved_names as _moved_names
-from ..lineeditor import lineobj  # noqa: F401, modes.vi.lineobj
+from ..lineeditor import lineobj  # modes.vi.lineobj
 from ..logger import log
-from . import base_mode, basemode  # noqa: F401, basemode: star import
+from . import base_mode, basemode  # basemode: star import
 from .vi_event import ViEvent as _ViEvent
 from .vi_external_editor import ViExternalEditor as _ViExternalEditor
 from .vi_list import vi_list as _vi_list

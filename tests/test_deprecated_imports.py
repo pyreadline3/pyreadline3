@@ -26,5 +26,6 @@ def test_every_module_imports_without_a_deprecation_warning() -> None:
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
+        check=False,
     )
     assert result.returncode == 0, result.stdout

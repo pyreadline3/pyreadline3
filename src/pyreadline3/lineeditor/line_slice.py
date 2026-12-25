@@ -29,4 +29,4 @@ class LineSlice(object):  # noqa: D101, no docstring: __doc__ stays None
     __module__ = "pyreadline3.lineeditor.lineobj"
 
     def __call__(self, line: TextLine) -> slice:  # type: ignore[return]
-        NotImplementedError("Base class !!!")
+        NotImplementedError("Base class !!!")  # noqa: PLW0133, a known bug
