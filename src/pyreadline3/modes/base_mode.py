@@ -20,7 +20,7 @@ import typing
 from .. import clipboard
 from ..errors import ReadlineError
 from ..keysyms import make_key_press_from_key_description
-from ..lineeditor import history, line_history, lineobj  # star import
+from ..lineeditor import line_history, lineobj
 from ..logger import log
 from ..py3k_compat import is_callable, is_ironpython
 from ..unicode_helper import ensure_str, ensure_unicode
@@ -32,7 +32,7 @@ __all__ = ["BaseMode"]
 # Not the interface, but star imports of modes.basemode gave them; 4.0 drops them.
 __all__ += [
     "ReadlineError", "clipboard", "commonprefix", "ensure_str", "ensure_unicode",
-    "history", "is_callable", "is_ironpython", "lineobj", "log",
+    "is_callable", "is_ironpython", "lineobj", "log",
     "make_key_press_from_key_description",
 ]
 # fmt: on

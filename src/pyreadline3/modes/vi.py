@@ -14,36 +14,24 @@ import os as os
 import typing
 
 from .. import lineeditor
-from .._moved import moved_names as _moved_names
 from ..lineeditor import lineobj  # modes.vi.lineobj
 from ..logger import log
-from . import base_mode, basemode  # basemode: star import
+from . import base_mode
 from .vi_event import ViEvent as _ViEvent
 from .vi_external_editor import ViExternalEditor as _ViExternalEditor
 from .vi_list import vi_list as _vi_list
 
-_MOVED = {
-    "ViEvent": "pyreadline3.modes.vi_event",
-    "ViExternalEditor": "pyreadline3.modes.vi_external_editor",
-    "vi_list": "pyreadline3.modes.vi_list",
-}
-
 if typing.TYPE_CHECKING:
     from .._types import Any, BaseReadline, Callable, Command, KeyPress, Sequence
-    from .vi_event import ViEvent as ViEvent
-    from .vi_external_editor import ViExternalEditor as ViExternalEditor
-    from .vi_list import vi_list as vi_list
 
     _Line = Sequence[str]
-else:
-    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 __all__ = ["ViMode"]
 
 # fmt: off
 # Not the interface, but star imports of this module gave them; 4.0 drops them.
 __all__ += [
-    "ViCommand", "basemode", "lineobj", "log",
+    "ViCommand", "lineobj", "log",
     "vi_is_space", "vi_is_word", "vi_is_word_or_space", "vi_pos_back_long",
     "vi_pos_back_short", "vi_pos_end_long", "vi_pos_end_short",
     "vi_pos_find_char_backward", "vi_pos_find_char_forward", "vi_pos_matching",

@@ -12,6 +12,14 @@ Unreleased
 Removed
 ~~~~~~~
 
+* The old places of the names which moved to modules of their own in 3.x, and
+  which warned since: the modules ``pyreadline3.error``,
+  ``pyreadline3.console.ansi``, ``pyreadline3.console.consolebase``,
+  ``pyreadline3.lineeditor.history``, ``pyreadline3.modes.basemode`` and
+  ``pyreadline3.modes.emacs``, and the moved names in ``pyreadline3``,
+  ``rlmain``, ``console.console``, ``lineeditor.lineobj`` and ``modes.vi``.
+  :doc:`migration-4.0` lists the new place of each. ``import readline`` and
+  its names are unchanged.
 * The editing mode ``notemacs``, with the modules ``pyreadline3.modes.notemacs``
   and ``pyreadline3.modes.not_emacs_mode`` and the class ``NotEmacsMode``. It
   failed at the first key. A settings file with ``set_mode("notemacs")`` gets

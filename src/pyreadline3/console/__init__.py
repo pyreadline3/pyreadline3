@@ -13,7 +13,6 @@ if is_ironpython:
         ) from x
 else:
     try:
-        from . import ansi  # the old place stays an attribute
         from . import console as _console
         from .ansi_state import AnsiState
         from .ansi_writer import AnsiWriter
@@ -102,7 +101,6 @@ else:
         "VkKeyScan",
         "WHITE",
         "WINDOW_BUFFER_SIZE_EVENT",
-        "ansi",
         "ansi_state",
         "console",
         "ensure_str",

@@ -33,7 +33,6 @@ PYREADLINE3_NAMES = [
     "errors",
     "execfile",
     "glob",
-    "history",
     "is_callable",
     "is_ironpython",
     "keysyms",

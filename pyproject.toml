@@ -162,7 +162,6 @@ convention = "pep257"
 "src/pyreadline3/console/baseconsole.py" = ["D100", "D101", "D102", "D403", "UP004"]
 "src/pyreadline3/console/event.py" = ["D100", "UP004", "UP031"]
 "src/pyreadline3/console/ironpython_console.py" = ["D100", "D102", "D103", "D403", "E402", "E501", "E741", "F401", "F821", "F841", "UP004", "UP009", "UP031"]
-"src/pyreadline3/error.py" = ["D100", "D101", "UP009"]
 "src/pyreadline3/get_doc.py" = ["D100", "D103"]
 "src/pyreadline3/keysyms/__init__.py" = ["D104", "UP009"]
 "src/pyreadline3/keysyms/api.py" = ["D100", "UP009"]

@@ -26,7 +26,6 @@ import traceback
 import typing
 
 from .. import unicode_helper
-from .._moved import moved_names as _moved_names
 from ..keysyms import KeyPress, make_key_press
 from ..logger import log
 from ..unicode_helper import ensure_str, ensure_unicode
@@ -96,45 +95,11 @@ from .console_screen_buffer_info import (
 from .input_record import INPUT_RECORD as _INPUT_RECORD
 from .small_rect import SMALL_RECT as _SMALL_RECT
 
-_MOVED = {
-    "COORD": "pyreadline3.console",
-    "SMALL_RECT": "pyreadline3.console",
-    "CONSOLE_SCREEN_BUFFER_INFO": "pyreadline3.console",
-    "CHAR_UNION": "pyreadline3.console",
-    "CHAR_INFO": "pyreadline3.console",
-    "KEY_EVENT_RECORD": "pyreadline3.console",
-    "MOUSE_EVENT_RECORD": "pyreadline3.console",
-    "WINDOW_BUFFER_SIZE_RECORD": "pyreadline3.console",
-    "MENU_EVENT_RECORD": "pyreadline3.console",
-    "FOCUS_EVENT_RECORD": "pyreadline3.console",
-    "INPUT_UNION": "pyreadline3.console",
-    "INPUT_RECORD": "pyreadline3.console",
-    "CONSOLE_CURSOR_INFO": "pyreadline3.console",
-}
-
 if typing.TYPE_CHECKING:
     from .._types import Any, Callable, Rect
-    from .char_info import CHAR_INFO as CHAR_INFO
-    from .char_union import CHAR_UNION as CHAR_UNION
-    from .console_cursor_info import CONSOLE_CURSOR_INFO as CONSOLE_CURSOR_INFO
-    from .console_screen_buffer_info import (
-        CONSOLE_SCREEN_BUFFER_INFO as CONSOLE_SCREEN_BUFFER_INFO,
-    )
-    from .coord import COORD as COORD
-    from .focus_event_record import FOCUS_EVENT_RECORD as FOCUS_EVENT_RECORD
-    from .input_record import INPUT_RECORD as INPUT_RECORD
-    from .input_union import INPUT_UNION as INPUT_UNION
-    from .key_event_record import KEY_EVENT_RECORD as KEY_EVENT_RECORD
-    from .menu_event_record import MENU_EVENT_RECORD as MENU_EVENT_RECORD
-    from .mouse_event_record import MOUSE_EVENT_RECORD as MOUSE_EVENT_RECORD
-    from .small_rect import SMALL_RECT as SMALL_RECT  # type: ignore[assignment]
-    from .window_buffer_size_record import (
-        WINDOW_BUFFER_SIZE_RECORD as WINDOW_BUFFER_SIZE_RECORD,
-    )
-else:
-    # The star import of ctypes.wintypes above brought its own SMALL_RECT.
-    globals().pop("SMALL_RECT", None)
-    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
+
+# The star import of ctypes.wintypes above brought its own SMALL_RECT.
+globals().pop("SMALL_RECT", None)
 
 
 # I didn't want to have to individually import these so I made a list, they are

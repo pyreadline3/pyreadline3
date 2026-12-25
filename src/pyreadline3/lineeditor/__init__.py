@@ -35,7 +35,6 @@ __all__ = [
     "StartOfLine",
     "WordEnd",
     "WordStart",
-    "history",
     "line_history",
     "lineobj",
     "wordmatcher",

@@ -48,13 +48,6 @@ def test_structures_name_their_module(name: str) -> None:
 
 
 @pytest.mark.parametrize("name", sorted(STRUCTURES))
-def test_structures_are_the_same_in_both_modules(name: str) -> None:
-    new = importlib.import_module(f"pyreadline3.console.{STRUCTURES[name]}")
-    with pytest.warns(DeprecationWarning, match=f"console.{name} is deprecated"):
-        assert getattr(new, name) is getattr(console, name)
-
-
-@pytest.mark.parametrize("name", sorted(STRUCTURES))
 def test_fields_use_the_structures_of_the_package(name: str) -> None:
     for _, kind in moved(name)._fields_:
         if kind.__name__ in STRUCTURES:

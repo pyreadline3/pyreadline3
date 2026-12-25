@@ -14,9 +14,9 @@ import typing
 from ..errors import LeaveModeTryNext as _LeaveModeTryNext
 from ..lineeditor import EndOfLine as _EndOfLine
 from ..lineeditor import Point as Point
-from ..lineeditor import lineobj  # modes.emacs.lineobj
+from ..lineeditor import lineobj  # emacs_mode.lineobj
 from ..logger import log
-from . import base_mode, basemode  # basemode: star import
+from . import base_mode
 from .digit_argument_mode import DigitArgumentMode as _DigitArgumentMode
 from .incremental_search_prompt_mode import (
     IncrementalSearchPromptMode as _IncrementalSearchPromptMode,
@@ -29,7 +29,7 @@ __all__ = ["EmacsMode"]
 
 # Not the interface, but star imports of pyreadline3.modes.emacs, the old place
 # of this module, gave them; 4.0 drops them.
-__all__ += ["Point", "basemode", "commonprefix", "lineobj", "log"]
+__all__ += ["Point", "commonprefix", "lineobj", "log"]
 
 
 

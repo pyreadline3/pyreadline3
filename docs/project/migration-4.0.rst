@@ -1,0 +1,227 @@
+Moving to 4.0
+=============
+
+Code which uses only ``import readline`` needs no change: every name of
+``readline`` is as in 3.x. This page is for code which imports from inside
+``pyreadline3``.
+
+Version 4.0 removes the old places of the names which moved in 3.x. The last
+3.x release still serves them, and says where to import each from. To find
+them in your code before you update, turn the warnings into errors::
+
+    python -W error::DeprecationWarning your_program.py
+
+Every new import below works in the last 3.x release too, so code can change
+first and update later. ``pyreadline3.errors`` exists since 3.6.0.
+
+Version 4.0 needs Python 3.11 or newer. On an older Python, ``pip`` installs
+3.8.1.
+
+The notemacs mode
+-----------------
+
+The editing mode ``notemacs`` is gone, without a replacement: the modules
+``pyreadline3.modes.notemacs`` and ``pyreadline3.modes.not_emacs_mode``, and
+the class ``NotEmacsMode``. It failed at the first key. Remove
+``set_mode("notemacs")`` from your settings file; until then you get the
+``emacs`` mode and a message.
+
+Modules which are gone
+----------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 50 50
+
+   * - Old module
+     - New module
+   * - ``pyreadline3.console.ansi``
+     - ``pyreadline3.console.ansi_writer``
+   * - ``pyreadline3.console.consolebase``
+     - ``pyreadline3.console.baseconsole``
+   * - ``pyreadline3.error``
+     - ``pyreadline3.errors``
+   * - ``pyreadline3.lineeditor.history``
+     - ``pyreadline3.lineeditor.line_history``
+   * - ``pyreadline3.modes.basemode``
+     - ``pyreadline3.modes.base_mode``
+   * - ``pyreadline3.modes.emacs``
+     - ``pyreadline3.modes.emacs_mode``
+
+Names which moved
+-----------------
+
+The modules ``history`` and ``basemode`` have a new name, ``line_history``
+and ``base_mode``. The warnings of 3.x name the module which holds the old
+one, which is gone too: follow this table.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 50 50
+
+   * - Old import
+     - New import
+   * - ``from pyreadline3 import MockConsole``
+     - ``from pyreadline3.console import MockConsole``
+   * - ``from pyreadline3 import MockConsoleError``
+     - ``from pyreadline3.errors import MockConsoleError``
+   * - ``from pyreadline3.console.ansi import AnsiState``
+     - ``from pyreadline3.console import AnsiState``
+   * - ``from pyreadline3.console.ansi import AnsiWriter``
+     - ``from pyreadline3.console import AnsiWriter``
+   * - ``from pyreadline3.console.ansi import defaultstate``
+     - ``from pyreadline3.console.ansi_writer import defaultstate``
+   * - ``from pyreadline3.console.ansi import escape_parts``
+     - ``from pyreadline3.console.ansi_writer import escape_parts``
+   * - ``from pyreadline3.console.ansi import terminal_escape``
+     - ``from pyreadline3.console.ansi_writer import terminal_escape``
+   * - ``from pyreadline3.console.ansi import trtable``
+     - ``from pyreadline3.console.ansi_writer import trtable``
+   * - ``from pyreadline3.console.ansi import write_color``
+     - ``from pyreadline3.console.ansi_writer import write_color``
+   * - ``from pyreadline3.console.ansi import write_color_old``
+     - ``from pyreadline3.console.ansi_writer import write_color_old``
+   * - ``from pyreadline3.console.console import COORD``
+     - ``from pyreadline3.console import COORD``
+   * - ``from pyreadline3.console.console import SMALL_RECT``
+     - ``from pyreadline3.console import SMALL_RECT``
+   * - ``from pyreadline3.console.console import CONSOLE_SCREEN_BUFFER_INFO``
+     - ``from pyreadline3.console import CONSOLE_SCREEN_BUFFER_INFO``
+   * - ``from pyreadline3.console.console import CHAR_UNION``
+     - ``from pyreadline3.console import CHAR_UNION``
+   * - ``from pyreadline3.console.console import CHAR_INFO``
+     - ``from pyreadline3.console import CHAR_INFO``
+   * - ``from pyreadline3.console.console import KEY_EVENT_RECORD``
+     - ``from pyreadline3.console import KEY_EVENT_RECORD``
+   * - ``from pyreadline3.console.console import MOUSE_EVENT_RECORD``
+     - ``from pyreadline3.console import MOUSE_EVENT_RECORD``
+   * - ``from pyreadline3.console.console import WINDOW_BUFFER_SIZE_RECORD``
+     - ``from pyreadline3.console import WINDOW_BUFFER_SIZE_RECORD``
+   * - ``from pyreadline3.console.console import MENU_EVENT_RECORD``
+     - ``from pyreadline3.console import MENU_EVENT_RECORD``
+   * - ``from pyreadline3.console.console import FOCUS_EVENT_RECORD``
+     - ``from pyreadline3.console import FOCUS_EVENT_RECORD``
+   * - ``from pyreadline3.console.console import INPUT_UNION``
+     - ``from pyreadline3.console import INPUT_UNION``
+   * - ``from pyreadline3.console.console import INPUT_RECORD``
+     - ``from pyreadline3.console import INPUT_RECORD``
+   * - ``from pyreadline3.console.console import CONSOLE_CURSOR_INFO``
+     - ``from pyreadline3.console import CONSOLE_CURSOR_INFO``
+   * - ``from pyreadline3.console.consolebase import baseconsole``
+     - ``from pyreadline3.console.baseconsole import baseconsole``
+   * - ``from pyreadline3.error import GetSetError``
+     - ``from pyreadline3.errors import GetSetError``
+   * - ``from pyreadline3.error import ReadlineError``
+     - ``from pyreadline3.errors import ReadlineError``
+   * - ``from pyreadline3.lineeditor.history import EscapeHistory``
+     - ``from pyreadline3.errors import EscapeHistory``
+   * - ``from pyreadline3.lineeditor.history import LineHistory``
+     - ``from pyreadline3.lineeditor.line_history import LineHistory``
+   * - ``from pyreadline3.lineeditor.history import ensure_str``
+     - ``from pyreadline3.unicode_helper import ensure_str``
+   * - ``from pyreadline3.lineeditor.history import ensure_unicode``
+     - ``from pyreadline3.unicode_helper import ensure_unicode``
+   * - ``from pyreadline3.lineeditor.history import lineobj``
+     - ``from pyreadline3.lineeditor import lineobj``
+   * - ``from pyreadline3.lineeditor.history import log``
+     - ``from pyreadline3.logger import log``
+   * - ``from pyreadline3.lineeditor.lineobj import CurrentWord``
+     - ``from pyreadline3.lineeditor import CurrentWord``
+   * - ``from pyreadline3.lineeditor.lineobj import EndOfLine``
+     - ``from pyreadline3.lineeditor import EndOfLine``
+   * - ``from pyreadline3.lineeditor.lineobj import LinePositioner``
+     - ``from pyreadline3.lineeditor import LinePositioner``
+   * - ``from pyreadline3.lineeditor.lineobj import LineSlice``
+     - ``from pyreadline3.lineeditor import LineSlice``
+   * - ``from pyreadline3.lineeditor.lineobj import Mark``
+     - ``from pyreadline3.lineeditor import Mark``
+   * - ``from pyreadline3.lineeditor.lineobj import NextChar``
+     - ``from pyreadline3.lineeditor import NextChar``
+   * - ``from pyreadline3.lineeditor.lineobj import NextWordEnd``
+     - ``from pyreadline3.lineeditor import NextWordEnd``
+   * - ``from pyreadline3.lineeditor.lineobj import NextWordStart``
+     - ``from pyreadline3.lineeditor import NextWordStart``
+   * - ``from pyreadline3.lineeditor.lineobj import NotAWordError``
+     - ``from pyreadline3.errors import NotAWordError``
+   * - ``from pyreadline3.lineeditor.lineobj import Point``
+     - ``from pyreadline3.lineeditor import Point``
+   * - ``from pyreadline3.lineeditor.lineobj import PointSlice``
+     - ``from pyreadline3.lineeditor import PointSlice``
+   * - ``from pyreadline3.lineeditor.lineobj import PrevChar``
+     - ``from pyreadline3.lineeditor import PrevChar``
+   * - ``from pyreadline3.lineeditor.lineobj import PrevSpace``
+     - ``from pyreadline3.lineeditor import PrevSpace``
+   * - ``from pyreadline3.lineeditor.lineobj import PrevWordEnd``
+     - ``from pyreadline3.lineeditor import PrevWordEnd``
+   * - ``from pyreadline3.lineeditor.lineobj import PrevWordStart``
+     - ``from pyreadline3.lineeditor import PrevWordStart``
+   * - ``from pyreadline3.lineeditor.lineobj import StartOfLine``
+     - ``from pyreadline3.lineeditor import StartOfLine``
+   * - ``from pyreadline3.lineeditor.lineobj import WordEnd``
+     - ``from pyreadline3.lineeditor import WordEnd``
+   * - ``from pyreadline3.lineeditor.lineobj import WordStart``
+     - ``from pyreadline3.lineeditor import WordStart``
+   * - ``from pyreadline3.modes.basemode import BaseMode``
+     - ``from pyreadline3.modes.base_mode import BaseMode``
+   * - ``from pyreadline3.modes.basemode import ReadlineError``
+     - ``from pyreadline3.errors import ReadlineError``
+   * - ``from pyreadline3.modes.basemode import clipboard``
+     - ``from pyreadline3 import clipboard``
+   * - ``from pyreadline3.modes.basemode import commonprefix``
+     - ``from pyreadline3.modes.base_mode import commonprefix``
+   * - ``from pyreadline3.modes.basemode import ensure_str``
+     - ``from pyreadline3.unicode_helper import ensure_str``
+   * - ``from pyreadline3.modes.basemode import ensure_unicode``
+     - ``from pyreadline3.unicode_helper import ensure_unicode``
+   * - ``from pyreadline3.modes.basemode import history``
+     - ``from pyreadline3.lineeditor import line_history``
+   * - ``from pyreadline3.modes.basemode import is_callable``
+     - ``from pyreadline3.py3k_compat import is_callable``
+   * - ``from pyreadline3.modes.basemode import is_ironpython``
+     - ``from pyreadline3.py3k_compat import is_ironpython``
+   * - ``from pyreadline3.modes.basemode import lineobj``
+     - ``from pyreadline3.lineeditor import lineobj``
+   * - ``from pyreadline3.modes.basemode import log``
+     - ``from pyreadline3.logger import log``
+   * - ``from pyreadline3.modes.basemode import make_key_press_from_key_description``
+     - ``from pyreadline3.keysyms import make_key_press_from_key_description``
+   * - ``from pyreadline3.modes.emacs import DigitArgumentMode``
+     - ``from pyreadline3.modes.digit_argument_mode import DigitArgumentMode``
+   * - ``from pyreadline3.modes.emacs import EmacsMode``
+     - ``from pyreadline3.modes.emacs_mode import EmacsMode``
+   * - ``from pyreadline3.modes.emacs import IncrementalSearchPromptMode``
+     - ``from pyreadline3.modes.incremental_search_prompt_mode import IncrementalSearchPromptMode``
+   * - ``from pyreadline3.modes.emacs import LeaveModeTryNext``
+     - ``from pyreadline3.errors import LeaveModeTryNext``
+   * - ``from pyreadline3.modes.emacs import Point``
+     - ``from pyreadline3.lineeditor import Point``
+   * - ``from pyreadline3.modes.emacs import SearchPromptMode``
+     - ``from pyreadline3.modes.search_prompt_mode import SearchPromptMode``
+   * - ``from pyreadline3.modes.emacs import basemode``
+     - ``from pyreadline3.modes import base_mode``
+   * - ``from pyreadline3.modes.emacs import commonprefix``
+     - ``from pyreadline3.modes.emacs_mode import commonprefix``
+   * - ``from pyreadline3.modes.emacs import lineobj``
+     - ``from pyreadline3.lineeditor import lineobj``
+   * - ``from pyreadline3.modes.emacs import log``
+     - ``from pyreadline3.logger import log``
+   * - ``from pyreadline3.modes.vi import ViEvent``
+     - ``from pyreadline3.modes.vi_event import ViEvent``
+   * - ``from pyreadline3.modes.vi import ViExternalEditor``
+     - ``from pyreadline3.modes.vi_external_editor import ViExternalEditor``
+   * - ``from pyreadline3.modes.vi import vi_list``
+     - ``from pyreadline3.modes.vi_list import vi_list``
+   * - ``from pyreadline3.rlmain import MockConsole``
+     - ``from pyreadline3.console import MockConsole``
+   * - ``from pyreadline3.rlmain import MockConsoleError``
+     - ``from pyreadline3.errors import MockConsoleError``
+
+Pickles and names of classes
+----------------------------
+
+The classes which moved name their new module in ``__module__``, and so in
+``repr()`` and in tracebacks. A pickle of such a class which 3.x wrote names
+the old module, so 4.0 cannot read it: read it with 3.x and save the data in
+another form first. Code which compares the text of ``repr()`` or
+``__module__`` needs the new name, such as
+``pyreadline3.errors.readline_error``.

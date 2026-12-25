@@ -121,7 +121,7 @@ def test_the_rule_allows_imports_inside_the_subpackage() -> None:
 
 
 def test_the_rule_allows_names_the_subpackage_does_not_export() -> None:
-    module = "pyreadline3.console.ansi"
+    module = "pyreadline3.console.ansi_writer"
     assert better_place("tests.example", module, "write_color") is None
 
 

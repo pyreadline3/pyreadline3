@@ -117,11 +117,9 @@ def test_package_exports_the_structures(name: str) -> None:
 
 
 @pytest.mark.parametrize("name", sorted(LAYOUTS))
-def test_console_module_serves_the_structures_with_a_warning(name: str) -> None:
-    # The warning says to import from the package, which exports them.
-    message = f"{name} is deprecated.*import it from pyreadline3.console$"
-    with pytest.warns(DeprecationWarning, match=message):
-        assert getattr(console, name) is structure(name)
+def test_console_module_does_not_give_the_structures(name: str) -> None:
+    # Not even the SMALL_RECT of ctypes.wintypes, which is another class.
+    assert not hasattr(console, name)
 
 
 @pytest.mark.parametrize("name", ["Console", "event"])
