@@ -1,0 +1,20 @@
+3.8
+===
+
+3.8.0 (2026-12-25)
+------------------
+
+:release:`3.8.0`
+
+The package has type hints. Nothing changes when it runs: the code at your
+prompt behaves as in 3.7.0.
+
+Added
+~~~~~
+
+* Every function and method of the package has type hints, and the package
+  passes a strict ``mypy``. Type checkers of projects which use it, and
+  editors, read them. A type checker can now report a wrong use of
+  ``pyreadline3`` in your code which it did not see before.
+* :doc:`/project/type-ignores` lists the places where the type checker is
+  told to look away, with the reason for each.

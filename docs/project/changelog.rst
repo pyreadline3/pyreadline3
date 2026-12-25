@@ -9,12 +9,7 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
-Changed
-~~~~~~~
-
-* Every function and method of the package has type hints, and the package
-  passes a strict ``mypy``. Type checkers of projects which use it, and
-  editors, read them.
+Nothing yet.
 
 Versions
 --------
@@ -22,6 +17,7 @@ Versions
 .. toctree::
    :maxdepth: 2
 
+   changelog/3.8
    changelog/3.7
    changelog/3.6
    changelog/3.5
