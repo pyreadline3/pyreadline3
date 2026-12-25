@@ -1,6 +1,9 @@
 """The prompt of Python itself, which uses readline when it is installed."""
 
+import sys
 from pathlib import Path
+
+import pytest
 
 from .conftest import Start
 
@@ -39,6 +42,20 @@ def test_up_recalls_and_tab_completes(start: Start) -> None:
     session.wait_for("42")
     session.press("\x1b[A")
     session.wait_until(lambda: session.screen[3] == ">>> value + 1")
+
+
+@pytest.mark.skipif(sys.version_info < (3, 13), reason="has no prompt of its own")
+def test_the_own_prompt_of_python_has_its_history_when_readline_is_disabled(
+    start: Start, tmp_path: Path
+) -> None:
+    (tmp_path / "pyreadlineconfig.ini").write_text(
+        "disable_readline(True)\n", encoding="utf-8"
+    )
+    (tmp_path / ".python_history").write_text("older = 1\n", encoding="utf-8")
+    session = start(arguments=["-q"], env={"PYTHON_BASIC_REPL": ""})
+    session.wait_for(">>> ")
+    session.press("\x1b[A")
+    session.wait_for(">>> older = 1")
 
 
 def test_the_debugger_works(start: Start) -> None:
