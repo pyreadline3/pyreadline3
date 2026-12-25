@@ -1,6 +1,22 @@
 3.8
 ===
 
+3.8.1 (2026-12-25)
+------------------
+
+:release:`3.8.1`
+
+The last release before 4.0, which will need Python 3.11 or newer and drop
+the deprecated names. The code of the package is that of 3.8.0; only comments
+changed.
+
+Changed
+~~~~~~~
+
+* The package is checked with ``pyright`` as well as ``mypy``, and with more
+  rules of ``ruff``. :doc:`/project/type-ignores` lists what they are told to
+  ignore, with the reason for each.
+
 3.8.0 (2026-12-25)
 ------------------
 
