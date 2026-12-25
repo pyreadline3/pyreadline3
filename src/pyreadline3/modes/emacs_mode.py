@@ -25,6 +25,7 @@ from .search_prompt_mode import SearchPromptMode as _SearchPromptMode
 
 if typing.TYPE_CHECKING:
     from .._types import Any, BaseReadline, Callable, Command, KeyPress
+    from ..lineeditor import ReadLineTextBuffer
 __all__ = ["EmacsMode"]
 
 
@@ -146,30 +147,23 @@ class EmacsMode(
         """Search forward through the history for the string of characters
         between the start of the current line and the point. This is a
         non-incremental search. By default, this command is unbound."""
-        if self.previous_func and hasattr(self._history, self.previous_func.__name__):
-            self._history.lastcommand = getattr(
-                self._history, self.previous_func.__name__
-            )
-        else:
-            self._history.lastcommand = None
-        q = self._history.history_search_forward(self.l_buffer)
-        self.l_buffer = q
-        self.l_buffer.point = q.point
-        self.finalize()
+        self._search_prefix(self._history.history_search_forward)
 
     def history_search_backward(self, e: object) -> None:  # ()
         """Search backward through the history for the string of characters
         between the start of the current line and the point. This is a
         non-incremental search. By default, this command is unbound."""
-        if self.previous_func and hasattr(self._history, self.previous_func.__name__):
-            self._history.lastcommand = getattr(
-                self._history, self.previous_func.__name__
-            )
-        else:
-            self._history.lastcommand = None
-        q = self._history.history_search_backward(self.l_buffer)
-        self.l_buffer = q
-        self.l_buffer.point = q.point
+        self._search_prefix(self._history.history_search_backward)
+
+    def _search_prefix(
+        self, search: Callable[[ReadLineTextBuffer], ReadLineTextBuffer]
+    ) -> None:
+        """Put the line found into the buffer, which keeps its kill ring."""
+        name = self.previous_func.__name__ if self.previous_func else ""
+        self._history.lastcommand = getattr(self._history, name, None)
+        found = search(self.l_buffer)
+        self.l_buffer.selection_mark = -1
+        self.l_buffer.set_line(found.get_line_text(), found.point)
         self.finalize()
 
     def yank_nth_arg(self, e: object) -> None:  # (M-C-y)
