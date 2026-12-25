@@ -505,6 +505,12 @@
   },
   "pyreadline3.lineeditor.history": {
     "EscapeHistory": "pyreadline3.lineeditor.history.EscapeHistory (deprecated, now in pyreadline3.errors)",
+    "LineHistory": "pyreadline3.lineeditor.history.LineHistory (deprecated, now in pyreadline3.lineeditor.line_history)",
+    "ensure_str": "pyreadline3.unicode_helper.ensure_str (deprecated, now in pyreadline3.unicode_helper)",
+    "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode (deprecated, now in pyreadline3.unicode_helper)",
+    "log": "pyreadline3.logger.log.log (deprecated, now in pyreadline3.logger)"
+  },
+  "pyreadline3.lineeditor.line_history": {
     "LineHistory": "pyreadline3.lineeditor.history.LineHistory",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str",
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",

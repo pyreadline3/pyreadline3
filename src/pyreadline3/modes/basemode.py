@@ -18,7 +18,8 @@ import sys
 from .. import clipboard
 from ..errors import ReadlineError
 from ..keysyms import make_key_press_from_key_description
-from ..lineeditor import history, lineobj
+from ..lineeditor import history, lineobj  # noqa: F401, history: star import
+from ..lineeditor import line_history as _line_history
 from ..logger import log
 from ..py3k_compat import is_callable, is_ironpython
 from ..unicode_helper import ensure_str, ensure_unicode
@@ -46,7 +47,7 @@ class BaseMode(object):
         self.argument = 1
         self.prevargument = None
         self.l_buffer = lineobj.ReadLineTextBuffer("")
-        self._history = history.LineHistory()
+        self._history = _line_history.LineHistory()
         self.completer_delims = " \t\n\"\\'`@$><=;|&{("
         self.show_all_if_ambiguous = "on"
         self.mark_directories = "on"
@@ -122,7 +123,6 @@ class BaseMode(object):
     _update_prompt_pos = property(_g("_update_prompt_pos"))
 
     # not used in basemode or emacs
-
     def process_keyevent(self, keyinfo):
         raise NotImplementedError
 
