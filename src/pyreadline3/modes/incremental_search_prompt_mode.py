@@ -9,13 +9,24 @@
 
 """The incremental search prompt of the Emacs mode (Control-r, Control-s)."""
 
+from __future__ import annotations
+
 # The class is moved unchanged from pyreadline3.modes.emacs, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D400, E712, UP004, UP031
-# mypy: disable-error-code="attr-defined, has-type, no-untyped-call, no-untyped-def"
+import typing
 
 from ..lineeditor import Point
 from ..logger import log
+
+if typing.TYPE_CHECKING:
+    from collections.abc import Callable
+    from typing import Any
+
+    from ..keysyms import KeyPress
+    from ..lineeditor.line_history import LineHistory
+    from ..lineeditor.lineobj import ReadLineTextBuffer
+    from ..rlmain import BaseReadline
 
 __all__ = ["IncrementalSearchPromptMode"]
 
@@ -28,10 +39,27 @@ class IncrementalSearchPromptMode(object):  # noqa: D101, no docstring: __doc__ 
     # from there. Keeping its old place keeps repr() and pickles unchanged.
     __module__ = "pyreadline3.modes.emacs"
 
-    def __init__(self, rlobj):
+    # What the mode has which this class is a part of.
+    _bell: Any
+    _history: LineHistory
+    forward_search_history: Callable[[KeyPress], None]
+    key_dispatch: dict[tuple[bool, bool, bool, str], Callable[[Any], Any]]
+    l_buffer: ReadLineTextBuffer
+    previous_func: Callable[[Any], Any] | None
+    process_keyevent_queue: list[Callable[[KeyPress], bool | None]]
+    prompt: str | bytes
+    # What it keeps while the prompt is open.
+    subsearch_fun: Callable[[str], str]
+    subsearch_old_line: str
+    subsearch_oldprompt: str | bytes
+    subsearch_query: str
+    line: Any  # text, or what processing a key returned
+    reverse_search_history: Callable[[KeyPress], None]
+
+    def __init__(self, rlobj: BaseReadline) -> None:
         pass
 
-    def _process_incremental_search_keyevent(self, keyinfo):
+    def _process_incremental_search_keyevent(self, keyinfo: KeyPress) -> bool | None:  # type: ignore[return]
         log("_process_incremental_search_keyevent")
         keytuple = keyinfo.tuple()
         # dispatch_func = self.key_dispatch.get(keytuple, default)
@@ -80,7 +108,9 @@ class IncrementalSearchPromptMode(object):  # noqa: D101, no docstring: __doc__ 
         )
         self.l_buffer.set_line(self.line)
 
-    def _init_incremental_search(self, searchfun, init_event):
+    def _init_incremental_search(
+        self, searchfun: Callable[[str], str], init_event: KeyPress
+    ) -> None:
         """Initialize search prompt"""
         log("init_incremental_search")
         self.subsearch_query = ""
@@ -98,8 +128,8 @@ class IncrementalSearchPromptMode(object):  # noqa: D101, no docstring: __doc__ 
         ):
             self.subsearch_query = self.l_buffer[0:Point].get_line_text()
 
-        if self.subsearch_fun == self.reverse_search_history:
-            self.subsearch_prompt = "reverse-i-search%d`%s': "
+        if self.subsearch_fun == self.reverse_search_history:  # type: ignore[comparison-overlap]
+            self.subsearch_prompt = "reverse-i-search%d`%s': "  # type: ignore[unreachable]
         else:
             self.subsearch_prompt = "forward-i-search%d`%s': "
 
