@@ -19,6 +19,7 @@ from __future__ import annotations
 import typing
 
 from .vi import (
+    vi_is_space,
     vi_pos_back_long,
     vi_pos_back_short,
     vi_pos_end_long,
@@ -75,6 +76,22 @@ class ViMotions:
         self, line: _Line, index: int = 0, count: int = 1, **kw: Any
     ) -> int:
         return vi_pos_end_long(line, index, count)
+
+    def motion_change_short(
+        self, line: _Line, index: int = 0, count: int = 1, **kw: Any
+    ) -> int:
+        """Return the last character which cw changes: not the space after it."""
+        if vi_is_space("".join(line[index : index + 1])):  # one, not all of them
+            return vi_pos_end_short(line, index, count - 1) if count > 1 else index
+        return vi_pos_end_short(line, index - 1, count)
+
+    def motion_change_long(
+        self, line: _Line, index: int = 0, count: int = 1, **kw: Any
+    ) -> int:
+        """Return the last character which cW changes."""
+        if vi_is_space("".join(line[index : index + 1])):
+            return vi_pos_end_long(line, index, count - 1) if count > 1 else index
+        return vi_pos_end_long(line, index - 1, count)
 
     def motion_back_short(
         self, line: _Line, index: int = 0, count: int = 1, **kw: Any

@@ -190,6 +190,9 @@ Fixed
   failed with a ``ValueError``, which lost the line.
 * **Backspace in the vi command mode** moves to the left, as ``h`` does, also
   after a command such as ``x``. There it ran that command again.
+* **cw in the vi mode** on a word of one letter, or on the last letter of a
+  word, changes only that. It changed the next word too. On a space, it changes
+  that space.
 
 Versions
 --------
