@@ -9,212 +9,48 @@
 # *****************************************************************************
 
 
+import typing
+
+from .._moved import moved_names as _moved_names
+from ..errors import LeaveModeTryNext as _LeaveModeTryNext
 from ..lineeditor import lineobj
-from ..lineeditor.lineobj import Point
+from ..lineeditor.lineobj import Point as Point
 from ..logger import log
 from . import basemode
+from .digit_argument_mode import DigitArgumentMode as _DigitArgumentMode
+from .incremental_search_prompt_mode import (
+    IncrementalSearchPromptMode as _IncrementalSearchPromptMode,
+)
+from .search_prompt_mode import SearchPromptMode as _SearchPromptMode
 
+_MOVED = {
+    "DigitArgumentMode": "pyreadline3.modes.digit_argument_mode",
+    "IncrementalSearchPromptMode": "pyreadline3.modes.incremental_search_prompt_mode",
+    "LeaveModeTryNext": "pyreadline3.errors",
+    "SearchPromptMode": "pyreadline3.modes.search_prompt_mode",
+}
 
-class IncrementalSearchPromptMode(object):
-    def __init__(self, rlobj):
-        pass
-
-    def _process_incremental_search_keyevent(self, keyinfo):
-        log("_process_incremental_search_keyevent")
-        keytuple = keyinfo.tuple()
-        # dispatch_func = self.key_dispatch.get(keytuple, default)
-        revtuples = []
-        fwdtuples = []
-        for ktuple, func in self.key_dispatch.items():
-            if func == self.reverse_search_history:
-                revtuples.append(ktuple)
-            elif func == self.forward_search_history:
-                fwdtuples.append(ktuple)
-
-        log("IncrementalSearchPromptMode %s %s" % (keyinfo, keytuple))
-        if keyinfo.key_name == "backspace":
-            self.subsearch_query = self.subsearch_query[:-1]
-            if len(self.subsearch_query) > 0:
-                self.line = self.subsearch_fun(self.subsearch_query)
-            else:
-                self._bell()
-                self.line = ""  # empty query means no search result
-        elif keyinfo.key_name in ["return", "escape"]:
-            self._bell()
-            self.prompt = self.subsearch_oldprompt
-            self.process_keyevent_queue = self.process_keyevent_queue[:-1]
-            self._history.history_cursor = len(self._history.history)
-            if keyinfo.key_name == "escape":
-                self.l_buffer.set_line(self.subsearch_old_line)
-            return True
-        elif keyinfo.key_name:
-            pass
-        elif keytuple in revtuples:
-            self.subsearch_fun = self._history.reverse_search_history
-            self.subsearch_prompt = "reverse-i-search%d`%s': "
-            self.line = self.subsearch_fun(self.subsearch_query)
-        elif keytuple in fwdtuples:
-            self.subsearch_fun = self._history.forward_search_history
-            self.subsearch_prompt = "forward-i-search%d`%s': "
-            self.line = self.subsearch_fun(self.subsearch_query)
-        elif keyinfo.control == False and keyinfo.meta == False:
-            self.subsearch_query += keyinfo.char
-            self.line = self.subsearch_fun(self.subsearch_query)
-        else:
-            pass
-        self.prompt = self.subsearch_prompt % (
-            self._history.history_cursor,
-            self.subsearch_query,
-        )
-        self.l_buffer.set_line(self.line)
-
-    def _init_incremental_search(self, searchfun, init_event):
-        """Initialize search prompt"""
-        log("init_incremental_search")
-        self.subsearch_query = ""
-        self.subsearch_fun = searchfun
-        self.subsearch_old_line = self.l_buffer.get_line_text()
-
-        queue = self.process_keyevent_queue
-        queue.append(self._process_incremental_search_keyevent)
-
-        self.subsearch_oldprompt = self.prompt
-
-        if (
-            self.previous_func != self.reverse_search_history
-            and self.previous_func != self.forward_search_history
-        ):
-            self.subsearch_query = self.l_buffer[0:Point].get_line_text()
-
-        if self.subsearch_fun == self.reverse_search_history:
-            self.subsearch_prompt = "reverse-i-search%d`%s': "
-        else:
-            self.subsearch_prompt = "forward-i-search%d`%s': "
-
-        self.prompt = self.subsearch_prompt % (self._history.history_cursor, "")
-
-        if self.subsearch_query:
-            self.line = self._process_incremental_search_keyevent(init_event)
-        else:
-            self.line = ""
-
-
-class SearchPromptMode(object):
-    def __init__(self, rlobj):
-        pass
-
-    def _process_non_incremental_search_keyevent(self, keyinfo):
-        keytuple = keyinfo.tuple()
-        log("SearchPromptMode %s %s" % (keyinfo, keytuple))
-        history = self._history
-
-        if keyinfo.key_name == "backspace":
-            self.non_inc_query = self.non_inc_query[:-1]
-        elif keyinfo.key_name in ["return", "escape"]:
-            if self.non_inc_query:
-                if self.non_inc_direction == -1:
-                    res = history.reverse_search_history(self.non_inc_query)
-                else:
-                    res = history.forward_search_history(self.non_inc_query)
-
-            self._bell()
-            self.prompt = self.non_inc_oldprompt
-            self.process_keyevent_queue = self.process_keyevent_queue[:-1]
-            self._history.history_cursor = len(self._history.history)
-            if keyinfo.key_name == "escape":
-                self.l_buffer = self.non_inc_oldline
-            else:
-                self.l_buffer.set_line(res)
-            return False
-        elif keyinfo.key_name:
-            pass
-        elif keyinfo.control == False and keyinfo.meta == False:
-            self.non_inc_query += keyinfo.char
-        else:
-            pass
-        self.prompt = self.non_inc_oldprompt + ":" + self.non_inc_query
-
-    def _init_non_i_search(self, direction):
-        self.non_inc_direction = direction
-        self.non_inc_query = ""
-        self.non_inc_oldprompt = self.prompt
-        self.non_inc_oldline = self.l_buffer.copy()
-        self.l_buffer.reset_line()
-        self.prompt = self.non_inc_oldprompt + ":"
-        queue = self.process_keyevent_queue
-        queue.append(self._process_non_incremental_search_keyevent)
-
-    def non_incremental_reverse_search_history(self, e):  # (M-p)
-        """Search backward starting at the current line and moving up
-        through the history as necessary using a non-incremental search for
-        a string supplied by the user."""
-        return self._init_non_i_search(-1)
-
-    def non_incremental_forward_search_history(self, e):  # (M-n)
-        """Search forward starting at the current line and moving down
-        through the the history as necessary using a non-incremental search
-        for a string supplied by the user."""
-        return self._init_non_i_search(1)
-
-
-class LeaveModeTryNext(Exception):
-    pass
-
-
-class DigitArgumentMode(object):
-    def __init__(self, rlobj):
-        pass
-
-    def _process_digit_argument_keyevent(self, keyinfo):
-        log("DigitArgumentMode.keyinfo %s" % keyinfo)
-        keytuple = keyinfo.tuple()
-        log("DigitArgumentMode.keytuple %s %s" % (keyinfo, keytuple))
-        if keyinfo.key_name in ["return"]:
-            self.prompt = self._digit_argument_oldprompt
-            self.process_keyevent_queue = self.process_keyevent_queue[:-1]
-            return True
-        elif keyinfo.key_name:
-            pass
-        elif (
-            keyinfo.char in "0123456789"
-            and keyinfo.control == False
-            and keyinfo.meta == False
-        ):
-            log("arg %s %s" % (self.argument, keyinfo.char))
-            self.argument = self.argument * 10 + int(keyinfo.char)
-        else:
-            self.prompt = self._digit_argument_oldprompt
-            raise LeaveModeTryNext
-        self.prompt = "(arg: %s) " % self.argument
-
-    def _init_digit_argument(self, keyinfo):
-        """Initialize search prompt"""
-        c = self.console
-        line = self.l_buffer.get_line_text()
-        self._digit_argument_oldprompt = self.prompt
-        queue = self.process_keyevent_queue
-        queue = self.process_keyevent_queue
-        queue.append(self._process_digit_argument_keyevent)
-
-        if keyinfo.char == "-":
-            self.argument = -1
-        elif keyinfo.char in "0123456789":
-            self.argument = int(keyinfo.char)
-        log("<%s> %s" % (self.argument, type(self.argument)))
-        self.prompt = "(arg: %s) " % self.argument
-        log("arg-init %s %s" % (self.argument, keyinfo.char))
+if typing.TYPE_CHECKING:
+    from ..errors import LeaveModeTryNext as LeaveModeTryNext
+    from .digit_argument_mode import DigitArgumentMode as DigitArgumentMode
+    from .incremental_search_prompt_mode import (
+        IncrementalSearchPromptMode as IncrementalSearchPromptMode,
+    )
+    from .search_prompt_mode import SearchPromptMode as SearchPromptMode
+else:
+    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 
 class EmacsMode(
-    DigitArgumentMode, IncrementalSearchPromptMode, SearchPromptMode, basemode.BaseMode
+    _DigitArgumentMode, _IncrementalSearchPromptMode, _SearchPromptMode, basemode.BaseMode
 ):
     mode = "emacs"
 
     def __init__(self, rlobj):
         basemode.BaseMode.__init__(self, rlobj)
-        IncrementalSearchPromptMode.__init__(self, rlobj)
-        SearchPromptMode.__init__(self, rlobj)
-        DigitArgumentMode.__init__(self, rlobj)
+        _IncrementalSearchPromptMode.__init__(self, rlobj)
+        _SearchPromptMode.__init__(self, rlobj)
+        _DigitArgumentMode.__init__(self, rlobj)
         self._keylog = lambda x, y: None
         self.previous_func = None
         self.prompt = ">>> "
@@ -233,7 +69,7 @@ class EmacsMode(
     def process_keyevent(self, keyinfo):
         try:
             r = self.process_keyevent_queue[-1](keyinfo)
-        except LeaveModeTryNext:
+        except _LeaveModeTryNext:
             self.process_keyevent_queue = self.process_keyevent_queue[:-1]
             r = self.process_keyevent(keyinfo)
         if r:

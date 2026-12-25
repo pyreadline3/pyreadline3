@@ -191,6 +191,7 @@
   "pyreadline3.errors": {
     "EscapeHistory": "pyreadline3.lineeditor.history.EscapeHistory",
     "GetSetError": "pyreadline3.error.GetSetError",
+    "LeaveModeTryNext": "pyreadline3.modes.emacs.LeaveModeTryNext",
     "MockConsoleError": "pyreadline3.rlmain.MockConsoleError",
     "ReadlineError": "pyreadline3.error.ReadlineError"
   },
@@ -200,6 +201,9 @@
   "pyreadline3.errors.get_set_error": {
     "GetSetError": "pyreadline3.error.GetSetError",
     "ReadlineError": "pyreadline3.error.ReadlineError"
+  },
+  "pyreadline3.errors.leave_mode_try_next": {
+    "LeaveModeTryNext": "pyreadline3.modes.emacs.LeaveModeTryNext"
   },
   "pyreadline3.errors.mock_console_error": {
     "MockConsoleError": "pyreadline3.rlmain.MockConsoleError"
@@ -508,19 +512,33 @@
     "log": "pyreadline3.logger.log.log",
     "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description"
   },
-  "pyreadline3.modes.emacs": {
+  "pyreadline3.modes.digit_argument_mode": {
     "DigitArgumentMode": "pyreadline3.modes.emacs.DigitArgumentMode",
-    "EmacsMode": "pyreadline3.modes.emacs.EmacsMode",
-    "IncrementalSearchPromptMode": "pyreadline3.modes.emacs.IncrementalSearchPromptMode",
     "LeaveModeTryNext": "pyreadline3.modes.emacs.LeaveModeTryNext",
+    "log": "pyreadline3.logger.log.log"
+  },
+  "pyreadline3.modes.emacs": {
+    "DigitArgumentMode": "pyreadline3.modes.emacs.DigitArgumentMode (deprecated, now in pyreadline3.modes.digit_argument_mode)",
+    "EmacsMode": "pyreadline3.modes.emacs.EmacsMode",
+    "IncrementalSearchPromptMode": "pyreadline3.modes.emacs.IncrementalSearchPromptMode (deprecated, now in pyreadline3.modes.incremental_search_prompt_mode)",
+    "LeaveModeTryNext": "pyreadline3.modes.emacs.LeaveModeTryNext (deprecated, now in pyreadline3.errors)",
     "Point": "<pyreadline3.lineeditor.lineobj.Point>",
-    "SearchPromptMode": "pyreadline3.modes.emacs.SearchPromptMode",
+    "SearchPromptMode": "pyreadline3.modes.emacs.SearchPromptMode (deprecated, now in pyreadline3.modes.search_prompt_mode)",
     "commonprefix": "pyreadline3.modes.emacs.commonprefix",
+    "log": "pyreadline3.logger.log.log"
+  },
+  "pyreadline3.modes.incremental_search_prompt_mode": {
+    "IncrementalSearchPromptMode": "pyreadline3.modes.emacs.IncrementalSearchPromptMode",
+    "Point": "<pyreadline3.lineeditor.lineobj.Point>",
     "log": "pyreadline3.logger.log.log"
   },
   "pyreadline3.modes.notemacs": {
     "NotEmacsMode": "pyreadline3.modes.notemacs.NotEmacsMode",
     "commonprefix": "pyreadline3.modes.notemacs.commonprefix",
+    "log": "pyreadline3.logger.log.log"
+  },
+  "pyreadline3.modes.search_prompt_mode": {
+    "SearchPromptMode": "pyreadline3.modes.emacs.SearchPromptMode",
     "log": "pyreadline3.logger.log.log"
   },
   "pyreadline3.modes.vi": {
