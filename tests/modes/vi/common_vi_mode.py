@@ -3,7 +3,7 @@
 # ruff: noqa: UP031
 # The percent formatting is kept: the code is moved, not changed.
 
-from pyreadline3.modes.vi import ViMode
+from pyreadline3.modes import ViMode
 
 from ..common_event import keytext_to_keyinfo_and_event
 from ..common_mock_console import MockConsole

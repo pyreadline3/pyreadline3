@@ -102,6 +102,8 @@ def test_the_interface_is_one_list(name: str) -> None:
         assert assignments_to_all(SRC / name) == 1
 
 
+# A star import of an old place warns; ``test_moved_names`` checks that.
+@pytest.mark.filterwarnings("ignore:.* will be removed in 5.0:DeprecationWarning")
 @pytest.mark.parametrize(
     "module, name",
     [
@@ -109,7 +111,7 @@ def test_the_interface_is_one_list(name: str) -> None:
         ("pyreadline3.console", "getconsole"),
         ("pyreadline3.console.console", "ensure_unicode"),
         ("pyreadline3.keysyms.win32_constants", "VK_RETURN"),
-        ("pyreadline3.modes.vi", "ViCommand"),
+        ("pyreadline3.modes.vi", "vi_is_word"),
         ("pyreadline3.rlmain", "BaseReadline"),
     ],
 )

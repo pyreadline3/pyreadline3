@@ -1,6 +1,6 @@
 import pytest
 
-from pyreadline3.modes.vi import ViMode
+from pyreadline3.modes import ViMode
 from tests.modes.helpers import line_of, make_mode, press, type_text
 
 

@@ -35,14 +35,14 @@ GRANDFATHERED_LINES: dict[str, int] = {
     "src/pyreadline3/lineeditor/read_line_text_buffer.py": 390,
     "src/pyreadline3/modes/base_mode.py": 578,
     "src/pyreadline3/modes/emacs_mode.py": 533,
-    "src/pyreadline3/modes/vi.py": 1227,
+    "src/pyreadline3/modes/vi_command.py": 753,
+    "src/pyreadline3/modes/vi_mode.py": 308,
     "src/pyreadline3/rlmain.py": 607,
 }
 # END GRANDFATHERED LINES
 
 # BEGIN GRANDFATHERED CLASSES
 GRANDFATHERED_CLASSES: dict[str, int] = {
-    "src/pyreadline3/modes/vi.py": 2,
     "src/pyreadline3/rlmain.py": 2,
 }
 # END GRANDFATHERED CLASSES

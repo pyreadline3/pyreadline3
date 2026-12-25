@@ -648,6 +648,7 @@
     "ensure_str": "pyreadline3.unicode_helper.ensure_str"
   },
   "pyreadline3.modes": {
+    "ViMode": "pyreadline3.modes.vi_mode.ViMode"
   },
   "pyreadline3.modes.base_mode": {
     "BaseMode": "pyreadline3.modes.base_mode.BaseMode",
@@ -685,12 +686,28 @@
     "log": "pyreadline3.logger.log.log"
   },
   "pyreadline3.modes.vi": {
-    "ViCommand": "pyreadline3.modes.vi.ViCommand",
-    "ViMode": "pyreadline3.modes.vi.ViMode",
+    "ViCommand": "pyreadline3.modes.vi_command.ViCommand (deprecated, now in pyreadline3.modes.vi_command)",
+    "ViMode": "pyreadline3.modes.vi_mode.ViMode (deprecated, now in pyreadline3.modes)",
     "log": "pyreadline3.logger.log.log",
     "vi_is_space": "pyreadline3.modes.vi.vi_is_space",
     "vi_is_word": "pyreadline3.modes.vi.vi_is_word",
     "vi_is_word_or_space": "pyreadline3.modes.vi.vi_is_word_or_space",
+    "vi_pos_back_long": "pyreadline3.modes.vi.vi_pos_back_long",
+    "vi_pos_back_short": "pyreadline3.modes.vi.vi_pos_back_short",
+    "vi_pos_end_long": "pyreadline3.modes.vi.vi_pos_end_long",
+    "vi_pos_end_short": "pyreadline3.modes.vi.vi_pos_end_short",
+    "vi_pos_find_char_backward": "pyreadline3.modes.vi.vi_pos_find_char_backward",
+    "vi_pos_find_char_forward": "pyreadline3.modes.vi.vi_pos_find_char_forward",
+    "vi_pos_matching": "pyreadline3.modes.vi.vi_pos_matching",
+    "vi_pos_to_char_backward": "pyreadline3.modes.vi.vi_pos_to_char_backward",
+    "vi_pos_to_char_forward": "pyreadline3.modes.vi.vi_pos_to_char_forward",
+    "vi_pos_word_long": "pyreadline3.modes.vi.vi_pos_word_long",
+    "vi_pos_word_short": "pyreadline3.modes.vi.vi_pos_word_short"
+  },
+  "pyreadline3.modes.vi_command": {
+    "ViCommand": "pyreadline3.modes.vi_command.ViCommand",
+    "ViEvent": "pyreadline3.modes.vi_event.ViEvent",
+    "ViExternalEditor": "pyreadline3.modes.vi_external_editor.ViExternalEditor",
     "vi_pos_back_long": "pyreadline3.modes.vi.vi_pos_back_long",
     "vi_pos_back_short": "pyreadline3.modes.vi.vi_pos_back_short",
     "vi_pos_end_long": "pyreadline3.modes.vi.vi_pos_end_long",
@@ -711,6 +728,12 @@
   },
   "pyreadline3.modes.vi_list": {
     "ViList": "pyreadline3.modes.vi_list.ViList"
+  },
+  "pyreadline3.modes.vi_mode": {
+    "BaseMode": "pyreadline3.modes.base_mode.BaseMode",
+    "ViCommand": "pyreadline3.modes.vi_command.ViCommand",
+    "ViMode": "pyreadline3.modes.vi_mode.ViMode",
+    "log": "pyreadline3.logger.log.log"
   },
   "pyreadline3.py3k_compat": {
     "execfile": "pyreadline3.py3k_compat.execfile",
