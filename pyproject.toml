@@ -49,7 +49,7 @@ Changelog = "https://pyreadline3.readthedocs.io/en/latest/project/changelog.html
 # Lower bounds are releases which install on every supported Python, so
 # that uv can resolve one lock file for every supported version.
 test = [
-  "pytest>=8.3.0",
+  "pytest>=8.4.0",
   "pytest-cov>=7.0.0",
   "pyte>=0.8.2",
 ]
@@ -87,6 +87,9 @@ only-include = ["src/pyreadline3", "src/readline.py", "tests", "README.md", "LIC
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Before pytest imports readline, which runs the settings file of the home folder.
+pythonpath = ["."]
+addopts = "-p tests.temporary_home"
 log_cli = 1
 log_cli_level = "INFO"
 log_cli_format = "%(asctime)s [%(levelname)8s] %(message)s (%(filename)s:%(lineno)s)"
