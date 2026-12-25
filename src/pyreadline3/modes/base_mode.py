@@ -104,7 +104,6 @@ class BaseMode:
     prompt_end_pos = property(_g("prompt_end_pos"))
 
     # used in completer _completions
-    # completer_delims=property(*_gs("completer_delims"))
     _bell = property(_g("_bell"))
     bell_style = property(_g("bell_style"))
 
@@ -125,6 +124,7 @@ class BaseMode:
                     self.startup_hook()
 
         self.l_buffer.reset_line()
+        self.l_buffer.undo_stack = []
         self.prompt = prompt
 
         if self.pre_input_hook:

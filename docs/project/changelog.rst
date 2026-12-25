@@ -93,6 +93,8 @@ Fixed
   inserts it, as in GNU readline. The commands ``backward_kill_word``,
   ``unix_line_discard`` and ``backward_kill_line``, which no key runs by
   default, do so too. The text was lost.
+* **Undo** ends at the start of the line. :kbd:`Ctrl+Z` went on to the lines
+  typed before, so an earlier answer to ``input()`` could come back.
 
 Versions
 --------
