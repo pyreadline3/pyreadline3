@@ -14,7 +14,15 @@ from .null_handler import NULLHandler
 __all__ = ["LOGGER"]
 
 
-_default_log_level = os.environ.get("PYREADLINE_LOG", "DEBUG")
+def _log_level(value: str) -> int:
+    """Return the level which a name or a number means, DEBUG for others."""
+    if value.isdecimal():
+        return int(value)
+    level = logging.getLevelName(value.upper())
+    return level if isinstance(level, int) else logging.DEBUG
+
+
+_default_log_level = _log_level(os.environ.get("PYREADLINE_LOG", "DEBUG"))
 
 LOGGER = logging.getLogger("PYREADLINE")
 LOGGER.setLevel(_default_log_level)

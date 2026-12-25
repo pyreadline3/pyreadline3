@@ -1,4 +1,7 @@
 import logging
+import os
+import subprocess
+import sys
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -119,3 +122,28 @@ def test_socket_stream_flush_and_close_do_nothing() -> None:
     stream = SocketStream("localhost", 9)
     stream.flush()
     stream.close()
+
+
+@pytest.mark.parametrize(
+    ("value", "level"),
+    [
+        ("1", 1),
+        ("30", logging.WARNING),
+        ("info", logging.INFO),
+        ("WARNING", logging.WARNING),
+        ("yes", logging.DEBUG),
+        ("", logging.DEBUG),
+    ],
+)
+def test_any_value_of_the_environment_variable_can_be_imported(
+    value: str, level: int
+) -> None:
+    code = "from pyreadline3.logger.logger import LOGGER; print(LOGGER.level)"
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        env={**os.environ, "PYREADLINE_LOG": value},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert (result.stdout.strip(), result.stderr) == (str(level), "")
