@@ -26,7 +26,9 @@ from .lineeditor import TextLine
 from .logger import log
 from .modes import editingmodes, mode_name
 from .py3k_compat import execfile, is_callable
-from .unicode_helper import ensure_str, ensure_unicode
+from .settings_file import settings_file
+from .unicode_helper import ensure_str as ensure_str
+from .unicode_helper import ensure_unicode
 
 if typing.TYPE_CHECKING:
     from ._types import Any, Callable, Completer, Filename, Hook, KeyPress
@@ -264,9 +266,7 @@ class BaseReadline:
 
     def read_inputrc(
         self,
-        inputrcpath: str | bytes = os.path.expanduser(
-            ensure_str("~/pyreadlineconfig.ini")
-        ),
+        inputrcpath: str | bytes = settings_file(),
     ) -> None:
         modes = dict([(x.mode, x) for x in self.editingmodes])
         mode = self.editingmodes[0].mode
