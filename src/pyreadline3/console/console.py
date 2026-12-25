@@ -462,7 +462,7 @@ class Console:
         r = self.SetConsoleWindowInfo(self.hout, True, byref(nrect))
         log("r=%d" % r)
 
-    def get(self) -> event:
+    def get(self) -> ConsoleEvent:
         """Get next event from queue."""
         inputHookFunc = c_void_p.from_address(self.inputHookPtr).value  # type: ignore[arg-type]
 
@@ -476,10 +476,10 @@ class Console:
             if event_count:
                 status = self.ReadConsoleInputW(self.hin, byref(Cevent), 1, byref(count))
                 if status and count.value == 1:
-                    e = event(self, Cevent)
+                    e = ConsoleEvent(self, Cevent)
                     return e
 
-    def getkeypress(self) -> event:
+    def getkeypress(self) -> ConsoleEvent:
         """Return next key press event from the queue, ignoring others."""
         while True:
             e = self.get()
@@ -515,13 +515,13 @@ class Console:
                     sym = Cevent.Event.KeyEvent.uChar.AsciiChar
                 return sym
 
-    def peek(self) -> event | None:  # type: ignore[return]
+    def peek(self) -> ConsoleEvent | None:  # type: ignore[return]
         """Check event queue."""
         Cevent = _INPUT_RECORD()
         count = DWORD(0)
         status = self.PeekConsoleInputW(self.hin, byref(Cevent), 1, byref(count))
         if status and count == 1:  # type: ignore[comparison-overlap]
-            return event(self, Cevent)  # type: ignore[unreachable]
+            return ConsoleEvent(self, Cevent)  # type: ignore[unreachable]
 
     def title(self, txt: str | None = None) -> str | None:  # type: ignore[return]
         """Set/get title."""
@@ -686,7 +686,7 @@ Console.WriteFile.argtypes = [HANDLE, LPCVOID, DWORD, LPDWORD, c_void_p]
 VkKeyScan = windll.user32.VkKeyScanA
 
 
-class event(Event):
+class ConsoleEvent(Event):
     """Represent events from the console."""
 
     def __init__(self, console: Console, input: _INPUT_RECORD) -> None:

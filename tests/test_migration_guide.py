@@ -57,3 +57,13 @@ def test_code_without_a_use_is_gone(module: str, name: str) -> None:
     assert f"``{name}``" in TEXT or f"``{module}.{name}``" in TEXT
     with pytest.raises(ImportError):
         exec(f"from {module} import {name}", {})
+
+
+def test_the_renamed_classes() -> None:
+    from pyreadline3.console import ConsoleEvent, Event, console, event
+    from pyreadline3.modes import vi_list
+
+    assert issubclass(ConsoleEvent, Event)
+    assert not hasattr(console, "event")
+    assert event.Event is Event  # the module, no longer the class
+    assert not hasattr(vi_list, "vi_list")

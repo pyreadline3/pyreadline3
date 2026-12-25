@@ -49,6 +49,7 @@
     "CONSOLE_SCREEN_BUFFER_INFO": "pyreadline3.console.console_screen_buffer_info.CONSOLE_SCREEN_BUFFER_INFO",
     "COORD": "pyreadline3.console.coord.COORD",
     "Console": "pyreadline3.console.console.Console",
+    "ConsoleEvent": "pyreadline3.console.console.ConsoleEvent",
     "ENABLE_MOUSE_INPUT": "16",
     "ENABLE_PROCESSED_INPUT": "1",
     "ENABLE_WINDOW_INPUT": "8",
@@ -79,7 +80,6 @@
     "WINDOW_BUFFER_SIZE_RECORD": "pyreadline3.console.window_buffer_size_record.WINDOW_BUFFER_SIZE_RECORD",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str",
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
-    "event": "pyreadline3.console.console.event",
     "getconsole": "pyreadline3.console.console.getconsole",
     "hook_wrapper_23": "pyreadline3.console.console.hook_wrapper_23",
     "install_readline": "pyreadline3.console.console.install_readline",
@@ -108,6 +108,7 @@
     "AnsiWriter": "pyreadline3.console.ansi_writer.AnsiWriter",
     "BLACK": "0",
     "Console": "pyreadline3.console.console.Console",
+    "ConsoleEvent": "pyreadline3.console.console.ConsoleEvent",
     "ENABLE_MOUSE_INPUT": "16",
     "ENABLE_PROCESSED_INPUT": "1",
     "ENABLE_WINDOW_INPUT": "8",
@@ -129,7 +130,6 @@
     "WINDOW_BUFFER_SIZE_EVENT": "4",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str",
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
-    "event": "pyreadline3.console.console.event",
     "func": "<builtins.str>",
     "getconsole": "pyreadline3.console.console.getconsole",
     "hook_wrapper_23": "pyreadline3.console.console.hook_wrapper_23",
@@ -646,7 +646,7 @@
     "ViExternalEditor": "pyreadline3.modes.vi_external_editor.ViExternalEditor"
   },
   "pyreadline3.modes.vi_list": {
-    "vi_list": "pyreadline3.modes.vi_list.vi_list"
+    "ViList": "pyreadline3.modes.vi_list.ViList"
   },
   "pyreadline3.py3k_compat": {
     "execfile": "pyreadline3.py3k_compat.execfile",

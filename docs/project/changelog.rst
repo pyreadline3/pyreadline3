@@ -44,6 +44,8 @@ Removed
 Changed
 ~~~~~~~
 
+* Two classes are named as classes usually are: ``vi_list`` is ``ViList``, and
+  ``event`` in ``console.console`` is ``ConsoleEvent``.
 * ``from module import *`` of a module inside ``pyreadline3`` gives only the
   interface of the module, its ``__all__``. In 3.x it also gave hundreds
   of helpers and constants, such as ``BaseReadline`` from ``rlmain``; import

@@ -60,6 +60,14 @@ still there. Only ``readline_hook`` and ``readline_ref``, which were always
 ``None`` in ``pyreadline3.console``, and ``func``, a left-over of a loop, are
 gone from it.
 
+Classes which have a new name
+-----------------------------
+
+* ``vi_list`` of ``pyreadline3.modes.vi_list`` is ``ViList``.
+* ``event`` of ``pyreadline3.console.console`` is ``ConsoleEvent``, and so it
+  is in ``pyreadline3.console``. There, ``pyreadline3.console.event`` is now
+  the module with the base class ``Event``, no longer the class.
+
 Modules which have a new name
 -----------------------------
 
@@ -238,7 +246,7 @@ one, which is gone too: follow this table.
    * - ``from pyreadline3.modes.vi import ViExternalEditor``
      - ``from pyreadline3.modes.vi_external_editor import ViExternalEditor``
    * - ``from pyreadline3.modes.vi import vi_list``
-     - ``from pyreadline3.modes.vi_list import vi_list``
+     - ``from pyreadline3.modes.vi_list import ViList``
    * - ``from pyreadline3.rlmain import MockConsole``
      - ``from pyreadline3.console import MockConsole``
    * - ``from pyreadline3.rlmain import MockConsoleError``

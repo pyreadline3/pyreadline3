@@ -67,5 +67,5 @@ def test_structures_survive_pickling() -> None:
 
 
 def test_event_and_console_stay_in_the_console_module() -> None:
-    assert console.event.__module__ == OLD
+    assert console.ConsoleEvent.__module__ == OLD
     assert console.Console.__module__ == OLD

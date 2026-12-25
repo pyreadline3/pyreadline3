@@ -41,8 +41,8 @@ from .console import VK_MENU as VK_MENU
 from .console import VK_SHIFT as VK_SHIFT
 from .console import WHITE as WHITE
 from .console import WINDOW_BUFFER_SIZE_EVENT as WINDOW_BUFFER_SIZE_EVENT
+from .console import ConsoleEvent as ConsoleEvent
 from .console import VkKeyScan as VkKeyScan
-from .console import event as event
 from .console import funcs as funcs
 from .console import getconsole as getconsole
 from .console import hook_wrapper_23 as hook_wrapper_23
