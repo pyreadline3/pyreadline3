@@ -28,7 +28,6 @@ request which fixes it removes the ignore, and its entry here.
 * ``src/pyreadline3/lineeditor/text_line.py``, ``quote_char``, ``return``: gives ``None`` for a NUL character (:pr:`112`)
 * ``src/pyreadline3/lineeditor/text_line.py``, ``TextLine.quoted_text``, ``arg-type``: ``quote_char`` can give ``None`` (:pr:`112`)
 * ``src/pyreadline3/lineeditor/read_line_text_buffer.py``, ``ReadLineTextBuffer.paste_from_kill_ring``, ``arg-type``: inserts a ``TextLine`` where text is expected (:pr:`71`)
-* ``src/pyreadline3/modes/base_mode.py``, ``BaseMode.readline_setup``, ``name-defined``, 2 times: ``traceback`` is not imported (:pr:`66`)
 * ``src/pyreadline3/modes/emacs_mode.py``, ``EmacsMode._process_keyevent``, ``misc``: sets ``KeyPress.meta``, which is read-only (:pr:`106`)
 * ``src/pyreadline3/modes/emacs_mode.py``, ``EmacsMode._process_keyevent``, ``arg-type``: inserts the ``KeyPress``, not its character (:pr:`105`)
 * ``src/pyreadline3/modes/incremental_search_prompt_mode.py``, ``IncrementalSearchPromptMode._init_incremental_search``, ``comparison-overlap``: compares the search of the history with the command (:pr:`74`)
