@@ -20,6 +20,7 @@ from tests.test_public_names import SNAPSHOT
 # leaves out modules and imported names.
 PYREADLINE3_NAMES = [
     "BaseReadline",
+    "base_readline",
     "GetSetError",
     "PackageNotFoundError",
     "Readline",
@@ -42,6 +43,7 @@ PYREADLINE3_NAMES = [
     "make_key_press_from_key_description",
     "modes",
     "py3k_compat",
+    "readline",
     "rlmain",
     "unicode_helper",
     "version",

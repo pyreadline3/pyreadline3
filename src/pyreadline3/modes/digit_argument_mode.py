@@ -23,9 +23,9 @@ if typing.TYPE_CHECKING:
     from collections.abc import Callable
     from typing import Any
 
+    from ..base_readline import BaseReadline
     from ..keysyms import KeyPress
     from ..lineeditor import ReadLineTextBuffer
-    from ..rlmain import BaseReadline
 
 __all__ = ["DigitArgumentMode"]
 

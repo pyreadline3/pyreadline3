@@ -35,11 +35,11 @@ request which fixes it removes the ignore, and its entry here.
 * ``src/pyreadline3/modes/incremental_search_prompt_mode.py``, ``IncrementalSearchPromptMode._init_incremental_search``, ``unreachable``: so the prompt of the reverse search is never shown (:pr:`74`)
 * ``src/pyreadline3/modes/search_prompt_mode.py``, ``SearchPromptMode._process_non_incremental_search_keyevent``, ``operator``: adds text to a prompt which can be ``bytes`` (:pr:`76`)
 * ``src/pyreadline3/modes/search_prompt_mode.py``, ``SearchPromptMode._init_non_i_search``, ``operator``: adds text to a prompt which can be ``bytes`` (:pr:`76`)
-* ``src/pyreadline3/rlmain.py``, ``BaseReadline.keyboard_poll``, ``attr-defined, no-any-return``: no editing mode has this method (:pr:`107`)
-* ``src/pyreadline3/rlmain.py``, ``BaseReadline.read_inputrc.set_prompt_color``, ``attr-defined``: the table of the colors is a local name (:pr:`64`)
-* ``src/pyreadline3/rlmain.py``, ``BaseReadline.read_inputrc.set_input_color``, ``attr-defined``: the table of the colors is a local name (:pr:`64`)
-* ``src/pyreadline3/rlmain.py``, ``BaseReadline.read_inputrc``, ``unreachable``: ``raise`` stands before the report of the error (:pr:`65`)
-* ``src/pyreadline3/rlmain.py``, ``Readline.event_available``, ``attr-defined``: the editing mode has this attribute, not ``Readline`` (:pr:`109`)
+* ``src/pyreadline3/base_readline.py``, ``BaseReadline.keyboard_poll``, ``attr-defined, no-any-return``: no editing mode has this method (:pr:`107`)
+* ``src/pyreadline3/base_readline.py``, ``BaseReadline.read_inputrc.set_prompt_color``, ``attr-defined``: the table of the colors is a local name (:pr:`64`)
+* ``src/pyreadline3/base_readline.py``, ``BaseReadline.read_inputrc.set_input_color``, ``attr-defined``: the table of the colors is a local name (:pr:`64`)
+* ``src/pyreadline3/base_readline.py``, ``BaseReadline.read_inputrc``, ``unreachable``: ``raise`` stands before the report of the error (:pr:`65`)
+* ``src/pyreadline3/readline.py``, ``Readline.event_available``, ``attr-defined``: the editing mode has this attribute, not ``Readline`` (:pr:`109`)
 
 A function which ends without a value
 -------------------------------------
@@ -81,8 +81,8 @@ line runs.
 * ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.motion_find_char_backward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
 * ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.motion_to_char_forward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
 * ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.motion_to_char_backward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
-* ``src/pyreadline3/rlmain.py``, ``BaseReadline.callback_read_char``, ``misc``: the callback is set by ``callback_handler_install``
-* ``src/pyreadline3/rlmain.py``, ``Readline.callback_read_char``, ``misc``: the callback is set by ``callback_handler_install``
+* ``src/pyreadline3/base_readline.py``, ``BaseReadline.callback_read_char``, ``misc``: the callback is set by ``callback_handler_install``
+* ``src/pyreadline3/readline.py``, ``Readline.callback_read_char``, ``misc``: the callback is set by ``callback_handler_install``
 
 Values which are wider than the hint
 ------------------------------------
@@ -94,10 +94,10 @@ type in a way which ``mypy`` does not follow.
 * ``src/pyreadline3/lineeditor/line_history.py``, ``LineHistory.add_history``, ``arg-type``, 2 times: tells a line from a text with ``hasattr``
 * ``src/pyreadline3/modes/vi_external_editor.py``, ``ViExternalEditor.__init__``, ``arg-type``: tests for a list with ``type([])``
 * ``src/pyreadline3/py3k_compat.py``, ``is_callable``, ``arg-type``: ``isinstance(x, Callable)`` works; ``callable(x)`` would need no ignore
-* ``src/pyreadline3/rlmain.py``, ``BaseReadline.read_history_file``, ``arg-type``: the name of the file can be a path object, which goes to the log only
-* ``src/pyreadline3/rlmain.py``, ``BaseReadline.read_inputrc.bind_key``, ``arg-type``, 3 times: tells a function from a name with ``is_callable``
-* ``src/pyreadline3/rlmain.py``, ``BaseReadline.read_inputrc``, ``arg-type``: the path can be ``bytes``, which ``open`` accepts
-* ``src/pyreadline3/rlmain.py``, ``Readline.handle_ctrl_c``, ``arg-type``: ``KeyPress`` accepts ``None`` as the name of a key without one
+* ``src/pyreadline3/base_readline.py``, ``BaseReadline.read_history_file``, ``arg-type``: the name of the file can be a path object, which goes to the log only
+* ``src/pyreadline3/base_readline.py``, ``BaseReadline.read_inputrc.bind_key``, ``arg-type``, 3 times: tells a function from a name with ``is_callable``
+* ``src/pyreadline3/base_readline.py``, ``BaseReadline.read_inputrc``, ``arg-type``: the path can be ``bytes``, which ``open`` accepts
+* ``src/pyreadline3/readline.py``, ``Readline.handle_ctrl_c``, ``arg-type``: ``KeyPress`` accepts ``None`` as the name of a key without one
 
 Ways to write Python which ``mypy`` does not follow
 ---------------------------------------------------
@@ -110,7 +110,7 @@ The code is correct.
 * ``src/pyreadline3/lineeditor/text_line.py``, ``TextLine.visible_line_width``, ``no-any-return``: an index of a line gives another type for each kind of index, so its result is ``Any``
 * ``src/pyreadline3/modes/base_mode.py``, ``BaseMode._gs``, ``misc``: a helper which runs while the class is created, not a method
 * ``src/pyreadline3/modes/base_mode.py``, ``BaseMode._g``, ``misc``: a helper which runs while the class is created, not a method
-* ``src/pyreadline3/rlmain.py``, ``BaseReadline.read_inputrc.setbellstyle``, ``no-redef``: the function is defined twice, with the same body; one can go
+* ``src/pyreadline3/base_readline.py``, ``BaseReadline.read_inputrc.setbellstyle``, ``no-redef``: the function is defined twice, with the same body; one can go
 * ``src/readline.py``, ``GetOutputFile``, ``no-any-return``: ``rl.console`` has the type ``Any``, since there are several consoles
 
 Tests
@@ -179,7 +179,7 @@ and file. ``make typecheck`` fails when there is one more or one less, see
 * ``reportOptionalOperand``, ``src/pyreadline3/lineeditor/line_history.py``, 4 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportOptionalOperand``, ``src/pyreadline3/modes/vi_mode.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportPossiblyUnboundVariable``, ``src/pyreadline3/modes/search_prompt_mode.py``: a known bug, :kbd:`Alt+P` and :kbd:`Enter` without a text fails (:pr:`77`)
-* ``reportRedeclaration``, ``src/pyreadline3/rlmain.py``: ``setbellstyle`` is defined twice, with the same body; one can go
+* ``reportRedeclaration``, ``src/pyreadline3/base_readline.py``: ``setbellstyle`` is defined twice, with the same body; one can go
 * ``reportReturnType``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``
 * ``reportUnsupportedDunderAll``, ``src/pyreadline3/lineeditor/__init__.py``, 3 times: names submodules, which exist once they are imported
 * ``reportWildcardImportFromLibrary``, ``src/pyreadline3/console/console.py``, 2 times: imports everything from ``ctypes``, which other projects import from here

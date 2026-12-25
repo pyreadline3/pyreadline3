@@ -112,7 +112,6 @@ def test_the_interface_is_one_list(name: str) -> None:
         ("pyreadline3.console.console", "ensure_unicode"),
         ("pyreadline3.keysyms.win32_constants", "VK_RETURN"),
         ("pyreadline3.modes.vi", "vi_is_word"),
-        ("pyreadline3.rlmain", "BaseReadline"),
     ],
 )
 def test_another_name_is_imported_by_its_name_only(module: str, name: str) -> None:

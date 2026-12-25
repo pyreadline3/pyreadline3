@@ -68,6 +68,9 @@ Names which move in 4.0
 These still work from their old place, with a ``DeprecationWarning`` which
 names the new one. Version 5.0 removes the old places.
 
+* ``Readline`` and ``BaseReadline`` of ``pyreadline3.rlmain`` are in
+  ``pyreadline3``. The names which ``rlmain`` only imported, such as
+  ``ReadlineError`` and ``log``, are there too.
 * ``TextLine``, ``ReadLineTextBuffer``, ``NextWord`` and ``PrevWord`` of
   ``pyreadline3.lineeditor.lineobj`` are in ``pyreadline3.lineeditor``.
 * ``NextWordLineSlice``, ``PrevWordLineSlice`` and ``quote_char`` of
@@ -281,7 +284,7 @@ Star imports
 ``from module import *`` gives only the interface of a module, its
 ``__all__``. Every other name is still there, but you import it by its name:
 instead of ``from pyreadline3.rlmain import *`` for ``BaseReadline``, write
-``from pyreadline3.rlmain import BaseReadline``. This makes no difference for
+``from pyreadline3 import BaseReadline``. This makes no difference for
 ``from readline import *``.
 
 Pickles and names of classes

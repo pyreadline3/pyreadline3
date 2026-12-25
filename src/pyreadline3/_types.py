@@ -22,9 +22,9 @@ if typing.TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Sequence
     from typing import Any
 
+    from .base_readline import BaseReadline
     from .console import Event
     from .keysyms import KeyPress
-    from .rlmain import BaseReadline
 
     #: A function which a key is bound to. What it returns is true on accept.
     Command = Callable[[Any], Any]

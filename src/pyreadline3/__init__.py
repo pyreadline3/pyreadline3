@@ -23,6 +23,7 @@ from . import (
 
 # Not the interface, but other projects import these names from the package.
 # ``as`` tells type checkers that this is meant.
+from .base_readline import BaseReadline as BaseReadline
 from .errors import GetSetError as GetSetError
 from .errors import ReadlineError as ReadlineError
 from .keysyms import (
@@ -34,8 +35,7 @@ from .modes import editingmodes as editingmodes
 from .py3k_compat import execfile as execfile
 from .py3k_compat import is_callable as is_callable
 from .py3k_compat import is_ironpython as is_ironpython
-from .rlmain import BaseReadline as BaseReadline
-from .rlmain import Readline as Readline
+from .readline import Readline as Readline
 from .rlmain import default_prompt as default_prompt
 from .unicode_helper import ensure_str as ensure_str
 from .unicode_helper import ensure_unicode as ensure_unicode

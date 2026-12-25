@@ -1,8 +1,8 @@
 {
   "pyreadline3": {
-    "BaseReadline": "pyreadline3.rlmain.BaseReadline",
+    "BaseReadline": "pyreadline3.base_readline.BaseReadline",
     "GetSetError": "pyreadline3.errors.get_set_error.GetSetError",
-    "Readline": "pyreadline3.rlmain.Readline",
+    "Readline": "pyreadline3.readline.Readline",
     "ReadlineError": "pyreadline3.errors.readline_error.ReadlineError",
     "default_prompt": "<builtins.str>",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str",
@@ -17,6 +17,18 @@
     "moved_names": "pyreadline3._moved.moved_names"
   },
   "pyreadline3._types": {
+  },
+  "pyreadline3.base_readline": {
+    "BaseReadline": "pyreadline3.base_readline.BaseReadline",
+    "MockConsole": "pyreadline3.console.mock_console.MockConsole",
+    "ReadlineError": "pyreadline3.errors.readline_error.ReadlineError",
+    "TextLine": "pyreadline3.lineeditor.text_line.TextLine",
+    "ensure_str": "pyreadline3.unicode_helper.ensure_str",
+    "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
+    "execfile": "pyreadline3.py3k_compat.execfile",
+    "is_callable": "pyreadline3.py3k_compat.is_callable",
+    "log": "pyreadline3.logger.log.log",
+    "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description"
   },
   "pyreadline3.clipboard": {
     "get_clipboard_text_and_convert": "pyreadline3.clipboard.get_clipboard_text_and_convert.get_clipboard_text_and_convert",
@@ -139,7 +151,7 @@
     "log": "pyreadline3.console.console.nolog",
     "make_key_press": "pyreadline3.keysyms.keysyms.make_key_press",
     "nolog": "pyreadline3.console.console.nolog",
-    "readline_hook": "pyreadline3.rlmain.Readline.readline",
+    "readline_hook": "pyreadline3.readline.Readline.readline",
     "split_block": "pyreadline3.console.console.split_block"
   },
   "pyreadline3.console.console_cursor_info": {
@@ -740,20 +752,25 @@
     "is_callable": "pyreadline3.py3k_compat.is_callable",
     "is_ironpython": "False"
   },
-  "pyreadline3.rlmain": {
-    "BaseReadline": "pyreadline3.rlmain.BaseReadline",
-    "GetSetError": "pyreadline3.errors.get_set_error.GetSetError",
+  "pyreadline3.readline": {
+    "BaseReadline": "pyreadline3.base_readline.BaseReadline",
     "ReadLineTextBuffer": "pyreadline3.lineeditor.read_line_text_buffer.ReadLineTextBuffer",
-    "Readline": "pyreadline3.rlmain.Readline",
+    "Readline": "pyreadline3.readline.Readline",
     "ReadlineError": "pyreadline3.errors.readline_error.ReadlineError",
-    "TextLine": "pyreadline3.lineeditor.text_line.TextLine",
+    "log": "pyreadline3.logger.log.log"
+  },
+  "pyreadline3.rlmain": {
+    "BaseReadline": "pyreadline3.base_readline.BaseReadline (deprecated, now in pyreadline3)",
+    "GetSetError": "pyreadline3.errors.get_set_error.GetSetError (deprecated, now in pyreadline3.errors)",
+    "Readline": "pyreadline3.readline.Readline (deprecated, now in pyreadline3)",
+    "ReadlineError": "pyreadline3.errors.readline_error.ReadlineError (deprecated, now in pyreadline3.errors)",
     "default_prompt": "<builtins.str>",
-    "ensure_str": "pyreadline3.unicode_helper.ensure_str",
-    "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
-    "execfile": "pyreadline3.py3k_compat.execfile",
-    "is_callable": "pyreadline3.py3k_compat.is_callable",
-    "log": "pyreadline3.logger.log.log",
-    "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description"
+    "ensure_str": "pyreadline3.unicode_helper.ensure_str (deprecated, now in pyreadline3.unicode_helper)",
+    "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode (deprecated, now in pyreadline3.unicode_helper)",
+    "execfile": "pyreadline3.py3k_compat.execfile (deprecated, now in pyreadline3.py3k_compat)",
+    "is_callable": "pyreadline3.py3k_compat.is_callable (deprecated, now in pyreadline3.py3k_compat)",
+    "log": "pyreadline3.logger.log.log (deprecated, now in pyreadline3.logger)",
+    "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description (deprecated, now in pyreadline3.keysyms)"
   },
   "pyreadline3.unicode_helper": {
     "biter": "pyreadline3.unicode_helper.biter",
@@ -763,32 +780,32 @@
   },
   "readline": {
     "GetOutputFile": "readline.GetOutputFile",
-    "Readline": "pyreadline3.rlmain.Readline",
-    "add_history": "pyreadline3.rlmain.BaseReadline.add_history",
+    "Readline": "pyreadline3.readline.Readline",
+    "add_history": "pyreadline3.base_readline.BaseReadline.add_history",
     "backend": "<builtins.str>",
-    "callback_handler_install": "pyreadline3.rlmain.BaseReadline.callback_handler_install",
-    "callback_handler_remove": "pyreadline3.rlmain.BaseReadline.callback_handler_remove",
-    "callback_read_char": "pyreadline3.rlmain.Readline.callback_read_char",
-    "clear_history": "pyreadline3.rlmain.BaseReadline.clear_history",
-    "get_begidx": "pyreadline3.rlmain.BaseReadline.get_begidx",
-    "get_completer": "pyreadline3.rlmain.BaseReadline.get_completer",
-    "get_completer_delims": "pyreadline3.rlmain.BaseReadline.get_completer_delims",
-    "get_current_history_length": "pyreadline3.rlmain.BaseReadline.get_current_history_length",
-    "get_endidx": "pyreadline3.rlmain.BaseReadline.get_endidx",
-    "get_history_item": "pyreadline3.rlmain.BaseReadline.get_history_item",
-    "get_history_length": "pyreadline3.rlmain.BaseReadline.get_history_length",
-    "get_line_buffer": "pyreadline3.rlmain.BaseReadline.get_line_buffer",
-    "insert_text": "pyreadline3.rlmain.BaseReadline.insert_text",
-    "parse_and_bind": "pyreadline3.rlmain.BaseReadline.parse_and_bind",
-    "read_history_file": "pyreadline3.rlmain.BaseReadline.read_history_file",
-    "read_init_file": "pyreadline3.rlmain.BaseReadline.read_init_file",
-    "redisplay": "pyreadline3.rlmain.Readline.redisplay",
-    "rl": "<pyreadline3.rlmain.Readline>",
-    "set_completer": "pyreadline3.rlmain.BaseReadline.set_completer",
-    "set_completer_delims": "pyreadline3.rlmain.BaseReadline.set_completer_delims",
-    "set_history_length": "pyreadline3.rlmain.BaseReadline.set_history_length",
-    "set_pre_input_hook": "pyreadline3.rlmain.BaseReadline.set_pre_input_hook",
-    "set_startup_hook": "pyreadline3.rlmain.BaseReadline.set_startup_hook",
-    "write_history_file": "pyreadline3.rlmain.BaseReadline.write_history_file"
+    "callback_handler_install": "pyreadline3.base_readline.BaseReadline.callback_handler_install",
+    "callback_handler_remove": "pyreadline3.base_readline.BaseReadline.callback_handler_remove",
+    "callback_read_char": "pyreadline3.readline.Readline.callback_read_char",
+    "clear_history": "pyreadline3.base_readline.BaseReadline.clear_history",
+    "get_begidx": "pyreadline3.base_readline.BaseReadline.get_begidx",
+    "get_completer": "pyreadline3.base_readline.BaseReadline.get_completer",
+    "get_completer_delims": "pyreadline3.base_readline.BaseReadline.get_completer_delims",
+    "get_current_history_length": "pyreadline3.base_readline.BaseReadline.get_current_history_length",
+    "get_endidx": "pyreadline3.base_readline.BaseReadline.get_endidx",
+    "get_history_item": "pyreadline3.base_readline.BaseReadline.get_history_item",
+    "get_history_length": "pyreadline3.base_readline.BaseReadline.get_history_length",
+    "get_line_buffer": "pyreadline3.base_readline.BaseReadline.get_line_buffer",
+    "insert_text": "pyreadline3.base_readline.BaseReadline.insert_text",
+    "parse_and_bind": "pyreadline3.base_readline.BaseReadline.parse_and_bind",
+    "read_history_file": "pyreadline3.base_readline.BaseReadline.read_history_file",
+    "read_init_file": "pyreadline3.base_readline.BaseReadline.read_init_file",
+    "redisplay": "pyreadline3.readline.Readline.redisplay",
+    "rl": "<pyreadline3.readline.Readline>",
+    "set_completer": "pyreadline3.base_readline.BaseReadline.set_completer",
+    "set_completer_delims": "pyreadline3.base_readline.BaseReadline.set_completer_delims",
+    "set_history_length": "pyreadline3.base_readline.BaseReadline.set_history_length",
+    "set_pre_input_hook": "pyreadline3.base_readline.BaseReadline.set_pre_input_hook",
+    "set_startup_hook": "pyreadline3.base_readline.BaseReadline.set_startup_hook",
+    "write_history_file": "pyreadline3.base_readline.BaseReadline.write_history_file"
   }
 }
