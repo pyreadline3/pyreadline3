@@ -22,16 +22,16 @@ from pyreadline3.errors import (
 from tests.test_public_names import module_names
 
 MOVED = [
-    (ReadlineError, "pyreadline3.error"),
-    (GetSetError, "pyreadline3.error"),
-    (EscapeHistory, "pyreadline3.lineeditor.history"),
-    (MockConsoleError, "pyreadline3.rlmain"),
-    (LeaveModeTryNext, "pyreadline3.modes.emacs"),
+    (ReadlineError, "pyreadline3.errors.readline_error"),
+    (GetSetError, "pyreadline3.errors.get_set_error"),
+    (EscapeHistory, "pyreadline3.errors.escape_history"),
+    (MockConsoleError, "pyreadline3.errors.mock_console_error"),
+    (LeaveModeTryNext, "pyreadline3.errors.leave_mode_try_next"),
 ]
 
 
 @pytest.mark.parametrize("cls, module", MOVED)
-def test_the_class_names_its_old_module(cls: Type[Exception], module: str) -> None:
+def test_the_class_names_its_module(cls: Type[Exception], module: str) -> None:
     assert cls.__module__ == module
     assert repr(cls) == f"<class '{module}.{cls.__name__}'>"
     assert cls.__doc__ is None
@@ -39,8 +39,8 @@ def test_the_class_names_its_old_module(cls: Type[Exception], module: str) -> No
 
 @pytest.mark.parametrize("cls, module", MOVED)
 def test_an_error_survives_pickling(cls: Type[Exception], module: str) -> None:
-    # Pickle finds the class under its old place, which warns.
-    with pytest.warns(DeprecationWarning, match="is deprecated"):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
         copy = pickle.loads(pickle.dumps(cls("text")))
     assert type(copy) is cls
     assert copy.args == ("text",)
@@ -92,10 +92,10 @@ def test_an_unknown_name_is_still_missing(old: str) -> None:
         module.x  # noqa: B018
 
 
-def test_ansi_state_names_its_old_module() -> None:
-    assert AnsiState.__module__ == "pyreadline3.console.ansi"
+def test_ansi_state_names_its_module() -> None:
+    assert AnsiState.__module__ == "pyreadline3.console.ansi_state"
     assert AnsiState.__qualname__ == "AnsiState"
-    assert repr(AnsiState) == "<class 'pyreadline3.console.ansi.AnsiState'>"
+    assert repr(AnsiState) == "<class 'pyreadline3.console.ansi_state.AnsiState'>"
     assert AnsiState.__doc__ is None
     assert AnsiState.__mro__ == (AnsiState, object)
 
@@ -111,16 +111,17 @@ def test_ansi_state_is_the_same_class_in_both_modules() -> None:
 
 def test_an_ansi_state_survives_pickling() -> None:
     state = AnsiState(True, False, "red", "blue", True)
-    with pytest.warns(DeprecationWarning, match="is deprecated"):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
         copy = pickle.loads(pickle.dumps(state))
     assert type(copy) is AnsiState
     assert repr(copy) == repr(state)
 
 
-def test_mock_console_names_its_old_module() -> None:
-    assert MockConsole.__module__ == "pyreadline3.rlmain"
+def test_mock_console_names_its_module() -> None:
+    assert MockConsole.__module__ == "pyreadline3.console.mock_console"
     assert MockConsole.__qualname__ == "MockConsole"
-    assert repr(MockConsole) == "<class 'pyreadline3.rlmain.MockConsole'>"
+    assert repr(MockConsole) == "<class 'pyreadline3.console.mock_console.MockConsole'>"
     # Python 3.13 removes the indentation of docstrings when it compiles them.
     assert inspect.cleandoc(MockConsole.__doc__ or "") == (
         "object used during refactoring. Should raise errors when someone tries\n"
@@ -145,17 +146,17 @@ def test_mock_console_classes_are_the_same_in_both_modules() -> None:
 EMACS_HELPERS = {
     "DigitArgumentMode": "pyreadline3.modes.digit_argument_mode",
     "IncrementalSearchPromptMode": "pyreadline3.modes.incremental_search_prompt_mode",
-    "LeaveModeTryNext": "pyreadline3.errors",
+    "LeaveModeTryNext": "pyreadline3.errors.leave_mode_try_next",
     "SearchPromptMode": "pyreadline3.modes.search_prompt_mode",
 }
 
 
 @pytest.mark.parametrize("name", sorted(EMACS_HELPERS))
-def test_emacs_helpers_name_their_old_module(name: str) -> None:
+def test_emacs_helpers_name_their_module(name: str) -> None:
     cls = getattr(importlib.import_module(EMACS_HELPERS[name]), name)
-    assert cls.__module__ == "pyreadline3.modes.emacs"
+    assert cls.__module__ == EMACS_HELPERS[name]
     assert cls.__qualname__ == name
-    assert repr(cls) == f"<class 'pyreadline3.modes.emacs.{name}'>"
+    assert repr(cls) == f"<class '{EMACS_HELPERS[name]}.{name}'>"
     assert cls.__doc__ is None
 
 
@@ -207,13 +208,12 @@ VI_HELPERS = {
 
 
 @pytest.mark.parametrize("name", sorted(VI_HELPERS))
-def test_vi_helpers_name_their_old_module(name: str) -> None:
-    cls = getattr(
-        importlib.import_module("pyreadline3.modes." + VI_HELPERS[name][0]), name
-    )
-    assert cls.__module__ == "pyreadline3.modes.vi"
+def test_vi_helpers_name_their_module(name: str) -> None:
+    module = "pyreadline3.modes." + VI_HELPERS[name][0]
+    cls = getattr(importlib.import_module(module), name)
+    assert cls.__module__ == module
     assert cls.__qualname__ == name
-    assert repr(cls) == f"<class 'pyreadline3.modes.vi.{name}'>"
+    assert repr(cls) == f"<class '{module}.{name}'>"
     assert cls.__doc__ == VI_HELPERS[name][1]
 
 

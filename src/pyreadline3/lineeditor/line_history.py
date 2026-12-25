@@ -35,10 +35,6 @@ __all__ += ["ensure_str", "ensure_unicode", "lineobj", "log"]
 
 
 class LineHistory(object):
-    # Defined in pyreadline3.lineeditor.history before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.lineeditor.history"
-
     def __init__(self) -> None:
         self.history: list[ReadLineTextBuffer] = []
         self._history_length = 100

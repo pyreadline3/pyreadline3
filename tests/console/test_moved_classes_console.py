@@ -3,6 +3,7 @@
 import ctypes
 import importlib
 import pickle
+import warnings
 from typing import Any
 
 import pytest
@@ -37,11 +38,12 @@ def moved(name: str) -> Any:
 
 
 @pytest.mark.parametrize("name", sorted(STRUCTURES))
-def test_structures_name_their_old_module(name: str) -> None:
+def test_structures_name_their_module(name: str) -> None:
     cls = moved(name)
-    assert cls.__module__ == OLD
+    module = f"pyreadline3.console.{STRUCTURES[name]}"
+    assert cls.__module__ == module
     assert cls.__qualname__ == name
-    assert repr(cls) == f"<class '{OLD}.{name}'>"
+    assert repr(cls) == f"<class '{module}.{name}'>"
     assert cls.__doc__ is None
 
 
@@ -53,9 +55,9 @@ def test_structures_are_the_same_in_both_modules(name: str) -> None:
 
 
 @pytest.mark.parametrize("name", sorted(STRUCTURES))
-def test_fields_name_the_structures_of_the_old_module(name: str) -> None:
+def test_fields_use_the_structures_of_the_package(name: str) -> None:
     for _, kind in moved(name)._fields_:
-        if kind.__module__ == OLD:
+        if kind.__name__ in STRUCTURES:
             assert moved(kind.__name__) is kind
 
 
@@ -63,8 +65,8 @@ def test_structures_survive_pickling() -> None:
     record = moved("INPUT_RECORD")()
     record.EventType = console.KEY_EVENT
     record.Event.KeyEvent.wVirtualKeyCode = 0x41
-    # Pickle finds the structure under its old place, which warns.
-    with pytest.warns(DeprecationWarning, match="INPUT_RECORD is deprecated"):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
         copy = pickle.loads(pickle.dumps(record))
     assert type(copy) is moved("INPUT_RECORD")
     assert bytes(copy) == bytes(record)

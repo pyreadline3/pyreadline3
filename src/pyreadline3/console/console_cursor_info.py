@@ -15,8 +15,4 @@ __all__ = ["CONSOLE_CURSOR_INFO"]
 
 
 class CONSOLE_CURSOR_INFO(Structure):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.console.console before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.console.console"
-
     _fields_ = [("dwSize", c_int), ("bVisible", c_byte)]

@@ -24,9 +24,5 @@ __all__ = ["LinePositioner"]
 
 
 class LinePositioner(object):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.lineeditor.lineobj before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.lineeditor.lineobj"
-
     def __call__(self, line: TextLine) -> int:  # type: ignore[return]
         NotImplementedError("Base class !!!")  # noqa: PLW0133, a known bug

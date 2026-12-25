@@ -15,8 +15,4 @@ __all__ = ["FOCUS_EVENT_RECORD"]
 
 
 class FOCUS_EVENT_RECORD(Structure):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.console.console before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.console.console"
-
     _fields_ = [("bSetFocus", c_byte)]

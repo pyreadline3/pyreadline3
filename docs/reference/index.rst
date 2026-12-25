@@ -137,9 +137,7 @@ Package ``pyreadline3.errors``
    :synopsis: The exceptions of the package
 
 Every exception of the package, each in a module of its own. Import them
-from the package: ``from pyreadline3.errors import ReadlineError``. Their
-``__module__`` names the module which defined them before, so that
-``repr()``, tracebacks and pickles stay the same.
+from the package: ``from pyreadline3.errors import ReadlineError``.
 
 .. py:exception:: ReadlineError
 

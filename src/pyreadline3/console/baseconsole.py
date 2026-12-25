@@ -13,10 +13,6 @@ __all__ += ["baseconsole"]
 
 
 class baseconsole(object):
-    # Defined in pyreadline3.console.consolebase before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.console.consolebase"
-
     def __init__(self) -> None:
         pass
 

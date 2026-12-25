@@ -27,10 +27,6 @@ class MockConsole(object):
     to use it.
     """
 
-    # Defined in pyreadline3.rlmain before, and still importable from there.
-    # Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.rlmain"
-
     def __setattr__(self, _name: str, _value: object) -> None:
         raise MockConsoleError("Should not try to get attributes from MockConsole")
 
