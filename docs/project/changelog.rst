@@ -15,6 +15,12 @@ Changed
 * The ``DeprecationWarning`` of ``pyreadline3.console.ansi.AnsiState`` says
   to import it from ``pyreadline3.console``, which exports it, instead of
   ``pyreadline3.console.ansi_state``. Both give the same class.
+* The ready-made positioners and slices of the line editor, such as
+  ``Point`` and ``CurrentWord``, no longer hide their classes: ``Point`` is
+  the one instance of ``PointPositioner``, ``CurrentWord`` that of
+  ``CurrentWordLineSlice``. The names you import are the same objects as
+  before; only the names and modules of their classes changed, as
+  ``repr()`` shows.
 * Every module of the package lists its interface in ``__all__``. A
   ``from module import *`` still gives every name of the package which it
   gave before, until 4.0, except the names which moved to another module,

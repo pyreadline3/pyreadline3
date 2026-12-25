@@ -8,26 +8,22 @@
 
 """The positioner of the start of the next word."""
 
-# The class is moved unchanged from pyreadline3.lineeditor.lineobj, which is a
-# legacy file, and keeps its exemptions here: pyproject.toml may not grow.
+# The class comes from pyreadline3.lineeditor.lineobj, which is a legacy file,
+# and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D102
-# mypy: disable-error-code="assignment, misc, no-untyped-def"
+# mypy: disable-error-code="no-untyped-def"
 
 from .line_positioner import LinePositioner
 
-__all__ = ["NextWordStart"]
+__all__ = ["NextWordStart", "NextWordStartPositioner"]
 
 # Not the interface, but star imports of this module gave them; 4.0 drops them.
 __all__ += ["LinePositioner"]
 
 
-class NextWordStart(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.lineeditor.lineobj before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.lineeditor.lineobj"
-
+class NextWordStartPositioner(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
     def __call__(self, line):
         return line.next_start_segment(line.line_buffer, line.is_word_token)[line.point]
 
 
-NextWordStart = NextWordStart()
+NextWordStart = NextWordStartPositioner()

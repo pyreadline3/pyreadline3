@@ -12,22 +12,22 @@ from pyreadline3.lineeditor.lineobj import TextLine
 
 OLD = "pyreadline3.lineeditor.lineobj"
 
-# Names which lineobj binds to an instance of the class of the same name.
+# Names which lineobj binds to an instance of a class, which has another name.
 INSTANCES = {
-    "NextChar": "pyreadline3.lineeditor.next_char",
-    "PrevChar": "pyreadline3.lineeditor.prev_char",
-    "NextWordStart": "pyreadline3.lineeditor.next_word_start",
-    "NextWordEnd": "pyreadline3.lineeditor.next_word_end",
-    "PrevWordStart": "pyreadline3.lineeditor.prev_word_start",
-    "WordStart": "pyreadline3.lineeditor.word_start",
-    "WordEnd": "pyreadline3.lineeditor.word_end",
-    "PrevWordEnd": "pyreadline3.lineeditor.prev_word_end",
-    "PrevSpace": "pyreadline3.lineeditor.prev_space",
-    "StartOfLine": "pyreadline3.lineeditor.start_of_line",
-    "EndOfLine": "pyreadline3.lineeditor.end_of_line",
-    "Point": "pyreadline3.lineeditor.point",
-    "CurrentWord": "pyreadline3.lineeditor.current_word",
-    "PointSlice": "pyreadline3.lineeditor.point_slice",
+    "NextChar": "pyreadline3.lineeditor.next_char_positioner",
+    "PrevChar": "pyreadline3.lineeditor.prev_char_positioner",
+    "NextWordStart": "pyreadline3.lineeditor.next_word_start_positioner",
+    "NextWordEnd": "pyreadline3.lineeditor.next_word_end_positioner",
+    "PrevWordStart": "pyreadline3.lineeditor.prev_word_start_positioner",
+    "WordStart": "pyreadline3.lineeditor.word_start_positioner",
+    "WordEnd": "pyreadline3.lineeditor.word_end_positioner",
+    "PrevWordEnd": "pyreadline3.lineeditor.prev_word_end_positioner",
+    "PrevSpace": "pyreadline3.lineeditor.prev_space_positioner",
+    "StartOfLine": "pyreadline3.lineeditor.start_of_line_positioner",
+    "EndOfLine": "pyreadline3.lineeditor.end_of_line_positioner",
+    "Point": "pyreadline3.lineeditor.point_positioner",
+    "CurrentWord": "pyreadline3.lineeditor.current_word_line_slice",
+    "PointSlice": "pyreadline3.lineeditor.point_line_slice",
 }
 
 # Names which lineobj binds to the class itself.
@@ -48,14 +48,26 @@ def moved(name: str) -> Any:
 
 
 @pytest.mark.parametrize("name", sorted(INSTANCES))
-def test_positioner_classes_name_their_old_module(name: str) -> None:
+def test_an_instance_does_not_hide_its_class(name: str) -> None:
+    module = importlib.import_module(INSTANCES[name])
     cls = type(moved(name))
-    assert cls.__module__ == OLD
-    assert cls.__qualname__ == name
-    assert repr(cls) == f"<class '{OLD}.{name}'>"
-    assert cls.__doc__ is None
     base = moved("LineSlice") if name in SLICES else moved("LinePositioner")
+    if name in SLICES:
+        assert cls.__name__ == f"{name.replace('Slice', '')}LineSlice"
+    else:
+        assert cls.__name__ == f"{name}Positioner"
+    assert getattr(module, cls.__name__) is cls
+    assert cls.__module__ == module.__name__
+    assert cls.__doc__ is None
     assert cls.__mro__ == (cls, base, object)
+    assert type(pickle.loads(pickle.dumps(moved(name)))) is cls
+
+
+@pytest.mark.parametrize("name", ["NextWord", "PrevWord"])
+def test_the_word_slices_do_not_hide_their_classes(name: str) -> None:
+    cls = type(getattr(lineobj, name))
+    assert cls.__name__ == f"{name}LineSlice"
+    assert getattr(lineobj, cls.__name__) is cls
 
 
 @pytest.mark.parametrize("name", sorted(CLASSES))

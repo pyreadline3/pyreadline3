@@ -8,26 +8,22 @@
 
 """The positioner of the end of the previous word."""
 
-# The class is moved unchanged from pyreadline3.lineeditor.lineobj, which is a
-# legacy file, and keeps its exemptions here: pyproject.toml may not grow.
+# The class comes from pyreadline3.lineeditor.lineobj, which is a legacy file,
+# and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D102
-# mypy: disable-error-code="assignment, misc, no-untyped-def"
+# mypy: disable-error-code="no-untyped-def"
 
 from .line_positioner import LinePositioner
 
-__all__ = ["PrevWordEnd"]
+__all__ = ["PrevWordEnd", "PrevWordEndPositioner"]
 
 # Not the interface, but star imports of this module gave them; 4.0 drops them.
 __all__ += ["LinePositioner"]
 
 
-class PrevWordEnd(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.lineeditor.lineobj before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.lineeditor.lineobj"
-
+class PrevWordEndPositioner(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
     def __call__(self, line):
         return line.prev_end_segment(line.line_buffer, line.is_word_token)[line.point]
 
 
-PrevWordEnd = PrevWordEnd()
+PrevWordEnd = PrevWordEndPositioner()
