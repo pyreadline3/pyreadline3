@@ -1,5 +1,3 @@
-from typing import Tuple
-
 import pytest
 
 from pyreadline3.keysyms import (
@@ -11,7 +9,7 @@ from pyreadline3.keysyms import (
 )
 from pyreadline3.keysyms.win32_constants import VK_LEFT, VK_RETURN
 
-KeyTuple = Tuple[bool, bool, bool, str]
+KeyTuple = tuple[bool, bool, bool, str]
 
 
 def described(description: str) -> KeyTuple:

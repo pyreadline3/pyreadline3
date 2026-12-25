@@ -3,7 +3,7 @@
 import os
 import sys
 import time
-from typing import Callable, Dict, List, Optional, Tuple
+from collections.abc import Callable
 
 import pyte
 
@@ -15,11 +15,11 @@ class Session:
 
     def __init__(
         self,
-        arguments: List[str],
+        arguments: list[str],
         cwd: str,
         columns: int = 80,
         lines: int = 25,
-        env: Optional[Dict[str, str]] = None,
+        env: dict[str, str] | None = None,
     ) -> None:
         self._screen = pyte.HistoryScreen(columns, lines, history=1000)
         self._stream = pyte.ByteStream(self._screen)
@@ -40,13 +40,13 @@ class Session:
         self._stream.feed(self.console.take_output())
 
     @property
-    def screen(self) -> List[str]:
+    def screen(self) -> list[str]:
         """The visible lines, without trailing spaces."""
         self.update()
         return [line.rstrip() for line in self._screen.display]
 
     @property
-    def scrollback(self) -> List[str]:
+    def scrollback(self) -> list[str]:
         """The lines which scrolled off the top, oldest first."""
         self.update()
         columns = self._screen.columns
@@ -61,10 +61,10 @@ class Session:
         self.update()
         return (self._screen.cursor.x, self._screen.cursor.y)
 
-    def colors(self, line: int, columns: int) -> List[Tuple[str, str]]:
+    def colors(self, line: int, columns: int) -> list[tuple[str, str]]:
         """The start of a line as runs of text with one color, with it."""
         self.update()
-        runs: List[Tuple[str, str]] = []
+        runs: list[tuple[str, str]] = []
         for x in range(columns):
             cell = self._screen.buffer[line][x]
             if runs and runs[-1][1] == cell.fg:

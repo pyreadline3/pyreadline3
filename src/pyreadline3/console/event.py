@@ -8,7 +8,7 @@ if typing.TYPE_CHECKING:
 __all__ = ["Event"]
 
 
-class Event(object):
+class Event:
     """Represent events from the console."""
 
     # A subclass sets those which its kind of event has.

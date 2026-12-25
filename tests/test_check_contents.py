@@ -12,7 +12,6 @@ import tarfile
 import zipfile
 from pathlib import Path
 from types import ModuleType
-from typing import Dict
 
 import pytest
 
@@ -38,7 +37,7 @@ def load_script() -> ModuleType:
 SCRIPT = load_script()
 
 
-def make_wheel(tmp_path: Path, files: Dict[str, str]) -> Path:
+def make_wheel(tmp_path: Path, files: dict[str, str]) -> Path:
     wheel = tmp_path / "pyreadline3-0-py3-none-any.whl"
     with zipfile.ZipFile(wheel, "w") as archive:
         for name, data in files.items():
@@ -46,7 +45,7 @@ def make_wheel(tmp_path: Path, files: Dict[str, str]) -> Path:
     return wheel
 
 
-def make_sdist(tmp_path: Path, files: Dict[str, str]) -> Path:
+def make_sdist(tmp_path: Path, files: dict[str, str]) -> Path:
     sdist = tmp_path / "pyreadline3-0.tar.gz"
     with tarfile.open(sdist, "w:gz") as archive:
         for name, text in files.items():

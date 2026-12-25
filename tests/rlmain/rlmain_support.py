@@ -1,6 +1,7 @@
 """Create BaseReadline objects which never read the init file of the user."""
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 import pytest
 

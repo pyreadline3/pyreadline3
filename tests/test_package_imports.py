@@ -12,14 +12,14 @@ one, still import from their modules.
 import ast
 import importlib
 import warnings
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Iterator, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 
 
-def module_name(path: Path) -> Tuple[str, str]:
+def module_name(path: Path) -> tuple[str, str]:
     """Return the name of the module at ``path`` and of its package."""
     base = SRC if SRC in path.parents else ROOT
     parts = list(path.relative_to(base).with_suffix("").parts)
@@ -61,7 +61,7 @@ def exported(package: str, name: str) -> object:
     return own_name(package, name)
 
 
-def better_place(importer: str, module: str, name: str) -> Optional[str]:
+def better_place(importer: str, module: str, name: str) -> str | None:
     """Return the subpackage to import ``name`` from instead of ``module``."""
     value = own_name(module, name)
     if value is None:
@@ -81,8 +81,8 @@ def python_files() -> Iterator[Path]:
     yield from sorted((ROOT / "tests").rglob("*.py"))
 
 
-def imports_from_inside() -> List[str]:
-    found: List[str] = []
+def imports_from_inside() -> list[str]:
+    found: list[str] = []
     for path in python_files():
         importer, package = module_name(path)
         for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):

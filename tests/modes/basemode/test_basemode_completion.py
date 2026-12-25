@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-from typing import Any, List
+from typing import Any
 
 import pytest
 
@@ -9,7 +9,7 @@ from pyreadline3.modes.emacs_mode import EmacsMode
 from tests.modes.helpers import line_of, make_mode
 
 
-def completer_for(words: List[str]) -> Any:
+def completer_for(words: list[str]) -> Any:
     def completer(text: str, state: int) -> Any:
         matches = [word for word in words if word.startswith(text)]
         return matches[state] if state < len(matches) else None
@@ -17,7 +17,7 @@ def completer_for(words: List[str]) -> Any:
     return completer
 
 
-def mode_with(text: str, words: List[str]) -> EmacsMode:
+def mode_with(text: str, words: list[str]) -> EmacsMode:
     mode = make_mode(EmacsMode, text)
     mode.completer = completer_for(words)
     return mode
@@ -37,7 +37,7 @@ def written(mode: EmacsMode) -> str:
         (["abc", "xyz"], ""),
     ],
 )
-def test_commonprefix_is_case_insensitive(words: List[str], expected: str) -> None:
+def test_commonprefix_is_case_insensitive(words: list[str], expected: str) -> None:
     assert base_mode.commonprefix(words) == expected
 
 

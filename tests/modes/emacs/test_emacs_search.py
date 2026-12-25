@@ -1,5 +1,3 @@
-from typing import Optional
-
 import pytest
 
 from pyreadline3.modes.emacs_mode import EmacsMode
@@ -92,7 +90,7 @@ def test_non_incremental_search_collects_the_query_in_the_prompt() -> None:
 def test_non_incremental_reverse_search_return_loads_the_match() -> None:
     mode = with_history("one", "two", "three")
     non_incremental(mode, "Alt-p", "tw")
-    result: Optional[bool] = press(mode, "Return")
+    result: bool | None = press(mode, "Return")
     assert result is False
     assert line_of(mode) == "two"
     assert mode.prompt == ">>> "

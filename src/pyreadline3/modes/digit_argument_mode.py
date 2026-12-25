@@ -13,7 +13,7 @@ from __future__ import annotations
 
 # The class is moved unchanged from pyreadline3.modes.emacs, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D400, E712, F841, UP004, UP031
+# ruff: noqa: D400, E712, F841, UP031
 import typing
 
 from ..errors import LeaveModeTryNext
@@ -30,7 +30,7 @@ if typing.TYPE_CHECKING:
 __all__ = ["DigitArgumentMode"]
 
 
-class DigitArgumentMode(object):  # noqa: D101, no docstring: __doc__ stays None
+class DigitArgumentMode:  # noqa: D101, no docstring: __doc__ stays None
     # What the mode has which this class is a part of.
     argument: int
     console: Any

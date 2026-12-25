@@ -15,10 +15,10 @@ __all__ = ["AnsiState"]
 
 # The class is moved unchanged from pyreadline3.console.ansi, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D102, UP004, UP031
+# ruff: noqa: D102, UP031
 
 
-class AnsiState(object):  # noqa: D101, no docstring: __doc__ stays None
+class AnsiState:  # noqa: D101, no docstring: __doc__ stays None
     def __init__(
         self,
         bold: bool = False,
@@ -43,7 +43,7 @@ class AnsiState(object):  # noqa: D101, no docstring: __doc__ stays None
         "cyan": 3,
         "white": 7,
     }
-    revtable = dict(zip(trtable.values(), trtable.keys()))
+    revtable = dict(zip(trtable.values(), trtable.keys(), strict=True))
 
     def get_winattr(self) -> int:
         attr = 0

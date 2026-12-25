@@ -1,4 +1,4 @@
-from typing import Any, List
+from typing import Any
 
 import pytest
 
@@ -181,7 +181,7 @@ def test_prompt_is_read_and_written_through_the_mode(readline: Any) -> None:
 
 
 def test_callback_interface_installs_and_removes_the_handler(readline: Any) -> None:
-    received: List[str] = []
+    received: list[str] = []
     readline.callback_handler_install("P> ", received.append)
     assert readline.callback == received.append
     assert readline.mode.prompt == "P> "
@@ -192,7 +192,7 @@ def test_callback_interface_installs_and_removes_the_handler(readline: Any) -> N
 def test_callback_read_char_delivers_the_finished_line(
     readline: Any, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    received: List[str] = []
+    received: list[str] = []
     readline.callback_handler_install("", received.append)
     readline.insert_text("abc")
     monkeypatch.setattr(readline, "keyboard_poll", lambda: True, raising=False)
@@ -204,7 +204,7 @@ def test_callback_read_char_delivers_the_finished_line(
 def test_callback_read_char_does_nothing_until_a_line_is_finished(
     readline: Any, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    received: List[str] = []
+    received: list[str] = []
     readline.callback_handler_install("", received.append)
     monkeypatch.setattr(readline, "keyboard_poll", lambda: False, raising=False)
     readline.callback_read_char()

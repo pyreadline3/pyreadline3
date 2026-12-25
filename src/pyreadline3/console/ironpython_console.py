@@ -95,7 +95,7 @@ winattr = {
 }
 
 
-class Console(object):
+class Console:
     """Console driver for Windows."""
 
     def __init__(self, newbuffer: int = 0) -> None:

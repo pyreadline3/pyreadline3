@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #       Copyright (C) 2003-2006 Gary Bishop.
 #       Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
@@ -68,7 +67,7 @@ MENU_EVENT = 0x0008
 VK_SHIFT = 0x10
 VK_CONTROL = 0x11
 VK_MENU = 0x12
-GENERIC_READ = int(0x80000000)
+GENERIC_READ = 0x80000000
 GENERIC_WRITE = 0x40000000
 
 # Windows structures we'll need later
@@ -134,7 +133,7 @@ def split_block(text: str, size: int = 1000) -> list[str]:
     return [text[start : start + size] for start in range(0, len(text), size)]
 
 
-class Console(object):
+class Console:
     """Console driver for Windows."""
 
     def __init__(self, newbuffer: int = 0) -> None:

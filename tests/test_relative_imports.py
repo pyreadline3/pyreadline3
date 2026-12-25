@@ -10,8 +10,8 @@ example ``configuration/startup.py``, keep full names.
 """
 
 import ast
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Iterator, List
 
 SRC = Path(__file__).resolve().parent.parent / "src"
 
@@ -35,8 +35,8 @@ def package_modules() -> Iterator[Path]:
             yield path
 
 
-def all_breaks() -> List[str]:
-    found: List[str] = []
+def all_breaks() -> list[str]:
+    found: list[str] = []
     for path in package_modules():
         where = path.relative_to(SRC).as_posix()
         source = path.read_text(encoding="utf-8")

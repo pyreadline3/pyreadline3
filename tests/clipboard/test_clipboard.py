@@ -1,7 +1,7 @@
 import ctypes
 import importlib
 import sys
-from typing import Any, List, Tuple
+from typing import Any
 
 import pytest
 
@@ -92,7 +92,7 @@ def test_obsolete_helper_joins_rows_with_tabs_and_newlines() -> None:
 def test_obsolete_helper_sends_the_table_to_the_clipboard(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    sent: List[str] = []
+    sent: list[str] = []
     monkeypatch.setattr(obsolete, "set_clipboard_text", sent.append)
     obsolete._send_data([[1, 2]])
     assert sent == ["1\t2"]
@@ -109,7 +109,7 @@ windows_only = pytest.mark.skipif(sys.platform != "win32", reason="needs Windows
 def win32(monkeypatch: pytest.MonkeyPatch) -> Any:
     """Replace every win32 function of the module with a recording fake."""
     module = pytest.importorskip("pyreadline3.clipboard.win32_clipboard")
-    calls: List[Tuple[str, Any]] = []
+    calls: list[tuple[str, Any]] = []
     memory = ctypes.create_unicode_buffer(256)
 
     def record(name: str, result: Any = 1) -> Any:

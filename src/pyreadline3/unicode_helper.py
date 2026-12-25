@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #       Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
 #       Copyright (C) 2020 Bassem Girgis. <brgirgis@gmail.com>
@@ -7,7 +6,8 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 import sys
-from typing import Any, Iterable, List, Union
+from collections.abc import Iterable
+from typing import Any
 
 __all__ = ["biter", "ensure_str", "ensure_unicode"]
 
@@ -25,7 +25,7 @@ if pyreadline_codepage is None:
     pyreadline_codepage = _pyreadline_fallback_codepage
 
 
-def ensure_unicode(text: Union[str, bytes]) -> str:
+def ensure_unicode(text: str | bytes) -> str:
     """helper to ensure that text passed to WriteConsoleW is unicode"""
 
     if isinstance(text, bytes):
@@ -37,7 +37,7 @@ def ensure_unicode(text: Union[str, bytes]) -> str:
     return text
 
 
-def ensure_str(text: Union[str, bytes]) -> bytes:
+def ensure_str(text: str | bytes) -> bytes:
     """Convert unicode to str using pyreadline_codepage"""
 
     if isinstance(text, str):
@@ -49,7 +49,7 @@ def ensure_str(text: Union[str, bytes]) -> bytes:
     return text
 
 
-def biter(text: Union[str, List[str], bytes]) -> Iterable[Any]:
+def biter(text: str | list[str] | bytes) -> Iterable[Any]:
     if isinstance(text, bytes):
         return (s.to_bytes(1, "big") for s in text)
 

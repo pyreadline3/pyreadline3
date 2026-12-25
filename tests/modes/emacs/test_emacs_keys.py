@@ -1,5 +1,3 @@
-from typing import List, Optional
-
 import pytest
 
 from pyreadline3.keysyms import KeyPress
@@ -7,14 +5,14 @@ from pyreadline3.modes.emacs_mode import EmacsMode
 from tests.modes.helpers import key_event, line_of, make_mode, press, type_text
 
 
-def new(text: str = "", point: Optional[int] = None) -> EmacsMode:
+def new(text: str = "", point: int | None = None) -> EmacsMode:
     mode = make_mode(EmacsMode, text)
     if point is not None:
         mode.l_buffer.point = point
     return mode
 
 
-def history(mode: EmacsMode) -> List[str]:
+def history(mode: EmacsMode) -> list[str]:
     return [item.get_line_text() for item in mode._history.history]
 
 

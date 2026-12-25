@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #     Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
 #     Copyright (C) 2020 Bassem Girgis. <brgirgis@gmail.com>
@@ -7,14 +6,14 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-from typing import Any, List
+from typing import Any
 
 from .api import set_clipboard_text
 
 __all__: "list[str]" = []
 
 
-def _make_tab(lists: List[Any]) -> str:
+def _make_tab(lists: list[Any]) -> str:
     if hasattr(lists, "tolist"):
         lists = lists.tolist()
 
@@ -28,5 +27,5 @@ def _make_tab(lists: List[Any]) -> str:
     return "\n".join(ut)
 
 
-def _send_data(lists: List[Any]) -> None:
+def _send_data(lists: list[Any]) -> None:
     set_clipboard_text(_make_tab(lists))

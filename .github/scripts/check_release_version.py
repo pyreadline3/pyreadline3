@@ -13,13 +13,12 @@ It needs the standard library only.
 import argparse
 import sys
 from pathlib import Path
-from typing import List
 
 #: Name of the distributions, with the version left out.
 PACKAGE = "pyreadline3"
 
 
-def expected_files(tag: str) -> List[str]:
+def expected_files(tag: str) -> list[str]:
     """Return the names of the distributions of a release tag.
 
     :param tag: the tag of the release, with or without a leading ``v``

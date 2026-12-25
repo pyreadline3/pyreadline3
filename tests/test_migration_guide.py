@@ -6,7 +6,6 @@ The tables of ``docs/project/migration-4.0.rst`` name every old and new place.
 import importlib
 import re
 from pathlib import Path
-from typing import List, Tuple
 
 import pytest
 
@@ -18,8 +17,8 @@ if not GUIDE.exists():  # The source distribution has no docs.
 ROW = r"   \* - ``{0}``\n     - ``{0}``\n"
 IMPORT = r"from (\S+) import (\w+)"
 TEXT = GUIDE.read_text(encoding="utf-8")
-MODULES: List[Tuple[str, str]] = re.findall(ROW.format(r"(pyreadline3[\w.]+)"), TEXT)
-NAMES: List[Tuple[str, str, str, str]] = re.findall(ROW.format(IMPORT), TEXT)
+MODULES: list[tuple[str, str]] = re.findall(ROW.format(r"(pyreadline3[\w.]+)"), TEXT)
+NAMES: list[tuple[str, str, str, str]] = re.findall(ROW.format(IMPORT), TEXT)
 
 
 def test_the_tables_are_found() -> None:

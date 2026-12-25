@@ -13,7 +13,6 @@ import tarfile
 import zipfile
 from pathlib import Path
 from types import ModuleType
-from typing import List
 
 import pytest
 
@@ -48,7 +47,7 @@ def test_gitattributes_checks_text_files_out_with_crlf() -> None:
 
 
 def test_git_stores_every_text_file_with_lf() -> None:
-    wrong: List[str] = []
+    wrong: list[str] = []
     for entry in git("ls-files", "--eol", "-z").split("\0"):
         if entry:
             info, name = entry.split("\t", 1)
@@ -60,7 +59,7 @@ def test_git_stores_every_text_file_with_lf() -> None:
 
 def test_every_text_file_of_the_checkout_ends_its_lines_with_crlf() -> None:
     names = git("ls-files", "-co", "--exclude-standard", "-z").split("\0")
-    wrong: List[str] = []
+    wrong: list[str] = []
     for name in sorted(set(names) - {""}):
         path = ROOT / name
         if not path.is_file():

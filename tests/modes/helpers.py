@@ -1,7 +1,7 @@
 """Stand-ins and key helpers shared by the unit tests of the editing modes."""
 
 from types import SimpleNamespace
-from typing import Any, Optional, Type, TypeVar
+from typing import Any, TypeVar
 from unittest import mock
 
 from pyreadline3.keysyms import KeyPress, make_key_press_from_key_description
@@ -52,7 +52,7 @@ def make_rlobj(width: int = 80, height: int = 25) -> Any:
     )
 
 
-def make_mode(cls: Type[ModeT], text: str = "") -> ModeT:
+def make_mode(cls: type[ModeT], text: str = "") -> ModeT:
     """Create a mode of the given class with its default key bindings."""
     mode = cls(make_rlobj())
     mode.init_editing_mode(None)
@@ -61,9 +61,9 @@ def make_mode(cls: Type[ModeT], text: str = "") -> ModeT:
     return mode
 
 
-def press(mode: BaseMode, *keys: str) -> Optional[bool]:
+def press(mode: BaseMode, *keys: str) -> bool | None:
     """Send key descriptions such as "Control-a" to the mode."""
-    result: Optional[bool] = None
+    result: bool | None = None
     for key in keys:
         result = mode.process_keyevent(key_event(key))
     return result

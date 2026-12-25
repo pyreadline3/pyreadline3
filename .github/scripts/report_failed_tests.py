@@ -14,7 +14,6 @@ import argparse
 import json
 import subprocess
 import sys
-from typing import Optional
 
 #: Title of the issue, by which an open one is found again.
 TITLE = "The daily tests fail"
@@ -32,7 +31,7 @@ def gh(*arguments: str) -> str:
     ).stdout
 
 
-def open_issue() -> Optional[int]:
+def open_issue() -> int | None:
     """Return the number of the open issue about the tests, if there is one."""
     listed = gh(
         "issue", "list", "--state", "open", "--author", "app/github-actions",

@@ -11,9 +11,9 @@ import io
 import re
 import tokenize
 from collections import Counter
+from collections import Counter as CounterType
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Counter as CounterType
-from typing import Iterator, List, Set, Tuple
 
 import pytest
 
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "docs" / "project" / "type-ignores.rst"
 
 # The file, the function or class, and the ignored errors.
-Ignore = Tuple[str, str, str]
+Ignore = tuple[str, str, str]
 
 COMMENT = re.compile(r"#\s*type:\s*ignore(?:\[([^\]]*)\])?")
 ENTRY = re.compile(
@@ -34,8 +34,8 @@ LINT_RULE = r"\b(?:PGH|PLE|PLW|RUF)\d+"
 
 def scope_of(tree: ast.Module, line: int) -> str:
     """The dotted name of the innermost function or class around the line."""
-    names: List[str] = []
-    body: List[ast.AST] = [tree]
+    names: list[str] = []
+    body: list[ast.AST] = [tree]
     while body:
         node = body.pop()
         for child in ast.iter_child_nodes(node):
@@ -104,7 +104,7 @@ def test_every_module_with_an_exemption_is_in_the_registry() -> None:
     assert "``tests.*``" in text
 
 
-def lint_exemptions_in_the_code() -> Set[Tuple[str, str]]:
+def lint_exemptions_in_the_code() -> set[tuple[str, str]]:
     """The rule and the file of every exemption from the newer rules of ruff."""
     settings = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     found = {
@@ -142,5 +142,5 @@ def test_the_registry_lists_the_exemptions_from_the_lint_rules() -> None:
         ),
     ],
 )
-def test_the_ignores_of_a_module_are_found(source: str, expected: List[Ignore]) -> None:
+def test_the_ignores_of_a_module_are_found(source: str, expected: list[Ignore]) -> None:
     assert list(ignores_in("m.py", source)) == expected

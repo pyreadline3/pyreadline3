@@ -44,7 +44,7 @@ else:
 __all__ = ["Readline"]
 
 
-class BaseReadline(object):
+class BaseReadline:
     def __init__(self) -> None:
         self.allow_ctrl_c = False
         self.ctrl_c_tap_time_interval = 0.3
@@ -271,7 +271,7 @@ class BaseReadline(object):
             self.callback(line)  # type: ignore[misc]
 
     def read_inputrc(
-        self,  # in 2.4 we cannot call expanduser with unicode string
+        self,
         inputrcpath: str | bytes = os.path.expanduser(
             ensure_str("~/pyreadlineconfig.ini")
         ),

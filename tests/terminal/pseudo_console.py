@@ -9,7 +9,6 @@ import ctypes
 import subprocess
 import threading
 from ctypes import wintypes
-from typing import Dict, List, Optional
 
 EXTENDED_STARTUPINFO_PRESENT = 0x00080000
 CREATE_UNICODE_ENVIRONMENT = 0x00000400
@@ -132,13 +131,13 @@ class PseudoConsole:
 
     def __init__(
         self,
-        command: List[str],
+        command: list[str],
         columns: int,
         lines: int,
-        env: Dict[str, str],
+        env: dict[str, str],
         cwd: str,
     ) -> None:
-        self._received: List[bytes] = []
+        self._received: list[bytes] = []
         self._lock = threading.Lock()
         self._closed = False
 
@@ -174,7 +173,7 @@ class PseudoConsole:
         self._reader.start()
 
     def _start(
-        self, command: List[str], env: Dict[str, str], cwd: str
+        self, command: list[str], env: dict[str, str], cwd: str
     ) -> wintypes.HANDLE:
         size = ctypes.c_size_t()
         kernel32.InitializeProcThreadAttributeList(None, 1, 0, ctypes.byref(size))
@@ -254,7 +253,7 @@ class PseudoConsole:
             kernel32.WriteFile(self._input, data, len(data), ctypes.byref(count), None)
         )
 
-    def wait(self, seconds: float) -> Optional[int]:
+    def wait(self, seconds: float) -> int | None:
         """Return the exit status, or None if the program still runs."""
         result = kernel32.WaitForSingleObject(self._process, int(seconds * 1000))
         if result != WAIT_OBJECT_0:

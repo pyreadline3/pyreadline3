@@ -1,11 +1,11 @@
-from typing import Callable, List
+from collections.abc import Callable
 
 import pytest
 
 from pyreadline3.lineeditor import wordmatcher as wm
 
 TEXT = "ab  cd e"
-Segmenter = Callable[[str, Callable[[str], bool]], List[int]]
+Segmenter = Callable[[str, Callable[[str], bool]], list[int]]
 
 
 def test_str_find_all_returns_every_start_index() -> None:
@@ -59,7 +59,7 @@ def test_multi_character_string_is_not_a_word_token() -> None:
     ],
 )
 def test_segment_tables_give_a_target_for_every_point(
-    segmenter: Segmenter, expected: List[int]
+    segmenter: Segmenter, expected: list[int]
 ) -> None:
     assert segmenter(TEXT, wm.is_word_token) == expected
 

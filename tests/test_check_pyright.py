@@ -4,7 +4,7 @@ import importlib.util
 from collections import Counter
 from pathlib import Path
 from types import ModuleType
-from typing import Any, Dict, List
+from typing import Any
 
 import pytest
 
@@ -25,7 +25,7 @@ def load_script() -> ModuleType:
     return module
 
 
-def diagnostics(count: int) -> List[Dict[str, Any]]:
+def diagnostics(count: int) -> list[dict[str, Any]]:
     return [
         {
             "file": str(ROOT / FILE),

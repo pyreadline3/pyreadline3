@@ -9,7 +9,6 @@ it lists; every other name is imported by its name.
 import ast
 import importlib
 from pathlib import Path
-from typing import Dict, List
 
 import pytest
 
@@ -49,7 +48,7 @@ READLINE = {
 }
 
 
-def source_files() -> List[str]:
+def source_files() -> list[str]:
     """Return every module of the package, also those which import only on
     IronPython."""
     files = [SRC / "readline.py"]
@@ -61,7 +60,7 @@ def source_files() -> List[str]:
 
 def assigns_all(path: Path) -> bool:
     for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-        targets: List[ast.expr] = []
+        targets: list[ast.expr] = []
         if isinstance(node, ast.Assign):
             targets = node.targets
         elif isinstance(node, ast.AnnAssign):
@@ -79,7 +78,7 @@ def test_every_module_declares_all(name: str) -> None:
 @pytest.mark.parametrize("name", module_names())
 def test_every_name_in_all_exists(name: str) -> None:
     module = importlib.import_module(name)
-    names: List[str] = module.__all__
+    names: list[str] = module.__all__
     assert len(names) == len(set(names))
     assert [n for n in names if n not in vars(module)] == []
 
@@ -87,7 +86,7 @@ def test_every_name_in_all_exists(name: str) -> None:
 def assignments_to_all(path: Path) -> int:
     """Count ``__all__ = ...`` and ``__all__ += ...``."""
     nodes = ast.walk(ast.parse(path.read_text(encoding="utf-8")))
-    targets: List[ast.expr] = []
+    targets: list[ast.expr] = []
     for node in nodes:
         if isinstance(node, ast.Assign):
             targets += node.targets
@@ -116,13 +115,13 @@ def test_the_interface_is_one_list(name: str) -> None:
     ],
 )
 def test_another_name_is_imported_by_its_name_only(module: str, name: str) -> None:
-    star: Dict[str, object] = {}
+    star: dict[str, object] = {}
     exec(f"from {module} import *", star)
     assert name not in star
     exec(f"from {module} import {name}", {})
 
 
 def test_a_star_import_of_readline_is_as_in_3_x() -> None:
-    star: Dict[str, object] = {}
+    star: dict[str, object] = {}
     exec("from readline import *", star)
     assert star.keys() - {"__builtins__"} == READLINE

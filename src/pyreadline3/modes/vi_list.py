@@ -12,10 +12,7 @@
 
 from __future__ import annotations
 
-import typing
-
-if typing.TYPE_CHECKING:
-    from typing import Any
+from typing import Any
 
 __all__ = ["vi_list"]
 
@@ -25,7 +22,7 @@ __all__ = ["vi_list"]
 # ruff: noqa: D400
 
 
-class vi_list(list):  # type: ignore[type-arg]
+class vi_list(list[Any]):
     """This is a list that cannot have a negative index"""
 
     def __getitem__(self, key: Any) -> Any:

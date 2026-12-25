@@ -1,5 +1,4 @@
 from types import SimpleNamespace
-from typing import List
 
 import pytest
 
@@ -11,8 +10,8 @@ from pyreadline3.modes.emacs_mode import EmacsMode
 from tests.modes.helpers import line_of, make_mode, make_rlobj
 
 
-def set_clipboard(monkeypatch: pytest.MonkeyPatch, text: str) -> List[bool]:
-    asked: List[bool] = []
+def set_clipboard(monkeypatch: pytest.MonkeyPatch, text: str) -> list[bool]:
+    asked: list[bool] = []
 
     def get(paste_list: bool = False) -> str:
         asked.append(paste_list)
@@ -216,7 +215,7 @@ def test_backward_word_end_extends_the_selection_backward() -> None:
 
 def test_readline_setup_runs_startup_hook_only_for_the_first_prompt() -> None:
     mode = make_mode(EmacsMode, "stale")
-    calls: List[str] = []
+    calls: list[str] = []
     mode.startup_hook = lambda: calls.append("startup")
     mode.pre_input_hook = lambda: calls.append("pre")
     mode.readline_setup("P> ")

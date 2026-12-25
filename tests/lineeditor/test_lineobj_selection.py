@@ -1,5 +1,3 @@
-from typing import List
-
 import pytest
 
 from pyreadline3 import clipboard
@@ -65,9 +63,9 @@ def test_clipboard_commands_use_the_clipboard_function(
     monkeypatch: pytest.MonkeyPatch,
     method: str,
     selection: int,
-    expected: List[str],
+    expected: list[str],
 ) -> None:
-    sent: List[str] = []
+    sent: list[str] = []
     monkeypatch.setattr(clipboard, "set_clipboard_text", sent.append)
     buffer = buf("abcd", 3)
     buffer.selection_mark = selection
@@ -88,7 +86,7 @@ def test_cut_selection_removes_the_copied_text(
 def test_copy_region_copies_between_mark_and_point(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    sent: List[str] = []
+    sent: list[str] = []
     monkeypatch.setattr(clipboard, "set_clipboard_text", sent.append)
     buffer = buf("abcd", 3)
     buffer.mark = 1
@@ -99,7 +97,7 @@ def test_copy_region_copies_between_mark_and_point(
 def test_clipboard_is_not_used_when_disabled(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    sent: List[str] = []
+    sent: list[str] = []
     monkeypatch.setattr(clipboard, "set_clipboard_text", sent.append)
     buffer = buf("abcd", 3)
     buffer.enable_win32_clipboard = False
@@ -108,7 +106,7 @@ def test_clipboard_is_not_used_when_disabled(
 
 
 def test_to_clipboard_sends_whole_line(monkeypatch: pytest.MonkeyPatch) -> None:
-    sent: List[str] = []
+    sent: list[str] = []
     monkeypatch.setattr(clipboard, "set_clipboard_text", sent.append)
     buf("abcd", 3).to_clipboard()
     assert sent == ["abcd"]

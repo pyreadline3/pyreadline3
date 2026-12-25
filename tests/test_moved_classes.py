@@ -7,7 +7,6 @@ import importlib
 import inspect
 import pickle
 import warnings
-from typing import Type
 
 import pytest
 
@@ -30,14 +29,14 @@ MOVED = [
 
 
 @pytest.mark.parametrize("cls, module", MOVED)
-def test_the_class_names_its_module(cls: Type[Exception], module: str) -> None:
+def test_the_class_names_its_module(cls: type[Exception], module: str) -> None:
     assert cls.__module__ == module
     assert repr(cls) == f"<class '{module}.{cls.__name__}'>"
     assert cls.__doc__ is None
 
 
 @pytest.mark.parametrize("cls, module", MOVED)
-def test_an_error_survives_pickling(cls: Type[Exception], module: str) -> None:
+def test_an_error_survives_pickling(cls: type[Exception], module: str) -> None:
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         copy = pickle.loads(pickle.dumps(cls("text")))

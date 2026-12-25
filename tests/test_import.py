@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #     Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
 #     Copyright (C) 2020 Bassem Girgis. <brgirgis@gmail.com>
@@ -11,7 +10,6 @@ import importlib
 import os
 import warnings
 from pkgutil import walk_packages
-from typing import Tuple
 
 import pytest
 
@@ -27,7 +25,7 @@ PROJECT_ROOT = os.path.abspath(
 )
 
 
-def all_modules() -> Tuple[str, ...]:
+def all_modules() -> tuple[str, ...]:
 
     def onerror(name: str) -> None:
         warnings.warn(f"Failed to import {name} when expanding module_info fixture")
