@@ -19,7 +19,8 @@ The file
 
 The settings file is ``pyreadlineconfig.ini`` in your home folder
 (``~/pyreadlineconfig.ini``, which is ``%USERPROFILE%\pyreadlineconfig.ini``
-on Windows). Without the file, the defaults apply. The file is read once, when
+on Windows). Without the file, or when the environment names no home folder
+with its drive, the defaults apply. The file is read once, when
 ``readline`` is imported; changes need a new Python process. The path cannot
 be changed.
 
