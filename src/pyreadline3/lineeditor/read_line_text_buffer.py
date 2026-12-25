@@ -93,7 +93,7 @@ class ReadLineTextBuffer(TextLine):
             self.backward_word(-argument)
         self.selection_mark = -1
         for _ in range(argument):
-            self.point = NextWordStart
+            self.point = NextWordEnd
 
     def backward_word(self, argument: int = 1) -> None:
         if argument < 0:
