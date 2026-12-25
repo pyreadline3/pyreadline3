@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from pyreadline3.lineeditor.history import LineHistory
+from pyreadline3.lineeditor.line_history import LineHistory
 
 
 def filled(*lines: str) -> LineHistory:

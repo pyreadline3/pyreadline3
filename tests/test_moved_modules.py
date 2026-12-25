@@ -24,6 +24,11 @@ RENAMED: List[Tuple[str, str, str]] = [
         "pyreadline3.console.baseconsole",
         "baseconsole",
     ),
+    (
+        "pyreadline3.lineeditor.history",
+        "pyreadline3.lineeditor.line_history",
+        "LineHistory",
+    ),
 ]
 
 

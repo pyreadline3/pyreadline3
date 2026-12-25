@@ -174,7 +174,7 @@ convention = "pep257"
 "src/pyreadline3/keysyms/make_key_press_from_key_description.py" = ["D100", "D103", "UP009"]
 "src/pyreadline3/keysyms/win32_constants.py" = ["D100", "UP009"]
 "src/pyreadline3/lineeditor/__init__.py" = ["D104"]
-"src/pyreadline3/lineeditor/history.py" = ["D100", "D101", "D102", "D202", "D205", "D209", "D400", "E501", "F401", "UP004", "UP009", "UP020", "UP024", "UP031"]
+"src/pyreadline3/lineeditor/line_history.py" = ["D100", "D101", "D102", "D202", "D205", "D209", "D400", "E501", "F401", "UP004", "UP009", "UP020", "UP024", "UP031"]
 "src/pyreadline3/lineeditor/lineobj.py" = ["D100", "D101", "D102", "D103", "D400", "S101", "T201", "UP004", "UP009", "UP031"]
 "src/pyreadline3/lineeditor/wordmatcher.py" = ["D100", "D103", "UP009"]
 "src/pyreadline3/logger/__init__.py" = ["D104", "UP009"]
@@ -207,7 +207,7 @@ exclude = [
   "src/pyreadline3/console/__init__.py",
   "src/pyreadline3/console/console.py",
   "src/pyreadline3/keysyms/key_press.py",
-  "src/pyreadline3/lineeditor/history.py",
+  "src/pyreadline3/lineeditor/line_history.py",
   "src/pyreadline3/lineeditor/lineobj.py",
   "src/pyreadline3/logger/null_handler.py",
   "src/pyreadline3/modes/emacs.py",
@@ -284,7 +284,7 @@ module = "pyreadline3.keysyms.key_press"
 disable_error_code = ["arg-type"]
 
 [[tool.mypy.overrides]]
-module = "pyreadline3.lineeditor.history"
+module = "pyreadline3.lineeditor.line_history"
 disable_error_code = ["assignment", "no-untyped-call", "no-untyped-def"]
 
 [[tool.mypy.overrides]]
