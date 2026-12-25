@@ -9,7 +9,12 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
-Nothing yet.
+Fixed
+~~~~~
+
+* **Security**: the vi command ``v``, which edits the line in an external
+  editor, creates its temporary file at once with ``tempfile.mkstemp``. It
+  only chose a free name before, which another program could take first.
 
 Versions
 --------
