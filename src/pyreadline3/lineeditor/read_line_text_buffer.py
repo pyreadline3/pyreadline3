@@ -381,8 +381,8 @@ class ReadLineTextBuffer(TextLine):
 
     # Paste from the kill ring
     def add_to_kill_ring(self, txt: TextLine) -> None:
-        self.kill_ring = [txt]
-        if lineobj.kill_ring_to_clipboard:
+        self.kill_ring = [txt] if len(txt) else self.kill_ring
+        if lineobj.kill_ring_to_clipboard and len(txt):
             clipboard.set_clipboard_text(txt.get_line_text())
 
     def paste_from_kill_ring(self) -> None:

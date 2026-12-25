@@ -86,6 +86,9 @@ Fixed
 * **Up and Down** keep the text which was killed, so :kbd:`Ctrl+Y` still
   inserts it. They put a new line without it in the place of the line, and
   settings of the line were lost too.
+* **Ctrl+K at the end of the line**, and :kbd:`Escape` on an empty line, kill
+  nothing and keep the text killed before, as in GNU readline. They dropped
+  it, so :kbd:`Ctrl+Y` had nothing to insert.
 
 Versions
 --------

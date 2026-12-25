@@ -236,3 +236,17 @@ def test_extending_selection_marks_start_and_moves_point(
     buffer = buf(text, point)
     getattr(buffer, method)()
     assert (buffer.selection_mark, buffer.point) == expected
+
+
+@pytest.mark.parametrize("method", ["kill_line", "kill_whole_line"])
+def test_killing_nothing_keeps_the_kill_ring_and_the_clipboard(
+    monkeypatch: pytest.MonkeyPatch, method: str
+) -> None:
+    sent: list[str] = []
+    buffer = buf("foo", 0)
+    buffer.kill_line()
+    monkeypatch.setattr(lineobj, "kill_ring_to_clipboard", True)
+    monkeypatch.setattr(clipboard, "set_clipboard_text", sent.append)
+    getattr(buffer, method)()
+    buffer.yank()
+    assert (buffer.get_line_text(), sent) == ("foo", [])
