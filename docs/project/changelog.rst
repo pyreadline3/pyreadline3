@@ -55,6 +55,8 @@ Fixed
 * **Characters which the keyboard does not have**, such as ``€`` on an American
   one, are inserted when a terminal sends them or when they are typed as
   :kbd:`Alt` and digits of the number pad. They were lost.
+* **Emoji** and other characters above ``U+FFFF`` are inserted when they are
+  typed or pasted into the terminal. They became ``??``.
 
 Versions
 --------

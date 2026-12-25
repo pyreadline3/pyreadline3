@@ -149,6 +149,7 @@
     "hook_wrapper_23": "pyreadline3.console.console.hook_wrapper_23",
     "install_readline": "pyreadline3.console.console.install_readline",
     "is_key": "pyreadline3.console.key_filter.is_key",
+    "join_surrogates": "pyreadline3.console.surrogates.join_surrogates",
     "log": "pyreadline3.console.console.nolog",
     "make_key_press": "pyreadline3.keysyms.keysyms.make_key_press",
     "nolog": "pyreadline3.console.console.nolog",
@@ -221,6 +222,10 @@
   },
   "pyreadline3.console.small_rect": {
     "SMALL_RECT": "pyreadline3.console.small_rect.SMALL_RECT"
+  },
+  "pyreadline3.console.surrogates": {
+    "KeyPress": "pyreadline3.keysyms.key_press.KeyPress",
+    "join_surrogates": "pyreadline3.console.surrogates.join_surrogates"
   },
   "pyreadline3.console.window_buffer_size_record": {
     "COORD": "pyreadline3.console.coord.COORD",
