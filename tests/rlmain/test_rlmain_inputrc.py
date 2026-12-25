@@ -160,11 +160,6 @@ def test_config_can_use_the_version(readline: Any, tmp_path: Path) -> None:
     assert readline.get_history_length() == 3
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="set_prompt_color raises AttributeError: it looks up _color_trtable "
-    "on the readline object, where the table does not exist",
-)
 def test_prompt_color_is_stored(readline: Any, tmp_path: Path) -> None:
     load(readline, tmp_path, 'set_prompt_color("red")\n')
     assert readline.prompt_color == 12

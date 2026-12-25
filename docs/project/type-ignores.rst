@@ -36,8 +36,6 @@ request which fixes it removes the ignore, and its entry here.
 * ``src/pyreadline3/modes/search_prompt_mode.py``, ``SearchPromptMode._process_non_incremental_search_keyevent``, ``operator``: adds text to a prompt which can be ``bytes`` (:pr:`76`)
 * ``src/pyreadline3/modes/search_prompt_mode.py``, ``SearchPromptMode._init_non_i_search``, ``operator``: adds text to a prompt which can be ``bytes`` (:pr:`76`)
 * ``src/pyreadline3/base_readline.py``, ``BaseReadline.keyboard_poll``, ``attr-defined, no-any-return``: no editing mode has this method (:pr:`107`)
-* ``src/pyreadline3/base_readline.py``, ``BaseReadline.read_inputrc.set_prompt_color``, ``attr-defined``: the table of the colors is a local name (:pr:`64`)
-* ``src/pyreadline3/base_readline.py``, ``BaseReadline.read_inputrc.set_input_color``, ``attr-defined``: the table of the colors is a local name (:pr:`64`)
 * ``src/pyreadline3/base_readline.py``, ``BaseReadline.read_inputrc``, ``unreachable``: ``raise`` stands before the report of the error (:pr:`65`)
 * ``src/pyreadline3/readline.py``, ``Readline.event_available``, ``attr-defined``: the editing mode has this attribute, not ``Readline`` (:pr:`109`)
 

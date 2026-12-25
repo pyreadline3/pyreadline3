@@ -41,6 +41,8 @@ class BaseReadline:
         self.debug = False
         self.bell_style = "none"
         self.mark = -1
+        self.command_color: int | None = None
+        self.prompt_color: int | None = None
         self.console: Any = MockConsole()  # Readline has a real console
         self.prompt_begin_pos = (0, 0)  # Readline sets it with each prompt
         self.disable_readline = False
@@ -339,9 +341,7 @@ class BaseReadline:
         def enable_ipython_paste_for_paths(boolean: bool) -> None:
             self.mode.enable_ipython_paste_for_paths = boolean
 
-        def debug_output(
-            on: str, filename: str = "pyreadline_debug_log.txt"
-        ) -> None:  # Not implemented yet
+        def debug_output(on: str, filename: str = "pyreadline_debug_log.txt") -> None:
             if on in ["on", "on_nologfile"]:
                 self.debug = True
             if on == "on":
@@ -375,10 +375,10 @@ class BaseReadline:
         }
 
         def set_prompt_color(color: str) -> None:
-            self.prompt_color = self._color_trtable.get(color.lower(), 7)  # type: ignore[attr-defined]
+            self.prompt_color = _color_trtable.get(color.lower(), 7)
 
         def set_input_color(color: str) -> None:
-            self.command_color = self._color_trtable.get(color.lower(), 7)  # type: ignore[attr-defined]
+            self.command_color = _color_trtable.get(color.lower(), 7)
 
         loc = {
             "version": pyreadline3.__version__,

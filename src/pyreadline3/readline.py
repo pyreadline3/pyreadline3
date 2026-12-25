@@ -33,8 +33,6 @@ class Readline(BaseReadline):
         super().__init__()
         self.console = console.Console()
         self.selection_color = self.console.saveattr << 4
-        self.command_color: int | None = None
-        self.prompt_color: int | None = None
         self.size = self.console.size()
 
     #  To export as readline interface
