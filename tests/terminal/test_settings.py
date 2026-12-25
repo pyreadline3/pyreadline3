@@ -40,3 +40,17 @@ def test_an_error_in_the_settings_is_reported_and_readline_still_works(
     session.press("abcd\x1b[D\x1b[DX\r")
     session.wait_for("ready> abXcd")
     session.wait_for("length 7")
+
+
+def test_the_visible_bell_keeps_the_line(start: Start, tmp_path: Path) -> None:
+    settings = tmp_path / "pyreadlineconfig.ini"
+    settings.write_text('bell_style("visible")\n', encoding="utf-8")
+    session = start(
+        "import readline\n"
+        "readline.parse_and_bind('tab: complete')\n"
+        "print(repr(input('ready> ')))\n"
+    )
+    session.wait_for("ready> ")
+    session.press("abc\t")  # nothing to complete: the bell
+    session.press("d\r")
+    session.wait_for("'abcd'")
