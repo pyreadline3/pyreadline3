@@ -228,7 +228,7 @@ show_error_codes = true
 
 # The older modules have no annotations yet, and the tests have to call them.
 [[tool.mypy.overrides]]
-module = ["tests.console.*", "tests.lineeditor.*", "tests.modes.*", "tests.rlmain_support", "tests.test_moved_classes", "tests.test_rlmain_mock_console"]
+module = ["tests.console.*", "tests.lineeditor.*", "tests.modes.*", "tests.rlmain.*", "tests.test_moved_classes"]
 disallow_untyped_calls = false
 
 # BEGIN LEGACY MYPY

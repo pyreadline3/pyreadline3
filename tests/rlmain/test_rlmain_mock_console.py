@@ -6,7 +6,7 @@ import pytest
 
 from pyreadline3.console import MockConsole
 from pyreadline3.errors import MockConsoleError
-from tests.rlmain_support import make_readline
+from tests.rlmain.rlmain_support import make_readline
 
 
 def test_a_new_base_readline_has_a_mock_console(
