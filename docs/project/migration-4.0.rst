@@ -62,6 +62,23 @@ still there. Only ``readline_hook`` and ``readline_ref``, which were always
 ``None`` in ``pyreadline3.console``, and ``func``, a left-over of a loop, are
 gone from it.
 
+Names which move in 4.0
+-----------------------
+
+These still work from their old place, with a ``DeprecationWarning`` which
+names the new one. Version 5.0 removes the old places.
+
+* ``TextLine``, ``ReadLineTextBuffer``, ``NextWord`` and ``PrevWord`` of
+  ``pyreadline3.lineeditor.lineobj`` are in ``pyreadline3.lineeditor``.
+* ``NextWordLineSlice``, ``PrevWordLineSlice`` and ``quote_char`` of
+  ``pyreadline3.lineeditor.lineobj`` are in the modules
+  ``next_word_line_slice``, ``prev_word_line_slice`` and ``text_line`` of
+  ``pyreadline3.lineeditor``.
+* ``biter`` and ``ensure_unicode`` of ``pyreadline3.lineeditor.lineobj`` are
+  in ``pyreadline3.unicode_helper``, where they always were.
+
+The setting ``pyreadline3.lineeditor.lineobj.kill_ring_to_clipboard`` stays.
+
 Classes which have a new name
 -----------------------------
 

@@ -1,8 +1,7 @@
 import pytest
 
 from pyreadline3 import clipboard
-from pyreadline3.lineeditor import lineobj
-from pyreadline3.lineeditor.lineobj import ReadLineTextBuffer
+from pyreadline3.lineeditor import ReadLineTextBuffer, lineobj
 
 
 def buf(text: str, point: int) -> ReadLineTextBuffer:

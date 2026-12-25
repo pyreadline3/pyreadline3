@@ -22,7 +22,7 @@ from .next_word_end_positioner import NextWordEnd
 from .point_positioner import Point
 
 if typing.TYPE_CHECKING:
-    from .lineobj import TextLine
+    from .text_line import TextLine
 
 __all__ = ["WordEnd", "WordEndPositioner"]
 

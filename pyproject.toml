@@ -165,7 +165,11 @@ convention = "pep257"
 "src/pyreadline3/keysyms/win32_constants.py" = ["D100", "PLE0605"]
 "src/pyreadline3/lineeditor/__init__.py" = ["D104"]
 "src/pyreadline3/lineeditor/line_history.py" = ["D100", "D101", "D102", "D202", "D205", "D209", "D400", "E501", "F401", "PLW0120", "UP031"]
-"src/pyreadline3/lineeditor/lineobj.py" = ["D100", "D101", "D102", "D103", "D400", "S101", "T201", "UP031"]
+"src/pyreadline3/lineeditor/lineobj.py" = ["D100", "F401"]
+"src/pyreadline3/lineeditor/next_word_line_slice.py" = ["D101"]
+"src/pyreadline3/lineeditor/prev_word_line_slice.py" = ["D101"]
+"src/pyreadline3/lineeditor/read_line_text_buffer.py" = ["D101", "D102", "D400", "UP031"]
+"src/pyreadline3/lineeditor/text_line.py" = ["D101", "D102", "D103", "S101", "UP031"]
 "src/pyreadline3/lineeditor/wordmatcher.py" = ["D100", "D103"]
 "src/pyreadline3/logger/__init__.py" = ["D104"]
 "src/pyreadline3/logger/control.py" = ["D100", "D103", "PLW0603"]
@@ -197,7 +201,6 @@ exclude = [
   "src/pyreadline3/console/console.py",
   "src/pyreadline3/keysyms/key_press.py",
   "src/pyreadline3/lineeditor/line_history.py",
-  "src/pyreadline3/lineeditor/lineobj.py",
   "src/pyreadline3/logger/null_handler.py",
   "src/pyreadline3/modes/emacs_mode.py",
   "tests/test_misc.py",

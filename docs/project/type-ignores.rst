@@ -25,9 +25,9 @@ request which fixes it removes the ignore, and its entry here.
 * ``src/pyreadline3/console/console.py``, ``Console.peek``, ``unreachable``: so it never returns an event (:pr:`108`)
 * ``src/pyreadline3/lineeditor/line_positioner.py``, ``LinePositioner.__call__``, ``return``: creates ``NotImplementedError`` without raising it (:pr:`113`)
 * ``src/pyreadline3/lineeditor/line_slice.py``, ``LineSlice.__call__``, ``return``: creates ``NotImplementedError`` without raising it (:pr:`113`)
-* ``src/pyreadline3/lineeditor/lineobj.py``, ``quote_char``, ``return``: gives ``None`` for a NUL character (:pr:`112`)
-* ``src/pyreadline3/lineeditor/lineobj.py``, ``TextLine.quoted_text``, ``arg-type``: ``quote_char`` can give ``None`` (:pr:`112`)
-* ``src/pyreadline3/lineeditor/lineobj.py``, ``ReadLineTextBuffer.paste_from_kill_ring``, ``arg-type``: inserts a ``TextLine`` where text is expected (:pr:`71`)
+* ``src/pyreadline3/lineeditor/text_line.py``, ``quote_char``, ``return``: gives ``None`` for a NUL character (:pr:`112`)
+* ``src/pyreadline3/lineeditor/text_line.py``, ``TextLine.quoted_text``, ``arg-type``: ``quote_char`` can give ``None`` (:pr:`112`)
+* ``src/pyreadline3/lineeditor/read_line_text_buffer.py``, ``ReadLineTextBuffer.paste_from_kill_ring``, ``arg-type``: inserts a ``TextLine`` where text is expected (:pr:`71`)
 * ``src/pyreadline3/modes/base_mode.py``, ``BaseMode.readline_setup``, ``name-defined``, 2 times: ``traceback`` is not imported (:pr:`66`)
 * ``src/pyreadline3/modes/emacs_mode.py``, ``EmacsMode._process_keyevent``, ``misc``: sets ``KeyPress.meta``, which is read-only (:pr:`106`)
 * ``src/pyreadline3/modes/emacs_mode.py``, ``EmacsMode._process_keyevent``, ``arg-type``: inserts the ``KeyPress``, not its character (:pr:`105`)
@@ -107,7 +107,7 @@ The code is correct.
 * ``src/pyreadline3/configuration/startup.py``, ``-``, ``attr-defined``: replaces a private method of ``rlcompleter``, so that Tab adds no parenthesis
 * ``src/pyreadline3/clipboard/api.py``, ``-``, ``assignment``: the stand-in without a clipboard takes only ``str``, which is all that the package gives it
 * ``src/pyreadline3/console/console.py``, ``-``, ``assignment``: replaces the imported ``log`` by a function which does nothing
-* ``src/pyreadline3/lineeditor/lineobj.py``, ``TextLine.visible_line_width``, ``no-any-return``: an index of a line gives another type for each kind of index, so its result is ``Any``
+* ``src/pyreadline3/lineeditor/text_line.py``, ``TextLine.visible_line_width``, ``no-any-return``: an index of a line gives another type for each kind of index, so its result is ``Any``
 * ``src/pyreadline3/modes/base_mode.py``, ``BaseMode._gs``, ``misc``: a helper which runs while the class is created, not a method
 * ``src/pyreadline3/modes/base_mode.py``, ``BaseMode._g``, ``misc``: a helper which runs while the class is created, not a method
 * ``src/pyreadline3/rlmain.py``, ``BaseReadline.read_inputrc.setbellstyle``, ``no-redef``: the function is defined twice, with the same body; one can go
