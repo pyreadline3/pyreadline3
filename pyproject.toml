@@ -139,8 +139,6 @@ convention = "pep257"
 # Tests assert and start the interpreter.
 "tests/**" = ["D", "S"]
 "docs/conf.py" = ["D"]
-# Example scripts, which are not part of the package. The codes of UP only shrink.
-"scripts/**" = ["D", "T20", "S", "UP031", "PLW0603"]
 ".github/scripts/*.py" = ["T20", "S603", "S607"]
 # BEGIN LEGACY RUFF
 # Legacy files. This list only shrinks: fix a file, then remove its entry.
@@ -198,7 +196,6 @@ convention = "pep257"
 # BEGIN LEGACY FORMAT
 exclude = [
   "README.md",
-  "scripts/py/tk_gui.py",
   "src/pyreadline3/clipboard/get_clipboard_text_and_convert.py",
   "src/pyreadline3/console/__init__.py",
   "src/pyreadline3/console/console.py",
