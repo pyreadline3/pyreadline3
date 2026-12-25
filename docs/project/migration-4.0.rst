@@ -11,10 +11,9 @@ them in your code before you update, turn the warnings into errors::
 
     python -W error::DeprecationWarning your_program.py
 
-Every new import below works in the last 3.x release too, so code can change
-first and update later. The two classes with a new name are the exception:
-``ViList`` and ``ConsoleEvent`` exist only since 4.0. ``pyreadline3.errors``
-exists since 3.6.0.
+Every new import in the table of `Names which moved in 3.x`_ works in 3.8.1
+too, so code can change first and update later. Only ``ViList``, a new name,
+exists since 4.0. ``pyreadline3.errors`` exists since 3.6.0.
 
 Version 4.0 needs Python 3.11 or newer. On an older Python, ``pip`` installs
 3.8.1.
@@ -114,8 +113,8 @@ Modules which have a new name
    * - ``pyreadline3.modes.emacs``
      - ``pyreadline3.modes.emacs_mode``
 
-Names which moved
------------------
+Names which moved in 3.x
+------------------------
 
 The modules ``history`` and ``basemode`` have a new name, ``line_history``
 and ``base_mode``. The warnings of 3.x name the module which holds the old

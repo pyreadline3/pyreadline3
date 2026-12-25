@@ -15,7 +15,8 @@ Order of the releases
    deprecated names are removed, see :doc:`migration-4.0`. It needs Python
    3.11 or newer: 3.8, 3.9 and 3.10 are past their support, and the last 3.x
    release stays for them.
-3. **4.x**: the bug fixes, after the break of the API. Their pull requests
+3. **5.0**: the old places of the classes which moved in 4.0 are removed.
+4. **5.x**: the bug fixes, after the breaks of the API. Their pull requests
    wait until then.
 
 Bugs
@@ -85,5 +86,5 @@ Structure
   underscore. 18 modules have several public functions, among them the
   clipboard and key backends, which pair functions such as
   ``get_clipboard_text`` and ``set_clipboard_text``, and so need a design
-  first. Maybe before 4.0, with a ``DeprecationWarning`` on the old names,
-  which 4.0 removes.
+  first. The old names would stay for a while, with a
+  ``DeprecationWarning``.
