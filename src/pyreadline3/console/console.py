@@ -257,47 +257,20 @@ class Console:
         returns the number of lines that the buffer scrolled.
 
         """
-        text = ensure_unicode(text)
-        x, y = self.pos()
         w, h = self.size()
+        # Fewer places than a line, even if every character takes two: the
+        # cursor goes back only when such a piece goes on in the next line.
+        size = max(1, (w - 1) // 2)
         scroll = 0  # the result
         # split the string into ordinary characters and funny characters
-        chunks = self.motion_char_re.split(text)
-        for chunk in chunks:
-            n = self.write_color(chunk, attr)
-            if len(chunk) == 1:  # the funny characters will be alone
-                if chunk[0] == "\n":  # newline
-                    x = 0
-                    y += 1
-                elif chunk[0] == "\r":  # carriage return
-                    x = 0
-                elif chunk[0] == "\t":  # tab
-                    x = 8 * (int(x / 8) + 1)
-                    if x > w:  # newline
-                        x -= w
-                        y += 1
-                elif chunk[0] == "\007":  # bell
-                    pass
-                elif chunk[0] == "\010":
-                    x -= 1
-                    if x < 0:
-                        y -= 1  # backed up 1 line
-                else:  # ordinary character
-                    x += 1
-                if x == w:  # wrap
-                    x = 0
-                    y += 1
-                if y == h:  # scroll
-                    scroll += 1
-                    y = h - 1
-            else:  # chunk of ordinary characters
-                x += n
-                l = int(x / w)  # lines we advanced
-                x = x % w  # new x value
-                y += l
-                if y >= h:  # scroll
-                    scroll += y - h + 1
-                    y = h - 1
+        for chunk in self.motion_char_re.split(ensure_unicode(text)):
+            for state, part in self.ansiwriter.write_color(chunk, attr)[1]:
+                for piece in split_block(part, size) or [""]:  # "" sets the color
+                    x, y = self.pos()
+                    self.write_color(piece, state)
+                    wrapped = piece not in ("\r", "\010") and self.pos()[0] < x
+                    if y == h - 1 and (wrapped or piece == "\n"):
+                        scroll += 1
         return scroll
 
     def write_color(self, text: str | bytes, attr: int | AnsiState | None = None) -> int:
