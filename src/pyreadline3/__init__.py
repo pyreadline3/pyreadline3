@@ -1,6 +1,3 @@
-# The names kept for star imports come from the star import of rlmain.
-# ruff: noqa: F405
-
 # -*- coding: utf-8 -*-
 # *****************************************************************************
 #       Copyright (C) 2003-2006 Gary Bishop.
@@ -12,8 +9,6 @@
 # *****************************************************************************
 
 
-# os, re, sys, time and glob: the star import of rlmain copied them before
-# rlmain had __all__, so the package imports them itself to keep them.
 import os
 import re
 import sys
@@ -32,7 +27,25 @@ from . import (
     rlmain,
     unicode_helper,
 )
-from .rlmain import *
+
+# Not the interface, but other projects import these names from the package.
+# ``as`` tells type checkers that this is meant.
+from .errors import GetSetError as GetSetError
+from .errors import ReadlineError as ReadlineError
+from .keysyms import (
+    make_key_press_from_key_description as make_key_press_from_key_description,
+)
+from .lineeditor import lineobj as lineobj
+from .logger import log as log
+from .modes import editingmodes as editingmodes
+from .py3k_compat import execfile as execfile
+from .py3k_compat import is_callable as is_callable
+from .py3k_compat import is_ironpython as is_ironpython
+from .rlmain import BaseReadline as BaseReadline
+from .rlmain import Readline as Readline
+from .rlmain import default_prompt as default_prompt
+from .unicode_helper import ensure_str as ensure_str
+from .unicode_helper import ensure_unicode as ensure_unicode
 
 __all__ = [
     "clipboard",
@@ -44,36 +57,6 @@ __all__ = [
     "unicode_helper",
 ]
 
-# Every other public name of the package: ``from pyreadline3 import *`` gave
-# them before __all__ existed. Not the interface; 4.0 drops them.
-__all__ += [
-    "BaseReadline",
-    "GetSetError",
-    "PackageNotFoundError",
-    "Readline",
-    "ReadlineError",
-    "default_prompt",
-    "editingmodes",
-    "ensure_str",
-    "ensure_unicode",
-    "errors",
-    "execfile",
-    "glob",
-    "is_callable",
-    "is_ironpython",
-    "keysyms",
-    "lineobj",
-    "log",
-    "make_key_press_from_key_description",
-    "os",
-    "py3k_compat",
-    "pyreadline3",
-    "re",
-    "sys",
-    "time",
-    "typing",
-    "version",
-]
 
 _S = system()
 

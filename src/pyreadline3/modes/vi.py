@@ -14,7 +14,7 @@ import os as os
 import typing
 
 from .. import lineeditor
-from ..lineeditor import lineobj  # modes.vi.lineobj
+from ..lineeditor import lineobj  # noqa: F401, vi.lineobj
 from ..logger import log
 from . import base_mode
 from .vi_event import ViEvent as _ViEvent
@@ -27,18 +27,6 @@ if typing.TYPE_CHECKING:
     _Line = Sequence[str]
 
 __all__ = ["ViMode"]
-
-# fmt: off
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += [
-    "ViCommand", "lineobj", "log",
-    "vi_is_space", "vi_is_word", "vi_is_word_or_space", "vi_pos_back_long",
-    "vi_pos_back_short", "vi_pos_end_long", "vi_pos_end_short",
-    "vi_pos_find_char_backward", "vi_pos_find_char_forward", "vi_pos_matching",
-    "vi_pos_to_char_backward", "vi_pos_to_char_forward", "vi_pos_word_long",
-    "vi_pos_word_short",
-]
-# fmt: on
 
 
 class ViMode(base_mode.BaseMode):

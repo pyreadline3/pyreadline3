@@ -23,9 +23,6 @@ if typing.TYPE_CHECKING:
 
 __all__ = ["PrevWordStart", "PrevWordStartPositioner"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["LinePositioner"]
-
 
 class PrevWordStartPositioner(LinePositioner):
     def __call__(self, line: TextLine) -> int:

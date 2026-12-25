@@ -25,9 +25,6 @@ if typing.TYPE_CHECKING:
 
 __all__ = ["CurrentWord", "CurrentWordLineSlice"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["LineSlice", "WordEnd", "WordStart"]
-
 
 class CurrentWordLineSlice(LineSlice):
     def __call__(self, line: TextLine) -> slice:

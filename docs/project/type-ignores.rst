@@ -201,7 +201,5 @@ and file. ``make typecheck`` fails when there is one more or one less, see
 * ``reportRedeclaration``, ``src/pyreadline3/rlmain.py``: ``setbellstyle`` is defined twice, with the same body; one can go
 * ``reportReturnType``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``
 * ``reportUndefinedVariable``, ``src/pyreadline3/console/ironpython_console.py``, 4 times: runs on IronPython only
-* ``reportUnsupportedDunderAll``, ``src/pyreadline3/__init__.py``, 3 times: names submodules, which exist once they are imported
-* ``reportUnsupportedDunderAll``, ``src/pyreadline3/keysyms/win32_constants.py``: adds a computed list to ``__all__``
 * ``reportUnsupportedDunderAll``, ``src/pyreadline3/lineeditor/__init__.py``, 3 times: names submodules, which exist once they are imported
 * ``reportWildcardImportFromLibrary``, ``src/pyreadline3/console/console.py``, 2 times: imports everything from ``ctypes``, which other projects import from here

@@ -87,9 +87,3 @@ Structure
   ``get_clipboard_text`` and ``set_clipboard_text``, and so need a design
   first. Maybe before 4.0, with a ``DeprecationWarning`` on the old names,
   which 4.0 removes.
-
-Version 4.0
------------
-
-* Drop the names which ``__all__`` keeps only for star imports, so that ``from module import *``
-  gives only the interface of a module, its ``__all__``.

@@ -23,9 +23,6 @@ if typing.TYPE_CHECKING:
 
 __all__ = ["NextWordEnd", "NextWordEndPositioner"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["LinePositioner"]
-
 
 class NextWordEndPositioner(LinePositioner):
     def __call__(self, line: TextLine) -> int:

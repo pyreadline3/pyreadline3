@@ -13,9 +13,6 @@ from ..unicode_helper import ensure_str
 
 __all__ = ["SocketStream"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["AF_INET", "SOCK_DGRAM", "ensure_str"]
-
 
 class SocketStream:
     def __init__(

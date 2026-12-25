@@ -29,9 +29,6 @@ if typing.TYPE_CHECKING:
 
 __all__ = ["SearchPromptMode"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["log"]
-
 
 class SearchPromptMode(object):  # noqa: D101, no docstring: __doc__ stays None
     # What the mode has which this class is a part of.

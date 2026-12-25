@@ -1,6 +1,3 @@
-# The names kept for star imports come from the star import of the console.
-# ruff: noqa: F405
-
 from ..py3k_compat import is_ironpython
 from .mock_console import MockConsole
 
@@ -13,11 +10,15 @@ if is_ironpython:
         ) from x
 else:
     try:
+        # as: other projects import these from here, type checkers see them.
+        from ..keysyms import KeyPress as KeyPress
+        from ..keysyms import make_key_press as make_key_press
         from . import console as _console
         from .ansi_state import AnsiState
         from .ansi_writer import AnsiWriter
         from .console import *
         from .console import Console, install_readline
+        from .console import getconsole as getconsole
         from .event import Event
     except ImportError as x:
         raise ImportError(
@@ -44,8 +45,8 @@ else:
     )
 
     # console.py declares __all__, so the star import above copies only its
-    # interface. The package keeps every name the star import copied before,
-    # such as those of ``from ctypes import *``; 4.0 drops them.
+    # interface. The package keeps every other name of it as an attribute, such
+    # as those of ``from ctypes import *``.
     globals().update(
         (name, value)
         for name, value in vars(_console).items()
@@ -74,49 +75,3 @@ else:
         "install_readline",
     ]
 
-    # Not the interface, but ``from pyreadline3.console import *`` gave them.
-    __all__ += [
-        "BLACK",
-        "ENABLE_MOUSE_INPUT",
-        "ENABLE_PROCESSED_INPUT",
-        "ENABLE_WINDOW_INPUT",
-        "FARPROC",
-        "FOCUS_EVENT",
-        "GENERIC_READ",
-        "GENERIC_WRITE",
-        "HOOKFUNC23",
-        "KEY_EVENT",
-        "KeyPress",
-        "LPCVOID",
-        "LPDWORD",
-        "LPVOID",
-        "MENU_EVENT",
-        "MOUSE_EVENT",
-        "MOUSE_MOVED",
-        "STD_INPUT_HANDLE",
-        "STD_OUTPUT_HANDLE",
-        "VK_CONTROL",
-        "VK_MENU",
-        "VK_SHIFT",
-        "VkKeyScan",
-        "WHITE",
-        "WINDOW_BUFFER_SIZE_EVENT",
-        "ansi_state",
-        "console",
-        "ensure_str",
-        "ensure_unicode",
-        "event",
-        "func",
-        "funcs",
-        "getconsole",
-        "hook_wrapper_23",
-        "is_ironpython",
-        "key_modifiers",
-        "log",
-        "make_key_press",
-        "nolog",
-        "readline_hook",
-        "readline_ref",
-        "split_block",
-        "unicode_helper",
-    ]

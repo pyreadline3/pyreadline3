@@ -23,15 +23,6 @@ __all__ = [
     "stop_socket_log",
 ]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += [
-    "DEFAULT_TCP_LOGGING_PORT",
-    "FILE_HANDLER",
-    "LOGGER",
-    "SOCKET_HANDLER",
-    "SocketStream",
-]
-
 
 _default_formatter_str = os.environ.get("PYREADLINE_FORMATTER", "%(message)s")
 

@@ -26,9 +26,6 @@ if typing.TYPE_CHECKING:
 
 __all__ = ["WordStart", "WordStartPositioner"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["LinePositioner", "NotAWordError", "Point", "PrevWordStart"]
-
 
 class WordStartPositioner(LinePositioner):
     def __call__(self, line: TextLine) -> int:

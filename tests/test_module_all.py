@@ -1,35 +1,51 @@
-"""Every module declares its interface in ``__all__``, and star imports lose nothing.
+"""Every module declares its interface in ``__all__``, and star imports give only it.
 
 ``__all__`` lists the interface of a module: what the other modules of the
 package take from it, what the documentation describes and what other
-projects are known to import. With ``__all__``, ``from module import *``
-copies only the names it lists, so the names which a star import gave before
-and which ``public_names.json`` records stay in it until 4.0, in a second
-literal list, which type checkers can read.
+projects are known to import. ``from module import *`` copies only the names
+it lists; every other name is imported by its name.
 """
 
 import ast
 import importlib
-import json
 from pathlib import Path
 from typing import Dict, List
 
 import pytest
 
-from tests.test_public_names import SNAPSHOT, module_names
+from tests.test_public_names import module_names
 
 SRC = Path(__file__).parent.parent / "src"
 
-# Modules which had __all__ before the snapshot: their star imports are as
-# they were.
-HAD_ALL = {
-    "readline",
-    "pyreadline3.clipboard",
-    "pyreadline3.clipboard.api",
-    "pyreadline3.keysyms",
-    "pyreadline3.keysyms.api",
-    "pyreadline3.logger",
-    "pyreadline3.modes",
+# What a star import of readline gave in 3.8.1.
+READLINE = {
+    "GetOutputFile",
+    "add_history",
+    "backend",
+    "callback_handler_install",
+    "callback_handler_remove",
+    "callback_read_char",
+    "clear_history",
+    "get_begidx",
+    "get_completer",
+    "get_completer_delims",
+    "get_current_history_length",
+    "get_endidx",
+    "get_history_item",
+    "get_history_length",
+    "get_line_buffer",
+    "insert_text",
+    "parse_and_bind",
+    "read_history_file",
+    "read_init_file",
+    "redisplay",
+    "rl",
+    "set_completer",
+    "set_completer_delims",
+    "set_history_length",
+    "set_pre_input_hook",
+    "set_startup_hook",
+    "write_history_file",
 }
 
 
@@ -68,9 +84,45 @@ def test_every_name_in_all_exists(name: str) -> None:
     assert [n for n in names if n not in vars(module)] == []
 
 
-@pytest.mark.parametrize("name", sorted(set(module_names()) - HAD_ALL))
-def test_star_import_keeps_every_recorded_name(name: str) -> None:
-    recorded = json.loads(SNAPSHOT.read_text(encoding="utf-8"))[name]
-    namespace: Dict[str, object] = {}
-    exec(f"from {name} import *", namespace)
-    assert sorted(set(recorded) - namespace.keys()) == []
+def assignments_to_all(path: Path) -> int:
+    """Count ``__all__ = ...`` and ``__all__ += ...``."""
+    nodes = ast.walk(ast.parse(path.read_text(encoding="utf-8")))
+    targets: List[ast.expr] = []
+    for node in nodes:
+        if isinstance(node, ast.Assign):
+            targets += node.targets
+        elif isinstance(node, (ast.AnnAssign, ast.AugAssign)):
+            targets.append(node.target)
+    return sum(isinstance(t, ast.Name) and t.id == "__all__" for t in targets)
+
+
+@pytest.mark.parametrize("name", source_files())
+def test_the_interface_is_one_list(name: str) -> None:
+    """No second list keeps other names for star imports, as 3.x had."""
+    # _types is for the type checker only; console has a list for IronPython.
+    if name not in ("pyreadline3/_types.py", "pyreadline3/console/__init__.py"):
+        assert assignments_to_all(SRC / name) == 1
+
+
+@pytest.mark.parametrize(
+    "module, name",
+    [
+        ("pyreadline3", "Readline"),
+        ("pyreadline3.console", "getconsole"),
+        ("pyreadline3.console.console", "ensure_unicode"),
+        ("pyreadline3.keysyms.win32_constants", "VK_RETURN"),
+        ("pyreadline3.modes.vi", "ViCommand"),
+        ("pyreadline3.rlmain", "BaseReadline"),
+    ],
+)
+def test_another_name_is_imported_by_its_name_only(module: str, name: str) -> None:
+    star: Dict[str, object] = {}
+    exec(f"from {module} import *", star)
+    assert name not in star
+    exec(f"from {module} import {name}", {})
+
+
+def test_a_star_import_of_readline_is_as_in_3_x() -> None:
+    star: Dict[str, object] = {}
+    exec("from readline import *", star)
+    assert star.keys() - {"__builtins__"} == READLINE
