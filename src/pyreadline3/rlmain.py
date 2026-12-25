@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #       Copyright (C) 2003-2006 Gary Bishop.
 #       Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
@@ -8,6 +7,8 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
+
+from __future__ import annotations
 
 import os
 import re
@@ -35,6 +36,7 @@ _MOVED = {
 }
 
 if typing.TYPE_CHECKING:
+    from ._types import Any, Callable, Completer, Event, Filename, Hook, KeyPress
     from .console import MockConsole as MockConsole
     from .errors import MockConsoleError as MockConsoleError
 else:
@@ -43,7 +45,7 @@ else:
 # an attempt to implement readline for Python in Python using ctypes
 
 if is_ironpython:  # ironpython does not provide a prompt string to readline
-    import System
+    import System  # type: ignore[import-not-found]
 
     default_prompt = ">>> "
 else:
@@ -63,27 +65,25 @@ __all__ += [
 
 
 class BaseReadline(object):
-    def __init__(self):
+    def __init__(self) -> None:
         self.allow_ctrl_c = False
         self.ctrl_c_tap_time_interval = 0.3
-
         self.debug = False
         self.bell_style = "none"
         self.mark = -1
-        self.console: typing.Any = _MockConsole()
+        # Readline replaces the stand-in with a real console.
+        self.console: Any = _MockConsole()
         self.disable_readline = False
         # this code needs to follow l_buffer and history creation
         self.editingmodes = [mode(self) for mode in editingmodes]
         for mode in self.editingmodes:
             mode.init_editing_mode(None)
         self.mode = self.editingmodes[0]
-
         self.read_inputrc()
         log("\n".join(self.mode.rl_settings_to_string()))
+        self.callback: Callable[[str], object] | None = None
 
-        self.callback = None
-
-    def parse_and_bind(self, string):
+    def parse_and_bind(self, string: str) -> None:
         """Parse and execute single line of a readline init file."""
         try:
             log('parse_and_bind("%s")' % string)
@@ -121,45 +121,45 @@ class BaseReadline(object):
             log("error")
             raise
 
-    def _set_prompt(self, prompt):
+    def _set_prompt(self, prompt: str | bytes) -> None:
         self.mode.prompt = prompt
 
-    def _get_prompt(self):
+    def _get_prompt(self) -> str | bytes:
         return self.mode.prompt
 
     prompt = property(_get_prompt, _set_prompt)
 
-    def get_line_buffer(self):
+    def get_line_buffer(self) -> str:
         """Return the current contents of the line buffer."""
         return self.mode.l_buffer.get_line_text()
 
-    def insert_text(self, string):
+    def insert_text(self, string: str) -> None:
         """Insert text into the command line."""
         self.mode.insert_text(string)
 
-    def read_init_file(self, filename=None):
+    def read_init_file(self, filename: str | None = None) -> None:
         """Parse a readline initialization file. The default filename is the last filename used."""
         log('read_init_file("%s")' % filename)
 
     # History file book keeping methods (non-bindable)
 
-    def add_history(self, line):
+    def add_history(self, line: str | bytes | lineobj.TextLine) -> None:
         """Append a line to the history buffer, as if it was the last line typed."""
         self.mode._history.add_history(line)
 
-    def get_current_history_length(self):
+    def get_current_history_length(self) -> int:
         """Return the number of lines currently in the history.
         (This is different from get_history_length(), which returns
         the maximum number of lines that will be written to a history file.)"""
         return self.mode._history.get_current_history_length()
 
-    def get_history_length(self):
+    def get_history_length(self) -> int:
         """Return the desired length of the history file.
 
         Negative values imply unlimited history file size."""
         return self.mode._history.get_history_length()
 
-    def set_history_length(self, length):
+    def set_history_length(self, length: int) -> None:
         """Set the number of lines to save in the history file.
 
         write_history_file() uses this value to truncate the history file
@@ -167,28 +167,28 @@ class BaseReadline(object):
         """
         self.mode._history.set_history_length(length)
 
-    def get_history_item(self, index):
+    def get_history_item(self, index: int) -> str:
         """Return the current contents of history item at index."""
         return self.mode._history.get_history_item(index)
 
-    def clear_history(self):
+    def clear_history(self) -> None:
         """Clear readline history"""
         self.mode._history.clear_history()
 
-    def read_history_file(self, filename=None):
+    def read_history_file(self, filename: Filename | None = None) -> None:
         """Load a readline history file. The default filename is ~/.history."""
         if filename is None:
             filename = self.mode._history.history_filename
-        log("read_history_file from %s" % ensure_unicode(filename))
+        log("read_history_file from %s" % ensure_unicode(filename))  # type: ignore[arg-type]
         self.mode._history.read_history_file(filename)
 
-    def write_history_file(self, filename=None):
+    def write_history_file(self, filename: Filename | None = None) -> None:
         """Save a readline history file. The default filename is ~/.history."""
         self.mode._history.write_history_file(filename)
 
     # Completer functions
 
-    def set_completer(self, function=None):
+    def set_completer(self, function: Completer | None = None) -> None:
         """Set or remove the completer function.
 
         If function is specified, it will be used as the new completer
@@ -201,28 +201,28 @@ class BaseReadline(object):
         log("set_completer")
         self.mode.completer = function
 
-    def get_completer(self):
+    def get_completer(self) -> Completer | None:
         """Get the completer function."""
         log("get_completer")
         return self.mode.completer
 
-    def get_begidx(self):
+    def get_begidx(self) -> int:
         """Get the beginning index of the readline tab-completion scope."""
         return self.mode.begidx
 
-    def get_endidx(self):
+    def get_endidx(self) -> int:
         """Get the ending index of the readline tab-completion scope."""
         return self.mode.endidx
 
-    def set_completer_delims(self, string):
+    def set_completer_delims(self, string: str) -> None:
         """Set the readline word delimiters for tab-completion."""
         self.mode.completer_delims = string
 
-    def get_completer_delims(self):
+    def get_completer_delims(self) -> str:
         """Get the readline word delimiters for tab-completion."""
         return self.mode.completer_delims
 
-    def set_startup_hook(self, function=None):
+    def set_startup_hook(self, function: Hook | None = None) -> None:
         """Set or remove the startup_hook function.
 
         If function is specified, it will be used as the new startup_hook
@@ -233,7 +233,7 @@ class BaseReadline(object):
         """
         self.mode.startup_hook = function
 
-    def set_pre_input_hook(self, function=None):
+    def set_pre_input_hook(self, function: Hook | None = None) -> None:
         """Set or remove the pre_input_hook function.
 
         If function is specified, it will be used as the new pre_input_hook
@@ -248,40 +248,38 @@ class BaseReadline(object):
     # Functions that are not relevant for all Readlines but should at least
     # have a NOP
 
-    def _bell(self):
+    def _bell(self) -> None:
         pass
 
-    #
     # Standard call, not available for all implementations
-    #
 
-    def readline(self, prompt=""):
+    def readline(self, prompt: str | bytes = "") -> str:
         raise NotImplementedError
 
-    #
     # Callback interface
-    #
-    def process_keyevent(self, keyinfo):
+    def process_keyevent(self, keyinfo: KeyPress) -> bool | None:
         return self.mode.process_keyevent(keyinfo)
 
-    def readline_setup(self, prompt=""):
+    def readline_setup(self, prompt: str | bytes = "") -> None:
         return self.mode.readline_setup(prompt)
 
-    def keyboard_poll(self):
-        return self.mode._readline_from_keyboard_poll()
+    def keyboard_poll(self) -> bool | None:
+        return self.mode._readline_from_keyboard_poll()  # type: ignore[attr-defined, no-any-return]
 
-    def callback_handler_install(self, prompt, callback):
+    def callback_handler_install(
+        self, prompt: str | bytes, callback: Callable[[str], object]
+    ) -> None:
         """bool readline_callback_handler_install ( string prompt, callback callback)
         Initializes the readline callback interface and terminal, prints the prompt and returns immediately
         """
         self.callback = callback
         self.readline_setup(prompt)
 
-    def callback_handler_remove(self):
+    def callback_handler_remove(self) -> None:
         """Removes a previously installed callback handler and restores terminal settings"""
         self.callback = None
 
-    def callback_read_char(self):
+    def callback_read_char(self) -> None:
         """Reads a character and informs the readline callback interface when a line is received"""
         if self.keyboard_poll():
             line = self.get_line_buffer() + "\n"
@@ -290,91 +288,92 @@ class BaseReadline(object):
             # this differs from GNU readline
             self.add_history(self.mode.l_buffer)
             # TADA:
-            self.callback(line)
+            self.callback(line)  # type: ignore[misc]
 
     def read_inputrc(
         self,  # in 2.4 we cannot call expanduser with unicode string
-        inputrcpath=os.path.expanduser(ensure_str("~/pyreadlineconfig.ini")),
-    ):
+        inputrcpath: str | bytes = os.path.expanduser(
+            ensure_str("~/pyreadlineconfig.ini")
+        ),
+    ) -> None:
         modes = dict([(x.mode, x) for x in self.editingmodes])
         mode = self.editingmodes[0].mode
 
-        def setmode(name):
+        def setmode(name: str) -> None:
             self.mode = modes[name]
 
-        def bind_key(key, name):
+        def bind_key(key: str, name: str | Callable[..., Any]) -> None:
             import types
 
             if is_callable(name):
-                modes[mode]._bind_key(key, types.MethodType(name, modes[mode]))
-            elif hasattr(modes[mode], name):
-                modes[mode]._bind_key(key, getattr(modes[mode], name))
+                modes[mode]._bind_key(key, types.MethodType(name, modes[mode]))  # type: ignore[arg-type]
+            elif hasattr(modes[mode], name):  # type: ignore[arg-type]
+                modes[mode]._bind_key(key, getattr(modes[mode], name))  # type: ignore[arg-type]
             else:
                 print("Trying to bind unknown command '%s' to key '%s'" % (name, key))
 
-        def un_bind_key(key):
+        def un_bind_key(key: str) -> None:
             keyinfo = make_key_press_from_key_description(key).tuple()
             if keyinfo in modes[mode].key_dispatch:
                 del modes[mode].key_dispatch[keyinfo]
 
-        def bind_exit_key(key):
+        def bind_exit_key(key: str) -> None:
             modes[mode]._bind_exit_key(key)
 
-        def un_bind_exit_key(key):
+        def un_bind_exit_key(key: str) -> None:
             keyinfo = make_key_press_from_key_description(key).tuple()
             if keyinfo in modes[mode].exit_dispatch:
                 del modes[mode].exit_dispatch[keyinfo]
 
-        def setkill_ring_to_clipboard(killring):
+        def setkill_ring_to_clipboard(killring: bool) -> None:
             from .lineeditor import lineobj as _lineobj
 
             _lineobj.kill_ring_to_clipboard = killring
 
-        def sethistoryfilename(filename):
+        def sethistoryfilename(filename: str) -> None:
             self.mode._history.history_filename = os.path.expanduser(
                 ensure_str(filename)
             )
 
-        def setbellstyle(mode):
+        def setbellstyle(mode: str) -> None:
             self.bell_style = mode
 
-        def disable_readline(mode):
+        def disable_readline(mode: bool) -> None:
             self.disable_readline = mode
 
-        def sethistorylength(length):
+        def sethistorylength(length: int) -> None:
             self.mode._history.history_length = int(length)
 
-        def allow_ctrl_c(mode):
+        def allow_ctrl_c(mode: bool) -> None:
             log("allow_ctrl_c:%s:%s" % (self.allow_ctrl_c, mode))
             self.allow_ctrl_c = mode
 
-        def setbellstyle(mode):
+        def setbellstyle(mode: str) -> None:  # type: ignore[no-redef]
             self.bell_style = mode
 
-        def show_all_if_ambiguous(mode):
+        def show_all_if_ambiguous(mode: str) -> None:
             self.mode.show_all_if_ambiguous = mode
 
-        def ctrl_c_tap_time_interval(mode):
+        def ctrl_c_tap_time_interval(mode: float) -> None:
             self.ctrl_c_tap_time_interval = mode
 
-        def mark_directories(mode):
+        def mark_directories(mode: str) -> None:
             self.mode.mark_directories = mode
 
-        def completer_delims(delims):
+        def completer_delims(delims: str) -> None:
             self.mode.completer_delims = delims
 
-        def complete_filesystem(delims):
+        def complete_filesystem(delims: str) -> None:
             self.mode.complete_filesystem = delims.lower()
 
-        def enable_ipython_paste_for_paths(boolean):
+        def enable_ipython_paste_for_paths(boolean: bool) -> None:
             self.mode.enable_ipython_paste_for_paths = boolean
 
         def debug_output(
-            on, filename="pyreadline_debug_log.txt"
-        ):  # Not implemented yet
+            on: str, filename: str = "pyreadline_debug_log.txt"
+        ) -> None:  # Not implemented yet
             if on in ["on", "on_nologfile"]:
                 self.debug = True
-
             if on == "on":
                 logger.start_file_log(filename)
                 logger.start_socket_log()
@@ -405,11 +404,11 @@ class BaseReadline(object):
             "white": 7 + 8,
         }
 
-        def set_prompt_color(color):
-            self.prompt_color = self._color_trtable.get(color.lower(), 7)
+        def set_prompt_color(color: str) -> None:
+            self.prompt_color = self._color_trtable.get(color.lower(), 7)  # type: ignore[attr-defined]
 
-        def set_input_color(color):
-            self.command_color = self._color_trtable.get(color.lower(), 7)
+        def set_input_color(color: str) -> None:
+            self.command_color = self._color_trtable.get(color.lower(), 7)  # type: ignore[attr-defined]
 
         loc = {
             "version": pyreadline3.__version__,
@@ -438,10 +437,10 @@ class BaseReadline(object):
         }
         if os.path.isfile(inputrcpath):
             try:
-                execfile(inputrcpath, loc, loc)
+                execfile(inputrcpath, loc, loc)  # type: ignore[arg-type]
             except Exception as x:
                 raise
-                import traceback
+                import traceback  # type: ignore[unreachable]
 
                 print("Error reading .pyinputrc", file=sys.stderr)
                 filepath, lineno = traceback.extract_tb(sys.exc_info()[2])[1][:2]
@@ -449,29 +448,26 @@ class BaseReadline(object):
                 print(x, file=sys.stderr)
                 raise ReadlineError("Error reading .pyinputrc")
 
-    def redisplay(self):
+    def redisplay(self) -> None:
         pass
 
 
 class Readline(BaseReadline):
     """Baseclass for readline based on a console"""
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
-
         self.console = console.Console()
         self.selection_color = self.console.saveattr << 4
-        self.command_color = None
-        self.prompt_color = None
+        self.command_color: int | None = None
+        self.prompt_color: int | None = None
         self.size = self.console.size()
-
-        # variables you can control with parse_and_bind
 
     #  To export as readline interface
 
     # Internal functions
 
-    def _bell(self):
+    def _bell(self) -> None:
         """ring the bell if requested."""
         if self.bell_style == "none":
             pass
@@ -482,14 +478,14 @@ class Readline(BaseReadline):
         else:
             raise ReadlineError("Bellstyle %s unknown." % self.bell_style)
 
-    def _clear_after(self):
+    def _clear_after(self) -> None:
         c = self.console
         x, y = c.pos()
         w, h = c.size()
         c.rectangle((x, y, w + 1, y + 1))
         c.rectangle((0, y + 1, w, min(y + 3, h)))
 
-    def _set_cursor(self):
+    def _set_cursor(self) -> None:
         c = self.console
         xc, yc = self.prompt_end_pos
         w, h = c.size()
@@ -499,23 +495,22 @@ class Readline(BaseReadline):
             yc += 1
         c.pos(xc, yc)
 
-    def _print_prompt(self):
+    def _print_prompt(self) -> None:
         c = self.console
         x, y = c.pos()
-
         n = c.write_scrolling(self.prompt, self.prompt_color)
         self.prompt_begin_pos = (x, y - n)
         self.prompt_end_pos = c.pos()
         self.size = c.size()
 
-    def _update_prompt_pos(self, n):
+    def _update_prompt_pos(self, n: int) -> None:
         if n != 0:
             bx, by = self.prompt_begin_pos
             ex, ey = self.prompt_end_pos
             self.prompt_begin_pos = (bx, by - n)
             self.prompt_end_pos = (ex, ey - n)
 
-    def _update_line(self):
+    def _update_line(self) -> None:
         c = self.console
         l_buffer = self.mode.l_buffer
         c.cursor(0)  # Hide cursor avoiding flicking
@@ -532,7 +527,6 @@ class Readline(BaseReadline):
             n = c.write_scrolling(ltext[stop:], self.command_color)
         else:
             n = c.write_scrolling(ltext, self.command_color)
-
         x, y = c.pos()  # Preserve one line for Asian IME(Input Method Editor) statusbar
         w, h = c.size()
         if (y >= h - 1) or (n > 0):
@@ -552,7 +546,7 @@ class Readline(BaseReadline):
         c.cursor(1, size=self.mode.cursor_size)
         self._set_cursor()
 
-    def callback_read_char(self):
+    def callback_read_char(self) -> None:
         # Override base to get automatic newline
         """Reads a character and informs the readline callback interface when a line is received"""
         if self.keyboard_poll():
@@ -563,17 +557,17 @@ class Readline(BaseReadline):
             # this differs from GNU readline
             self.add_history(self.mode.l_buffer)
             # TADA:
-            self.callback(line)
+            self.callback(line)  # type: ignore[misc]
 
-    def event_available(self):
-        return self.console.peek() or (len(self.paste_line_buffer) > 0)
+    def event_available(self) -> bool:
+        return self.console.peek() or (len(self.paste_line_buffer) > 0)  # type: ignore[attr-defined]
 
-    def _readline_from_keyboard(self):
+    def _readline_from_keyboard(self) -> None:
         while True:
             if self._readline_from_keyboard_poll():
                 break
 
-    def _readline_from_keyboard_poll(self):
+    def _readline_from_keyboard_poll(self) -> bool | None:
         pastebuffer = self.mode.paste_line_buffer
         if len(pastebuffer) > 0:
             # paste first line in multiline paste buffer
@@ -584,7 +578,7 @@ class Readline(BaseReadline):
 
         c = self.console
 
-        def nop(e):
+        def nop(e: object) -> None:
             pass
 
         try:
@@ -599,12 +593,12 @@ class Readline(BaseReadline):
         self._update_line()
         return result
 
-    def readline_setup(self, prompt=""):
+    def readline_setup(self, prompt: str | bytes = "") -> None:
         BaseReadline.readline_setup(self, prompt)
         self._print_prompt()
         self._update_line()
 
-    def readline(self, prompt=""):
+    def readline(self, prompt: str | bytes = "") -> str:
         self.readline_setup(prompt)
         self.ctrl_c_timeout = time.time()
         self._readline_from_keyboard()
@@ -612,7 +606,7 @@ class Readline(BaseReadline):
         log("returning(%s)" % self.get_line_buffer())
         return self.get_line_buffer() + "\n"
 
-    def handle_ctrl_c(self):
+    def handle_ctrl_c(self) -> Event:
         from .console import Event
         from .keysyms import KeyPress
 
@@ -620,7 +614,11 @@ class Readline(BaseReadline):
         event = Event(0, 0)
         event.char = "c"
         event.keyinfo = KeyPress(
-            "c", shift=False, control=True, meta=False, key_name=None
+            "c",
+            shift=False,
+            control=True,
+            meta=False,
+            key_name=None,  # type: ignore[arg-type]
         )
         if self.allow_ctrl_c:
             now = time.time()
@@ -633,5 +631,5 @@ class Readline(BaseReadline):
             raise KeyboardInterrupt
         return event
 
-    def redisplay(self):
+    def redisplay(self) -> None:
         BaseReadline.redisplay(self)

@@ -226,7 +226,7 @@ warn_unreachable = true
 disallow_any_unimported = true
 show_error_codes = true
 
-# The older modules have no annotations yet, and the tests have to call them.
+# The oldest helpers of the tests have no annotations yet, and the tests call them.
 [[tool.mypy.overrides]]
 module = ["tests.console.*", "tests.lineeditor.*", "tests.modes.*", "tests.rlmain.*", "tests.test_moved_classes"]
 disallow_untyped_calls = false
@@ -238,10 +238,6 @@ disallow_untyped_calls = false
 [[tool.mypy.overrides]]
 module = "pyreadline3.clipboard.ironpython_clipboard"
 disable_error_code = ["import-not-found"]
-
-[[tool.mypy.overrides]]
-module = "pyreadline3.configuration.startup"
-disable_error_code = ["attr-defined", "no-untyped-call", "no-untyped-def"]
 
 [[tool.mypy.overrides]]
 module = "pyreadline3.console"
@@ -256,24 +252,12 @@ module = "pyreadline3.console.ironpython_console"
 disable_error_code = ["attr-defined", "import-not-found", "misc", "name-defined", "no-any-unimported"]
 
 [[tool.mypy.overrides]]
-module = "pyreadline3.get_doc"
-disable_error_code = ["no-untyped-call", "no-untyped-def"]
-
-[[tool.mypy.overrides]]
 module = "pyreadline3.keysyms.ironpython_constants"
 disable_error_code = ["import-not-found"]
 
 [[tool.mypy.overrides]]
 module = "pyreadline3.keysyms.ironpython_keysyms"
 disable_error_code = ["import-not-found"]
-
-[[tool.mypy.overrides]]
-module = "pyreadline3.rlmain"
-disable_error_code = ["arg-type", "assignment", "attr-defined", "import-not-found", "misc", "no-redef", "no-untyped-call", "no-untyped-def", "unreachable"]
-
-[[tool.mypy.overrides]]
-module = "readline"
-disable_error_code = ["no-untyped-call", "no-untyped-def", "unused-ignore"]
 
 [[tool.mypy.overrides]]
 module = ["tests.modes.common_event", "tests.modes.common_mock_console", "tests.modes.common_mock_readline"]

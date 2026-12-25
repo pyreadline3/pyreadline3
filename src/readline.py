@@ -43,17 +43,17 @@ rl = Readline()
 
 if rl.disable_readline:
 
-    def dummy(completer=""):
+    def dummy(completer: object = "") -> None:
         pass
 
     for funk in __all__:
         globals()[funk] = dummy
 else:
 
-    def GetOutputFile():
+    def GetOutputFile() -> "console.Console":
         """Return the console object used by readline so that it can be
         used for printing in color."""
-        return rl.console
+        return rl.console  # type: ignore[no-any-return]
 
     __all__.append("GetOutputFile")
 
@@ -94,4 +94,3 @@ else:
 
 __all__.append("rl")
 __doc__ = "Importing this module enables command line editing using pyreadline3 for Widnows systems"
-# type: ignore
