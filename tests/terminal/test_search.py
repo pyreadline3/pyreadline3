@@ -100,3 +100,11 @@ def test_a_search_without_a_match_keeps_the_line(start: Start, keys: str) -> Non
     session.wait_for("ready> ")
     session.press("draft\x1b[H" + keys + "\r")
     session.wait_for("got 'draft'")
+
+
+@pytest.mark.parametrize("keys", ["\x12a b", "\x1bpa b\r"])
+def test_the_text_searched_for_can_have_a_space(start: Start, keys: str) -> None:
+    session = start(PROGRAM.format(history=["a b", "ab"]))
+    session.wait_for("ready> ")
+    session.press(keys + "\r")
+    session.wait_for("got 'a b'")

@@ -711,6 +711,7 @@
   "pyreadline3.modes.next_key": {
     "KeyPress": "pyreadline3.keysyms.key_press.KeyPress",
     "quoted_text": "pyreadline3.modes.next_key.quoted_text",
+    "typed_text": "pyreadline3.modes.next_key.typed_text",
     "with_meta": "pyreadline3.modes.next_key.with_meta"
   },
   "pyreadline3.modes.search_prompt_mode": {

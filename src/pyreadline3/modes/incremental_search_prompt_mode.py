@@ -13,11 +13,12 @@ from __future__ import annotations
 
 # The class is moved unchanged from pyreadline3.modes.emacs, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D400, E712, UP031
+# ruff: noqa: D400, UP031
 import typing
 
 from ..lineeditor import Point
 from ..logger import log
+from . import next_key
 
 if typing.TYPE_CHECKING:
     from collections.abc import Callable
@@ -80,8 +81,6 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
             if keyinfo.key_name == "escape":
                 self.l_buffer.set_line(self.subsearch_old_line)
             return True
-        elif keyinfo.key_name:
-            pass
         elif keytuple in revtuples:
             self.subsearch_fun = self._history.reverse_search_history
             self.subsearch_prompt = "reverse-i-search%d`%s': "
@@ -90,8 +89,8 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
             self.subsearch_fun = self._history.forward_search_history
             self.subsearch_prompt = "forward-i-search%d`%s': "
             self._search_again()
-        elif keyinfo.control == False and keyinfo.meta == False:
-            self.subsearch_query += keyinfo.char
+        elif next_key.typed_text(keyinfo):
+            self.subsearch_query += next_key.typed_text(keyinfo)
             self._search_again()
         else:
             pass
