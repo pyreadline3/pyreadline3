@@ -12,25 +12,15 @@ from __future__ import annotations
 
 import typing
 
-from .._moved import moved_names as _moved_names
 from ..logger import log
 from .vi_list import ViList as _ViList
 
-_MOVED = {
-    "ViCommand": "pyreadline3.modes.vi_command",
-    "ViMode": "pyreadline3.modes",
-}
-
 if typing.TYPE_CHECKING:
     from .._types import Sequence
-    from .vi_command import ViCommand as ViCommand
-    from .vi_mode import ViMode as ViMode
 
     _Line = Sequence[str]
-else:
-    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
-__all__ = ["ViMode"]
+__all__: list[str] = []
 
 
 def vi_is_word(char: str) -> bool:

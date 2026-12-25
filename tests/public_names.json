@@ -13,9 +13,6 @@
     "log": "pyreadline3.logger.log.log",
     "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description"
   },
-  "pyreadline3._moved": {
-    "moved_names": "pyreadline3._moved.moved_names"
-  },
   "pyreadline3._types": {
   },
   "pyreadline3.base_readline": {
@@ -485,17 +482,8 @@
     "LineSlice": "pyreadline3.lineeditor.line_slice.LineSlice"
   },
   "pyreadline3.lineeditor.lineobj": {
-    "NextWord": "<pyreadline3.lineeditor.next_word_line_slice.NextWordLineSlice> (deprecated, now in pyreadline3.lineeditor)",
-    "NextWordLineSlice": "pyreadline3.lineeditor.next_word_line_slice.NextWordLineSlice (deprecated, now in pyreadline3.lineeditor.next_word_line_slice)",
-    "PrevWord": "<pyreadline3.lineeditor.prev_word_line_slice.PrevWordLineSlice> (deprecated, now in pyreadline3.lineeditor)",
-    "PrevWordLineSlice": "pyreadline3.lineeditor.prev_word_line_slice.PrevWordLineSlice (deprecated, now in pyreadline3.lineeditor.prev_word_line_slice)",
-    "ReadLineTextBuffer": "pyreadline3.lineeditor.read_line_text_buffer.ReadLineTextBuffer (deprecated, now in pyreadline3.lineeditor)",
-    "TextLine": "pyreadline3.lineeditor.text_line.TextLine (deprecated, now in pyreadline3.lineeditor)",
-    "biter": "pyreadline3.unicode_helper.biter (deprecated, now in pyreadline3.unicode_helper)",
-    "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode (deprecated, now in pyreadline3.unicode_helper)",
     "k": "<pyreadline3.lineeditor.mark.Mark>",
-    "kill_ring_to_clipboard": "False",
-    "quote_char": "pyreadline3.lineeditor.text_line.quote_char (deprecated, now in pyreadline3.lineeditor.text_line)"
+    "kill_ring_to_clipboard": "False"
   },
   "pyreadline3.lineeditor.mark": {
     "LinePositioner": "pyreadline3.lineeditor.line_positioner.LinePositioner",
@@ -698,8 +686,6 @@
     "log": "pyreadline3.logger.log.log"
   },
   "pyreadline3.modes.vi": {
-    "ViCommand": "pyreadline3.modes.vi_command.ViCommand (deprecated, now in pyreadline3.modes.vi_command)",
-    "ViMode": "pyreadline3.modes.vi_mode.ViMode (deprecated, now in pyreadline3.modes)",
     "log": "pyreadline3.logger.log.log",
     "vi_is_space": "pyreadline3.modes.vi.vi_is_space",
     "vi_is_word": "pyreadline3.modes.vi.vi_is_word",
@@ -760,17 +746,7 @@
     "log": "pyreadline3.logger.log.log"
   },
   "pyreadline3.rlmain": {
-    "BaseReadline": "pyreadline3.base_readline.BaseReadline (deprecated, now in pyreadline3)",
-    "GetSetError": "pyreadline3.errors.get_set_error.GetSetError (deprecated, now in pyreadline3.errors)",
-    "Readline": "pyreadline3.readline.Readline (deprecated, now in pyreadline3)",
-    "ReadlineError": "pyreadline3.errors.readline_error.ReadlineError (deprecated, now in pyreadline3.errors)",
-    "default_prompt": "<builtins.str>",
-    "ensure_str": "pyreadline3.unicode_helper.ensure_str (deprecated, now in pyreadline3.unicode_helper)",
-    "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode (deprecated, now in pyreadline3.unicode_helper)",
-    "execfile": "pyreadline3.py3k_compat.execfile (deprecated, now in pyreadline3.py3k_compat)",
-    "is_callable": "pyreadline3.py3k_compat.is_callable (deprecated, now in pyreadline3.py3k_compat)",
-    "log": "pyreadline3.logger.log.log (deprecated, now in pyreadline3.logger)",
-    "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description (deprecated, now in pyreadline3.keysyms)"
+    "default_prompt": "<builtins.str>"
   },
   "pyreadline3.unicode_helper": {
     "biter": "pyreadline3.unicode_helper.biter",
