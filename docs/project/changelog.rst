@@ -26,6 +26,11 @@ Changed
 Deprecated
 ~~~~~~~~~~
 
+* ``pyreadline3.modes.notemacs``: the module is renamed after its class,
+  ``NotEmacsMode`` and ``commonprefix`` import from
+  ``pyreadline3.modes.not_emacs_mode``. The old place still gives every name
+  it gave, and its warning says where to import each from, until 4.0 removes
+  it.
 * ``pyreadline3.modes.emacs``: the module is renamed after its class,
   ``EmacsMode`` and ``commonprefix`` import from
   ``pyreadline3.modes.emacs_mode``. The old place still gives every name it
