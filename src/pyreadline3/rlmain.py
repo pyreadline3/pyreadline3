@@ -26,7 +26,7 @@ from .errors import GetSetError, ReadlineError
 from .keysyms import make_key_press_from_key_description
 from .lineeditor import history, lineobj
 from .logger import log
-from .modes import editingmodes
+from .modes import editingmodes, mode_name
 from .py3k_compat import execfile, is_callable, is_ironpython
 from .unicode_helper import ensure_str, ensure_unicode
 
@@ -300,7 +300,7 @@ class BaseReadline(object):
         mode = self.editingmodes[0].mode
 
         def setmode(name: str) -> None:
-            self.mode = modes[name]
+            self.mode = modes[mode_name.present_mode_name(name)]
 
         def bind_key(key: str, name: str | Callable[..., Any]) -> None:
             import types

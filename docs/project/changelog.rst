@@ -12,6 +12,10 @@ Unreleased
 Removed
 ~~~~~~~
 
+* The editing mode ``notemacs``, with the modules ``pyreadline3.modes.notemacs``
+  and ``pyreadline3.modes.not_emacs_mode`` and the class ``NotEmacsMode``. It
+  failed at the first key. A settings file with ``set_mode("notemacs")`` gets
+  the ``emacs`` mode and a message; remove that line.
 * **Python 3.8, 3.9 and 3.10**: ``pyreadline3`` needs Python 3.11 or newer.
   Python itself no longer fixes security problems of the older versions.
   ``pip`` installs 3.8.1 there, the last release for them.

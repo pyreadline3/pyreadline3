@@ -50,7 +50,7 @@ command = input("> ")  # arrow keys, Ctrl-R search, Tab completion
 ## Features
 
 - The functions of CPython's `readline` module, apart from a few listed in the documentation
-- Emacs (default), Notemacs and Vi editing modes
+- Emacs (default) and Vi editing modes
 - History, with incremental search, saved to and loaded from a file
 - Tab completion through the completer function of your program
 - Selection with the Shift keys, and copy and paste with the Windows clipboard

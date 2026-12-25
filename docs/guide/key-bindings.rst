@@ -3,13 +3,11 @@ Key bindings
 
 This page lists the keys which are bound when no settings file changes them.
 It was written from the key tables of the editing modes in the source
-(``modes/emacs_mode.py``, ``modes/not_emacs_mode.py`` and ``modes/vi.py``). To
-see the bindings of your own installation, including your changes, look at
+(``modes/emacs_mode.py`` and ``modes/vi.py``). To see the bindings of your own installation, including your changes, look at
 ``readline.rl.mode.key_dispatch``. To change them, see
 :doc:`configuration`.
 
-The package has three editing modes: ``emacs`` (the default), ``notemacs``
-and ``vi``. The mode is chosen in the settings file with ``set_mode`` (see
+The package has two editing modes: ``emacs`` (the default) and ``vi``. The mode is chosen in the settings file with ``set_mode`` (see
 :doc:`configuration`).
 
 Keys which end the line or the program
@@ -24,7 +22,7 @@ Keys which end the line or the program
    * - :kbd:`Return`
      - Accepts the line.
    * - :kbd:`Ctrl-D`, :kbd:`Ctrl-Z`
-     - On an empty line (emacs and notemacs mode): end of input, which makes
+     - On an empty line (emacs mode): end of input, which makes
        ``input()`` raise ``EOFError``. On a line with text, :kbd:`Ctrl-D`
        deletes the character at the cursor and :kbd:`Ctrl-Z` undoes the last
        change.
@@ -162,14 +160,6 @@ have no key by default; the sample settings file binds them to
 Number pad keys, :kbd:`Space`, :kbd:`Shift-Space` and :kbd:`Ctrl-Space`
 insert their character. Every other key without a binding does nothing, and a
 plain character inserts itself.
-
-Notemacs mode
--------------
-
-A small table: :kbd:`Return`, :kbd:`Left`/:kbd:`Ctrl-B`,
-:kbd:`Right`/:kbd:`Ctrl-F`, :kbd:`Home`, :kbd:`End`, :kbd:`Backspace`,
-:kbd:`Delete`/:kbd:`Ctrl-D`, :kbd:`Clear`, and the keys which insert a space.
-:kbd:`Ctrl-D` and :kbd:`Ctrl-Z` end input on an empty line.
 
 Vi mode
 -------

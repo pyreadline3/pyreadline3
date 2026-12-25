@@ -31,11 +31,6 @@ RENAMED: List[Tuple[str, str, str]] = [
     ),
     ("pyreadline3.modes.basemode", "pyreadline3.modes.base_mode", "BaseMode"),
     ("pyreadline3.modes.emacs", "pyreadline3.modes.emacs_mode", "EmacsMode"),
-    (
-        "pyreadline3.modes.notemacs",
-        "pyreadline3.modes.not_emacs_mode",
-        "NotEmacsMode",
-    ),
 ]
 
 
@@ -103,7 +98,7 @@ def test_the_old_modules_are_attributes_without_an_import_of_their_own() -> None
     """``import pyreadline3`` alone gave them, such as pyreadline3.console.ansi."""
     code = (
         "import pyreadline3 as p; p.console.ansi, p.lineeditor.history, "
-        "p.modes.basemode, p.modes.emacs, p.modes.notemacs"
+        "p.modes.basemode, p.modes.emacs"
     )
     result = subprocess.run(
         [sys.executable, "-W", "error::DeprecationWarning", "-c", code],
