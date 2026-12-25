@@ -139,7 +139,7 @@ def test_emacs_mode_keeps_its_bases_and_mro() -> None:
 VI_HELPERS = {
     "ViEvent": ("vi_event", None),
     "ViExternalEditor": ("vi_external_editor", None),
-    "vi_list": ("vi_list", "This is a list that cannot have a negative index"),
+    "ViList": ("vi_list", "This is a list that cannot have a negative index"),
 }
 
 
@@ -162,8 +162,8 @@ def test_vi_helpers_keep_their_bases() -> None:
         vi_external_editor.ViExternalEditor,
         object,
     )
-    assert vi_list.vi_list.__mro__ == (vi_list.vi_list, list, object)
+    assert vi_list.ViList.__mro__ == (vi_list.ViList, list, object)
     assert vi_event.ViEvent("x").char == "x"
-    assert vi_list.vi_list("ab")[1] == "b"
+    assert vi_list.ViList("ab")[1] == "b"
     with pytest.raises(IndexError):
-        vi_list.vi_list("ab")[-1]
+        vi_list.ViList("ab")[-1]

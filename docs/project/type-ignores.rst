@@ -73,7 +73,7 @@ The attribute or the argument is ``None`` at first, and has its value when this
 line runs.
 
 * ``src/pyreadline3/console/console.py``, ``Console.pos``, ``arg-type``: the callers which give ``x`` give ``y`` too
-* ``src/pyreadline3/console/console.py``, ``event.__init__``, ``assignment``: set right after, for the events which have a key
+* ``src/pyreadline3/console/console.py``, ``ConsoleEvent.__init__``, ``assignment``: set right after, for the events which have a key
 * ``src/pyreadline3/console/console.py``, ``hook_wrapper_23``, ``misc``: Python calls it only after the hook is installed
 * ``src/pyreadline3/console/event.py``, ``Event.__repr__``, ``str-format``: an event of this type always has a size
 * ``src/pyreadline3/modes/vi.py``, ``ViCommand.__init__``, ``assignment``: every command which reads it moves first

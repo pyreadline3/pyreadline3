@@ -19,7 +19,7 @@ from ..logger import log
 from . import base_mode
 from .vi_event import ViEvent as _ViEvent
 from .vi_external_editor import ViExternalEditor as _ViExternalEditor
-from .vi_list import vi_list as _vi_list
+from .vi_list import ViList as _ViList
 
 if typing.TYPE_CHECKING:
     from .._types import Any, BaseReadline, Callable, Command, KeyPress, Sequence
@@ -1103,7 +1103,7 @@ def vi_pos_end_long(line: _Line, index: int = 0, count: int = 1) -> int:
 
 
 def vi_pos_back_short(line: _Line, index: int = 0, count: int = 1) -> int:
-    line = _vi_list(line)
+    line = _ViList(line)
     try:
         for i in range(count):
             index -= 1
@@ -1122,7 +1122,7 @@ def vi_pos_back_short(line: _Line, index: int = 0, count: int = 1) -> int:
 
 
 def vi_pos_back_long(line: _Line, index: int = 0, count: int = 1) -> int:
-    line = _vi_list(line)
+    line = _ViList(line)
     try:
         for i in range(count):
             index -= 1

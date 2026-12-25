@@ -12,7 +12,8 @@ them in your code before you update, turn the warnings into errors::
     python -W error::DeprecationWarning your_program.py
 
 Every new import below works in the last 3.x release too, so code can change
-first and update later. ``pyreadline3.errors`` exists since 3.6.0.
+first and update later. The two classes with a new name are the exception:
+``ViList`` and ``ConsoleEvent`` exist only since 4.0. ``pyreadline3.errors`` exists since 3.6.0.
 
 Version 4.0 needs Python 3.11 or newer. On an older Python, ``pip`` installs
 3.8.1.
@@ -59,6 +60,14 @@ them from the standard library. The names of ``pyreadline3`` itself, such as
 still there. Only ``readline_hook`` and ``readline_ref``, which were always
 ``None`` in ``pyreadline3.console``, and ``func``, a left-over of a loop, are
 gone from it.
+
+Classes which have a new name
+-----------------------------
+
+* ``vi_list`` of ``pyreadline3.modes.vi_list`` is ``ViList``.
+* ``event`` of ``pyreadline3.console.console`` is ``ConsoleEvent``, and so it
+  is in ``pyreadline3.console``. There, ``pyreadline3.console.event`` is now
+  the module with the base class ``Event``, no longer the class.
 
 Modules which have a new name
 -----------------------------
@@ -238,7 +247,7 @@ one, which is gone too: follow this table.
    * - ``from pyreadline3.modes.vi import ViExternalEditor``
      - ``from pyreadline3.modes.vi_external_editor import ViExternalEditor``
    * - ``from pyreadline3.modes.vi import vi_list``
-     - ``from pyreadline3.modes.vi_list import vi_list``
+     - ``from pyreadline3.modes.vi_list import ViList``
    * - ``from pyreadline3.rlmain import MockConsole``
      - ``from pyreadline3.console import MockConsole``
    * - ``from pyreadline3.rlmain import MockConsoleError``

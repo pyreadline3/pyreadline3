@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Any
 
-__all__ = ["vi_list"]
+__all__ = ["ViList"]
 
 
 # The class is moved unchanged from pyreadline3.modes.vi, which is a legacy
@@ -22,7 +22,7 @@ __all__ = ["vi_list"]
 # ruff: noqa: D400
 
 
-class vi_list(list[Any]):
+class ViList(list[Any]):
     """This is a list that cannot have a negative index"""
 
     def __getitem__(self, key: Any) -> Any:
