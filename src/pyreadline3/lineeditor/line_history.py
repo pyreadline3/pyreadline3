@@ -140,11 +140,14 @@ class LineHistory:
         elif self._typed_line is not None:
             self.end_of_history(current)
 
-    def beginning_of_history(self) -> None:  # (M-<)
-        """Move to the first line in the history."""
+    def beginning_of_history(  # (M-<)
+        self, current: ReadLineTextBuffer | None = None
+    ) -> None:
+        """Move to the first line in the history, and show it in current."""
+        if current is not None and self.history:
+            self._keep_typed_line(current)
+            current.set_line(self.history[0].get_line_text())
         self.history_cursor = 0
-        if len(self.history) > 0:
-            self.l_buffer = self.history[0]
 
     def end_of_history(self, current: ReadLineTextBuffer) -> None:  # (M->)
         """Move to the end of the input history, i.e., the line currently

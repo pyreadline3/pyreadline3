@@ -116,6 +116,8 @@ Fixed
   line of the history, or failed with an ``IndexError`` and lost the line when
   the history was empty. :kbd:`Ctrl+P` no longer leaves the unfinished line
   in the history.
+* **Alt+<** shows the first line of the history, as in GNU readline. The line
+  did not change.
 
 Versions
 --------

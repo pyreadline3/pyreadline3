@@ -129,7 +129,7 @@ class EmacsMode(
 
     def beginning_of_history(self, e: object) -> None:  # (M-<)
         """Move to the first line in the history."""
-        self._history.beginning_of_history()
+        self._history.beginning_of_history(self.l_buffer)
         self.finalize()
 
     def end_of_history(self, e: object) -> None:  # (M->)
