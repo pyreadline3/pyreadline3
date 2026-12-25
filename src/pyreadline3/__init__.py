@@ -62,4 +62,4 @@ try:
     __version__ = version("pyreadline3")
 except PackageNotFoundError:
     # package is not installed
-    pass
+    __version__ = "0+unknown"

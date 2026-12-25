@@ -24,6 +24,10 @@ Fixed
   ``set_startup_hook`` or ``set_pre_input_hook`` is ignored, as in CPython,
   and ``input()`` goes on. It printed the error, then a ``NameError``, and
   ``input()`` returned an empty line at once.
+* **Package without its metadata**: ``import readline`` no longer fails with
+  an ``AttributeError`` when the package is copied into a folder, vendored or
+  zipped, so that Python finds no installed distribution. ``__version__`` is
+  then ``"0+unknown"``.
 
 Versions
 --------
