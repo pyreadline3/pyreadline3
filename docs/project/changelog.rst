@@ -23,6 +23,11 @@ Fixed
 * **Settings file with a byte order mark**: a settings file saved as "UTF-8 with
   BOM", as some Windows editors do, is run. It was refused with a
   ``SyntaxError``, and none of its settings took effect.
+* **Switching readline off**: with ``disable_readline(True)`` in the settings
+  file, Python's own prompt of 3.13 and later loads its history again,
+  ``readline.backend`` is the text ``"pyreadline"``, and functions such as
+  ``get_line_buffer()`` and ``get_current_history_length()`` give an empty text
+  or 0. ``backend`` was a function, and all of them gave ``None``.
 
 Versions
 --------

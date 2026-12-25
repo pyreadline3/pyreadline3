@@ -41,12 +41,26 @@ __all__ = [
 rl = Readline()
 
 if rl.disable_readline:
+    #: What the functions give which do not give None. ``site`` loads the history
+    #: of Python's own prompt only when the length is 0.
+    _RESULTS = {
+        "get_line_buffer": "",
+        "get_current_history_length": 0,
+        "get_history_length": rl.get_history_length(),
+        "get_begidx": 0,
+        "get_endidx": 0,
+        "get_completer_delims": rl.get_completer_delims(),
+    }
 
-    def dummy(completer: object = "") -> None:
-        pass
+    def _do_nothing(result: object) -> object:
+        def dummy(*args: object, **kwargs: object) -> object:
+            return result
+
+        return dummy
 
     for funk in __all__:
-        globals()[funk] = dummy
+        if funk != "backend":
+            globals()[funk] = _do_nothing(_RESULTS.get(funk))
 else:
 
     def GetOutputFile() -> "console.Console":
