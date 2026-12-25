@@ -2,7 +2,13 @@
 
 import unittest
 
-from pyreadline3.lineeditor import EndOfLine, NextChar, PrevChar, StartOfLine, lineobj
+from pyreadline3.lineeditor import (
+    EndOfLine,
+    NextChar,
+    PrevChar,
+    ReadLineTextBuffer,
+    StartOfLine,
+)
 
 
 class TestLinepos(unittest.TestCase):
@@ -10,7 +16,7 @@ class TestLinepos(unittest.TestCase):
 
     def test_NextChar(self):
         t = self.t
-        t_line = lineobj.ReadLineTextBuffer(t)
+        t_line = ReadLineTextBuffer(t)
         for i in range(len(t)):
             self.assertEqual(i, t_line.point)
             t_line.point = NextChar
@@ -20,7 +26,7 @@ class TestLinepos(unittest.TestCase):
 
     def test_PrevChar(self):
         t = self.t
-        t_line = lineobj.ReadLineTextBuffer(t, point=len(t))
+        t_line = ReadLineTextBuffer(t, point=len(t))
         for i in range(len(t)):
             self.assertEqual(len(t) - i, t_line.point)
             t_line.point = PrevChar
@@ -30,7 +36,7 @@ class TestLinepos(unittest.TestCase):
 
     def test_EndOfLine(self):
         t = self.t
-        t_line = lineobj.ReadLineTextBuffer(t, point=len(t))
+        t_line = ReadLineTextBuffer(t, point=len(t))
         for i in range(len(t)):
             t_line.point = i
             t_line.point = EndOfLine
@@ -38,7 +44,7 @@ class TestLinepos(unittest.TestCase):
 
     def test_StartOfLine(self):
         t = self.t
-        t_line = lineobj.ReadLineTextBuffer(t, point=len(t))
+        t_line = ReadLineTextBuffer(t, point=len(t))
         for i in range(len(t)):
             t_line.point = i
             t_line.point = StartOfLine

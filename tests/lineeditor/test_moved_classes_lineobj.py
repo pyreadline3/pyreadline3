@@ -8,8 +8,7 @@ from typing import Any
 import pytest
 
 from pyreadline3 import lineeditor
-from pyreadline3.lineeditor import lineobj
-from pyreadline3.lineeditor.lineobj import TextLine
+from pyreadline3.lineeditor import TextLine, lineobj
 
 # Names which lineobj binds to an instance of a class, which has another name.
 INSTANCES = {
@@ -64,9 +63,12 @@ def test_an_instance_does_not_hide_its_class(name: str) -> None:
 
 @pytest.mark.parametrize("name", ["NextWord", "PrevWord"])
 def test_the_word_slices_do_not_hide_their_classes(name: str) -> None:
-    cls = type(getattr(lineobj, name))
+    module = importlib.import_module(
+        f"pyreadline3.lineeditor.{name[:4].lower()}_word_line_slice"
+    )
+    cls = type(getattr(module, name))
     assert cls.__name__ == f"{name}LineSlice"
-    assert getattr(lineobj, cls.__name__) is cls
+    assert getattr(module, cls.__name__) is cls
 
 
 @pytest.mark.parametrize("name", sorted(CLASSES))

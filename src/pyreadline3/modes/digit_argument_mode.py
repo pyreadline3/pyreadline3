@@ -24,7 +24,7 @@ if typing.TYPE_CHECKING:
     from typing import Any
 
     from ..keysyms import KeyPress
-    from ..lineeditor.lineobj import ReadLineTextBuffer
+    from ..lineeditor import ReadLineTextBuffer
     from ..rlmain import BaseReadline
 
 __all__ = ["DigitArgumentMode"]

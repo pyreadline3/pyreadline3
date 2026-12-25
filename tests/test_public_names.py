@@ -7,7 +7,7 @@ module and qualified name of a class or function of this package, the value
 of a number, or the type of text and of any other object of this package.
 
 A change of the file shows in the review of a pull request. A refactoring may
-add names, never remove or change one.
+add names, or mark one as deprecated, never remove or change one otherwise.
 After a deliberate change, write the file again with
 ``uv run python -m tests.test_public_names``.
 """
@@ -89,6 +89,12 @@ def public_names() -> dict[str, dict[str, str]]:
                 origin = describe(value)
                 if origin is not None:
                     attributes[attribute] = origin
+        moved: dict[str, str] = getattr(module, "_MOVED", {})
+        for attribute, new_module in moved.items():
+            value = getattr(importlib.import_module(new_module), attribute)
+            origin = describe(value)
+            if origin is not None:
+                attributes[attribute] = f"{origin} (deprecated, now in {new_module})"
         found[name] = dict(sorted(attributes.items()))
     return found
 

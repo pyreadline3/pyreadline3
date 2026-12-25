@@ -79,7 +79,8 @@ def test_every_name_in_all_exists(name: str) -> None:
     module = importlib.import_module(name)
     names: list[str] = module.__all__
     assert len(names) == len(set(names))
-    assert [n for n in names if n not in vars(module)] == []
+    served = set(getattr(module, "_MOVED", {}))  # with a DeprecationWarning
+    assert [n for n in names if n not in vars(module) and n not in served] == []
 
 
 def assignments_to_all(path: Path) -> int:

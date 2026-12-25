@@ -20,7 +20,7 @@ from .line_slice import LineSlice
 from .point_positioner import Point
 
 if typing.TYPE_CHECKING:
-    from .lineobj import TextLine
+    from .text_line import TextLine
 
 __all__ = ["PointLineSlice", "PointSlice"]
 

@@ -19,7 +19,7 @@ import typing
 from .. import clipboard
 from ..errors import ReadlineError
 from ..keysyms import make_key_press_from_key_description
-from ..lineeditor import line_history, lineobj
+from ..lineeditor import ReadLineTextBuffer, TextLine, line_history
 from ..logger import log
 from ..py3k_compat import is_callable
 from ..unicode_helper import ensure_str, ensure_unicode
@@ -39,7 +39,7 @@ class BaseMode:
         self.key_dispatch: dict[KeyTuple, Command] = {}
         self.argument = 1
         self.prevargument = None
-        self.l_buffer = lineobj.ReadLineTextBuffer("")
+        self.l_buffer = ReadLineTextBuffer("")
         self._history = line_history.LineHistory()
         self.completer_delims = " \t\n\"\\'`@$><=;|&{("
         self.show_all_if_ambiguous = "on"
@@ -145,8 +145,8 @@ class BaseMode:
         """
         self.argument = 0
 
-    def add_history(self, text: str | list[str] | lineobj.TextLine) -> None:
-        self._history.add_history(lineobj.ReadLineTextBuffer(text))
+    def add_history(self, text: str | list[str] | TextLine) -> None:
+        self._history.add_history(ReadLineTextBuffer(text))
 
     # Create key bindings:
 

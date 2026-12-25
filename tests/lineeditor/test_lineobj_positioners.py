@@ -9,19 +9,21 @@ from pyreadline3.lineeditor import (
     EndOfLine,
     LinePositioner,
     NextChar,
+    NextWord,
     NextWordEnd,
     NextWordStart,
     Point,
     PrevChar,
     PrevSpace,
+    PrevWord,
     PrevWordEnd,
     PrevWordStart,
     StartOfLine,
+    TextLine,
     WordEnd,
     WordStart,
     lineobj,
 )
-from pyreadline3.lineeditor.lineobj import NextWord, PrevWord, TextLine
 
 Positioner = Callable[[TextLine], int]
 

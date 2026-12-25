@@ -21,7 +21,7 @@ from .word_end_positioner import WordEnd
 from .word_start_positioner import WordStart
 
 if typing.TYPE_CHECKING:
-    from .lineobj import TextLine
+    from .text_line import TextLine
 
 __all__ = ["CurrentWord", "CurrentWordLineSlice"]
 

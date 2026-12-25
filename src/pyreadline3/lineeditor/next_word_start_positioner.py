@@ -19,7 +19,7 @@ import typing
 from .line_positioner import LinePositioner
 
 if typing.TYPE_CHECKING:
-    from .lineobj import TextLine
+    from .text_line import TextLine
 
 __all__ = ["NextWordStart", "NextWordStartPositioner"]
 

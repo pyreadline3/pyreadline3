@@ -13,7 +13,7 @@ from __future__ import annotations
 import typing
 
 if typing.TYPE_CHECKING:
-    from .lineobj import TextLine
+    from .text_line import TextLine
 
 __all__ = ["LinePositioner"]
 

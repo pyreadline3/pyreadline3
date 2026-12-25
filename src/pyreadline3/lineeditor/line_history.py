@@ -13,12 +13,12 @@ import typing
 
 from ..logger import log
 from ..unicode_helper import ensure_str, ensure_unicode
-from . import lineobj
 from .end_of_line_positioner import EndOfLine as _EndOfLine
+from .read_line_text_buffer import ReadLineTextBuffer
+from .text_line import TextLine
 
 if typing.TYPE_CHECKING:
     from .._types import Any, Callable, Filename
-    from .lineobj import ReadLineTextBuffer, TextLine
 
 __all__ = ["LineHistory"]
 
@@ -82,7 +82,7 @@ class LineHistory:
         try:
             with open(filename, errors="replace") as fd:
                 for line in fd:
-                    self.add_history(lineobj.ReadLineTextBuffer(line.rstrip()))
+                    self.add_history(ReadLineTextBuffer(line.rstrip()))
         except OSError:
             self.history = []
             self.history_cursor = 0
@@ -103,7 +103,7 @@ class LineHistory:
         """Append a line to the history buffer, as if it was the last line typed."""
         line = ensure_unicode(line)  # type: ignore[arg-type]
         if not hasattr(line, "get_line_text"):
-            line = lineobj.ReadLineTextBuffer(line)
+            line = ReadLineTextBuffer(line)
         if not line.get_line_text():
             pass
         elif (
@@ -149,7 +149,7 @@ class LineHistory:
             startpos = self.history_cursor
         origpos = startpos
 
-        result: ReadLineTextBuffer | str = lineobj.ReadLineTextBuffer("")
+        result: ReadLineTextBuffer | str = ReadLineTextBuffer("")
 
         for idx, line in list(enumerate(self.history))[startpos:0:-1]:
             if searchfor in line:
@@ -184,7 +184,7 @@ class LineHistory:
             )
         # origpos = startpos
 
-        result: ReadLineTextBuffer | str = lineobj.ReadLineTextBuffer("")
+        result: ReadLineTextBuffer | str = ReadLineTextBuffer("")
 
         for idx, line in list(enumerate(self.history))[startpos:]:
             if searchfor in line:
@@ -228,13 +228,13 @@ class LineHistory:
                 h = self.history[hc]
                 if not self.query:
                     self.history_cursor = hc
-                    result = lineobj.ReadLineTextBuffer(h, point=len(h.get_line_text()))
+                    result = ReadLineTextBuffer(h, point=len(h.get_line_text()))
                     return result
                 elif h.get_line_text().startswith(self.query) and (
                     h != partial.get_line_text()
                 ):
                     self.history_cursor = hc
-                    result = lineobj.ReadLineTextBuffer(h, point=partial.point)
+                    result = ReadLineTextBuffer(h, point=partial.point)
                     return result
                 hc += direction
             else:
@@ -242,20 +242,20 @@ class LineHistory:
                     pass
                 elif hc >= len(self.history) and not self.query:
                     self.history_cursor = len(self.history)
-                    return lineobj.ReadLineTextBuffer("", point=0)
+                    return ReadLineTextBuffer("", point=0)
                 elif (
                     self.history[max(min(hcstart, len(self.history) - 1), 0)]
                     .get_line_text()
                     .startswith(self.query)
                     and self.query
                 ):
-                    return lineobj.ReadLineTextBuffer(
+                    return ReadLineTextBuffer(
                         self.history[max(min(hcstart, len(self.history) - 1), 0)],
                         point=partial.point,
                     )
                 else:
-                    return lineobj.ReadLineTextBuffer(partial, point=partial.point)
-                return lineobj.ReadLineTextBuffer(
+                    return ReadLineTextBuffer(partial, point=partial.point)
+                return ReadLineTextBuffer(
                     self.query, point=min(len(self.query), partial.point)
                 )
         except IndexError:

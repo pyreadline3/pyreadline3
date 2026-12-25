@@ -1,7 +1,7 @@
 import pytest
 
+from pyreadline3.lineeditor import ReadLineTextBuffer
 from pyreadline3.lineeditor.line_history import LineHistory
-from pyreadline3.lineeditor.lineobj import ReadLineTextBuffer
 
 
 def make(*lines: str) -> LineHistory:

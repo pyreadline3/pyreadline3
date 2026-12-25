@@ -4,7 +4,7 @@ import sys
 import unittest
 
 import pyreadline3.logger
-from pyreadline3.lineeditor import lineobj
+from pyreadline3.lineeditor import ReadLineTextBuffer
 from pyreadline3.lineeditor.line_history import LineHistory
 
 sys.path.append("../..")
@@ -12,7 +12,7 @@ sys.path.append("../..")
 pyreadline3.logger.sock_silent = False
 
 
-RL = lineobj.ReadLineTextBuffer
+RL = ReadLineTextBuffer
 
 
 class TestPrevNextHistory(unittest.TestCase):

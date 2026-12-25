@@ -22,7 +22,7 @@ from .point_positioner import Point
 from .prev_word_start_positioner import PrevWordStart
 
 if typing.TYPE_CHECKING:
-    from .lineobj import TextLine
+    from .text_line import TextLine
 
 __all__ = ["WordStart", "WordStartPositioner"]
 

@@ -22,7 +22,7 @@ from . import clipboard, console, logger
 from .console import MockConsole as _MockConsole
 from .errors import GetSetError, ReadlineError
 from .keysyms import make_key_press_from_key_description
-from .lineeditor import lineobj
+from .lineeditor import ReadLineTextBuffer, TextLine
 from .logger import log
 from .modes import editingmodes, mode_name
 from .py3k_compat import execfile, is_callable
@@ -117,7 +117,7 @@ class BaseReadline:
 
     # History file book keeping methods (non-bindable)
 
-    def add_history(self, line: str | bytes | lineobj.TextLine) -> None:
+    def add_history(self, line: str | bytes | TextLine) -> None:
         """Append a line to the history buffer, as if it was the last line typed."""
         self.mode._history.add_history(line)
 
@@ -543,7 +543,7 @@ class Readline(BaseReadline):
         pastebuffer = self.mode.paste_line_buffer
         if len(pastebuffer) > 0:
             # paste first line in multiline paste buffer
-            self.l_buffer = lineobj.ReadLineTextBuffer(pastebuffer[0])
+            self.l_buffer = ReadLineTextBuffer(pastebuffer[0])
             self._update_line()
             self.mode.paste_line_buffer = pastebuffer[1:]
             return True

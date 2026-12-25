@@ -23,8 +23,8 @@ if typing.TYPE_CHECKING:
     from typing import Any
 
     from ..keysyms import KeyPress
+    from ..lineeditor import ReadLineTextBuffer
     from ..lineeditor.line_history import LineHistory
-    from ..lineeditor.lineobj import ReadLineTextBuffer
     from ..rlmain import BaseReadline
 
 __all__ = ["SearchPromptMode"]
