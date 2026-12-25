@@ -89,13 +89,11 @@ class ViMotions:
     def motion_find_char_forward(
         self, line: _Line, index: int = 0, count: int = 1, char: str | None = None
     ) -> int:
-        self.readline._vi_key_find_char = char
         return vi_pos_find_char_forward(line, char, index, count)  # type: ignore[arg-type]
 
     def motion_find_char_backward(
         self, line: _Line, index: int = 0, count: int = 1, char: str | None = None
     ) -> int:
-        self.readline._vi_key_find_char = char
         return vi_pos_find_char_backward(line, char, index, count)  # type: ignore[arg-type]
 
     def motion_to_char_forward(

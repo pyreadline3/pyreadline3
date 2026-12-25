@@ -87,6 +87,7 @@ class ViCommand(ViEditKeys):
                 self.set_text(char)
             return
         if self.state == VI_MOTION_ARGUMENT:
+            self.readline._vi_key_find_char = char
             self.set_motion_argument(char)
             return
         if self.state == VI_REPLACE_ONE:

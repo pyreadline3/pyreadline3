@@ -182,6 +182,9 @@ Fixed
   deleted a word.
 * **dF in the vi mode**: ``dFx`` deletes back to the ``x`` and no further, and so
   do ``cFx`` and ``yFx``. They took one character more, before the ``x``.
+* **; and , in the vi mode** also repeat ``t`` and ``T``. They repeated only ``f``
+  and ``F``. After ``d``, ``c`` or ``y`` they take the character found, as ``f``
+  does; ``d;`` left it.
 
 Versions
 --------

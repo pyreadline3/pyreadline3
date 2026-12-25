@@ -98,25 +98,22 @@ class ViMotionKeys(ViCommandBase):
         self.state = VI_MOTION
         self.apply()
 
+    def set_find(self, command: str) -> None:
+        """Choose the motion of f, F, t or T; forward it takes its last character."""
+        self.motion = {
+            "f": self.motion_find_char_forward,
+            "F": self.motion_find_char_backward,
+            "t": self.motion_to_char_forward,
+            "T": self.motion_to_char_backward,
+        }[command]
+        self.delete_right = 1 if command.islower() else 0
+
     def key_f(self, char: str) -> None:
-        self.readline._vi_key_find_direction = True
-        self.motion = self.motion_find_char_forward
-        self.delete_right = 1
+        self.readline._vi_key_find_command = char
+        self.set_find(char)
         self.state = VI_MOTION_ARGUMENT
 
-    def key_F(self, char: str) -> None:
-        self.readline._vi_key_find_direction = False
-        self.motion = self.motion_find_char_backward
-        self.state = VI_MOTION_ARGUMENT
-
-    def key_t(self, char: str) -> None:
-        self.motion = self.motion_to_char_forward
-        self.delete_right = 1
-        self.state = VI_MOTION_ARGUMENT
-
-    def key_T(self, char: str) -> None:
-        self.motion = self.motion_to_char_backward
-        self.state = VI_MOTION_ARGUMENT
+    key_F = key_t = key_T = key_f
 
     def key_j(self, char: str) -> None:
         self.readline.vi_down(ViEvent(char))
@@ -127,23 +124,16 @@ class ViMotionKeys(ViCommandBase):
         self.state = VI_END
 
     def key_semicolon(self, char: str) -> None:
-        if self.readline._vi_key_find_char is None:
-            self.error()
-            return
-        if self.readline._vi_key_find_direction:
-            self.motion = self.motion_find_char_forward
-        else:
-            self.motion = self.motion_find_char_backward
-        self.set_motion_argument(self.readline._vi_key_find_char)
+        self.find_again(self.readline._vi_key_find_command)
 
     def key_comma(self, char: str) -> None:
+        self.find_again(self.readline._vi_key_find_command.swapcase())
+
+    def find_again(self, command: str) -> None:
         if self.readline._vi_key_find_char is None:
             self.error()
             return
-        if self.readline._vi_key_find_direction:
-            self.motion = self.motion_find_char_backward
-        else:
-            self.motion = self.motion_find_char_forward
+        self.set_find(command)
         self.set_motion_argument(self.readline._vi_key_find_char)
 
     def key_percent(self, char: str) -> None:
