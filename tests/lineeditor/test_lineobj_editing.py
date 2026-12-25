@@ -133,16 +133,20 @@ def test_delete_char_with_negative_argument_deletes_backward() -> None:
 
 
 @pytest.mark.parametrize(
-    "method", ["kill_word", "backward_kill_word", "unix_word_rubout"]
+    ("method", "killed"),
+    [
+        ("kill_word", "bar"),
+        ("forward_kill_word", "bar"),
+        ("backward_kill_word", "foo "),
+        ("unix_word_rubout", "foo "),
+        ("backward_kill_line", "foo "),
+        ("unix_line_discard", "foo "),
+    ],
 )
-@pytest.mark.xfail(
-    strict=True,
-    reason="word kills delete the text without saving it on the kill ring",
-)
-def test_word_kill_saves_text_on_the_kill_ring(method: str) -> None:
-    buffer = buf("foo bar", 7)
+def test_other_kills_save_text_on_the_kill_ring(method: str, killed: str) -> None:
+    buffer = buf("foo bar", 4)
     getattr(buffer, method)()
-    assert buffer.kill_ring
+    assert [text.get_line_text() for text in buffer.kill_ring] == [killed]
 
 
 def test_kill_line_saves_text_on_the_kill_ring() -> None:

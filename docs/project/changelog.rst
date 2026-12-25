@@ -89,6 +89,10 @@ Fixed
 * **Ctrl+K at the end of the line**, and :kbd:`Escape` on an empty line, kill
   nothing and keep the text killed before, as in GNU readline. They dropped
   it, so :kbd:`Ctrl+Y` had nothing to insert.
+* **Ctrl+W and Alt+D** keep the word which they kill, and :kbd:`Ctrl+Y`
+  inserts it, as in GNU readline. The commands ``backward_kill_word``,
+  ``unix_line_discard`` and ``backward_kill_line``, which no key runs by
+  default, do so too. The text was lost.
 
 Versions
 --------

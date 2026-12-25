@@ -287,40 +287,40 @@ class ReadLineTextBuffer(TextLine):
         self.point = stop2
 
     # Kill
+    def _kill(self, part: slice) -> None:
+        """Delete a part of the line and keep its text for yank."""
+        self.add_to_kill_ring(self[part])
+        del self[part]
+
     def kill_line(self) -> None:
-        self.add_to_kill_ring(self[self.point :])
-        del self.line_buffer[self.point :]
+        self._kill(slice(Point, EndOfLine))
 
     def kill_whole_line(self) -> None:
-        self.add_to_kill_ring(self[:])
-        del self[:]
+        self._kill(slice(StartOfLine, EndOfLine))
 
     def backward_kill_line(self) -> None:
-        del self[StartOfLine:Point]
+        self._kill(slice(StartOfLine, Point))
 
     def unix_line_discard(self) -> None:
-        del self[StartOfLine:Point]
+        self._kill(slice(StartOfLine, Point))
 
     def kill_word(self) -> None:
         """Kills to next word ending"""
-        del self[Point:NextWordEnd]
+        self._kill(slice(Point, NextWordEnd))
 
     def backward_kill_word(self) -> None:
         """Kills to next word ending"""
         if not self.delete_selection():
-            del self[PrevWordStart:Point]
-        self.selection_mark = -1
+            self._kill(slice(PrevWordStart, Point))
 
     def forward_kill_word(self) -> None:
         """Kills to next word ending"""
         if not self.delete_selection():
-            del self[Point:NextWordEnd]
-        self.selection_mark = -1
+            self._kill(slice(Point, NextWordEnd))
 
     def unix_word_rubout(self) -> None:
         if not self.delete_selection():
-            del self[PrevSpace:Point]
-        self.selection_mark = -1
+            self._kill(slice(PrevSpace, Point))
 
     def kill_region(self) -> None:
         pass

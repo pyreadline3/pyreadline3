@@ -32,7 +32,6 @@ Bugs
   without quotes, so a temporary folder with a space in its path breaks it.
 * The startup hook runs only before the first input, and a pre-input hook
   which raises is removed. In CPython both run before every input.
-* Killing a word does not keep it for :kbd:`Ctrl+Y`.
 * :kbd:`Ctrl+R` fails with an ``IndexError`` when no line of the history
   matches.
 * :kbd:`Alt+1` and then :kbd:`Alt+2` repeats a command 2 times, not 12.
