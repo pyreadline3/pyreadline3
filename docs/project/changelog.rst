@@ -9,7 +9,13 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
-Nothing yet.
+Fixed
+~~~~~
+
+* **Any character in the history file**: the history is saved in UTF-8, the
+  encoding of Python's own prompt of 3.13 and later. Characters outside the
+  code page of Windows, such as Chinese ones on a Western system, were saved
+  as ``?``. Files of older versions still load, see :issue:`3`.
 
 Versions
 --------

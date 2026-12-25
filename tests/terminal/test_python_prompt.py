@@ -23,6 +23,12 @@ def test_history_survives_between_sessions(start: Start, tmp_path: Path) -> None
     assert saved == ["first = 1", "exit()", "second = 2", "exit()"]
 
 
+def test_history_keeps_any_character(start: Start, tmp_path: Path) -> None:
+    run_command(start, "word = '\u4e2d'")
+    saved = (tmp_path / ".python_history").read_bytes().decode("utf-8")
+    assert saved.splitlines()[0] == "word = '\u4e2d'"
+
+
 def test_up_recalls_and_tab_completes(start: Start) -> None:
     session = start(arguments=["-q"], env=BASIC)
     session.wait_for(">>> ")
