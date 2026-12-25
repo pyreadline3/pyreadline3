@@ -57,7 +57,7 @@ class KeyPress:
         return self.__key_name
 
     def __repr__(self) -> str:
-        return "(%s,%s,%s,%s)" % tuple(map(ensure_unicode, self.tuple()))
+        return "(%s,%s,%s,%s)" % tuple(map(ensure_unicode, self.tuple()))  # type: ignore[arg-type]
 
     def tuple(self) -> Tuple[
         bool,

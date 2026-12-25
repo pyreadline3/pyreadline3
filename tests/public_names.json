@@ -18,6 +18,8 @@
   "pyreadline3._moved": {
     "moved_names": "pyreadline3._moved.moved_names"
   },
+  "pyreadline3._types": {
+  },
   "pyreadline3.clipboard": {
     "get_clipboard_text_and_convert": "pyreadline3.clipboard.get_clipboard_text_and_convert.get_clipboard_text_and_convert",
     "set_clipboard_text": "pyreadline3.clipboard.win32_clipboard.set_clipboard_text"
