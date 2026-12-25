@@ -26,6 +26,9 @@ Changed
 Deprecated
 ~~~~~~~~~~
 
+* ``pyreadline3.console.consolebase``: the module is renamed after its class,
+  ``baseconsole`` imports from ``pyreadline3.console.baseconsole``. The old
+  place warns until 4.0 removes it.
 * ``pyreadline3.console.ansi``: the module is renamed after its class.
   ``AnsiWriter`` imports from ``pyreadline3.console``, which exports it;
   ``defaultstate``, ``write_color`` and the rest from

@@ -113,6 +113,9 @@
     "write_color": "pyreadline3.console.ansi.write_color",
     "write_color_old": "pyreadline3.console.ansi.write_color_old"
   },
+  "pyreadline3.console.baseconsole": {
+    "baseconsole": "pyreadline3.console.consolebase.baseconsole"
+  },
   "pyreadline3.console.char_info": {
     "CHAR_INFO": "pyreadline3.console.console.CHAR_INFO",
     "CHAR_UNION": "pyreadline3.console.console.CHAR_UNION"
@@ -196,7 +199,7 @@
     "SMALL_RECT": "pyreadline3.console.console.SMALL_RECT"
   },
   "pyreadline3.console.consolebase": {
-    "baseconsole": "pyreadline3.console.consolebase.baseconsole"
+    "baseconsole": "pyreadline3.console.consolebase.baseconsole (deprecated, now in pyreadline3.console.baseconsole)"
   },
   "pyreadline3.console.coord": {
     "COORD": "pyreadline3.console.console.COORD"
