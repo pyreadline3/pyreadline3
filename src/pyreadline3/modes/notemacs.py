@@ -11,8 +11,8 @@
 import os
 
 from .. import logger
+from ..lineeditor import EndOfLine as _EndOfLine
 from ..lineeditor import history, lineobj
-from ..lineeditor.end_of_line import EndOfLine as _EndOfLine
 from ..logger import log
 from . import basemode
 

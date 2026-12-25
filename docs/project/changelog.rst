@@ -19,6 +19,12 @@ Changed
 Deprecated
 ~~~~~~~~~~
 
+* ``pyreadline3.lineeditor.lineobj``: ``NotAWordError`` imports from
+  ``pyreadline3.errors``; ``CurrentWord``, ``EndOfLine``, ``LinePositioner``,
+  ``LineSlice``, ``Mark``, ``NextChar``, ``NextWordEnd``, ``NextWordStart``,
+  ``Point``, ``PointSlice``, ``PrevChar``, ``PrevSpace``, ``PrevWordEnd``,
+  ``PrevWordStart``, ``StartOfLine``, ``WordEnd`` and ``WordStart`` from
+  ``pyreadline3.lineeditor``. The old places warn until 4.0 removes them.
 * ``pyreadline3.modes.emacs``: ``LeaveModeTryNext`` imports from
   ``pyreadline3.errors``; ``DigitArgumentMode``, ``IncrementalSearchPromptMode``
   and ``SearchPromptMode`` each from the module of the same name in snake

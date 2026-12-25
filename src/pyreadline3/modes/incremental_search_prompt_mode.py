@@ -14,7 +14,7 @@
 # ruff: noqa: D400, E712, UP004, UP031
 # mypy: disable-error-code="attr-defined, has-type, no-untyped-call, no-untyped-def"
 
-from ..lineeditor.point import Point
+from ..lineeditor import Point
 from ..logger import log
 
 

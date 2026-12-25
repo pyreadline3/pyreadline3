@@ -12,9 +12,9 @@ import typing
 
 from .._moved import moved_names as _moved_names
 from ..errors import LeaveModeTryNext as _LeaveModeTryNext
+from ..lineeditor import EndOfLine as _EndOfLine
+from ..lineeditor import Point as Point
 from ..lineeditor import lineobj  # noqa: F401, modes.emacs.lineobj
-from ..lineeditor.end_of_line import EndOfLine as _EndOfLine
-from ..lineeditor.point import Point as Point
 from ..logger import log
 from . import basemode
 from .digit_argument_mode import DigitArgumentMode as _DigitArgumentMode

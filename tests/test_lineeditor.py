@@ -5,18 +5,20 @@ import sys
 import unittest
 
 from pyreadline3.errors import NotAWordError
-from pyreadline3.lineeditor import lineobj
-from pyreadline3.lineeditor.end_of_line import EndOfLine
-from pyreadline3.lineeditor.next_char import NextChar
-from pyreadline3.lineeditor.next_word_end import NextWordEnd
-from pyreadline3.lineeditor.next_word_start import NextWordStart
-from pyreadline3.lineeditor.point import Point
-from pyreadline3.lineeditor.prev_char import PrevChar
-from pyreadline3.lineeditor.prev_word_end import PrevWordEnd
-from pyreadline3.lineeditor.prev_word_start import PrevWordStart
-from pyreadline3.lineeditor.start_of_line import StartOfLine
-from pyreadline3.lineeditor.word_end import WordEnd
-from pyreadline3.lineeditor.word_start import WordStart
+from pyreadline3.lineeditor import (
+    EndOfLine,
+    NextChar,
+    NextWordEnd,
+    NextWordStart,
+    Point,
+    PrevChar,
+    PrevWordEnd,
+    PrevWordStart,
+    StartOfLine,
+    WordEnd,
+    WordStart,
+    lineobj,
+)
 
 sys.path.append("../..")
 

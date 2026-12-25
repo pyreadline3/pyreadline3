@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from pyreadline3 import lineeditor
 from pyreadline3.lineeditor import lineobj
 from pyreadline3.lineeditor.lineobj import TextLine
 
@@ -111,3 +112,11 @@ def test_classes_are_the_same_in_both_modules(name: str) -> None:
     new = importlib.import_module(CLASSES[name])
     with pytest.warns(DeprecationWarning, match=f"lineobj.{name} is deprecated"):
         assert getattr(new, name) is getattr(lineobj, name)
+
+
+@pytest.mark.parametrize("name", sorted({**INSTANCES, **CLASSES}))
+def test_the_package_exports_the_positioners(name: str) -> None:
+    if name == "NotAWordError":  # exceptions import from pyreadline3.errors
+        assert not hasattr(lineeditor, name)
+    else:
+        assert getattr(lineeditor, name) is moved(name)
