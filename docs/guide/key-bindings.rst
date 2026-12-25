@@ -197,6 +197,10 @@ cursor is thin in insert mode and a block in command mode.
      - previous and next history line, and a switch to insert mode
    * - :kbd:`Ctrl-P`, :kbd:`Ctrl-N`
      - previous and next history line
+   * - :kbd:`Ctrl-W`, :kbd:`Ctrl-U`
+     - delete the word, or everything, before the cursor
+   * - :kbd:`Ctrl-H`
+     - the same as :kbd:`BackSpace`
    * - :kbd:`Ctrl-R`
      - redo
    * - :kbd:`Left`, :kbd:`Right`, :kbd:`Home`, :kbd:`End`, :kbd:`Delete`

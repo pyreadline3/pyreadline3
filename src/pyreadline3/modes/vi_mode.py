@@ -15,13 +15,15 @@ from __future__ import annotations
 import typing
 
 from .. import lineeditor
+from ..keysyms import KeyPress
 from ..logger import log
 from .base_mode import BaseMode as BaseMode
+from .vi import vi_pos_erase_word
 from .vi_command import ViCommand
 from .vi_undo import ViUndo
 
 if typing.TYPE_CHECKING:
-    from .._types import BaseReadline, Command, KeyPress, Sequence
+    from .._types import BaseReadline, Command, Sequence
 
 __all__ = ["ViMode"]
 
@@ -42,7 +44,11 @@ class ViMode(ViUndo):
         if keytuple in self.exit_dispatch:
             if lineeditor.EndOfLine(self.l_buffer) == 0:
                 raise EOFError
-        dispatch_func: Command = self.key_dispatch.get(keytuple, self.vi_key)
+        # The console gives Ctrl+A as A: a key with Ctrl or Alt is no character.
+        is_chord = (keyinfo.control or keyinfo.meta) and keyinfo.char > " "
+        dispatch_func: Command = self.key_dispatch.get(
+            keytuple, self.vi_unbound_chord if is_chord else self.vi_key
+        )
         if self._vi_command and self._vi_command.is_pending:
             # Another key, such as an arrow, ends a command which waits for one.
             if dispatch_func not in (self.vi_key, self.vi_escape, self.vi_backspace):
@@ -82,6 +88,9 @@ class ViMode(ViUndo):
         for c in range(ord(" "), 127):
             self._bind_key("%s" % chr(c), self.vi_key)
         self._bind_key("BackSpace", self.vi_backspace)
+        self._bind_key("Control-h", self.vi_backspace)
+        self._bind_key("Control-w", self.vi_erase_word)
+        self._bind_key("Control-u", self.vi_erase_line)
         self._bind_key("Escape", self.vi_escape)
         self._bind_key("Return", self.vi_accept_line)
         self._bind_key("Left", self.backward_char)
@@ -127,9 +136,36 @@ class ViMode(ViUndo):
 
     def vi_backspace(self, e: KeyPress) -> None:
         if self._vi_command:
-            self.vi_key(e)
+            self.vi_key(KeyPress("\x08"))  # Ctrl+H comes here too
         else:
             self._vi_do_backspace(self._vi_command)
+
+    def vi_unbound_chord(self, e: object) -> None:
+        self.vi_error()
+
+    def vi_erase_word(self, e: KeyPress) -> None:
+        self._vi_erase_from(
+            vi_pos_erase_word(self.l_buffer.line_buffer, self.l_buffer.point), e
+        )
+
+    def vi_erase_line(self, e: KeyPress) -> None:
+        self._vi_erase_from(0, e)
+
+    def _vi_erase_from(self, start: int, e: KeyPress) -> None:
+        end = self.l_buffer.point
+        is_search = bool(self._vi_command and self._vi_command.is_search)
+        text = self.l_buffer.line_buffer[start:end]
+        if not text:
+            self.vi_error()
+        elif self.vi_is_insert_mode or is_search:
+            for _ in range(max(start, int(is_search)), end):  # keep the / of a search
+                self.vi_backspace(e)
+        else:
+            self.vi_save_line()
+            del self.l_buffer.line_buffer[start:end]
+            self.l_buffer.point = start
+        if text and not is_search:
+            self._vi_yank_buffer = text
 
     def _vi_do_backspace(self, vi_cmd: ViCommand | None) -> None:
         if self.vi_is_insert_mode or (self._vi_command and self._vi_command.is_search):

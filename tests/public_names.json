@@ -727,6 +727,7 @@
     "vi_pos_back_short": "pyreadline3.modes.vi.vi_pos_back_short",
     "vi_pos_end_long": "pyreadline3.modes.vi.vi_pos_end_long",
     "vi_pos_end_short": "pyreadline3.modes.vi.vi_pos_end_short",
+    "vi_pos_erase_word": "pyreadline3.modes.vi.vi_pos_erase_word",
     "vi_pos_find_char_backward": "pyreadline3.modes.vi.vi_pos_find_char_backward",
     "vi_pos_find_char_forward": "pyreadline3.modes.vi.vi_pos_find_char_forward",
     "vi_pos_matching": "pyreadline3.modes.vi.vi_pos_matching",
@@ -787,10 +788,12 @@
   },
   "pyreadline3.modes.vi_mode": {
     "BaseMode": "pyreadline3.modes.base_mode.BaseMode",
+    "KeyPress": "pyreadline3.keysyms.key_press.KeyPress",
     "ViCommand": "pyreadline3.modes.vi_command.ViCommand",
     "ViMode": "pyreadline3.modes.vi_mode.ViMode",
     "ViUndo": "pyreadline3.modes.vi_undo.ViUndo",
-    "log": "pyreadline3.logger.log.log"
+    "log": "pyreadline3.logger.log.log",
+    "vi_pos_erase_word": "pyreadline3.modes.vi.vi_pos_erase_word"
   },
   "pyreadline3.modes.vi_motion_keys": {
     "VI_ACTION": "<builtins.str>",

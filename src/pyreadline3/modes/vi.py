@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import string
 import typing
 
 from ..logger import log
@@ -129,6 +130,21 @@ def vi_pos_back_long(line: _Line, index: int = 0, count: int = 1) -> int:
         return index + 1
     except IndexError:
         return 0
+
+
+def vi_pos_erase_word(line: _Line, index: int) -> int:
+    """Return where Ctrl+W deletes from: a word, or the spaces and signs before."""
+
+    def is_boundary(position: int) -> bool:
+        return vi_is_space(line[position]) or line[position] in string.punctuation
+
+    if index == len(line):
+        while index > 0 and vi_is_space(line[index - 1]):
+            index -= 1
+    boundary = index > 0 and is_boundary(index - 1)
+    while index > 0 and is_boundary(index - 1) == boundary:
+        index -= 1
+    return index
 
 
 def vi_pos_find_char_forward(
