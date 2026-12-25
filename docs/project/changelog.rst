@@ -30,6 +30,9 @@ Fixed
 * **Inserting a key as it is**: ``quoted_insert``, which no key runs by default,
   inserts the next key, also a control character such as :kbd:`Ctrl+A`. It
   failed with a ``TypeError``, and the line was lost.
+* **Meta as a key of its own**: ``prefix_meta``, which no key runs by default,
+  makes the next key a Meta key, as :kbd:`Esc` does in GNU readline. It failed
+  with an ``AttributeError``, and the line was lost.
 
 Versions
 --------

@@ -207,10 +207,6 @@ def test_quoted_insert_inserts_the_next_key_verbatim() -> None:
     assert line_of(mode) == "\x11"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="prefix_meta assigns the read-only meta property of KeyPress",
-)
 def test_prefix_meta_turns_the_next_key_into_a_meta_key() -> None:
     mode = new("foo bar", 0)
     mode.prefix_meta(None)

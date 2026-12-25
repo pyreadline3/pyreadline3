@@ -681,7 +681,9 @@
     "present_mode_name": "pyreadline3.modes.mode_name.present_mode_name"
   },
   "pyreadline3.modes.next_key": {
-    "quoted_text": "pyreadline3.modes.next_key.quoted_text"
+    "KeyPress": "pyreadline3.keysyms.key_press.KeyPress",
+    "quoted_text": "pyreadline3.modes.next_key.quoted_text",
+    "with_meta": "pyreadline3.modes.next_key.with_meta"
   },
   "pyreadline3.modes.search_prompt_mode": {
     "SearchPromptMode": "pyreadline3.modes.search_prompt_mode.SearchPromptMode",
