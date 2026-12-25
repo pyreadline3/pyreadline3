@@ -39,6 +39,7 @@ This is the only file for agent instructions; `CLAUDE.md` just includes it. Put 
 ## Tests
 
 - A fix comes with a test which fails without it. Coverage never goes down.
+- Tests are in the same directories as the code which they test: `tests/modes` for `src/pyreadline3/modes`, `tests/rlmain` for `rlmain.py`; each editing mode has its own in `tests/modes`.
 - Test console behavior in the real pseudo console of `tests/terminal`, not with a stand-in.
 - Never touch the history, settings or clipboard of the user.
 

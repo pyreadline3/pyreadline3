@@ -84,7 +84,8 @@ Layout
        keysyms/             key names and key presses
        clipboard/           the Windows clipboard
        logger/              the debug log
-   tests/                   the tests
+   tests/                   the tests, in directories like those of
+                            src/pyreadline3: tests/modes/ and so on
    tests/terminal/          tests in a real pseudo console
    docs/                    this documentation
 
@@ -122,8 +123,12 @@ Tests
 
 ``make test`` runs ``pytest``. The tests are of two kinds:
 
-* ``tests/`` and ``tests/unit``: unit tests of the line buffer, the history,
-  the editing modes and the import of the module.
+* ``tests/``: unit tests, in the same directories as the code which they test:
+  ``tests/lineeditor`` tests ``src/pyreadline3/lineeditor``, and
+  ``tests/rlmain`` tests ``rlmain.py``. Each editing mode has a directory of
+  its own in ``tests/modes``, next to the helpers which they share.
+  The tests of the small top-level modules, of ``import readline`` and of the
+  rules of the repository are in ``tests/`` itself.
 * ``tests/terminal``: tests which start Python in a real Windows pseudo
   console, press keys and read the screen, with the ``pyte`` terminal
   emulator. Console behavior is tested this way, because a stand-in for the

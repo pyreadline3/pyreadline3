@@ -47,7 +47,7 @@ Bugs
 * In the vi mode, :kbd:`Ctrl+D` ends the input although the line has text, and
   ``dd`` does nothing.
 
-The tests in ``tests/unit`` which are marked as expected failures show these
+The tests which are marked as expected failures, ``xfail``, show these
 and smaller differences in detail.
 
 Speed

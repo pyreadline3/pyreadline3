@@ -1,0 +1,53 @@
+"""Tests of TestsMovement."""
+
+import unittest
+
+from .common_emacs_mode import EmacsModeTest
+
+
+class TestsMovement(unittest.TestCase):
+    def test_cursor(self):
+        r = EmacsModeTest()
+        self.assertEqual(r.line, "")
+        r.input('"First Second Third"')
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 18)
+        r.input("Control-a")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 0)
+        r.input("Control-e")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 18)
+        r.input("Home")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 0)
+        r.input("Right")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 1)
+        r.input("Ctrl-f")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 2)
+        r.input("Ctrl-Right")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 5)
+        r.input("Ctrl-Right")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 12)
+        r.input("Ctrl-Right")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 18)
+        r.input("Ctrl-Right")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 18)
+        r.input("Ctrl-Left")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 13)
+        r.input("Ctrl-Left")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 6)
+        r.input("Ctrl-Left")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 0)
+        r.input("Ctrl-Left")
+        self.assertEqual(r.line, "First Second Third")
+        self.assertEqual(r.line_cursor, 0)
