@@ -195,6 +195,7 @@ class ViEditKeys(ViMotionKeys):
         self.state = VI_END
 
     def key_v(self, char: str) -> None:
+        self.readline.vi_save_line()
         editor = ViExternalEditor(self.readline.l_buffer.line_buffer)
         self.readline.l_buffer.line_buffer = list(editor.result)
         self.readline.l_buffer.point = 0
