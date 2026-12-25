@@ -1,7 +1,7 @@
-"""Tests of Tests_linepos2."""
+"""Tests of TestsLinepos2."""
 
 from . import test_lineeditor_linepos as base
 
 
-class Tests_linepos2(base.Test_linepos):
+class TestsLinepos2(base.TestLinepos):
     t = "kajkj"

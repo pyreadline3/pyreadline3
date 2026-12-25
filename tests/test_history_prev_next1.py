@@ -1,4 +1,4 @@
-"""Tests of Test_prev_next_history1."""
+"""Tests of TestPrevNextHistory1."""
 
 import sys
 import unittest
@@ -15,7 +15,7 @@ pyreadline3.logger.sock_silent = False
 RL = lineobj.ReadLineTextBuffer
 
 
-class Test_prev_next_history1(unittest.TestCase):
+class TestPrevNextHistory1(unittest.TestCase):
     t = "test text"
 
     def setUp(self):

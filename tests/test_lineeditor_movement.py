@@ -1,4 +1,4 @@
-"""Tests of Test_movement."""
+"""Tests of TestMovement."""
 
 import unittest
 
@@ -19,7 +19,7 @@ from pyreadline3.lineeditor import (
 )
 
 
-class Test_movement(unittest.TestCase):
+class TestMovement(unittest.TestCase):
     def test_NextChar(self):
         cmd = NextChar
         tests = [

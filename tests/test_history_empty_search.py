@@ -1,4 +1,4 @@
-"""Tests of Test_empty_history_search_incr_fwd_backwd."""
+"""Tests of TestEmptyHistorySearchIncrFwdBackwd."""
 
 import sys
 import unittest
@@ -15,7 +15,7 @@ pyreadline3.logger.sock_silent = False
 RL = lineobj.ReadLineTextBuffer
 
 
-class Test_empty_history_search_incr_fwd_backwd(unittest.TestCase):
+class TestEmptyHistorySearchIncrFwdBackwd(unittest.TestCase):
     def setUp(self):
         self.q = LineHistory()
 

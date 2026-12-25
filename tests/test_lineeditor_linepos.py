@@ -1,11 +1,11 @@
-"""Tests of Test_linepos."""
+"""Tests of TestLinepos."""
 
 import unittest
 
 from pyreadline3.lineeditor import EndOfLine, NextChar, PrevChar, StartOfLine, lineobj
 
 
-class Test_linepos(unittest.TestCase):
+class TestLinepos(unittest.TestCase):
     t = "test text"
 
     def test_NextChar(self):

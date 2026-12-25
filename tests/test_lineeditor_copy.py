@@ -1,11 +1,11 @@
-"""Tests of Test_copy."""
+"""Tests of TestCopy."""
 
 import unittest
 
 from pyreadline3.lineeditor import lineobj
 
 
-class Test_copy(unittest.TestCase):
+class TestCopy(unittest.TestCase):
     def test_copy1(self):
         t_line = lineobj.ReadLineTextBuffer("first second")
         q = t_line.copy()
