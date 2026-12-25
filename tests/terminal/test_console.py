@@ -50,7 +50,7 @@ print("done")
 
 def test_text_goes_where_the_cursor_is(start: Start) -> None:
     session = start(WRITE)
-    session.wait_for("size")
+    session.wait_for("size (80, 25)")
     assert session.screen[:10] == [""] * 10
     assert session.screen[10] == "     hi there printed"
     assert session.screen[12] == "position (0, 12)"
