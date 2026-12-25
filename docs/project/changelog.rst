@@ -20,6 +20,8 @@ Fixed
 * **Waiting input**: ``event_available()`` of ``pyreadline3.Readline``
   tells whether there is input, as ``True`` or ``False``. It failed with an
   ``AttributeError`` when there was none.
+* **Console functions**: ``Console.getchar()`` and ``Console.write_plain()``
+  work. They always failed with a ``NameError``.
 
 Versions
 --------

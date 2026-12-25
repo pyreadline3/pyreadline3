@@ -24,6 +24,7 @@ import typing
 
 from .. import unicode_helper
 from ..keysyms import KeyPress, make_key_press
+from ..keysyms import make_key_symbol as _make_key_symbol
 from ..logger import log
 from ..unicode_helper import ensure_str, ensure_unicode
 from .ansi_state import AnsiState
@@ -334,7 +335,7 @@ class Console:
             attr = self.attr
         junk = DWORD(0)
         self.SetConsoleTextAttribute(self.hout, attr)
-        for short_chunk in split_block(chunk):  # type: ignore[name-defined]
+        for short_chunk in split_block(text):
             self.WriteConsoleW(
                 self.hout,
                 ensure_unicode(short_chunk),
@@ -499,7 +500,6 @@ class Console:
 
     def getchar(self) -> Any:
         """Get next character from queue."""
-
         Cevent = _INPUT_RECORD()
         count = DWORD(0)
         while True:
@@ -510,9 +510,9 @@ class Console:
                 and (Cevent.EventType == 1)
                 and Cevent.Event.KeyEvent.bKeyDown
             ):
-                sym = keysym(Cevent.Event.KeyEvent.wVirtualKeyCode)  # type: ignore[name-defined]
+                sym = _make_key_symbol(Cevent.Event.KeyEvent.wVirtualKeyCode)
                 if len(sym) == 0:
-                    sym = Cevent.Event.KeyEvent.uChar.AsciiChar
+                    sym = Cevent.Event.KeyEvent.uChar.UnicodeChar
                 return sym
 
     def peek(self) -> ConsoleEvent | None:  # type: ignore[return]
