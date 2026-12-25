@@ -124,7 +124,6 @@ def test_console_module_does_not_give_the_structures(name: str) -> None:
 
 @pytest.mark.parametrize("name", ["Console", "event"])
 def test_package_exports_the_console_classes(name: str) -> None:
-    # getattr: mypy takes the package for the IronPython console.
     assert getattr(pyreadline3.console, name) is getattr(console, name)
 
 

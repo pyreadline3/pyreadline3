@@ -1,11 +1,11 @@
-import sys
 from collections.abc import Callable
 from typing import Any
 
 __all__ = ["execfile", "is_callable", "is_ironpython"]
 
 
-is_ironpython = "IronPython" in sys.version
+#: 4.0 does not run on IronPython. Other projects import this name.
+is_ironpython = False
 
 
 def is_callable(x: Any) -> bool:

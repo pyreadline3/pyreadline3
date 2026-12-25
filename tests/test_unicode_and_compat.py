@@ -72,7 +72,7 @@ def test_callable_check() -> None:
     assert py3k_compat.is_callable(3) is False
 
 
-def test_cpython_is_not_taken_for_ironpython() -> None:
+def test_the_name_for_ironpython_is_still_there() -> None:
     assert py3k_compat.is_ironpython is False
 
 

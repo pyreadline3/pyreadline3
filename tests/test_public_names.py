@@ -68,8 +68,7 @@ def module_names() -> "list[str]":
     """
     names = ["pyreadline3"]
     for info in pkgutil.walk_packages(pyreadline3.__path__, "pyreadline3."):
-        if "ironpython" not in info.name:
-            names.append(info.name)
+        names.append(info.name)
     return ["readline", *sorted(names)]
 
 

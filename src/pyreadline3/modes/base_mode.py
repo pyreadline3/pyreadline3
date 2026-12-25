@@ -14,7 +14,6 @@ import glob
 import math
 import os
 import re
-import sys
 import typing
 
 from .. import clipboard
@@ -22,7 +21,7 @@ from ..errors import ReadlineError
 from ..keysyms import make_key_press_from_key_description
 from ..lineeditor import line_history, lineobj
 from ..logger import log
-from ..py3k_compat import is_callable, is_ironpython
+from ..py3k_compat import is_callable
 from ..unicode_helper import ensure_str, ensure_unicode
 
 if typing.TYPE_CHECKING:
@@ -260,8 +259,6 @@ class BaseMode:
                 if i < len(completions):
                     self.console.write(completions[i].ljust(wmax + 1))
             self.console.write("\n")
-        if is_ironpython:
-            self.prompt = sys.ps1  # type: ignore[assignment]
         self._print_prompt()
 
     def complete(self, e: object) -> None:  # (TAB)

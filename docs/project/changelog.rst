@@ -12,6 +12,11 @@ Unreleased
 Removed
 ~~~~~~~
 
+* The code for **IronPython**: the modules ``console.ironpython_console``,
+  ``clipboard.ironpython_clipboard``, ``keysyms.ironpython_constants`` and
+  ``keysyms.ironpython_keysyms``. The newest IronPython runs the language of
+  Python 3.4, so 4.0 cannot be installed there. ``is_ironpython`` stays and is
+  ``False``.
 * The old places of the names which moved to modules of their own in 3.x, and
   which warned since: the modules ``pyreadline3.error``,
   ``pyreadline3.console.ansi``, ``pyreadline3.console.consolebase``,

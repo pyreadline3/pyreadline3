@@ -46,10 +46,7 @@ def own_name(module: str, name: str) -> object:
     """Return ``name`` of ``module`` without the module's ``__getattr__``."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
-        try:
-            found = importlib.import_module(module)
-        except ImportError:  # IronPython modules need clr
-            return None
+        found = importlib.import_module(module)
     return vars(found).get(name)
 
 

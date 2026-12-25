@@ -49,8 +49,7 @@ READLINE = {
 
 
 def source_files() -> list[str]:
-    """Return every module of the package, also those which import only on
-    IronPython."""
+    """Return every module of the package."""
     files = [SRC / "readline.py"]
     for path in sorted((SRC / "pyreadline3").rglob("*.py")):
         if (path.parent / "__init__.py").exists():
@@ -98,8 +97,7 @@ def assignments_to_all(path: Path) -> int:
 @pytest.mark.parametrize("name", source_files())
 def test_the_interface_is_one_list(name: str) -> None:
     """No second list keeps other names for star imports, as 3.x had."""
-    # _types is for the type checker only; console has a list for IronPython.
-    if name not in ("pyreadline3/_types.py", "pyreadline3/console/__init__.py"):
+    if name != "pyreadline3/_types.py":  # for the type checker only
         assert assignments_to_all(SRC / name) == 1
 
 

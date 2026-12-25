@@ -45,8 +45,4 @@ def all_modules() -> tuple[str, ...]:
 
 @pytest.mark.parametrize("module_name", all_modules())
 def test_loads(module_name: str) -> None:
-    if "ironpython" in module_name:
-        warnings.warn(f"ignoring IronPython module: {module_name}")
-        return
-
     importlib.import_module(module_name)

@@ -26,7 +26,7 @@ from .keysyms import make_key_press_from_key_description
 from .lineeditor import lineobj
 from .logger import log
 from .modes import editingmodes, mode_name
-from .py3k_compat import execfile, is_callable, is_ironpython
+from .py3k_compat import execfile, is_callable
 from .unicode_helper import ensure_str, ensure_unicode
 
 if typing.TYPE_CHECKING:
@@ -34,12 +34,7 @@ if typing.TYPE_CHECKING:
 
 # an attempt to implement readline for Python in Python using ctypes
 
-if is_ironpython:  # ironpython does not provide a prompt string to readline
-    import System  # type: ignore[import-not-found]
-
-    default_prompt = ">>> "
-else:
-    default_prompt = ""
+default_prompt = ""
 
 __all__ = ["Readline"]
 
@@ -515,10 +510,8 @@ class Readline(BaseReadline):
             n += 1
 
         self._update_prompt_pos(n)
-        if hasattr(
-            c, "clear_to_end_of_window"
-        ):  # Work around function for ironpython due
-            c.clear_to_end_of_window()  # to System.Console's lack of FillFunction
+        if hasattr(c, "clear_to_end_of_window"):  # MockConsole has none
+            c.clear_to_end_of_window()
         else:
             self._clear_after()
 

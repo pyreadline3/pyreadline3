@@ -21,7 +21,6 @@
   },
   "pyreadline3.clipboard.api": {
     "get_clipboard_text": "pyreadline3.clipboard.win32_clipboard.get_clipboard_text",
-    "is_ironpython": "False",
     "set_clipboard_text": "pyreadline3.clipboard.win32_clipboard.set_clipboard_text"
   },
   "pyreadline3.clipboard.get_clipboard_text_and_convert": {
@@ -88,7 +87,6 @@
     "getconsole": "pyreadline3.console.console.getconsole",
     "hook_wrapper_23": "pyreadline3.console.console.hook_wrapper_23",
     "install_readline": "pyreadline3.console.console.install_readline",
-    "is_ironpython": "False",
     "log": "pyreadline3.console.console.nolog",
     "make_key_press": "pyreadline3.keysyms.keysyms.make_key_press",
     "nolog": "pyreadline3.console.console.nolog",
@@ -258,7 +256,6 @@
     "make_key_symbol": "pyreadline3.keysyms.keysyms.make_key_symbol"
   },
   "pyreadline3.keysyms.api": {
-    "is_ironpython": "False",
     "make_key_press": "pyreadline3.keysyms.keysyms.make_key_press",
     "make_key_symbol": "pyreadline3.keysyms.keysyms.make_key_symbol"
   },
@@ -631,7 +628,6 @@
     "ensure_str": "pyreadline3.unicode_helper.ensure_str",
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
     "is_callable": "pyreadline3.py3k_compat.is_callable",
-    "is_ironpython": "False",
     "log": "pyreadline3.logger.log.log",
     "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description"
   },
@@ -701,7 +697,6 @@
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
     "execfile": "pyreadline3.py3k_compat.execfile",
     "is_callable": "pyreadline3.py3k_compat.is_callable",
-    "is_ironpython": "False",
     "log": "pyreadline3.logger.log.log",
     "make_key_press_from_key_description": "pyreadline3.keysyms.make_key_press_from_key_description.make_key_press_from_key_description"
   },
