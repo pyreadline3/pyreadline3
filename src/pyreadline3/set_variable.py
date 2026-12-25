@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import typing
 
+from .editing_mode import switch_editing_mode
 from .logger import log
 
 if typing.TYPE_CHECKING:
@@ -64,6 +65,8 @@ def set_variable(readline: BaseReadline, name: str, value: str) -> None:
     try:
         if attribute == "bell_style":
             readline.bell_style = _BELL_STYLES[value.strip().lower()]
+        elif attribute == "editing_mode":
+            switch_editing_mode(readline, value.strip().lower())
         else:
             setattr(readline.mode, attribute, _OF_THE_MODE[attribute](value))
     except (KeyError, ValueError):

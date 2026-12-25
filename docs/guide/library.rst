@@ -29,8 +29,8 @@ Differences from CPython:
   name of a method of the current editing mode, written with ``-``
   instead of ``_``: ``kill-line``, not ``kill_line``. A line with ``_``, or
   with an unknown command, is ignored without a message.
-  A ``set`` line knows the variables ``bell-style``,
-  ``show-all-if-ambiguous`` and ``mark-directories`` of GNU Readline, and as
+  A ``set`` line knows the variables ``bell-style``, ``editing-mode``,
+  ``mark-directories`` and ``show-all-if-ambiguous`` of GNU Readline, and as
   its own ``allow-ctrl-c``, ``complete-filesystem``, ``completer-delims``,
   ``ctrl-c-tap-time-interval``, ``enable-ipython-paste-for-paths``,
   ``enable-ipython-paste-list-of-lists``, ``enable-win32-clipboard`` and

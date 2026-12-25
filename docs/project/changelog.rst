@@ -42,6 +42,9 @@ Fixed
   as on, or failed later. A line with the name of something else, such as
   ``set complete on``, is ignored. It replaced that part of the editing mode,
   and the next :kbd:`Tab` failed.
+* **parse_and_bind("set editing-mode vi")** selects the vi mode, and
+  ``set editing-mode emacs`` the emacs mode. The history, the completer and the
+  hooks stay. The line was ignored.
 
 Versions
 --------
