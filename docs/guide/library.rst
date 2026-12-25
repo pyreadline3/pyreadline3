@@ -39,6 +39,9 @@ Differences from CPython:
   line, and counts from the end for 0 and below, where CPython returns
   ``None``.
 * The history file default is ``~/.history``; see :doc:`history`.
+* ``read_history_file()`` with a file which cannot be opened, for example one
+  which does not exist, empties the history and does not raise. CPython raises
+  ``OSError`` and keeps the history.
 
 Functions of CPython which are not implemented
 ----------------------------------------------

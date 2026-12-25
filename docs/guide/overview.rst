@@ -57,7 +57,7 @@ Add it for Windows only, with an environment marker:
    pyreadline3; sys_platform == "win32"
 
 Installing it on another system is harmless to the install itself, but
-importing ``pyreadline3`` there raises a ``RuntimeError``. The marker keeps
+importing ``pyreadline3`` there raises an ``ImportError``. The marker keeps
 the package out of those environments.
 
 Code which uses ``readline`` should still work when no ``readline`` module
