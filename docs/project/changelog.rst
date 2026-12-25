@@ -80,6 +80,9 @@ Fixed
 * **PYREADLINE_LOG**: a number, such as 1, a level in small letters or an
   unknown word in this environment variable no longer makes
   ``import readline`` fail with a ``ValueError``.
+* **Pasting a table as a list**, with ``ipython_paste``, keeps the spaces in
+  its texts: ``New York`` became ``NewYork``. Lines which end with ``\n`` only
+  become rows too.
 
 Versions
 --------

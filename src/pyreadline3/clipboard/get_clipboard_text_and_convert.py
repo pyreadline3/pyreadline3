@@ -6,6 +6,7 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
+import re
 from typing import Any
 
 from .api import get_clipboard_text
@@ -34,7 +35,7 @@ def _make_list_of_list(txt: str) -> tuple[
     ut = []
     flag = False
 
-    for line in [x for x in txt.split("\r\n") if x != ""]:
+    for line in [x for x in re.split("\r?\n", txt) if x != ""]:
         words = [_make_num(x) for x in line.split("\t")]
 
         if str in list(map(type, words)):
@@ -66,11 +67,11 @@ def get_clipboard_text_and_convert(paste_list: bool = False) -> str:
 
     array, flag = _make_list_of_list(txt)
 
-    if flag:
-        txt = repr(array)
-    else:
-        txt = "array(%s)" % repr(array)
+    # As repr, but without spaces between the elements.
+    rows = ["[%s]" % ",".join(map(repr, row)) for row in array]
+    txt = "[%s]" % ",".join(rows)
 
-    txt = "".join([c for c in txt if c not in " \t\r\n"])
+    if not flag:
+        txt = "array(%s)" % txt
 
     return txt

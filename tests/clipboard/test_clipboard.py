@@ -78,6 +78,20 @@ def test_table_with_text_converts_to_a_list_of_lists(
     assert get_text_and_convert(True) == "[[1,'ab'],[3,4]]"
 
 
+def test_spaces_in_the_texts_of_a_table_are_kept(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    with_text(monkeypatch, "1\tNew York\r\n2\t a  b ")
+    assert get_text_and_convert(True) == "[[1,'New York'],[2,' a  b ']]"
+
+
+def test_lines_of_a_table_can_end_with_a_newline_only(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    with_text(monkeypatch, "1\t2\n3\t4\n")
+    assert get_text_and_convert(True) == "array([[1,2],[3,4]])"
+
+
 def test_complex_numbers_are_recognised_as_numbers(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
