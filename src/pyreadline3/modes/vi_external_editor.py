@@ -43,6 +43,8 @@ class ViExternalEditor:  # noqa: D101, no docstring: __doc__ stays None
         except UnicodeDecodeError:  # an editor which saves in the code page
             with open(file_tmp, errors="replace") as fp_tmp:
                 self.result = fp_tmp.read()
+        # Most editors end the last line; the line of input has no end.
+        self.result = self.result.removesuffix("\n")
         self.file_remove(file_tmp)
 
     def get_tempfile(self) -> str:
