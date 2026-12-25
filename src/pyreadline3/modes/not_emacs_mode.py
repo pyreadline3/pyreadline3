@@ -16,7 +16,7 @@ from .. import logger
 from ..lineeditor import EndOfLine as _EndOfLine
 from ..lineeditor import history, lineobj
 from ..logger import log
-from . import base_mode, basemode  # noqa: F401, basemode: star import
+from . import base_mode, basemode  # basemode: star import
 
 if typing.TYPE_CHECKING:
     from .._types import Any, BaseReadline, Callable, Command, Event, KeyPress

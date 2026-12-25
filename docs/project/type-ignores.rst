@@ -1,5 +1,5 @@
-Type ignores
-============
+Ignored findings
+================
 
 The package passes a strict ``mypy``, with the exceptions on this page: every
 ``# type: ignore`` in the code, with its reason. New code should not need one.
@@ -176,3 +176,21 @@ LEGACY MYPY`` and ``END LEGACY MYPY``. That list only shrinks.
 * ``pyreadline3.console``: gives the console of the running Python, one of several classes, the same name
 * ``pyreadline3.console.console``: sets the Windows functions as attributes of ``Console`` in a loop, so ``mypy`` does not see them
 * ``tests.*``: the oldest tests and their helpers have no type hints yet
+
+Exemptions from the lint rules
+------------------------------
+
+The rules ``PGH``, ``PLE``, ``PLW`` and ``RUF100`` of ``ruff`` came later than
+the code. These files break one, and are exempted in ``pyproject.toml`` or, for
+a known bug, with a ``noqa`` in the line. An entry names the rule and the file.
+
+* ``PLE0605``, ``src/pyreadline3/keysyms/win32_constants.py``: adds a computed list to ``__all__``, which ``ruff`` cannot read
+* ``PLW0120``, ``src/pyreadline3/lineeditor/line_history.py``: an ``else`` of a loop without a ``break``, which always runs; it can lose its ``else``
+* ``PLW0133``, ``src/pyreadline3/lineeditor/line_positioner.py``: a known bug, creates ``NotImplementedError`` without raising it (:pr:`113`)
+* ``PLW0133``, ``src/pyreadline3/lineeditor/line_slice.py``: a known bug, creates ``NotImplementedError`` without raising it (:pr:`113`)
+* ``PLW0603``, ``src/pyreadline3/clipboard/no_clipboard.py``: keeps the text of the clipboard in a global, since there is no other clipboard
+* ``PLW0603``, ``src/pyreadline3/console/console.py``: keeps the hook of Python in a global, so that it stays alive as long as Python calls it
+* ``PLW0603``, ``src/pyreadline3/logger/control.py``: keeps the handlers of the log in globals, to remove them when the log stops
+* ``PLW0603``, ``scripts/**``: an example, kept short with globals
+* ``PLW1641``, ``src/pyreadline3/keysyms/key_press.py``: defines ``__eq__`` without ``__hash__``, so a key cannot be in a ``set``; nothing puts it there
+* ``PLW2901``, ``src/pyreadline3/console/ansi_writer.py``: gives the variable of a loop a new value on purpose

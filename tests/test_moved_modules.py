@@ -94,6 +94,7 @@ def test_importing_the_old_module_does_not_warn(old: str, new: str, name: str) -
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
+        check=False,
     )
     assert result.returncode == 0, result.stdout
 
@@ -110,5 +111,6 @@ def test_the_old_modules_are_attributes_without_an_import_of_their_own() -> None
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
+        check=False,
     )
     assert result.returncode == 0, result.stdout

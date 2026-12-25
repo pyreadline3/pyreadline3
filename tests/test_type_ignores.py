@@ -1,8 +1,9 @@
-"""The registry of the type ignores is complete.
+"""The registry of the ignored findings is complete.
 
 ``docs/project/type-ignores.rst`` lists every ``# type: ignore`` of the package
-and its tests, with its reason. These tests compare it with the code, so an
-ignore cannot come without a reason, and an entry cannot outlive its ignore.
+and its tests, and every exemption from the newer rules of ruff, with its
+reason. These tests compare it with the code, so an ignore cannot come without
+a reason, and an entry cannot outlive its ignore.
 """
 
 import ast
@@ -12,7 +13,7 @@ import tokenize
 from collections import Counter
 from pathlib import Path
 from typing import Counter as CounterType
-from typing import Iterator, List, Tuple
+from typing import Iterator, List, Set, Tuple
 
 import pytest
 
@@ -26,6 +27,9 @@ COMMENT = re.compile(r"#\s*type:\s*ignore(?:\[([^\]]*)\])?")
 ENTRY = re.compile(
     r"^\* ``([^`]+\.py)``, ``([^`]+)``, ``([^`]+)``(?:, (\d+) times)?: \S"
 )
+
+# The rules of ruff which came later than the code. The older ones are not listed.
+LINT_RULE = r"\b(?:PGH|PLE|PLW|RUF)\d+"
 
 
 def scope_of(tree: ast.Module, line: int) -> str:
@@ -98,6 +102,28 @@ def test_every_module_with_an_exemption_is_in_the_registry() -> None:
     ]
     assert missing == []
     assert "``tests.*``" in text
+
+
+def lint_exemptions_in_the_code() -> Set[Tuple[str, str]]:
+    """The rule and the file of every exemption from the newer rules of ruff."""
+    settings = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    found = {
+        (code, path)
+        for path, codes in re.findall(r'^"([^"]+)" = \[(.*)\]', settings, re.M)
+        for code in re.findall(LINT_RULE, codes)
+    }
+    for folder in ("src", "tests", "scripts", ".github"):
+        for path in sorted((ROOT / folder).rglob("*.py")):
+            for comment in re.findall(r"# noqa:(.*)", path.read_text(encoding="utf-8")):
+                name = path.relative_to(ROOT).as_posix()
+                found.update((code, name) for code in re.findall(LINT_RULE, comment))
+    return found
+
+
+def test_the_registry_lists_the_exemptions_from_the_lint_rules() -> None:
+    text = REGISTRY.read_text(encoding="utf-8")
+    listed = set(re.findall(rf"^\* ``({LINT_RULE})``, ``([^`]+)``: \S", text, re.M))
+    assert listed == lint_exemptions_in_the_code()
 
 
 @pytest.mark.parametrize(

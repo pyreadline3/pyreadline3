@@ -20,7 +20,7 @@ import typing
 from .. import clipboard
 from ..errors import ReadlineError
 from ..keysyms import make_key_press_from_key_description
-from ..lineeditor import history, line_history, lineobj  # noqa: F401, star import
+from ..lineeditor import history, line_history, lineobj  # star import
 from ..logger import log
 from ..py3k_compat import is_callable, is_ironpython
 from ..unicode_helper import ensure_str, ensure_unicode

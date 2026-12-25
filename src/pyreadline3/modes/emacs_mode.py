@@ -14,9 +14,9 @@ import typing
 from ..errors import LeaveModeTryNext as _LeaveModeTryNext
 from ..lineeditor import EndOfLine as _EndOfLine
 from ..lineeditor import Point as Point
-from ..lineeditor import lineobj  # noqa: F401, modes.emacs.lineobj
+from ..lineeditor import lineobj  # modes.emacs.lineobj
 from ..logger import log
-from . import base_mode, basemode  # noqa: F401, basemode: star import
+from . import base_mode, basemode  # basemode: star import
 from .digit_argument_mode import DigitArgumentMode as _DigitArgumentMode
 from .incremental_search_prompt_mode import (
     IncrementalSearchPromptMode as _IncrementalSearchPromptMode,
