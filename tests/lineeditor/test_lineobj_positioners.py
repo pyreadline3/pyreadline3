@@ -218,11 +218,6 @@ def test_base_slice_is_abstract() -> None:
         LineSlice()(at("a", 0))
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="WordEnd gives the last character on the last letter of a word, "
-    "but the end of the word from any other letter",
-)
 def test_word_end_is_the_same_from_every_letter_of_a_word() -> None:
     end_of_word: Any = WordEnd
     assert end_of_word(at("foo bar baz", 6)) == end_of_word(at("foo bar baz", 4))
