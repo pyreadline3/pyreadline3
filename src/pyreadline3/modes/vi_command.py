@@ -445,28 +445,20 @@ class ViCommand:
 
     def key_s(self, char: str) -> None:
         self.is_edit = True
-        i1 = self.readline.l_buffer.point
-        i2 = self.readline.l_buffer.point + self.get_multiplier()
-        self.skip_multipler = True
-        self.readline.vi_set_insert_mode(True)
-        del self.readline.l_buffer.line_buffer[i1:i2]
-        self.state = _VI_TEXT
+        self.pos_motion = self.readline.l_buffer.point + self.get_multiplier()
+        self.change()
 
     def key_S(self, char: str) -> None:
-        self.is_edit = True
-        self.readline.vi_set_insert_mode(True)
-        self.readline.l_buffer.line_buffer = []
-        self.readline.l_buffer.point = 0
-        self.state = _VI_TEXT
+        self.key_c(char)
+        self.key_c(char)
 
     def key_c(self, char: str) -> None:
         self.start_action(self.change)
 
     def key_C(self, char: str) -> None:
         self.is_edit = True
-        self.readline.vi_set_insert_mode(True)
-        del self.readline.l_buffer.line_buffer[self.readline.l_buffer.point :]
-        self.state = _VI_TEXT
+        self.pos_motion = len(self.readline.l_buffer.line_buffer)
+        self.change()
 
     def key_r(self, char: str) -> None:
         self.state = _VI_REPLACE_ONE
@@ -687,7 +679,9 @@ class ViCommand:
 
     def yank(self) -> None:
         start, end = self.motion_range()
-        self.readline._vi_yank_buffer = self.readline.l_buffer.line_buffer[start:end]
+        text = self.readline.l_buffer.line_buffer[start:end]
+        if text:
+            self.readline._vi_yank_buffer = text
 
     def delete(self) -> None:
         self.readline.vi_save_line()
@@ -697,12 +691,8 @@ class ViCommand:
         self.readline.l_buffer.point = start
 
     def delete_end_of_line(self) -> None:
-        self.readline.vi_save_line()
-        line_text = self.readline.l_buffer.get_line_text()
-        line_text = line_text[: self.readline.l_buffer.point]
-        self.readline.l_buffer.set_line(line_text)
-        if self.readline.l_buffer.point > 0:
-            self.readline.l_buffer.point -= 1
+        self.pos_motion = len(self.readline.l_buffer.line_buffer)
+        self.delete()
 
     def delete_char(self) -> None:
         self.pos_motion = self.readline.l_buffer.point + self.get_multiplier()

@@ -125,6 +125,33 @@ def test_yank_and_paste_put_the_deleted_word_back() -> None:
     assert line_of(mode) == "hello world"
 
 
+@pytest.mark.parametrize(
+    ("keys", "left", "deleted"),
+    [
+        ("D", "abc ", "def ghi"),
+        ("C", "abc ", "def ghi"),
+        ("s", "abc ef ghi", "d"),
+        ("2s", "abc f ghi", "de"),
+        ("S", "", "abc def ghi"),
+    ],
+)
+def test_deleted_text_is_kept_for_paste(keys: str, left: str, deleted: str) -> None:
+    mode = command_mode("abc def ghi", 4)
+    type_text(mode, keys)
+    press(mode, "Escape")
+    assert line_of(mode) == left
+    mode.l_buffer.set_line("")
+    type_text(mode, "P")
+    assert line_of(mode) == deleted
+
+
+@pytest.mark.parametrize("keys", ["x", "D", "dd", "dh", "yy"])
+def test_a_deletion_of_nothing_keeps_the_yanked_text(keys: str) -> None:
+    mode = command_mode("abc")
+    type_text(mode, "dw" + keys + "P")
+    assert line_of(mode) == "abc"
+
+
 def test_paste_after_the_cursor() -> None:
     mode = command_mode("hello world")
     type_text(mode, "dwp")

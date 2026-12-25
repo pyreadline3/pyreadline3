@@ -170,6 +170,9 @@ Fixed
   ``AssertionError``, and the line was lost. :kbd:`End` and :kbd:`Right` of the
   command mode stop on the last character, as in vi, and ``5|`` on an empty
   line stays at its start.
+* **Text deleted in the vi mode** with ``D``, ``C``, ``s`` or ``S`` can be
+  inserted with ``p``. It was not kept. A deletion which deletes nothing, such as
+  ``x`` on an empty line, no longer clears the text kept before.
 
 Versions
 --------
