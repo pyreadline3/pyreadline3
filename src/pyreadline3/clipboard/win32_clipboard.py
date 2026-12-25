@@ -34,9 +34,9 @@
 
 from ctypes import (
     addressof,
-    c_int,
     c_size_t,
     c_void_p,
+    c_wchar,
     c_wchar_p,
     cast,
     create_unicode_buffer,
@@ -77,7 +77,10 @@ GlobalLock = windll.kernel32.GlobalLock
 GlobalLock.argtypes = [wintypes.HGLOBAL]
 GlobalLock.restype = c_void_p
 GlobalUnlock = windll.kernel32.GlobalUnlock
-GlobalUnlock.argtypes = [c_int]
+GlobalUnlock.argtypes = [wintypes.HGLOBAL]
+GlobalSize = windll.kernel32.GlobalSize
+GlobalSize.argtypes = [wintypes.HGLOBAL]
+GlobalSize.restype = c_size_t
 
 _strncpy = windll.kernel32.lstrcpynW
 _strncpy.restype = c_wchar_p
@@ -91,8 +94,14 @@ def get_clipboard_text() -> str:
         h_clip_mem = GetClipboardData(CF_UNICODETEXT)
 
         if h_clip_mem:
-            text = wstring_at(GlobalLock(h_clip_mem))
-            GlobalUnlock(h_clip_mem)
+            address = GlobalLock(h_clip_mem)
+
+            if address:
+                # The NUL at the end can be missing: read no further than the
+                # memory goes.
+                size = GlobalSize(h_clip_mem) // sizeof(c_wchar)
+                text = wstring_at(address, size).split("\0")[0]
+                GlobalUnlock(h_clip_mem)
 
         CloseClipboard()
 
@@ -113,7 +122,7 @@ def set_clipboard_text(text: str | bytes) -> None:
         c_size_t(buffer_size),
     )
 
-    GlobalUnlock(c_int(h_global_mem))
+    GlobalUnlock(h_global_mem)
 
     if OpenClipboard(0):
         EmptyClipboard()
