@@ -107,7 +107,6 @@ class ViMotionKeys(ViCommandBase):
     def key_F(self, char: str) -> None:
         self.readline._vi_key_find_direction = False
         self.motion = self.motion_find_char_backward
-        self.delete_left = 1
         self.state = VI_MOTION_ARGUMENT
 
     def key_t(self, char: str) -> None:

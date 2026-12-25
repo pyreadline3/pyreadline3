@@ -45,7 +45,6 @@ class ViCommandBase(ViMotions):
         self.is_overwrite = False
         self.is_error = False
         self.is_star = False
-        self.delete_left = 0
         self.delete_right = 0
         self.readline._vi_multiplier1 = ""
         self.readline._vi_multiplier2 = ""
@@ -129,7 +128,7 @@ class ViCommandBase(ViMotions):
         point = self.readline.l_buffer.point
         if self.pos_motion > point:
             return point, self.pos_motion + self.delete_right
-        return max(0, self.pos_motion - self.delete_left), point + self.delete_right
+        return max(0, self.pos_motion), point + self.delete_right
 
     def yank(self) -> None:
         start, end = self.motion_range()
