@@ -45,6 +45,7 @@ class BaseReadline:
         self.prompt_color: int | None = None
         self.console: Any = MockConsole()  # Readline has a real console
         self.prompt_begin_pos = (0, 0)  # Readline sets it with each prompt
+        self._readline_from_keyboard_poll: Callable[[], bool | None]  # of Readline
         self.disable_readline = False
         # this code needs to follow l_buffer and history creation
         self.editingmodes = [mode(self) for mode in editingmodes]
@@ -236,7 +237,7 @@ class BaseReadline:
         return self.mode.readline_setup(prompt)
 
     def keyboard_poll(self) -> bool | None:
-        return self.mode._readline_from_keyboard_poll()  # type: ignore[attr-defined, no-any-return]
+        return self._readline_from_keyboard_poll()
 
     def callback_handler_install(
         self, prompt: str | bytes, callback: Callable[[str], object]
@@ -259,7 +260,6 @@ class BaseReadline:
             # self.mode.readline_setup(prompt) which is called by callback_handler_install
             # this differs from GNU readline
             self.add_history(self.mode.l_buffer)
-            # TADA:
             self.callback(line)  # type: ignore[misc]
 
     def read_inputrc(
