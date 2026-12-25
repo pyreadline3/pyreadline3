@@ -312,9 +312,10 @@ class BaseMode:
         self.finalize()
 
     # Methods below here are bindable emacs functions
-
     def insert_text(self, string: str | list[str]) -> None:
-        """Insert text into the command line."""
+        """Insert text without NUL characters, which input() cannot return."""
+        if isinstance(string, str):
+            string = string.replace("\0", "")
         self.l_buffer.insert_text(string, self.argument_reset)
         self.finalize()
 
@@ -486,7 +487,6 @@ class BaseMode:
         self.finalize()
 
     # Paste from clipboard
-
     def paste(self, e: object) -> None:
         """Paste windows clipboard.
         Assume single line strip other lines and end of line markers and trailing spaces

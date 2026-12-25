@@ -25,8 +25,6 @@ request which fixes it removes the ignore, and its entry here.
 * ``src/pyreadline3/console/console.py``, ``Console.peek``, ``unreachable``: so it never returns an event (:pr:`108`)
 * ``src/pyreadline3/lineeditor/line_positioner.py``, ``LinePositioner.__call__``, ``return``: creates ``NotImplementedError`` without raising it (:pr:`113`)
 * ``src/pyreadline3/lineeditor/line_slice.py``, ``LineSlice.__call__``, ``return``: creates ``NotImplementedError`` without raising it (:pr:`113`)
-* ``src/pyreadline3/lineeditor/text_line.py``, ``quote_char``, ``return``: gives ``None`` for a NUL character (:pr:`112`)
-* ``src/pyreadline3/lineeditor/text_line.py``, ``TextLine.quoted_text``, ``arg-type``: ``quote_char`` can give ``None`` (:pr:`112`)
 * ``src/pyreadline3/base_readline.py``, ``BaseReadline.keyboard_poll``, ``attr-defined, no-any-return``: no editing mode has this method (:pr:`107`)
 * ``src/pyreadline3/readline.py``, ``Readline.event_available``, ``attr-defined``: the editing mode has this attribute, not ``Readline`` (:pr:`109`)
 
