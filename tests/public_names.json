@@ -543,14 +543,14 @@
   },
   "pyreadline3.modes.vi": {
     "ViCommand": "pyreadline3.modes.vi.ViCommand",
-    "ViEvent": "pyreadline3.modes.vi.ViEvent",
-    "ViExternalEditor": "pyreadline3.modes.vi.ViExternalEditor",
+    "ViEvent": "pyreadline3.modes.vi.ViEvent (deprecated, now in pyreadline3.modes.vi_event)",
+    "ViExternalEditor": "pyreadline3.modes.vi.ViExternalEditor (deprecated, now in pyreadline3.modes.vi_external_editor)",
     "ViMode": "pyreadline3.modes.vi.ViMode",
     "log": "pyreadline3.logger.log.log",
     "vi_is_space": "pyreadline3.modes.vi.vi_is_space",
     "vi_is_word": "pyreadline3.modes.vi.vi_is_word",
     "vi_is_word_or_space": "pyreadline3.modes.vi.vi_is_word_or_space",
-    "vi_list": "pyreadline3.modes.vi.vi_list",
+    "vi_list": "pyreadline3.modes.vi.vi_list (deprecated, now in pyreadline3.modes.vi_list)",
     "vi_pos_back_long": "pyreadline3.modes.vi.vi_pos_back_long",
     "vi_pos_back_short": "pyreadline3.modes.vi.vi_pos_back_short",
     "vi_pos_end_long": "pyreadline3.modes.vi.vi_pos_end_long",
@@ -562,6 +562,15 @@
     "vi_pos_to_char_forward": "pyreadline3.modes.vi.vi_pos_to_char_forward",
     "vi_pos_word_long": "pyreadline3.modes.vi.vi_pos_word_long",
     "vi_pos_word_short": "pyreadline3.modes.vi.vi_pos_word_short"
+  },
+  "pyreadline3.modes.vi_event": {
+    "ViEvent": "pyreadline3.modes.vi.ViEvent"
+  },
+  "pyreadline3.modes.vi_external_editor": {
+    "ViExternalEditor": "pyreadline3.modes.vi.ViExternalEditor"
+  },
+  "pyreadline3.modes.vi_list": {
+    "vi_list": "pyreadline3.modes.vi.vi_list"
   },
   "pyreadline3.py3k_compat": {
     "execfile": "pyreadline3.py3k_compat.execfile",
