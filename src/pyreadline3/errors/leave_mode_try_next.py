@@ -13,6 +13,4 @@ __all__ = ["LeaveModeTryNext"]
 
 
 class LeaveModeTryNext(Exception):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.modes.emacs before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.modes.emacs"
+    pass

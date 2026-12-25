@@ -35,10 +35,6 @@ __all__ += ["Point", "log"]
 
 
 class IncrementalSearchPromptMode(object):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.modes.emacs before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.modes.emacs"
-
     # What the mode has which this class is a part of.
     _bell: Any
     _history: LineHistory

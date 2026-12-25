@@ -26,11 +26,6 @@ __all__ += [
     "write_color_old",
 ]
 
-# The classes and functions were defined in pyreadline3.console.ansi before,
-# and are still importable from there. Keeping their old place keeps repr()
-# and pickles unchanged.
-_OLD_MODULE = "pyreadline3.console.ansi"
-
 
 terminal_escape = re.compile("(\001?\033\\[[0-9;]*m\002?)")
 escape_parts = re.compile("\001?\033\\[([0-9;]*)m\002?")
@@ -51,8 +46,6 @@ trtable = {
 
 
 class AnsiWriter(object):
-    __module__ = _OLD_MODULE
-
     def __init__(self, default: int | AnsiState = defaultstate) -> None:
         if isinstance(defaultstate, _AnsiState):
             self.defaultstate: AnsiState = default  # type: ignore[assignment]
@@ -171,10 +164,6 @@ def write_color_old(text: str, attr: int | None = None) -> list[tuple[str, str]]
         if chunk:
             res.append(("0x%x" % attr, chunk))
     return res
-
-
-write_color.__module__ = _OLD_MODULE
-write_color_old.__module__ = _OLD_MODULE
 
 
 # trtable={0:"black",1:"red",2:"green",3:"yellow",4:"blue",5:"magenta",6:"cyan",7:"white"}

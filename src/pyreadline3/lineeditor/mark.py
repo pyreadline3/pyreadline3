@@ -27,9 +27,5 @@ __all__ += ["LinePositioner"]
 
 
 class Mark(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.lineeditor.lineobj before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.lineeditor.lineobj"
-
     def __call__(self, line: TextLine) -> int:
         return line.mark

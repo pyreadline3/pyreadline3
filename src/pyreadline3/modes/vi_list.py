@@ -28,10 +28,6 @@ __all__ = ["vi_list"]
 class vi_list(list):  # type: ignore[type-arg]
     """This is a list that cannot have a negative index"""
 
-    # Defined in pyreadline3.modes.vi before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.modes.vi"
-
     def __getitem__(self, key: Any) -> Any:
         try:
             if int(key) < 0:

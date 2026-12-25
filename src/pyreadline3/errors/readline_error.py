@@ -12,6 +12,4 @@ __all__ = ["ReadlineError"]
 
 
 class ReadlineError(Exception):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.error before, and still importable from there.
-    # Keeping its old place keeps tracebacks, repr() and pickles unchanged.
-    __module__ = "pyreadline3.error"
+    pass

@@ -587,6 +587,3 @@ def commonprefix(m: list[str]) -> str:
                     return ""
                 break
     return prefix
-
-
-BaseMode.__module__ = commonprefix.__module__ = "pyreadline3.modes.basemode"

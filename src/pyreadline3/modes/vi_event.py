@@ -20,9 +20,5 @@ __all__ = ["ViEvent"]
 
 
 class ViEvent:  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.modes.vi before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.modes.vi"
-
     def __init__(self, char: str) -> None:
         self.char = char

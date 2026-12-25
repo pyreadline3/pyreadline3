@@ -19,10 +19,6 @@ __all__ = ["AnsiState"]
 
 
 class AnsiState(object):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.console.ansi before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.console.ansi"
-
     def __init__(
         self,
         bold: bool = False,

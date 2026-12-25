@@ -11,6 +11,7 @@ import inspect
 import pickle
 import subprocess
 import sys
+import warnings
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -35,15 +36,15 @@ RENAMED: List[Tuple[str, str, str]] = [
 
 
 @pytest.mark.parametrize("old, new, name", RENAMED)
-def test_the_class_names_its_old_module(old: str, new: str, name: str) -> None:
+def test_the_class_names_its_module(old: str, new: str, name: str) -> None:
     cls = getattr(importlib.import_module(new), name)
-    assert cls.__module__ == old
+    assert cls.__module__ == new
     assert cls.__qualname__ == name
-    assert repr(cls) == f"<class '{old}.{name}'>"
+    assert repr(cls) == f"<class '{new}.{name}'>"
 
 
 @pytest.mark.parametrize("old, new, name", RENAMED)
-def test_the_functions_name_their_old_module(old: str, new: str, name: str) -> None:
+def test_no_function_names_the_old_module(old: str, new: str, name: str) -> None:
     module = importlib.import_module(new)
     # Python 3.14 adds __annotate__ to a module with annotations.
     functions = [
@@ -53,7 +54,7 @@ def test_the_functions_name_their_old_module(old: str, new: str, name: str) -> N
         and value.__module__ in (old, new)
         and not key.startswith("__")
     ]
-    assert [f.__name__ for f in functions if f.__module__ != old] == []
+    assert [f.__name__ for f in functions if f.__module__ != new] == []
 
 
 @pytest.mark.parametrize("old, new, name", RENAMED)
@@ -75,9 +76,10 @@ def test_a_star_import_of_the_old_module_gives_what_it_gave(
 
 
 @pytest.mark.parametrize("old, new, name", RENAMED)
-def test_the_class_pickles_by_its_old_module(old: str, new: str, name: str) -> None:
+def test_the_class_pickles_by_its_module(old: str, new: str, name: str) -> None:
     cls = getattr(importlib.import_module(new), name)
-    with pytest.warns(DeprecationWarning, match=f"{old}.{name} is deprecated"):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
         assert pickle.loads(pickle.dumps(cls)) is cls
 
 

@@ -2,6 +2,7 @@
 
 import importlib
 import pickle
+import warnings
 from typing import Any
 
 import pytest
@@ -9,8 +10,6 @@ import pytest
 from pyreadline3 import lineeditor
 from pyreadline3.lineeditor import lineobj
 from pyreadline3.lineeditor.lineobj import TextLine
-
-OLD = "pyreadline3.lineeditor.lineobj"
 
 # Names which lineobj binds to an instance of a class, which has another name.
 INSTANCES = {
@@ -32,7 +31,7 @@ INSTANCES = {
 
 # Names which lineobj binds to the class itself.
 CLASSES = {
-    "NotAWordError": "pyreadline3.errors",
+    "NotAWordError": "pyreadline3.errors.not_a_word_error",
     "LinePositioner": "pyreadline3.lineeditor.line_positioner",
     "Mark": "pyreadline3.lineeditor.mark",
     "LineSlice": "pyreadline3.lineeditor.line_slice",
@@ -71,12 +70,12 @@ def test_the_word_slices_do_not_hide_their_classes(name: str) -> None:
 
 
 @pytest.mark.parametrize("name", sorted(CLASSES))
-def test_classes_name_their_old_module(name: str) -> None:
+def test_classes_name_their_module(name: str) -> None:
     cls = moved(name)
     assert isinstance(cls, type)
-    assert cls.__module__ == OLD
+    assert cls.__module__ == CLASSES[name]
     assert cls.__qualname__ == name
-    assert repr(cls) == f"<class '{OLD}.{name}'>"
+    assert repr(cls) == f"<class '{CLASSES[name]}.{name}'>"
     assert cls.__doc__ is None
 
 
@@ -88,8 +87,8 @@ def test_class_bases_are_kept() -> None:
 
 
 def test_not_a_word_error_survives_pickling() -> None:
-    # Pickle finds the class under its old place, which warns.
-    with pytest.warns(DeprecationWarning, match="NotAWordError is deprecated"):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
         copy = pickle.loads(pickle.dumps(moved("NotAWordError")("text")))
     assert type(copy) is moved("NotAWordError")
     assert copy.args == ("text",)

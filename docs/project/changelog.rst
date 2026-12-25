@@ -20,6 +20,14 @@ Removed
   Python itself no longer fixes security problems of the older versions.
   ``pip`` installs 3.8.1 there, the last release for them.
 
+Changed
+~~~~~~~
+
+* The classes and functions which moved to modules of their own name that
+  module in ``__module__``, so in ``repr()``, tracebacks and new pickles:
+  ``pyreadline3.errors.readline_error.ReadlineError``, no longer
+  ``pyreadline3.error.ReadlineError``.
+
 Versions
 --------
 

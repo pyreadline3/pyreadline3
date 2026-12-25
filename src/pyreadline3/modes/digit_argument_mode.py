@@ -34,10 +34,6 @@ __all__ += ["LeaveModeTryNext", "log"]
 
 
 class DigitArgumentMode(object):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.modes.emacs before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.modes.emacs"
-
     # What the mode has which this class is a part of.
     argument: int
     console: Any

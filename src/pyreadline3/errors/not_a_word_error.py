@@ -12,6 +12,4 @@ __all__ = ["NotAWordError"]
 
 
 class NotAWordError(IndexError):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.lineeditor.lineobj before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.lineeditor.lineobj"
+    pass

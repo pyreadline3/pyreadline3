@@ -30,10 +30,6 @@ __all__ += [
 
 
 class INPUT_UNION(Union):  # noqa: D101, no docstring: __doc__ stays None
-    # Defined in pyreadline3.console.console before, and still importable
-    # from there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.console.console"
-
     _fields_ = [
         ("KeyEvent", KEY_EVENT_RECORD),
         ("MouseEvent", MOUSE_EVENT_RECORD),

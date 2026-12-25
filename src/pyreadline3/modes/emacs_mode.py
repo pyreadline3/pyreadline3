@@ -36,10 +36,6 @@ __all__ += ["Point", "basemode", "commonprefix", "lineobj", "log"]
 class EmacsMode(
     _DigitArgumentMode, _IncrementalSearchPromptMode, _SearchPromptMode, base_mode.BaseMode
 ):
-    # Defined in pyreadline3.modes.emacs before, and still importable from
-    # there. Keeping its old place keeps repr() and pickles unchanged.
-    __module__ = "pyreadline3.modes.emacs"
-
     mode = "emacs"
 
     def __init__(self, rlobj: BaseReadline) -> None:
@@ -540,6 +536,3 @@ def commonprefix(m: list[str]) -> str:
                     return ""
                 break
     return prefix
-
-
-commonprefix.__module__ = "pyreadline3.modes.emacs"
