@@ -37,9 +37,12 @@ class ViExternalEditor:  # noqa: D101, no docstring: __doc__ stays None
         fp_tmp.write(line)  # type: ignore[arg-type]
         fp_tmp.close()
         self.run_editor(file_tmp)
-        fp_tmp = self.file_open(file_tmp, "r")
-        self.result = fp_tmp.read()
-        fp_tmp.close()
+        try:
+            with self.file_open(file_tmp, "r") as fp_tmp:
+                self.result = fp_tmp.read()
+        except UnicodeDecodeError:  # an editor which saves in the code page
+            with open(file_tmp, errors="replace") as fp_tmp:
+                self.result = fp_tmp.read()
         self.file_remove(file_tmp)
 
     def get_tempfile(self) -> str:
@@ -52,7 +55,8 @@ class ViExternalEditor:  # noqa: D101, no docstring: __doc__ stays None
         return filename
 
     def file_open(self, filename: str, mode: str) -> IO[str]:
-        return open(filename, mode)
+        # Reading, utf-8-sig drops the mark which some editors write at the start.
+        return open(filename, mode, encoding="utf-8" if mode == "w" else "utf-8-sig")
 
     def file_remove(self, filename: str) -> None:
         os.remove(filename)

@@ -203,6 +203,9 @@ Fixed
 * **The vi command v** works when the path of the temporary folder has a space or
   a sign such as ``&``, and when ``EDITOR`` is such a path without quotes.
   ``EDITOR`` may still have arguments, such as ``code --wait``.
+* **The vi command v and any character**: the text goes to the editor in UTF-8.
+  A character outside the code page of Windows made the command fail with a
+  ``UnicodeEncodeError``, and the line was lost.
 
 Versions
 --------
