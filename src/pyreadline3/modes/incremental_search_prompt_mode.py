@@ -16,6 +16,7 @@ from __future__ import annotations
 # ruff: noqa: D400, UP031
 import typing
 
+from ..errors import LeaveModeTryNext as _LeaveModeTryNext
 from ..lineeditor import Point
 from ..logger import log
 from . import next_key
@@ -44,7 +45,9 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
     prompt: str | bytes
     # What it keeps while the prompt is open.
     subsearch_fun: Callable[[str], str]
+    subsearch_old_cursor: int
     subsearch_old_line: str
+    subsearch_old_point: int
     subsearch_oldprompt: str | bytes
     subsearch_query: str
     line: str
@@ -66,6 +69,7 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
                 fwdtuples.append(ktuple)
 
         log("IncrementalSearchPromptMode %s %s" % (keyinfo, keytuple))
+        control_key = keyinfo.char.lower() if keyinfo.control else ""
         if keyinfo.key_name == "backspace":
             self.subsearch_query = self.subsearch_query[:-1]
             if len(self.subsearch_query) > 0:
@@ -73,14 +77,17 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
             else:
                 self._bell()
                 self.line = self.subsearch_old_line  # nothing to search for
-        elif keyinfo.key_name in ["return", "escape"]:
-            self._bell()
-            self.prompt = self.subsearch_oldprompt
+        elif keyinfo.key_name == "escape" or control_key == "j":
+            self._leave_incremental_search()
             self.process_keyevent_queue = self.process_keyevent_queue[:-1]
-            self._history.history_cursor = len(self._history.history)
-            if keyinfo.key_name == "escape":
-                self.l_buffer.set_line(self.subsearch_old_line)
-            return True
+            return False
+        elif control_key == "g":
+            self._bell()
+            self._history.history_cursor = self.subsearch_old_cursor
+            self.l_buffer.set_line(self.subsearch_old_line, self.subsearch_old_point)
+            self._leave_incremental_search()
+            self.process_keyevent_queue = self.process_keyevent_queue[:-1]
+            return False
         elif keytuple in revtuples:
             self.subsearch_fun = self._history.reverse_search_history
             self.subsearch_prompt = "reverse-i-search%d`%s': "
@@ -92,13 +99,19 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
         elif next_key.typed_text(keyinfo):
             self.subsearch_query += next_key.typed_text(keyinfo)
             self._search_again()
-        else:
-            pass
+        elif keytuple in self.key_dispatch:
+            self._leave_incremental_search()
+            raise _LeaveModeTryNext  # the key runs its command on the line found
         self.prompt = self.subsearch_prompt % (
             self._history.history_cursor,
             self.subsearch_query,
         )
         self.l_buffer.set_line(self.line)
+
+    def _leave_incremental_search(self) -> None:
+        """Go on editing the line which is shown, where undo can come back to."""
+        self.prompt = self.subsearch_oldprompt
+        self.l_buffer.push_undo()
 
     def _search_again(self) -> None:
         """Show the line found, or stay on the one which is shown."""
@@ -116,6 +129,10 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
         self.subsearch_query = ""
         self.subsearch_fun = searchfun
         self.subsearch_old_line = self.l_buffer.get_line_text()
+        self.subsearch_old_point = self.l_buffer.point
+        self.subsearch_old_cursor = self._history.history_cursor
+        self._history.keep_typed_line(self.l_buffer)
+        self.l_buffer.selection_mark = -1
 
         queue = self.process_keyevent_queue
         queue.append(self._process_incremental_search_keyevent)

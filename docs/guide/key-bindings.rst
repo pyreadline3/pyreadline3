@@ -84,7 +84,10 @@ History
    * - :kbd:`Alt-<`, :kbd:`Alt->`
      - ``beginning_of_history``, ``end_of_history``
    * - :kbd:`Ctrl-R`
-     - ``reverse_search_history``: incremental search, backward
+     - ``reverse_search_history``: incremental search, backward.
+       :kbd:`Return` accepts the line found, :kbd:`Escape` and any key with
+       a command go on editing it, and :kbd:`Ctrl-G` gives the line before the
+       search back.
    * - :kbd:`Ctrl-S`, :kbd:`Ctrl-Shift-R`
      - ``forward_search_history``: incremental search, forward
    * - :kbd:`Alt-P`, :kbd:`Alt-N`

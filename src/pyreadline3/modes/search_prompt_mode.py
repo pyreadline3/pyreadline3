@@ -53,10 +53,11 @@ class SearchPromptMode:  # noqa: D101, no docstring: __doc__ stays None
         keytuple = keyinfo.tuple()
         log("SearchPromptMode %s %s" % (keyinfo, keytuple))
         history = self._history
+        aborted = keyinfo.control and keyinfo.char.lower() == "g"
 
         if keyinfo.key_name == "backspace":
             self.non_inc_query = self.non_inc_query[:-1]
-        elif keyinfo.key_name in ["return", "escape"]:
+        elif keyinfo.key_name in ["return", "escape"] or aborted:
             if keyinfo.key_name == "return":
                 self.non_inc_query = self.non_inc_query or self.non_inc_last_query
                 self.non_inc_last_query = self.non_inc_query

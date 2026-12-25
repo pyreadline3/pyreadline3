@@ -28,12 +28,15 @@ def test_incremental_search_return_accepts_the_match_and_restores_prompt() -> No
     assert mode._history.history_cursor == len(mode._history.history)
 
 
-def test_incremental_search_escape_restores_the_original_line() -> None:
-    mode = with_history("one", "two")
+def test_incremental_search_control_g_restores_the_original_line() -> None:
+    mode = with_history("one", "two", "three", text="tdraft")
+    mode.l_buffer.point = 1
     press(mode, "Control-r")
-    type_text(mode, "tw")
-    press(mode, "Escape")
-    assert line_of(mode) == ""
+    type_text(mode, "w")
+    assert line_of(mode) == "two"
+    assert press(mode, "Control-g") is False
+    assert (line_of(mode), mode.l_buffer.point) == ("tdraft", 1)
+    assert (mode.prompt, mode._history.history_cursor) == (">>> ", 3)
     mode.rlobj._bell.assert_called()  # type: ignore[attr-defined]
 
 
@@ -159,3 +162,43 @@ def test_repeated_non_incremental_search_goes_on_to_every_match() -> None:
     assert seen == ["tw3", "tw2", "tw1"]
     press(mode, "Alt->")
     assert line_of(mode) == "draft"
+
+
+@pytest.mark.parametrize("key", ["Escape", "Control-j"])
+def test_incremental_search_can_be_left_to_edit_the_line_found(key: str) -> None:
+    mode = with_history("one", "two", "three")
+    press(mode, "Control-r")
+    type_text(mode, "tw")
+    assert press(mode, key) is False
+    assert (line_of(mode), mode.prompt) == ("two", ">>> ")
+    type_text(mode, "x")
+    assert line_of(mode) == "twox"
+    press(mode, "Control-z")
+    assert line_of(mode) == "two"
+    press(mode, "Control-n", "Control-n")
+    assert line_of(mode) == ""
+
+
+@pytest.mark.parametrize(
+    ("key", "expected"),
+    [("Left", ("two", 2)), ("BackSpace", None), ("Home", ("two", 0))],
+)
+def test_a_key_with_a_command_leaves_the_incremental_search(
+    key: str, expected: "tuple[str, int] | None"
+) -> None:
+    mode = with_history("one", "two")
+    press(mode, "Control-r")
+    type_text(mode, "tw")
+    press(mode, key)
+    if expected is None:  # Backspace shortens the text searched for
+        assert mode.subsearch_query == "t"
+    else:
+        assert (line_of(mode), mode.l_buffer.point) == expected
+        assert mode.prompt == ">>> "
+
+
+def test_control_g_leaves_the_non_incremental_search() -> None:
+    mode = with_history("one", "two", text="draft")
+    non_incremental(mode, "Alt-p", "tw")
+    press(mode, "Control-g")
+    assert (line_of(mode), mode.prompt) == ("draft", ">>> ")
