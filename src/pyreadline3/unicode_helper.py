@@ -7,7 +7,7 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 import sys
-from typing import Iterable, Union
+from typing import Any, Iterable, List, Union
 
 __all__ = ["biter", "ensure_str", "ensure_unicode"]
 
@@ -52,7 +52,7 @@ def ensure_str(text: Union[str, bytes]) -> bytes:
     return text
 
 
-def biter(text: bytes) -> Iterable[bytes]:
+def biter(text: Union[str, List[str], bytes]) -> Iterable[Any]:
     if isinstance(text, bytes):
         return (s.to_bytes(1, "big") for s in text)
 

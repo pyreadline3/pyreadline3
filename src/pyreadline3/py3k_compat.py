@@ -9,7 +9,7 @@ is_ironpython = "IronPython" in sys.version
 
 
 def is_callable(x: Any) -> bool:
-    return isinstance(x, Callable)
+    return isinstance(x, Callable)  # type: ignore[arg-type]
 
 
 def execfile(
