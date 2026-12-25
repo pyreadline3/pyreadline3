@@ -107,35 +107,42 @@
   "pyreadline3.console.ansi_state": {
     "AnsiState": "pyreadline3.console.ansi.AnsiState"
   },
+  "pyreadline3.console.char_info": {
+    "CHAR_INFO": "pyreadline3.console.console.CHAR_INFO",
+    "CHAR_UNION": "pyreadline3.console.console.CHAR_UNION"
+  },
+  "pyreadline3.console.char_union": {
+    "CHAR_UNION": "pyreadline3.console.console.CHAR_UNION"
+  },
   "pyreadline3.console.console": {
     "AnsiState": "pyreadline3.console.ansi.AnsiState",
     "AnsiWriter": "pyreadline3.console.ansi.AnsiWriter",
     "BLACK": "0",
-    "CHAR_INFO": "pyreadline3.console.console.CHAR_INFO",
-    "CHAR_UNION": "pyreadline3.console.console.CHAR_UNION",
-    "CONSOLE_CURSOR_INFO": "pyreadline3.console.console.CONSOLE_CURSOR_INFO",
-    "CONSOLE_SCREEN_BUFFER_INFO": "pyreadline3.console.console.CONSOLE_SCREEN_BUFFER_INFO",
-    "COORD": "pyreadline3.console.console.COORD",
+    "CHAR_INFO": "pyreadline3.console.console.CHAR_INFO (deprecated, now in pyreadline3.console)",
+    "CHAR_UNION": "pyreadline3.console.console.CHAR_UNION (deprecated, now in pyreadline3.console)",
+    "CONSOLE_CURSOR_INFO": "pyreadline3.console.console.CONSOLE_CURSOR_INFO (deprecated, now in pyreadline3.console)",
+    "CONSOLE_SCREEN_BUFFER_INFO": "pyreadline3.console.console.CONSOLE_SCREEN_BUFFER_INFO (deprecated, now in pyreadline3.console)",
+    "COORD": "pyreadline3.console.console.COORD (deprecated, now in pyreadline3.console)",
     "Console": "pyreadline3.console.console.Console",
     "ENABLE_MOUSE_INPUT": "16",
     "ENABLE_PROCESSED_INPUT": "1",
     "ENABLE_WINDOW_INPUT": "8",
     "Event": "pyreadline3.console.event.Event",
     "FOCUS_EVENT": "16",
-    "FOCUS_EVENT_RECORD": "pyreadline3.console.console.FOCUS_EVENT_RECORD",
+    "FOCUS_EVENT_RECORD": "pyreadline3.console.console.FOCUS_EVENT_RECORD (deprecated, now in pyreadline3.console)",
     "GENERIC_READ": "2147483648",
     "GENERIC_WRITE": "1073741824",
-    "INPUT_RECORD": "pyreadline3.console.console.INPUT_RECORD",
-    "INPUT_UNION": "pyreadline3.console.console.INPUT_UNION",
+    "INPUT_RECORD": "pyreadline3.console.console.INPUT_RECORD (deprecated, now in pyreadline3.console)",
+    "INPUT_UNION": "pyreadline3.console.console.INPUT_UNION (deprecated, now in pyreadline3.console)",
     "KEY_EVENT": "1",
-    "KEY_EVENT_RECORD": "pyreadline3.console.console.KEY_EVENT_RECORD",
+    "KEY_EVENT_RECORD": "pyreadline3.console.console.KEY_EVENT_RECORD (deprecated, now in pyreadline3.console)",
     "KeyPress": "pyreadline3.keysyms.key_press.KeyPress",
     "MENU_EVENT": "8",
-    "MENU_EVENT_RECORD": "pyreadline3.console.console.MENU_EVENT_RECORD",
+    "MENU_EVENT_RECORD": "pyreadline3.console.console.MENU_EVENT_RECORD (deprecated, now in pyreadline3.console)",
     "MOUSE_EVENT": "2",
-    "MOUSE_EVENT_RECORD": "pyreadline3.console.console.MOUSE_EVENT_RECORD",
+    "MOUSE_EVENT_RECORD": "pyreadline3.console.console.MOUSE_EVENT_RECORD (deprecated, now in pyreadline3.console)",
     "MOUSE_MOVED": "1",
-    "SMALL_RECT": "pyreadline3.console.console.SMALL_RECT",
+    "SMALL_RECT": "pyreadline3.console.console.SMALL_RECT (deprecated, now in pyreadline3.console)",
     "STD_INPUT_HANDLE": "-10",
     "STD_OUTPUT_HANDLE": "-11",
     "VK_CONTROL": "17",
@@ -143,7 +150,7 @@
     "VK_SHIFT": "16",
     "WHITE": "7",
     "WINDOW_BUFFER_SIZE_EVENT": "4",
-    "WINDOW_BUFFER_SIZE_RECORD": "pyreadline3.console.console.WINDOW_BUFFER_SIZE_RECORD",
+    "WINDOW_BUFFER_SIZE_RECORD": "pyreadline3.console.console.WINDOW_BUFFER_SIZE_RECORD (deprecated, now in pyreadline3.console)",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str",
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
     "event": "pyreadline3.console.console.event",
@@ -174,15 +181,59 @@
     "FOREGROUND_INTENSITY": "8",
     "FOREGROUND_RED": "4"
   },
+  "pyreadline3.console.console_cursor_info": {
+    "CONSOLE_CURSOR_INFO": "pyreadline3.console.console.CONSOLE_CURSOR_INFO"
+  },
+  "pyreadline3.console.console_screen_buffer_info": {
+    "CONSOLE_SCREEN_BUFFER_INFO": "pyreadline3.console.console.CONSOLE_SCREEN_BUFFER_INFO",
+    "COORD": "pyreadline3.console.console.COORD",
+    "SMALL_RECT": "pyreadline3.console.console.SMALL_RECT"
+  },
   "pyreadline3.console.consolebase": {
     "baseconsole": "pyreadline3.console.consolebase.baseconsole"
+  },
+  "pyreadline3.console.coord": {
+    "COORD": "pyreadline3.console.console.COORD"
   },
   "pyreadline3.console.event": {
     "Event": "pyreadline3.console.event.Event"
   },
+  "pyreadline3.console.focus_event_record": {
+    "FOCUS_EVENT_RECORD": "pyreadline3.console.console.FOCUS_EVENT_RECORD"
+  },
+  "pyreadline3.console.input_record": {
+    "INPUT_RECORD": "pyreadline3.console.console.INPUT_RECORD",
+    "INPUT_UNION": "pyreadline3.console.console.INPUT_UNION"
+  },
+  "pyreadline3.console.input_union": {
+    "FOCUS_EVENT_RECORD": "pyreadline3.console.console.FOCUS_EVENT_RECORD",
+    "INPUT_UNION": "pyreadline3.console.console.INPUT_UNION",
+    "KEY_EVENT_RECORD": "pyreadline3.console.console.KEY_EVENT_RECORD",
+    "MENU_EVENT_RECORD": "pyreadline3.console.console.MENU_EVENT_RECORD",
+    "MOUSE_EVENT_RECORD": "pyreadline3.console.console.MOUSE_EVENT_RECORD",
+    "WINDOW_BUFFER_SIZE_RECORD": "pyreadline3.console.console.WINDOW_BUFFER_SIZE_RECORD"
+  },
+  "pyreadline3.console.key_event_record": {
+    "CHAR_UNION": "pyreadline3.console.console.CHAR_UNION",
+    "KEY_EVENT_RECORD": "pyreadline3.console.console.KEY_EVENT_RECORD"
+  },
+  "pyreadline3.console.menu_event_record": {
+    "MENU_EVENT_RECORD": "pyreadline3.console.console.MENU_EVENT_RECORD"
+  },
   "pyreadline3.console.mock_console": {
     "MockConsole": "pyreadline3.rlmain.MockConsole",
     "MockConsoleError": "pyreadline3.rlmain.MockConsoleError"
+  },
+  "pyreadline3.console.mouse_event_record": {
+    "COORD": "pyreadline3.console.console.COORD",
+    "MOUSE_EVENT_RECORD": "pyreadline3.console.console.MOUSE_EVENT_RECORD"
+  },
+  "pyreadline3.console.small_rect": {
+    "SMALL_RECT": "pyreadline3.console.console.SMALL_RECT"
+  },
+  "pyreadline3.console.window_buffer_size_record": {
+    "COORD": "pyreadline3.console.console.COORD",
+    "WINDOW_BUFFER_SIZE_RECORD": "pyreadline3.console.console.WINDOW_BUFFER_SIZE_RECORD"
   },
   "pyreadline3.error": {
     "GetSetError": "pyreadline3.error.GetSetError (deprecated, now in pyreadline3.errors)",

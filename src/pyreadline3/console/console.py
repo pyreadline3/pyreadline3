@@ -8,7 +8,7 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-from .event import Event as Event
+from .event import Event
 
 """Cursor control and color for the Windows console.
 
@@ -21,8 +21,10 @@ import os
 import re
 import sys
 import traceback
+import typing
 
 from .. import unicode_helper
+from .._moved import moved_names as _moved_names
 from ..keysyms import KeyPress, make_key_press
 from ..logger import log
 from ..unicode_helper import ensure_str, ensure_unicode
@@ -69,87 +71,52 @@ GENERIC_WRITE = 0x40000000
 # Windows structures we'll need later
 
 
-class COORD(Structure):
-    _fields_ = [("X", c_short), ("Y", c_short)]
+from .char_info import CHAR_INFO as _CHAR_INFO
+from .console_cursor_info import CONSOLE_CURSOR_INFO as _CONSOLE_CURSOR_INFO
+from .console_screen_buffer_info import (
+    CONSOLE_SCREEN_BUFFER_INFO as _CONSOLE_SCREEN_BUFFER_INFO,
+)
+from .input_record import INPUT_RECORD as _INPUT_RECORD
+from .small_rect import SMALL_RECT as _SMALL_RECT
 
+_MOVED = {
+    "COORD": "pyreadline3.console",
+    "SMALL_RECT": "pyreadline3.console",
+    "CONSOLE_SCREEN_BUFFER_INFO": "pyreadline3.console",
+    "CHAR_UNION": "pyreadline3.console",
+    "CHAR_INFO": "pyreadline3.console",
+    "KEY_EVENT_RECORD": "pyreadline3.console",
+    "MOUSE_EVENT_RECORD": "pyreadline3.console",
+    "WINDOW_BUFFER_SIZE_RECORD": "pyreadline3.console",
+    "MENU_EVENT_RECORD": "pyreadline3.console",
+    "FOCUS_EVENT_RECORD": "pyreadline3.console",
+    "INPUT_UNION": "pyreadline3.console",
+    "INPUT_RECORD": "pyreadline3.console",
+    "CONSOLE_CURSOR_INFO": "pyreadline3.console",
+}
 
-class SMALL_RECT(Structure):
-    _fields_ = [
-        ("Left", c_short),
-        ("Top", c_short),
-        ("Right", c_short),
-        ("Bottom", c_short),
-    ]
-
-
-class CONSOLE_SCREEN_BUFFER_INFO(Structure):
-    _fields_ = [
-        ("dwSize", COORD),
-        ("dwCursorPosition", COORD),
-        ("wAttributes", c_short),
-        ("srWindow", SMALL_RECT),
-        ("dwMaximumWindowSize", COORD),
-    ]
-
-
-class CHAR_UNION(Union):
-    _fields_ = [("UnicodeChar", c_wchar), ("AsciiChar", c_char)]
-
-
-class CHAR_INFO(Structure):
-    _fields_ = [("Char", CHAR_UNION), ("Attributes", c_short)]
-
-
-class KEY_EVENT_RECORD(Structure):
-    _fields_ = [
-        ("bKeyDown", c_byte),
-        ("pad2", c_byte),
-        ("pad1", c_short),
-        ("wRepeatCount", c_short),
-        ("wVirtualKeyCode", c_short),
-        ("wVirtualScanCode", c_short),
-        ("uChar", CHAR_UNION),
-        ("dwControlKeyState", c_int),
-    ]
-
-
-class MOUSE_EVENT_RECORD(Structure):
-    _fields_ = [
-        ("dwMousePosition", COORD),
-        ("dwButtonState", c_int),
-        ("dwControlKeyState", c_int),
-        ("dwEventFlags", c_int),
-    ]
-
-
-class WINDOW_BUFFER_SIZE_RECORD(Structure):
-    _fields_ = [("dwSize", COORD)]
-
-
-class MENU_EVENT_RECORD(Structure):
-    _fields_ = [("dwCommandId", c_uint)]
-
-
-class FOCUS_EVENT_RECORD(Structure):
-    _fields_ = [("bSetFocus", c_byte)]
-
-
-class INPUT_UNION(Union):
-    _fields_ = [
-        ("KeyEvent", KEY_EVENT_RECORD),
-        ("MouseEvent", MOUSE_EVENT_RECORD),
-        ("WindowBufferSizeEvent", WINDOW_BUFFER_SIZE_RECORD),
-        ("MenuEvent", MENU_EVENT_RECORD),
-        ("FocusEvent", FOCUS_EVENT_RECORD),
-    ]
-
-
-class INPUT_RECORD(Structure):
-    _fields_ = [("EventType", c_short), ("Event", INPUT_UNION)]
-
-
-class CONSOLE_CURSOR_INFO(Structure):
-    _fields_ = [("dwSize", c_int), ("bVisible", c_byte)]
+if typing.TYPE_CHECKING:
+    from .char_info import CHAR_INFO as CHAR_INFO
+    from .char_union import CHAR_UNION as CHAR_UNION
+    from .console_cursor_info import CONSOLE_CURSOR_INFO as CONSOLE_CURSOR_INFO
+    from .console_screen_buffer_info import (
+        CONSOLE_SCREEN_BUFFER_INFO as CONSOLE_SCREEN_BUFFER_INFO,
+    )
+    from .coord import COORD as COORD
+    from .focus_event_record import FOCUS_EVENT_RECORD as FOCUS_EVENT_RECORD
+    from .input_record import INPUT_RECORD as INPUT_RECORD
+    from .input_union import INPUT_UNION as INPUT_UNION
+    from .key_event_record import KEY_EVENT_RECORD as KEY_EVENT_RECORD
+    from .menu_event_record import MENU_EVENT_RECORD as MENU_EVENT_RECORD
+    from .mouse_event_record import MOUSE_EVENT_RECORD as MOUSE_EVENT_RECORD
+    from .small_rect import SMALL_RECT as SMALL_RECT
+    from .window_buffer_size_record import (
+        WINDOW_BUFFER_SIZE_RECORD as WINDOW_BUFFER_SIZE_RECORD,
+    )
+else:
+    # The star import of ctypes.wintypes above brought its own SMALL_RECT.
+    globals().pop("SMALL_RECT", None)
+    __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
 
 # I didn't want to have to individually import these so I made a list, they are
@@ -223,7 +190,7 @@ class Console(object):
         self.inmode = DWORD(0)
         self.GetConsoleMode(self.hin, byref(self.inmode))
         self.SetConsoleMode(self.hin, 0xF)
-        info = CONSOLE_SCREEN_BUFFER_INFO()
+        info = _CONSOLE_SCREEN_BUFFER_INFO()
         self.GetConsoleScreenBufferInfo(self.hout, byref(info))
         self.attr = info.wAttributes
         self.saveattr = info.wAttributes  # remember the initial colors
@@ -256,7 +223,7 @@ class Console(object):
         self.FreeConsole()
 
     def _get_top_bot(self):
-        info = CONSOLE_SCREEN_BUFFER_INFO()
+        info = _CONSOLE_SCREEN_BUFFER_INFO()
         self.GetConsoleScreenBufferInfo(self.hout, byref(info))
         rect = info.srWindow
         top = rect.Top
@@ -267,7 +234,7 @@ class Console(object):
         """Return a long with x and y packed inside,
         also handle negative x and y."""
         if x < 0 or y < 0:
-            info = CONSOLE_SCREEN_BUFFER_INFO()
+            info = _CONSOLE_SCREEN_BUFFER_INFO()
             self.GetConsoleScreenBufferInfo(self.hout, byref(info))
             if x < 0:
                 x = info.srWindow.Right - x
@@ -280,7 +247,7 @@ class Console(object):
     def pos(self, x=None, y=None):
         """Move or query the window cursor."""
         if x is None:
-            info = CONSOLE_SCREEN_BUFFER_INFO()
+            info = _CONSOLE_SCREEN_BUFFER_INFO()
             self.GetConsoleScreenBufferInfo(self.hout, byref(info))
             return (info.dwCursorPosition.X, info.dwCursorPosition.Y)
         else:
@@ -439,7 +406,7 @@ class Console(object):
             attr = self.attr
         if len(fill) != 1:
             raise ValueError
-        info = CONSOLE_SCREEN_BUFFER_INFO()
+        info = _CONSOLE_SCREEN_BUFFER_INFO()
         self.GetConsoleScreenBufferInfo(self.hout, byref(info))
         if info.dwCursorPosition.X != 0 or info.dwCursorPosition.Y != 0:
             self.SetConsoleCursorPosition(self.hout, self.fixcoord(0, 0))
@@ -492,9 +459,9 @@ class Console(object):
         if attr is None:
             attr = self.attr
         x0, y0, x1, y1 = rect
-        source = SMALL_RECT(x0, y0, x1 - 1, y1 - 1)
+        source = _SMALL_RECT(x0, y0, x1 - 1, y1 - 1)
         dest = self.fixcoord(x0 + dx, y0 + dy)
-        style = CHAR_INFO()
+        style = _CHAR_INFO()
         style.Char.AsciiChar = ensure_str(fill[0])
         style.Attributes = attr
 
@@ -504,7 +471,7 @@ class Console(object):
 
     def scroll_window(self, lines):
         """Scroll the window by the indicated number of lines."""
-        info = CONSOLE_SCREEN_BUFFER_INFO()
+        info = _CONSOLE_SCREEN_BUFFER_INFO()
         self.GetConsoleScreenBufferInfo(self.hout, byref(info))
         rect = info.srWindow
         log("sw: rtop=%d rbot=%d" % (rect.Top, rect.Bottom))
@@ -519,7 +486,7 @@ class Console(object):
             bot = maxbot
             top = bot - h
 
-        nrect = SMALL_RECT()
+        nrect = _SMALL_RECT()
         nrect.Top = top
         nrect.Bottom = bot
         nrect.Left = rect.Left
@@ -532,7 +499,7 @@ class Console(object):
         """Get next event from queue."""
         inputHookFunc = c_void_p.from_address(self.inputHookPtr).value
 
-        Cevent = INPUT_RECORD()
+        Cevent = _INPUT_RECORD()
         count = DWORD(0)
         while True:
             event_count = DWORD(0)
@@ -566,7 +533,7 @@ class Console(object):
     def getchar(self):
         """Get next character from queue."""
 
-        Cevent = INPUT_RECORD()
+        Cevent = _INPUT_RECORD()
         count = DWORD(0)
         while True:
             status = self.ReadConsoleInputW(self.hin, byref(Cevent), 1, byref(count))
@@ -583,7 +550,7 @@ class Console(object):
 
     def peek(self):
         """Check event queue."""
-        Cevent = INPUT_RECORD()
+        Cevent = _INPUT_RECORD()
         count = DWORD(0)
         status = self.PeekConsoleInputW(self.hin, byref(Cevent), 1, byref(count))
         if status and count == 1:
@@ -601,7 +568,7 @@ class Console(object):
 
     def size(self, width=None, height=None):
         """Set/get window size."""
-        info = CONSOLE_SCREEN_BUFFER_INFO()
+        info = _CONSOLE_SCREEN_BUFFER_INFO()
         status = self.GetConsoleScreenBufferInfo(self.hout, byref(info))
         if not status:
             return None
@@ -618,7 +585,7 @@ class Console(object):
 
     def cursor(self, visible=None, size=None):
         """Set cursor on or off."""
-        info = CONSOLE_CURSOR_INFO()
+        info = _CONSOLE_CURSOR_INFO()
         if self.GetConsoleCursorInfo(self.hout, byref(info)):
             if visible is not None:
                 info.bVisible = visible
