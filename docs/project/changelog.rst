@@ -9,26 +9,7 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
-Fixed
-~~~~~
-
-* **Security**: the vi command ``v``, which edits the line in an external
-  editor, creates its temporary file at once with ``tempfile.mkstemp``. It
-  only chose a free name before, which another program could take first.
-* **Processor time**: waiting for a key no longer keeps a core busy, as it did
-  since 3.5.6. A key still ends the wait at once, and Python gets control back
-  every 50 ms, so :kbd:`Ctrl+C` still interrupts at once and an input hook such
-  as that of ``tkinter`` still runs, see :issue:`47`.
-* **Input from NUL**: ``input()`` raises ``EOFError`` at once, as Python does
-  without ``readline``, when the standard input is ``NUL``, as in
-  ``python script.py < NUL``. It waited for ever.
-* **Scrollback**: no line of output is lost any more when the prompt reaches
-  the bottom of the window. Each time the window scrolled to keep a free line
-  below the prompt, its top line was dropped instead of moving to the
-  scrollback, see :issue:`40`.
-* :kbd:`Ctrl+L` redraws the prompt and the line at the top of the cleared
-  screen, as GNU readline does. It drew them where they were before, so typing
-  went on at the bottom of an empty window, see :issue:`43`.
+Nothing yet.
 
 Versions
 --------

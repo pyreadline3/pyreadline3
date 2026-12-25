@@ -17,8 +17,9 @@ Order of the releases
    release stays for them.
 3. **5.0**: the old places of the classes which moved in 4.0 are removed, see
    :doc:`migration-5.0`.
-4. **5.x**: the bug fixes, after the breaks of the API. Their pull requests
-   wait until then.
+4. **5.0.x**: the fixes which already have pull requests, in groups, with a
+   release after each group.
+5. **5.1**: the fixes of the bugs which were found later.
 
 Bugs
 ----
