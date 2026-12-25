@@ -13,7 +13,8 @@ them in your code before you update, turn the warnings into errors::
 
 Every new import below works in the last 3.x release too, so code can change
 first and update later. The two classes with a new name are the exception:
-``ViList`` and ``ConsoleEvent`` exist only since 4.0. ``pyreadline3.errors`` exists since 3.6.0.
+``ViList`` and ``ConsoleEvent`` exist only since 4.0. ``pyreadline3.errors``
+exists since 3.6.0.
 
 Version 4.0 needs Python 3.11 or newer. On an older Python, ``pip`` installs
 3.8.1.
@@ -65,8 +66,9 @@ Classes which have a new name
 -----------------------------
 
 * ``vi_list`` of ``pyreadline3.modes.vi_list`` is ``ViList``.
-* ``event`` of ``pyreadline3.console.console`` is ``ConsoleEvent``, and so it
-  is in ``pyreadline3.console``. There, ``pyreadline3.console.event`` is now
+* ``event`` of ``pyreadline3.console.console`` is ``ConsoleEvent`` of
+  ``pyreadline3.console.console_event``. ``pyreadline3.console`` gives it
+  under the new name too. There, ``pyreadline3.console.event`` is now
   the module with the base class ``Event``, no longer the class.
 
 Modules which have a new name

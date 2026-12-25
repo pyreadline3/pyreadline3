@@ -49,7 +49,7 @@
     "CONSOLE_SCREEN_BUFFER_INFO": "pyreadline3.console.console_screen_buffer_info.CONSOLE_SCREEN_BUFFER_INFO",
     "COORD": "pyreadline3.console.coord.COORD",
     "Console": "pyreadline3.console.console.Console",
-    "ConsoleEvent": "pyreadline3.console.console.ConsoleEvent",
+    "ConsoleEvent": "pyreadline3.console.console_event.ConsoleEvent",
     "ENABLE_MOUSE_INPUT": "16",
     "ENABLE_PROCESSED_INPUT": "1",
     "ENABLE_WINDOW_INPUT": "8",
@@ -108,11 +108,10 @@
     "AnsiWriter": "pyreadline3.console.ansi_writer.AnsiWriter",
     "BLACK": "0",
     "Console": "pyreadline3.console.console.Console",
-    "ConsoleEvent": "pyreadline3.console.console.ConsoleEvent",
+    "ConsoleEvent": "pyreadline3.console.console_event.ConsoleEvent",
     "ENABLE_MOUSE_INPUT": "16",
     "ENABLE_PROCESSED_INPUT": "1",
     "ENABLE_WINDOW_INPUT": "8",
-    "Event": "pyreadline3.console.event.Event",
     "FOCUS_EVENT": "16",
     "GENERIC_READ": "2147483648",
     "GENERIC_WRITE": "1073741824",
@@ -142,6 +141,17 @@
   },
   "pyreadline3.console.console_cursor_info": {
     "CONSOLE_CURSOR_INFO": "pyreadline3.console.console_cursor_info.CONSOLE_CURSOR_INFO"
+  },
+  "pyreadline3.console.console_event": {
+    "ConsoleEvent": "pyreadline3.console.console_event.ConsoleEvent",
+    "Event": "pyreadline3.console.event.Event",
+    "FOCUS_EVENT": "16",
+    "KEY_EVENT": "1",
+    "MENU_EVENT": "8",
+    "MOUSE_EVENT": "2",
+    "MOUSE_MOVED": "1",
+    "WINDOW_BUFFER_SIZE_EVENT": "4",
+    "make_key_press": "pyreadline3.keysyms.keysyms.make_key_press"
   },
   "pyreadline3.console.console_screen_buffer_info": {
     "CONSOLE_SCREEN_BUFFER_INFO": "pyreadline3.console.console_screen_buffer_info.CONSOLE_SCREEN_BUFFER_INFO",

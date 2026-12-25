@@ -26,22 +26,15 @@ from .console import ENABLE_MOUSE_INPUT as ENABLE_MOUSE_INPUT
 from .console import ENABLE_PROCESSED_INPUT as ENABLE_PROCESSED_INPUT
 from .console import ENABLE_WINDOW_INPUT as ENABLE_WINDOW_INPUT
 from .console import FARPROC as FARPROC
-from .console import FOCUS_EVENT as FOCUS_EVENT
 from .console import GENERIC_READ as GENERIC_READ
 from .console import GENERIC_WRITE as GENERIC_WRITE
 from .console import HOOKFUNC23 as HOOKFUNC23
-from .console import KEY_EVENT as KEY_EVENT
-from .console import MENU_EVENT as MENU_EVENT
-from .console import MOUSE_EVENT as MOUSE_EVENT
-from .console import MOUSE_MOVED as MOUSE_MOVED
 from .console import STD_INPUT_HANDLE as STD_INPUT_HANDLE
 from .console import STD_OUTPUT_HANDLE as STD_OUTPUT_HANDLE
 from .console import VK_CONTROL as VK_CONTROL
 from .console import VK_MENU as VK_MENU
 from .console import VK_SHIFT as VK_SHIFT
 from .console import WHITE as WHITE
-from .console import WINDOW_BUFFER_SIZE_EVENT as WINDOW_BUFFER_SIZE_EVENT
-from .console import ConsoleEvent as ConsoleEvent
 from .console import VkKeyScan as VkKeyScan
 from .console import funcs as funcs
 from .console import getconsole as getconsole
@@ -51,6 +44,13 @@ from .console import nolog as log  # noqa: F401, this one writes nothing
 from .console import nolog as nolog
 from .console import split_block as split_block
 from .console_cursor_info import CONSOLE_CURSOR_INFO
+from .console_event import FOCUS_EVENT as FOCUS_EVENT
+from .console_event import KEY_EVENT as KEY_EVENT
+from .console_event import MENU_EVENT as MENU_EVENT
+from .console_event import MOUSE_EVENT as MOUSE_EVENT
+from .console_event import MOUSE_MOVED as MOUSE_MOVED
+from .console_event import WINDOW_BUFFER_SIZE_EVENT as WINDOW_BUFFER_SIZE_EVENT
+from .console_event import ConsoleEvent as ConsoleEvent
 from .console_screen_buffer_info import (
     CONSOLE_SCREEN_BUFFER_INFO as CONSOLE_SCREEN_BUFFER_INFO,
 )
