@@ -1,4 +1,11 @@
-__all__: "list[str]" = []
+from __future__ import annotations
+
+import typing
+
+if typing.TYPE_CHECKING:
+    from typing import Any
+
+__all__: list[str] = []
 
 # Not the interface, but star imports of pyreadline3.console.consolebase, the
 # old place of this module, gave them; 4.0 drops them.
@@ -10,24 +17,26 @@ class baseconsole(object):
     # from there. Keeping its old place keeps repr() and pickles unchanged.
     __module__ = "pyreadline3.console.consolebase"
 
-    def __init__(self):
+    def __init__(self) -> None:
         pass
 
-    def bell(self):
+    def bell(self) -> None:
         raise NotImplementedError
 
-    def pos(self, x=None, y=None):
+    def pos(self, x: int | None = None, y: int | None = None) -> Any:
         """Move or query the window cursor."""
         raise NotImplementedError
 
-    def size(self):
+    def size(self) -> Any:
         raise NotImplementedError
 
-    def rectangle(self, rect, attr=None, fill=" "):
+    def rectangle(
+        self, rect: tuple[int, int, int, int], attr: Any = None, fill: str = " "
+    ) -> None:
         """Fill Rectangle."""
         raise NotImplementedError
 
-    def write_scrolling(self, text, attr=None):
+    def write_scrolling(self, text: str | bytes, attr: Any = None) -> int:
         """write text at current cursor position while watching for scrolling.
 
         If the window scrolls because you are at the bottom of the screen
@@ -43,19 +52,19 @@ class baseconsole(object):
         """
         raise NotImplementedError
 
-    def getkeypress(self):
+    def getkeypress(self) -> Any:
         """Return next key press event from the queue, ignoring others."""
         raise NotImplementedError
 
-    def write(self, text):
+    def write(self, text: str | bytes) -> Any:
         raise NotImplementedError
 
-    def page(self, attr=None, fill=" "):
+    def page(self, attr: Any = None, fill: str = " ") -> None:
         """Fill the entire screen."""
         raise NotImplementedError
 
-    def isatty(self):
+    def isatty(self) -> bool:
         return True
 
-    def flush(self):
+    def flush(self) -> None:
         pass

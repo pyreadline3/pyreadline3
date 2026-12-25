@@ -248,24 +248,12 @@ module = "pyreadline3.console"
 disable_error_code = ["assignment"]
 
 [[tool.mypy.overrides]]
-module = "pyreadline3.console.ansi_writer"
-disable_error_code = ["no-untyped-call", "no-untyped-def", "unreachable"]
-
-[[tool.mypy.overrides]]
 module = "pyreadline3.console.console"
-disable_error_code = ["arg-type", "assignment", "attr-defined", "comparison-overlap", "misc", "name-defined", "no-untyped-call", "no-untyped-def", "unreachable"]
-
-[[tool.mypy.overrides]]
-module = "pyreadline3.console.baseconsole"
-disable_error_code = ["no-untyped-def"]
-
-[[tool.mypy.overrides]]
-module = "pyreadline3.console.event"
-disable_error_code = ["attr-defined", "no-untyped-def"]
+disable_error_code = ["attr-defined"]
 
 [[tool.mypy.overrides]]
 module = "pyreadline3.console.ironpython_console"
-disable_error_code = ["attr-defined", "import-not-found", "misc", "name-defined", "no-any-unimported", "no-untyped-call", "no-untyped-def"]
+disable_error_code = ["attr-defined", "import-not-found", "misc", "name-defined", "no-any-unimported"]
 
 [[tool.mypy.overrides]]
 module = "pyreadline3.get_doc"

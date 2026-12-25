@@ -1,11 +1,17 @@
 # -*- coding: ISO-8859-1 -*-
 
 
+from __future__ import annotations
+
 import os
 import re
 import sys
+import typing
 
 from .ansi_state import AnsiState as _AnsiState
+
+if typing.TYPE_CHECKING:
+    from .ansi_state import AnsiState
 
 __all__ = ["AnsiWriter"]
 
@@ -47,14 +53,16 @@ trtable = {
 class AnsiWriter(object):
     __module__ = _OLD_MODULE
 
-    def __init__(self, default=defaultstate):
+    def __init__(self, default: int | AnsiState = defaultstate) -> None:
         if isinstance(defaultstate, _AnsiState):
-            self.defaultstate = default
+            self.defaultstate: AnsiState = default  # type: ignore[assignment]
         else:
-            self.defaultstate = _AnsiState()
+            self.defaultstate = _AnsiState()  # type: ignore[unreachable]
             self.defaultstate.winattr = defaultstate
 
-    def write_color(self, text, attr=None):
+    def write_color(
+        self, text: str, attr: int | AnsiState | None = None
+    ) -> tuple[int, list[tuple[AnsiState, str]]]:
         """write text at current cursor position and interpret color escapes.
 
         return the number of characters written.
@@ -104,17 +112,21 @@ class AnsiWriter(object):
 
         return n, res
 
-    def parse_color(self, text, attr=None):
+    def parse_color(
+        self, text: str, attr: int | AnsiState | None = None
+    ) -> tuple[int, list[int]]:
         n, res = self.write_color(text, attr)
         return n, [attr.winattr for attr, text in res]
 
 
-def write_color(text, attr=None):
+def write_color(
+    text: str, attr: int | AnsiState | None = None
+) -> tuple[int, list[tuple[AnsiState, str]]]:
     a = AnsiWriter(defaultstate)
     return a.write_color(text, attr)
 
 
-def write_color_old(text, attr=None):
+def write_color_old(text: str, attr: int | None = None) -> list[tuple[str, str]]:
     """write text at current cursor position and interpret color escapes.
 
     return the number of characters written.

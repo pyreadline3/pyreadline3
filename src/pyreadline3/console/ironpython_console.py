@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #       Copyright (C) 2003-2006 Gary Bishop.
 #       Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
@@ -9,8 +8,11 @@
 # *****************************************************************************
 
 
+from __future__ import annotations
+
 import os
 import re
+import typing
 
 import IronPythonConsole
 import System
@@ -38,14 +40,14 @@ from .event import Event
 #    public class PythonCommandLine
 #    {
 #
-#
-#
 # primitive debug printing that won't interfere with the screen
 
 import sys
 
 import clr
 
+if typing.TYPE_CHECKING:
+    from .._types import Any, Callable, Rect
 __all__ = ["Console", "install_readline"]
 
 # fmt: off
@@ -105,7 +107,7 @@ winattr = {
 class Console(object):
     """Console driver for Windows."""
 
-    def __init__(self, newbuffer=0):
+    def __init__(self, newbuffer: int = 0) -> None:
         """Initialize the Console object.
 
         newbuffer=1 will allocate a new buffer so the old content will be restored
@@ -117,24 +119,24 @@ class Console(object):
         self.savebg = System.Console.BackgroundColor
         log("initial attr=%s" % self.attr)
 
-    def _get(self):
+    def _get(self) -> Any:
         top = System.Console.WindowTop
         log("WindowTop:%s" % top)
         return top
 
-    def _set(self, value):
+    def _set(self, value: object) -> None:
         top = System.Console.WindowTop
         log("Set WindowTop:old:%s,new:%s" % (top, value))
 
     WindowTop = property(_get, _set)
     del _get, _set
 
-    def __del__(self):
+    def __del__(self) -> None:
         """Cleanup the console when finished."""
         # I don't think this ever gets called
         pass
 
-    def pos(self, x=None, y=None):
+    def pos(self, x: int | None = None, y: int | None = None) -> Any:
         """Move or query the window cursor."""
         if x is not None:
             System.Console.CursorLeft = x
@@ -146,7 +148,7 @@ class Console(object):
             y = System.Console.CursorTop
         return x, y
 
-    def home(self):
+    def home(self) -> None:
         """Move to home."""
         self.pos(0, 0)
 
@@ -159,7 +161,7 @@ class Console(object):
     # than a normal character.
     motion_char_re = re.compile("([\n\r\t\010\007])")
 
-    def write_scrolling(self, text, attr=None):
+    def write_scrolling(self, text: str, attr: Any = None) -> Any:
         """write text at current cursor position while watching for scrolling.
 
         If the window scrolls because you are at the bottom of the screen
@@ -176,7 +178,6 @@ class Console(object):
         x, y = self.pos()
         w, h = self.size()
         scroll = 0  # the result
-
         # split the string into ordinary characters and funny characters
         chunks = self.motion_char_re.split(text)
         for chunk in chunks:
@@ -235,7 +236,7 @@ class Console(object):
         7 + 8: color.White,
     }
 
-    def write_color(self, text, attr=None):
+    def write_color(self, text: str, attr: Any = None) -> Any:
         """write text at current cursor position and interpret color escapes.
 
         return the number of characters written.
@@ -252,7 +253,6 @@ class Console(object):
             bg = self.trtable[(0x00F0 & attr) >> 4]
         except TypeError:
             fg = attr
-
         for chunk in chunks:
             m = self.escape_parts.match(chunk)
             if m:
@@ -264,7 +264,7 @@ class Console(object):
             System.Console.Write(chunk)
         return n
 
-    def write_plain(self, text, attr=None):
+    def write_plain(self, text: str, attr: Any = None) -> Any:
         """write text at current cursor position."""
         log('write("%s", %s)' % (text, attr))
         if attr is None:
@@ -276,7 +276,7 @@ class Console(object):
 
     if "EMACS" in os.environ:
 
-        def write_color(self, text, attr=None):
+        def write_color(self, text: str, attr: Any = None) -> Any:
             junk = c_int(0)
             self.WriteFile(self.hout, text, len(text), byref(junk), None)
             return len(text)
@@ -284,28 +284,26 @@ class Console(object):
         write_plain = write_color
 
     # make this class look like a file object
-    def write(self, text):
+    def write(self, text: str) -> Any:
         log('write("%s")' % text)
         return self.write_color(text)
 
-    # write = write_scrolling
-
-    def isatty(self):
+    def isatty(self) -> bool:
         return True
 
-    def flush(self):
+    def flush(self) -> None:
         pass
 
-    def page(self, attr=None, fill=" "):
+    def page(self, attr: Any = None, fill: str = " ") -> None:
         """Fill the entire screen."""
         System.Console.Clear()
 
-    def text(self, x, y, text, attr=None):
+    def text(self, x: int, y: int, text: str, attr: Any = None) -> None:
         """Write text at the given position."""
         self.pos(x, y)
         self.write_color(text, attr)
 
-    def clear_to_end_of_window(self):
+    def clear_to_end_of_window(self) -> None:
         oldtop = self.WindowTop
         lastline = self.WindowTop + System.Console.WindowHeight
         pos = self.pos()
@@ -315,11 +313,10 @@ class Console(object):
         self.pos(*pos)
         self.WindowTop = oldtop
 
-    def rectangle(self, rect, attr=None, fill=" "):
+    def rectangle(self, rect: Rect, attr: Any = None, fill: str = " ") -> None:
         """Fill Rectangle."""
         oldtop = self.WindowTop
         oldpos = self.pos()
-        # raise NotImplementedError
         x0, y0, x1, y1 = rect
         if attr is None:
             attr = self.attr
@@ -332,11 +329,13 @@ class Console(object):
             self.write_color(rowfill, attr)
         self.pos(*oldpos)
 
-    def scroll(self, rect, dx, dy, attr=None, fill=" "):
+    def scroll(
+        self, rect: Rect, dx: int, dy: int, attr: Any = None, fill: str = " "
+    ) -> Any:
         """Scroll a rectangle."""
         raise NotImplementedError
 
-    def scroll_window(self, lines):
+    def scroll_window(self, lines: int) -> None:
         """Scroll the window by the indicated number of lines."""
         top = self.WindowTop + lines
         if top < 0:
@@ -345,7 +344,7 @@ class Console(object):
             top = System.Console.BufferHeight
         self.WindowTop = top
 
-    def getkeypress(self):
+    def getkeypress(self) -> Any:
         """Return next key press event from the queue, ignoring others."""
         ck = System.ConsoleKey
         while True:
@@ -360,34 +359,35 @@ class Console(object):
             else:
                 return event(self, e)
 
-    def title(self, txt=None):
+    def title(self, txt: str | None = None) -> Any:
         """Set/get title."""
         if txt:
             System.Console.Title = txt
         else:
             return System.Console.Title
 
-    def size(self, width=None, height=None):
+    def size(self, width: int | None = None, height: int | None = None) -> Any:
         """Set/get window size."""
         sc = System.Console
         if width is not None and height is not None:
             sc.BufferWidth, sc.BufferHeight = width, height
         else:
             return sc.BufferWidth, sc.BufferHeight
-
         if width is not None and height is not None:
             sc.WindowWidth, sc.WindowHeight = width, height
         else:
-            return sc.WindowWidth - 1, sc.WindowHeight - 1
+            return sc.WindowWidth - 1, sc.WindowHeight - 1  # type: ignore[unreachable]
 
-    def cursor(self, visible=True, size=None):
+    def cursor(
+        self, visible: bool | int | None = True, size: int | None = None
+    ) -> None:
         """Set cursor on or off."""
         System.Console.CursorVisible = visible
 
-    def bell(self):
+    def bell(self) -> None:
         System.Console.Beep()
 
-    def next_serial(self):
+    def next_serial(self) -> Any:
         """Get next event serial number."""
         self.serial += 1
         return self.serial
@@ -396,7 +396,7 @@ class Console(object):
 class event(Event):
     """Represent events from the console."""
 
-    def __init__(self, console, input):
+    def __init__(self, console: Any, input: Any) -> None:
         """Initialize an event from the Windows input structure."""
         self.type = "??"
         self.serial = console.next_serial()
@@ -413,8 +413,8 @@ class event(Event):
         self.keyinfo = make_key_press(self.char, self.state, self.keycode)
 
 
-def make_event_from_key_description(key_description):
-    def input():
+def make_event_from_key_description(key_description: str) -> event:
+    def input() -> Any:
         return 1
 
     input.KeyChar = "a"
@@ -431,8 +431,8 @@ def make_event_from_key_description(key_description):
 CTRL_C_EVENT = make_event_from_key_description("Control-c")
 
 
-def install_readline(hook):
-    def hook_wrap():
+def install_readline(hook: Callable[..., Any]) -> None:
+    def hook_wrap() -> Any:
         try:
             res = hook()
         except KeyboardInterrupt as x:  # this exception does not seem to be caught
@@ -445,13 +445,13 @@ def install_readline(hook):
             return res
 
     class IronPythonWrapper(IronPythonConsole.IConsole):
-        def ReadLine(self, autoIndentSize):
+        def ReadLine(self, autoIndentSize: object) -> Any:
             return hook_wrap()
 
-        def Write(self, text, style):
+        def Write(self, text: str, style: object) -> None:
             System.Console.Write(text)
 
-        def WriteLine(self, text, style):
+        def WriteLine(self, text: str, style: object) -> None:
             System.Console.WriteLine(text)
 
     IronPythonConsole.PythonCommandLine.MyConsole = IronPythonWrapper()
