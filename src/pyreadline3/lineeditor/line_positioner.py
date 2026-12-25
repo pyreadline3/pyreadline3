@@ -20,9 +20,9 @@ __all__ = ["LinePositioner"]
 
 # The class is moved unchanged from pyreadline3.lineeditor.lineobj, which is a
 # legacy file, and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D102, UP004
+# ruff: noqa: D102
 
 
-class LinePositioner(object):  # noqa: D101, no docstring: __doc__ stays None
+class LinePositioner:  # noqa: D101, no docstring: __doc__ stays None
     def __call__(self, line: TextLine) -> int:  # type: ignore[return]
         NotImplementedError("Base class !!!")  # noqa: PLW0133, a known bug

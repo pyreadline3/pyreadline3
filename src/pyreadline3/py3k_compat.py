@@ -1,6 +1,6 @@
 import sys
 from collections.abc import Callable
-from typing import Any, Dict, Optional
+from typing import Any
 
 __all__ = ["execfile", "is_callable", "is_ironpython"]
 
@@ -14,14 +14,13 @@ def is_callable(x: Any) -> bool:
 
 def execfile(
     fname: str,
-    glob: Dict[str, Any],
-    loc: Optional[Dict[str, Any]] = None,
+    glob: dict[str, Any],
+    loc: dict[str, Any] | None = None,
 ) -> None:
     loc = loc if (loc is not None) else glob
 
     with open(
         fname,
-        "r",
         encoding="utf-8",
     ) as file:
         file_contents = file.read()

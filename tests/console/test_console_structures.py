@@ -5,7 +5,7 @@ field and the type of each field must match the Windows headers.
 """
 
 import ctypes
-from typing import Any, List, Tuple
+from typing import Any
 
 import pytest
 
@@ -96,7 +96,7 @@ def test_structure_layout_is_kept(name: str) -> None:
     size, fields = LAYOUTS[name]
     cls = structure(name)
     assert ctypes.sizeof(cls) == size
-    found: List[Tuple[str, int, object]] = [
+    found: list[tuple[str, int, object]] = [
         (field, getattr(cls, field).offset, kind) for field, kind in cls._fields_
     ]
     assert found == [

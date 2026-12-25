@@ -21,7 +21,6 @@ import pkgutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Dict, Optional
 
 import pyreadline3
 
@@ -40,7 +39,7 @@ def from_ctypes(name: str, value: object) -> bool:
     )
 
 
-def describe(value: object) -> Optional[str]:
+def describe(value: object) -> str | None:
     """Return where a value of this package comes from, or what it is.
 
     Return None for objects of the standard library, which are not recorded:
@@ -74,7 +73,7 @@ def module_names() -> "list[str]":
     return ["readline", *sorted(names)]
 
 
-def public_names() -> Dict[str, Dict[str, str]]:
+def public_names() -> dict[str, dict[str, str]]:
     """Return the public names of every module and where they come from."""
     found = {}
     for name in module_names():
@@ -93,7 +92,7 @@ def public_names() -> Dict[str, Dict[str, str]]:
     return found
 
 
-def render(names: Dict[str, Dict[str, str]]) -> str:
+def render(names: dict[str, dict[str, str]]) -> str:
     """Return the snapshot with one line per name, so that diffs are short."""
     lines = ["{"]
     for index, (module, attributes) in enumerate(sorted(names.items())):

@@ -1,6 +1,6 @@
 import logging
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Iterator, List, Tuple
 
 import pytest
 
@@ -78,10 +78,10 @@ def test_log_without_handlers_does_not_fail() -> None:
 
 
 def test_socket_log_sends_records_over_udp(monkeypatch: pytest.MonkeyPatch) -> None:
-    sent: List[bytes] = []
+    sent: list[bytes] = []
 
     class FakeSocket:
-        def sendto(self, data: bytes, address: Tuple[str, int]) -> None:
+        def sendto(self, data: bytes, address: tuple[str, int]) -> None:
             sent.append(data)
             assert address == ("example.invalid", 1234)
 
@@ -96,7 +96,7 @@ def test_socket_log_sends_records_over_udp(monkeypatch: pytest.MonkeyPatch) -> N
 
 
 def test_socket_log_is_started_only_once(monkeypatch: pytest.MonkeyPatch) -> None:
-    created: List[int] = []
+    created: list[int] = []
 
     def factory(host: str, port: int) -> SocketStream:
         created.append(port)

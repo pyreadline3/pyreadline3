@@ -33,14 +33,14 @@ from .word_end_positioner import WordEnd as _WordEnd  # noqa: F401, for all_posi
 from .word_start_positioner import WordStart as _WordStart  # noqa: F401, for all_positioners
 
 if typing.TYPE_CHECKING:
-    from typing_extensions import Self
+    from typing import Self
 
     from .._types import Any, Iterable
     from .line_positioner import LinePositioner
     from .line_slice import LineSlice
 
     _Key = int | slice | LineSlice | LinePositioner
-    _Text = typing.Union[str, list[str], "TextLine"]
+    _Text: typing.TypeAlias = "str | list[str] | TextLine"
 
 __all__ = ["ReadLineTextBuffer", "kill_ring_to_clipboard"]
 
@@ -88,7 +88,7 @@ class PrevWordLineSlice(_LineSlice):
 PrevWord = PrevWordLineSlice()
 
 
-class TextLine(object):
+class TextLine:
     def __init__(
         self, txtstr: _Text, point: int | None = None, mark: int | None = None
     ) -> None:

@@ -13,13 +13,13 @@ from __future__ import annotations
 
 # The class is moved unchanged from pyreadline3.rlmain, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D102, D205, UP004
+# ruff: noqa: D102, D205
 from ..errors import MockConsoleError
 
 __all__ = ["MockConsole"]
 
 
-class MockConsole(object):
+class MockConsole:
     """object used during refactoring. Should raise errors when someone tries
     to use it.
     """

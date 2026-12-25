@@ -4,15 +4,15 @@ A checkout which stalls on a runner would otherwise wait for the time limit
 of its job, 30 minutes, before the run fails.
 """
 
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Iterator, List
 
 WORKFLOWS = Path(__file__).resolve().parent.parent / ".github" / "workflows"
 
 
-def steps(text: str) -> Iterator[List[str]]:
+def steps(text: str) -> Iterator[list[str]]:
     """Yield the lines of each step of the workflow ``text``."""
-    step: List[str] = []
+    step: list[str] = []
     indent = -1
     for line in text.splitlines():
         stripped = line.lstrip()
@@ -30,7 +30,7 @@ def steps(text: str) -> Iterator[List[str]]:
         yield step
 
 
-def checkouts_without_time_limit(text: str) -> List[str]:
+def checkouts_without_time_limit(text: str) -> list[str]:
     """Return the first line of each checkout step with no ``timeout-minutes``."""
     return [
         step[0].strip()

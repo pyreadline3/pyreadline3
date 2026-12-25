@@ -1,5 +1,3 @@
-from typing import List
-
 import pytest
 
 from pyreadline3.lineeditor.line_history import LineHistory
@@ -13,7 +11,7 @@ def make(*lines: str) -> LineHistory:
     return history
 
 
-def texts(history: LineHistory) -> List[str]:
+def texts(history: LineHistory) -> list[str]:
     return [item.get_line_text() for item in history.history]
 
 

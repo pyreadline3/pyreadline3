@@ -21,7 +21,6 @@ import sys
 import tarfile
 import zipfile
 from pathlib import Path
-from typing import List
 
 # Files of the package which are not Python files.
 PACKAGE_DATA = (
@@ -60,13 +59,13 @@ def is_package_file(name: str) -> bool:
     )
 
 
-def wheel_files(path: Path) -> List[str]:
+def wheel_files(path: Path) -> list[str]:
     """Return the names of the files of the wheel at ``path``."""
     with zipfile.ZipFile(path) as wheel:
         return [info.filename for info in wheel.infolist() if not info.is_dir()]
 
 
-def sdist_files(path: Path) -> List[str]:
+def sdist_files(path: Path) -> list[str]:
     """Return the names of the files of the sdist, without its top directory."""
     with tarfile.open(path) as sdist:
         return [
@@ -76,7 +75,7 @@ def sdist_files(path: Path) -> List[str]:
         ]
 
 
-def problems(path: Path) -> List[str]:
+def problems(path: Path) -> list[str]:
     """Return what is wrong with the files of the distribution at ``path``."""
     if path.suffix == ".whl":
         names = wheel_files(path)
@@ -87,7 +86,7 @@ def problems(path: Path) -> List[str]:
             if not is_package_file(name)
             and not (name.split("/")[0].endswith(".dist-info") and "/" in name)
         ]
-        required: List[str] = []
+        required: list[str] = []
     else:
         names = sdist_files(path)
         package = [name[4:] for name in names if name.startswith("src/")]
@@ -105,7 +104,7 @@ def problems(path: Path) -> List[str]:
     ]
 
 
-def main(argv: List[str]) -> int:
+def main(argv: list[str]) -> int:
     """Check the distributions named in ``argv``; return 1 if one fails."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("distributions", nargs="+", type=Path)

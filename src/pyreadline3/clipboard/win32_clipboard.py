@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #     Copyright (C) 2003-2006 Jack Trainor.
 #     Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
@@ -48,7 +47,6 @@ from ctypes import (
     wintypes,
     wstring_at,
 )
-from typing import Union
 
 from ..keysyms.win32_constants import CF_UNICODETEXT, GHND
 from ..unicode_helper import ensure_unicode
@@ -132,7 +130,7 @@ def get_clipboard_text() -> str:
     return text
 
 
-def set_clipboard_text(text: Union[str, bytes]) -> None:
+def set_clipboard_text(text: str | bytes) -> None:
     buffer = create_unicode_buffer(ensure_unicode(text))
     buffer_size = sizeof(buffer)
 

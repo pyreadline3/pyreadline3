@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 import pytest
 
@@ -79,7 +79,7 @@ def test_cpython_is_not_taken_for_ironpython() -> None:
 def test_execfile_runs_a_file_in_the_given_namespace(tmp_path: Path) -> None:
     script = tmp_path / "script.py"
     script.write_text("value = 6 * 7\n", encoding="utf-8")
-    namespace: Dict[str, Any] = {}
+    namespace: dict[str, Any] = {}
     py3k_compat.execfile(str(script), namespace)
     assert namespace["value"] == 42
 
@@ -89,8 +89,8 @@ def test_execfile_keeps_globals_apart_from_a_separate_locals_dict(
 ) -> None:
     script = tmp_path / "script.py"
     script.write_text("value = 1\n", encoding="utf-8")
-    glob: Dict[str, Any] = {}
-    loc: Dict[str, Any] = {}
+    glob: dict[str, Any] = {}
+    loc: dict[str, Any] = {}
     py3k_compat.execfile(str(script), glob, loc)
     assert loc == {"value": 1}
     assert "value" not in glob
@@ -99,7 +99,7 @@ def test_execfile_keeps_globals_apart_from_a_separate_locals_dict(
 def test_execfile_reads_utf8(tmp_path: Path) -> None:
     script = tmp_path / "script.py"
     script.write_text("text = 'é'\n", encoding="utf-8")
-    namespace: Dict[str, Any] = {}
+    namespace: dict[str, Any] = {}
     py3k_compat.execfile(str(script), namespace)
     assert namespace["text"] == "é"
 

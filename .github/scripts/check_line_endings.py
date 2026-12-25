@@ -16,8 +16,8 @@ import argparse
 import sys
 import tarfile
 import zipfile
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Iterator, List, Tuple
 
 
 def is_generated(name: str) -> bool:
@@ -43,7 +43,7 @@ def ends_lines_with_crlf(data: bytes) -> bool:
     return data.count(b"\r\n") == lines and data.count(b"\r") == lines
 
 
-def members(path: Path) -> Iterator[Tuple[str, bytes]]:
+def members(path: Path) -> Iterator[tuple[str, bytes]]:
     """Yield the name and the content of each file of a distribution."""
     if path.suffix == ".whl":
         with zipfile.ZipFile(path) as wheel:
@@ -58,7 +58,7 @@ def members(path: Path) -> Iterator[Tuple[str, bytes]]:
                     yield member.name, content.read()
 
 
-def wrong_files(path: Path) -> List[str]:
+def wrong_files(path: Path) -> list[str]:
     """Return the names of the text files of ``path`` without CRLF."""
     return [
         name
@@ -67,7 +67,7 @@ def wrong_files(path: Path) -> List[str]:
     ]
 
 
-def main(argv: List[str]) -> int:
+def main(argv: list[str]) -> int:
     """Check the distributions named in ``argv``; return 1 if one fails."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("distributions", nargs="+", type=Path)

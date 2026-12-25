@@ -1,5 +1,3 @@
-from typing import List, Optional, Tuple
-
 import pytest
 
 from pyreadline3.console import AnsiState, AnsiWriter
@@ -11,10 +9,10 @@ from pyreadline3.console.ansi_writer import (
 
 BOLD = 0x0008
 INVERSE = 0x4000
-Chunks = List[Tuple[int, str]]
+Chunks = list[tuple[int, str]]
 
 
-def colored(text: str) -> Tuple[int, Chunks]:
+def colored(text: str) -> tuple[int, Chunks]:
     count, chunks = write_color(text)
     return count, [(state.winattr, chunk) for state, chunk in chunks if chunk]
 
@@ -52,7 +50,9 @@ def test_a_line_of_all_colors(style: str, extra: int) -> None:
     names = ["red", "green", "yellow", "blue", "magenta", "cyan", "white"]
     text = "".join(f"\x1b[{style};{31 + n}m{name}" for n, name in enumerate(names))
     colors = [4, 2, 6, 1, 5, 3, 7]
-    expected = [(color | extra, name) for color, name in zip(colors, names)]
+    expected = [
+        (color | extra, name) for color, name in zip(colors, names, strict=True)
+    ]
     assert colored(text + "\x1b[0m") == (len("".join(names)), expected)
 
 
@@ -209,6 +209,6 @@ def test_writer_default_is_the_module_default_state() -> None:
     ],
 )
 def test_old_write_color_returns_hexadecimal_attributes(
-    text: str, attr: Optional[int], expected: List[Tuple[str, str]]
+    text: str, attr: int | None, expected: list[tuple[str, str]]
 ) -> None:
     assert write_color_old(text, attr) == expected

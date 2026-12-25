@@ -119,7 +119,6 @@ The code is correct.
 * ``src/pyreadline3/lineeditor/lineobj.py``, ``TextLine.visible_line_width``, ``no-any-return``: an index of a line gives another type for each kind of index, so its result is ``Any``
 * ``src/pyreadline3/modes/base_mode.py``, ``BaseMode._gs``, ``misc``: a helper which runs while the class is created, not a method
 * ``src/pyreadline3/modes/base_mode.py``, ``BaseMode._g``, ``misc``: a helper which runs while the class is created, not a method
-* ``src/pyreadline3/modes/vi_list.py``, ``vi_list``, ``type-arg``: ``list[...]`` as a base class failed on Python 3.8; it can come with the newer syntax
 * ``src/pyreadline3/rlmain.py``, ``BaseReadline.read_inputrc.setbellstyle``, ``no-redef``: the function is defined twice, with the same body; one can go
 * ``src/readline.py``, ``GetOutputFile``, ``no-any-return``: ``rl.console`` has the type ``Any``, since there are several consoles
 

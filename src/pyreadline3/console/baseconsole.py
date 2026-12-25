@@ -8,7 +8,7 @@ if typing.TYPE_CHECKING:
 __all__: list[str] = []
 
 
-class baseconsole(object):
+class baseconsole:
     def __init__(self) -> None:
         pass
 

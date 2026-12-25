@@ -1,5 +1,3 @@
-from typing import List
-
 import pytest
 
 from pyreadline3 import clipboard
@@ -172,7 +170,7 @@ def test_yank_inserts_the_killed_text() -> None:
 def test_kill_ring_is_copied_to_clipboard_when_enabled(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    sent: List[str] = []
+    sent: list[str] = []
     monkeypatch.setattr(lineobj, "kill_ring_to_clipboard", True)
     monkeypatch.setattr(clipboard, "set_clipboard_text", sent.append)
     buf("foo bar", 3).kill_line()

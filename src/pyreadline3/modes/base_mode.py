@@ -30,7 +30,7 @@ if typing.TYPE_CHECKING:
 __all__ = ["BaseMode"]
 
 
-class BaseMode(object):
+class BaseMode:
     mode = "base"
 
     def __init__(self, rlobj: BaseReadline) -> None:

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #       Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
 #       Copyright (C) 2020 Bassem Girgis. <brgirgis@gmail.com>
@@ -9,7 +8,6 @@
 
 from __future__ import annotations
 
-import io
 import operator
 import os
 import re
@@ -29,12 +27,11 @@ if typing.TYPE_CHECKING:
 __all__ = ["LineHistory"]
 
 
-class LineHistory(object):
+class LineHistory:
     def __init__(self) -> None:
         self.history: list[ReadLineTextBuffer] = []
         self._history_length = 100
         self._history_cursor = 0
-        # Cannot expand unicode strings correctly on python2.4
         self.history_filename = os.path.expanduser(ensure_str("~/.history"))
         self.lastcommand: Callable[..., Any] | None = None
         self.query = ""
@@ -87,10 +84,10 @@ class LineHistory(object):
         if filename is None:
             filename = self.history_filename
         try:
-            with io.open(filename, "rt", errors="replace") as fd:
+            with open(filename, errors="replace") as fd:
                 for line in fd:
                     self.add_history(lineobj.ReadLineTextBuffer(line.rstrip()))
-        except IOError:
+        except OSError:
             self.history = []
             self.history_cursor = 0
 
@@ -98,7 +95,7 @@ class LineHistory(object):
         """Save a readline history file."""
         if filename is None:
             filename = self.history_filename
-        with io.open(filename, "wt", errors="replace") as fp:
+        with open(filename, "w", errors="replace") as fp:
             fp.writelines(
                 tuple(
                     line.get_line_text()+"\n"

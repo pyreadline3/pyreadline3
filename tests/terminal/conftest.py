@@ -1,7 +1,7 @@
 """Programs in a pseudo console, stopped at the end of each test."""
 
+from collections.abc import Callable, Iterator
 from pathlib import Path
-from typing import Callable, Dict, Iterator, List, Optional
 
 import pytest
 
@@ -16,13 +16,13 @@ def start(tmp_path: Path) -> Iterator[Start]:
 
     The home folder of the program is ``tmp_path``.
     """
-    sessions: List[Session] = []
+    sessions: list[Session] = []
 
     def _start(
         script: str = "",
-        arguments: Optional[List[str]] = None,
+        arguments: list[str] | None = None,
         lines: int = 25,
-        env: Optional[Dict[str, str]] = None,
+        env: dict[str, str] | None = None,
     ) -> Session:
         if arguments is None:
             path = tmp_path / "program.py"

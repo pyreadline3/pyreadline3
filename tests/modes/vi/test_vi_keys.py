@@ -1,5 +1,3 @@
-from typing import Tuple
-
 import pytest
 
 from pyreadline3.modes.vi import ViMode
@@ -15,7 +13,7 @@ def command_mode(text: str, point: int = 0) -> ViMode:
     return mode
 
 
-def state(mode: ViMode) -> Tuple[str, int]:
+def state(mode: ViMode) -> tuple[str, int]:
     return line_of(mode), mode.l_buffer.point
 
 
@@ -78,7 +76,7 @@ def test_motions_move_the_cursor(keys: str, start: int, point: int) -> None:
         ("cwbye", ("bye world", 3)),
     ],
 )
-def test_edit_commands(keys: str, expected: Tuple[str, int]) -> None:
+def test_edit_commands(keys: str, expected: tuple[str, int]) -> None:
     mode = command_mode("hello world")
     type_text(mode, keys)
     if keys.startswith("cw"):

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #       Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
 #       Copyright (C) 2020 Bassem Girgis. <brgirgis@gmail.com>
@@ -11,7 +10,6 @@
 import logging
 import logging.handlers
 import socket
-from typing import Optional
 
 from pyreadline3.unicode_helper import ensure_unicode
 
@@ -26,7 +24,7 @@ PORT_NUMBER = logging.handlers.DEFAULT_TCP_LOGGING_PORT
 HOST_NAME = ""
 
 
-def check_key() -> Optional[str]:
+def check_key() -> str | None:
     if msvcrt is None:
         return None
 
@@ -51,7 +49,7 @@ def main() -> None:
         try:
             data, _ = s.recvfrom(100000)
             print(data, end="")
-        except socket.timeout:
+        except TimeoutError:
             key = check_key().lower()
 
             if "q" == key:

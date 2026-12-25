@@ -16,8 +16,8 @@ number: split the file instead.
 import ast
 import re
 import subprocess
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Dict, Iterator, List, Optional
 
 import pytest
 
@@ -30,8 +30,8 @@ MAX_CLASSES = 1
 EXEMPT = frozenset({"uv.lock", "tests/public_names.json"})
 
 # BEGIN GRANDFATHERED LINES
-GRANDFATHERED_LINES: Dict[str, int] = {
-    "src/pyreadline3/console/console.py": 817,
+GRANDFATHERED_LINES: dict[str, int] = {
+    "src/pyreadline3/console/console.py": 816,
     "src/pyreadline3/console/ironpython_console.py": 448,
     "src/pyreadline3/lineeditor/lineobj.py": 713,
     "src/pyreadline3/modes/base_mode.py": 581,
@@ -42,7 +42,7 @@ GRANDFATHERED_LINES: Dict[str, int] = {
 # END GRANDFATHERED LINES
 
 # BEGIN GRANDFATHERED CLASSES
-GRANDFATHERED_CLASSES: Dict[str, int] = {
+GRANDFATHERED_CLASSES: dict[str, int] = {
     "src/pyreadline3/console/console.py": 2,
     "src/pyreadline3/console/ironpython_console.py": 2,
     "src/pyreadline3/lineeditor/lineobj.py": 4,
@@ -52,10 +52,10 @@ GRANDFATHERED_CLASSES: Dict[str, int] = {
 # END GRANDFATHERED CLASSES
 
 #: Modules of the package whose one class has another name.
-GRANDFATHERED_NAMES: Dict[str, str] = {}
+GRANDFATHERED_NAMES: dict[str, str] = {}
 
 
-def repository_files() -> List[Path]:
+def repository_files() -> list[Path]:
     """Return the files of the repository which are not ignored by git.
 
     Tracked files and new files are both listed, so that a file is checked
@@ -78,7 +78,7 @@ def relative(path: Path) -> str:
     return path.relative_to(ROOT).as_posix()
 
 
-def count_lines(path: Path) -> Optional[int]:
+def count_lines(path: Path) -> int | None:
     """Return the number of lines of a text file, or None for a binary file."""
     data = path.read_bytes()
     if b"\0" in data:
@@ -90,7 +90,7 @@ def count_lines(path: Path) -> Optional[int]:
     return len(data.splitlines())
 
 
-def _classes_in(body: List[ast.stmt]) -> Iterator[ast.ClassDef]:
+def _classes_in(body: list[ast.stmt]) -> Iterator[ast.ClassDef]:
     """Yield the classes of a block and of the blocks nested in it.
 
     Statements such as ``if`` and ``try`` are searched. A class inside a
@@ -114,7 +114,7 @@ def count_classes(path: Path) -> int:
     return sum(1 for _ in _classes_in(tree.body))
 
 
-def line_counts() -> Dict[str, int]:
+def line_counts() -> dict[str, int]:
     """Return the size of every text file which has too many lines."""
     sizes = {}
     for path in repository_files():
@@ -127,7 +127,7 @@ def line_counts() -> Dict[str, int]:
     return sizes
 
 
-def class_counts() -> Dict[str, int]:
+def class_counts() -> dict[str, int]:
     """Return the number of classes of every module which has too many."""
     counts = {}
     for path in repository_files():
@@ -139,8 +139,8 @@ def class_counts() -> Dict[str, int]:
 
 
 def check_against(
-    found: Dict[str, int], grandfathered: Dict[str, int], rule: str
-) -> List[str]:
+    found: dict[str, int], grandfathered: dict[str, int], rule: str
+) -> list[str]:
     """Return the problems of the sizes found against the list of the old ones."""
     problems = []
     for name, size in sorted(found.items()):
@@ -195,7 +195,7 @@ def snake_case(name: str) -> str:
     return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower()
 
 
-def misnamed_modules() -> Dict[str, str]:
+def misnamed_modules() -> dict[str, str]:
     """Return the modules of the package named otherwise than their one class."""
     found = {}
     for path in repository_files():

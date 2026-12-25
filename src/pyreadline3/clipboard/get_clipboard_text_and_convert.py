@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #     Copyright (C) 2006-2020 Jorgen Stenarson. <jorgen.stenarson@bostream.nu>
 #     Copyright (C) 2020 Bassem Girgis. <brgirgis@gmail.com>
@@ -7,7 +6,7 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-from typing import Any, List, Tuple
+from typing import Any
 
 from .api import get_clipboard_text
 
@@ -27,8 +26,8 @@ def _make_num(x: Any) -> Any:
                 return x
 
 
-def _make_list_of_list(txt: str) -> Tuple[
-    List[List[Any]],
+def _make_list_of_list(txt: str) -> tuple[
+    list[list[Any]],
     bool,
 ]:
 

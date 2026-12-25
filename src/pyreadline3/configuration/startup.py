@@ -1,4 +1,3 @@
-# -*- coding: UTF-8 -*-
 # Example snippet to use in a PYTHONSTARTUP file
 
 

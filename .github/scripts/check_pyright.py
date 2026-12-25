@@ -16,15 +16,15 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from collections import Counter as CounterType
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
-from typing import Counter as CounterType
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 REGISTRY = ROOT / "docs" / "project" / "type-ignores.rst"
 
 # The rule and the file.
-Finding = Tuple[str, str]
+Finding = tuple[str, str]
 
 ENTRY = re.compile(r"^\* ``(report\w+)``, ``([^`]+)``(?:, (\d+) times)?: \S", re.M)
 
@@ -34,15 +34,15 @@ def known_findings(registry: str) -> CounterType[Finding]:
     return Counter({(m[1], m[2]): int(m[3] or 1) for m in ENTRY.finditer(registry)})
 
 
-def finding_of(diagnostic: Dict[str, Any], root: Path) -> Finding:
+def finding_of(diagnostic: dict[str, Any], root: Path) -> Finding:
     """Give the rule and the file of a diagnostic; a syntax error has no rule."""
     path = Path(diagnostic["file"]).resolve().relative_to(root).as_posix()
     return diagnostic.get("rule", "syntax"), path
 
 
 def differences(
-    diagnostics: List[Dict[str, Any]], known: CounterType[Finding], root: Path
-) -> List[str]:
+    diagnostics: list[dict[str, Any]], known: CounterType[Finding], root: Path
+) -> list[str]:
     """List the findings of a pair which has too many, and the pairs with less."""
     found = Counter(finding_of(d, root) for d in diagnostics)
     lines = []

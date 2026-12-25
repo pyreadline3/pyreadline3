@@ -34,7 +34,7 @@ trtable = {
 }
 
 
-class AnsiWriter(object):
+class AnsiWriter:
     def __init__(self, default: int | AnsiState = defaultstate) -> None:
         if isinstance(defaultstate, _AnsiState):
             self.defaultstate: AnsiState = default  # type: ignore[assignment]
