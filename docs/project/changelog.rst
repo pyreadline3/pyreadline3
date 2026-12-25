@@ -68,6 +68,10 @@ Fixed
 * **Clipboard**: copied text no longer stays locked in memory, and a paste
   reads only the text. Text without an end, which another program may put
   there, gave the memory behind it too or stopped Python.
+* **Names of keys**: ``bind_key`` and ``parse_and_bind`` know ``ESC``,
+  ``RET``, ``RUBOUT``, ``SPC`` and ``DEL`` of GNU readline, ``Enter``, and the
+  arrow keys as ``"\e[A"`` to ``"\e[D"``. A key bound as ``num_lock`` works. They
+  were no valid keys, or had no effect.
 
 Versions
 --------

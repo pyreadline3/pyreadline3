@@ -231,7 +231,7 @@ CODE_TO_SYM_MAP = {
     VK_F22: "f22",
     VK_F23: "f23",
     VK_F24: "f24",
-    VK_NUMLOCK: "num_lock,",
+    VK_NUMLOCK: "num_lock",
     VK_SCROLL: "scroll_lock",
     VK_APPS: "vk_apps",
     VK_PROCESSKEY: "vk_processkey",

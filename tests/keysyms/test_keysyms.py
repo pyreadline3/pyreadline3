@@ -7,7 +7,8 @@ from pyreadline3.keysyms import (
     make_key_press_from_key_description,
     make_key_symbol,
 )
-from pyreadline3.keysyms.win32_constants import VK_LEFT, VK_RETURN
+from pyreadline3.keysyms.constant_values import VALID_KEYS
+from pyreadline3.keysyms.win32_constants import CODE_TO_SYM_MAP, VK_LEFT, VK_RETURN
 
 KeyTuple = tuple[bool, bool, bool, str]
 
@@ -57,13 +58,37 @@ def test_invalid_key_description_raises_index_error(description: str) -> None:
         described(description)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="the arrow escape sequence \\e[A with a capital letter is "
-    "rejected; only the lowercase form is known",
+@pytest.mark.parametrize(
+    ("sequence", "name"),
+    [("\\e[A", "up"), ("\\e[B", "down"), ('"\\e[C"', "right"), ("\\e[D", "left")],
 )
-def test_capital_arrow_escape_sequence_is_the_up_key() -> None:
-    assert described("\\e[A") == (False, False, False, "up")
+def test_capital_arrow_escape_sequence_is_the_arrow_key(
+    sequence: str, name: str
+) -> None:
+    assert described(sequence) == (False, False, False, name)
+
+
+@pytest.mark.parametrize(
+    ("description", "expected"),
+    [
+        ("ESC", (False, False, False, "escape")),
+        ("RET", (False, False, False, "return")),
+        ("Enter", (False, False, False, "return")),
+        ("SPC", (False, False, False, "space")),
+        ("DEL", (False, False, False, "delete")),
+        ("Control-Rubout", (True, False, False, "backspace")),
+        ("Meta-Enter", (False, True, False, "return")),
+    ],
+)
+def test_the_key_names_of_gnu_readline_are_known(
+    description: str, expected: KeyTuple
+) -> None:
+    assert described(description) == expected
+
+
+def test_a_pressed_key_has_a_name_which_can_be_bound() -> None:
+    for name in CODE_TO_SYM_MAP.values():
+        assert name in VALID_KEYS
 
 
 def test_key_press_with_a_modifier_uppercases_the_character() -> None:
