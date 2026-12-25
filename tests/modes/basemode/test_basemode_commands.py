@@ -56,14 +56,14 @@ def test_numeric_argument_is_consumed_once() -> None:
 
 def test_self_insert_inserts_the_character() -> None:
     mode = make_mode(EmacsMode)
-    mode.self_insert(SimpleNamespace(char="x"))
+    mode.self_insert(SimpleNamespace(char="x"))  # type: ignore[arg-type]
     assert line_of(mode) == "x"
 
 
 @pytest.mark.parametrize("char", ["\0", ""])
 def test_self_insert_ignores_null_and_empty_characters(char: str) -> None:
     mode = make_mode(EmacsMode, "a")
-    mode.self_insert(SimpleNamespace(char=char))
+    mode.self_insert(SimpleNamespace(char=char))  # type: ignore[arg-type]
     assert line_of(mode) == "a"
 
 
@@ -170,7 +170,7 @@ def test_bind_key_rejects_something_that_is_not_callable(
 ) -> None:
     mode = make_mode(EmacsMode)
     with pytest.raises(ReadlineError):
-        mode._bind_key("Control-t", "not callable")
+        mode._bind_key("Control-t", "not callable")  # type: ignore[arg-type]
     assert "Trying to bind non method" in capsys.readouterr().out
 
 
@@ -193,7 +193,7 @@ def test_dump_functions_prints_the_settings_and_the_prompt(
     mode = make_mode(EmacsMode)
     mode.dump_functions(None)
     assert "key bindings" in capsys.readouterr().out
-    mode.rlobj._print_prompt.assert_called_once()
+    mode.rlobj._print_prompt.assert_called_once()  # type: ignore[attr-defined]
 
 
 def test_forward_word_end_extends_the_selection() -> None:

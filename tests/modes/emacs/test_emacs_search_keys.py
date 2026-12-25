@@ -18,7 +18,7 @@ def test_incremental_search_backspace_to_an_empty_query_clears_the_line() -> Non
     press(mode, "BackSpace")
     assert mode.subsearch_query == ""
     assert line_of(mode) == ""
-    mode.rlobj._bell.assert_called()
+    mode.rlobj._bell.assert_called()  # type: ignore[attr-defined]
 
 
 def test_incremental_search_ignores_named_and_control_keys() -> None:
@@ -37,7 +37,7 @@ def test_control_r_while_searching_searches_further_back() -> None:
     assert line_of(mode) == "twin"
     press(mode, "Control-r")
     assert line_of(mode) == "two"
-    assert mode.prompt.startswith("reverse-i-search")
+    assert str(mode.prompt).startswith("reverse-i-search")
 
 
 def test_control_s_while_searching_turns_to_a_forward_search() -> None:
@@ -45,7 +45,7 @@ def test_control_s_while_searching_turns_to_a_forward_search() -> None:
     press(mode, "Control-r")
     type_text(mode, "o")
     press(mode, "Control-s")
-    assert mode.prompt.startswith("forward-i-search")
+    assert str(mode.prompt).startswith("forward-i-search")
 
 
 def test_incremental_search_starts_from_the_text_before_the_cursor() -> None:

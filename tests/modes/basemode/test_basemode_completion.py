@@ -80,7 +80,7 @@ def test_complete_with_several_matches_inserts_common_prefix_and_lists() -> None
     mode.complete(None)
     assert line_of(mode) == "fooba"
     assert "foobar foobaz" in written(mode)
-    mode.rlobj._print_prompt.assert_called_once()
+    mode.rlobj._print_prompt.assert_called_once()  # type: ignore[attr-defined]
 
 
 def test_complete_lists_matches_in_columns_that_fit_the_width() -> None:
@@ -95,7 +95,7 @@ def test_complete_rings_bell_when_listing_is_off() -> None:
     mode.show_all_if_ambiguous = "off"
     mode.complete(None)
     assert line_of(mode) == "fooba"
-    mode.rlobj._bell.assert_called_once()
+    mode.rlobj._bell.assert_called_once()  # type: ignore[attr-defined]
     mode.rlobj.console.write.assert_not_called()
 
 
@@ -103,7 +103,7 @@ def test_complete_rings_bell_without_matches() -> None:
     mode = mode_with("zzz", ["foo"])
     mode.complete(None)
     assert line_of(mode) == "zzz"
-    mode.rlobj._bell.assert_called_once()
+    mode.rlobj._bell.assert_called_once()  # type: ignore[attr-defined]
 
 
 def test_complete_resets_the_numeric_argument() -> None:

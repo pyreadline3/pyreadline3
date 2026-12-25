@@ -36,7 +36,7 @@ def test_incremental_search_escape_restores_the_original_line() -> None:
     type_text(mode, "tw")
     press(mode, "Escape")
     assert line_of(mode) == ""
-    mode.rlobj._bell.assert_called()
+    mode.rlobj._bell.assert_called()  # type: ignore[attr-defined]
 
 
 def test_incremental_search_backspace_shortens_the_query() -> None:
@@ -64,14 +64,14 @@ def test_reverse_search_prompt_says_reverse() -> None:
     mode = with_history("one", "two")
     press(mode, "Control-r")
     type_text(mode, "tw")
-    assert mode.prompt.startswith("reverse-i-search")
+    assert str(mode.prompt).startswith("reverse-i-search")
 
 
 def test_forward_search_prompt_says_forward() -> None:
     mode = with_history("one", "two")
     press(mode, "Control-s")
     type_text(mode, "o")
-    assert mode.prompt.startswith("forward-i-search")
+    assert str(mode.prompt).startswith("forward-i-search")
 
 
 def non_incremental(mode: EmacsMode, key: str, query: str) -> None:

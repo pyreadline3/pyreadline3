@@ -8,11 +8,14 @@
 # *****************************************************************************
 
 
+from __future__ import annotations
+
 import glob
 import math
 import os
 import re
 import sys
+import typing
 
 from .. import clipboard
 from ..errors import ReadlineError
@@ -22,6 +25,8 @@ from ..logger import log
 from ..py3k_compat import is_callable, is_ironpython
 from ..unicode_helper import ensure_str, ensure_unicode
 
+if typing.TYPE_CHECKING:
+    from .._types import Any, BaseReadline, Callable, Command, KeyPress, KeyTuple
 __all__ = ["BaseMode"]
 # fmt: off
 # Not the interface, but star imports of modes.basemode gave them; 4.0 drops them.
@@ -36,11 +41,11 @@ __all__ += [
 class BaseMode(object):
     mode = "base"
 
-    def __init__(self, rlobj):
+    def __init__(self, rlobj: BaseReadline) -> None:
         self.argument = 0
         self.rlobj = rlobj
-        self.exit_dispatch = {}
-        self.key_dispatch = {}
+        self.exit_dispatch: dict[KeyTuple, None] = {}
+        self.key_dispatch: dict[KeyTuple, Command] = {}
         self.argument = 1
         self.prevargument = None
         self.l_buffer = lineobj.ReadLineTextBuffer("")
@@ -49,50 +54,46 @@ class BaseMode(object):
         self.show_all_if_ambiguous = "on"
         self.mark_directories = "on"
         self.complete_filesystem = "off"
-        self.completer = None
+        self.completer: Callable[[str, int], str | None] | None = None
         self.begidx = 0
         self.endidx = 0
         self.tabstop = 4
-        self.startup_hook = None
-        self.pre_input_hook = None
+        self.startup_hook: Callable[[], object] | None = None
+        self.pre_input_hook: Callable[[], object] | None = None
         self.first_prompt = True
         self.cursor_size = 25
-
-        self.prompt = ">>> "
-
+        self.prompt: str | bytes = ">>> "
         # Paste settings
         # assumes data on clipboard is path if shorter than 300 characters and doesn't contain \t or \n
         # and replace \ with / for easier use in ipython
         self.enable_ipython_paste_for_paths = True
-
         # automatically convert tabseparated data to list of lists or array
         # constructors
         self.enable_ipython_paste_list_of_lists = True
         self.enable_win32_clipboard = True
+        self.paste_line_buffer: list[str] = []
 
-        self.paste_line_buffer = []
+        self._sub_modes: list[object] = []
 
-        self._sub_modes = []
-
-    def __repr__(self):
+    def __repr__(self) -> str:
         return "<BaseMode>"
 
-    def _gs(x):
-        def g(self):
+    def _gs(x: str) -> tuple[Callable[[Any], Any], Callable[[Any, Any], None]]:  # type: ignore[misc]
+        def g(self: Any) -> Any:
             return getattr(self.rlobj, x)
 
-        def s(self, q):
+        def s(self: Any, q: Any) -> None:
             setattr(self.rlobj, x, q)
 
         return g, s
 
-    def _g(x):
-        def g(self):
+    def _g(x: str) -> Callable[[Any], Any]:  # type: ignore[misc]
+        def g(self: Any) -> Any:
             return getattr(self.rlobj, x)
 
         return g
 
-    def _argreset(self):
+    def _argreset(self) -> int:
         val = self.argument
         self.argument = 0
         if val == 0:
@@ -120,10 +121,10 @@ class BaseMode(object):
     _update_prompt_pos = property(_g("_update_prompt_pos"))
 
     # not used in basemode or emacs
-    def process_keyevent(self, keyinfo):
+    def process_keyevent(self, keyinfo: KeyPress) -> bool | None:
         raise NotImplementedError
 
-    def readline_setup(self, prompt=""):
+    def readline_setup(self, prompt: str | bytes = "") -> None:
         self.l_buffer.selection_mark = -1
         if self.first_prompt:
             self.first_prompt = False
@@ -132,7 +133,7 @@ class BaseMode(object):
                     self.startup_hook()
                 except BaseException:
                     print("startup hook failed")
-                    traceback.print_exc()
+                    traceback.print_exc()  # type: ignore[name-defined]
 
         self.l_buffer.reset_line()
         self.prompt = prompt
@@ -142,23 +143,23 @@ class BaseMode(object):
                 self.pre_input_hook()
             except BaseException:
                 print("pre_input_hook failed")
-                traceback.print_exc()
+                traceback.print_exc()  # type: ignore[name-defined]
                 self.pre_input_hook = None
 
     # ###################################
 
-    def finalize(self):
+    def finalize(self) -> None:
         """Every bindable command should call this function for cleanup.
         Except those that want to set argument to a non-zero value.
         """
         self.argument = 0
 
-    def add_history(self, text):
+    def add_history(self, text: str | list[str] | lineobj.TextLine) -> None:
         self._history.add_history(lineobj.ReadLineTextBuffer(text))
 
     # Create key bindings:
 
-    def rl_settings_to_string(self):
+    def rl_settings_to_string(self) -> list[str]:
         out = ["%-20s: %s" % ("show all if ambigous", self.show_all_if_ambiguous)]
         out.append("%-20s: %s" % ("mark_directories", self.mark_directories))
         out.append("%-20s: %s" % ("bell_style", self.bell_style))
@@ -172,7 +173,7 @@ class BaseMode(object):
             out.append(tablepat % (key))
         return out
 
-    def _bind_key(self, key, func):
+    def _bind_key(self, key: str, func: Command) -> None:
         """setup the mapping from key to call the function."""
         if not is_callable(func):
             print("Trying to bind non method to keystroke:%s,%s" % (key, func))
@@ -184,23 +185,22 @@ class BaseMode(object):
         log(">>>%s -> %s<<<" % (keyinfo, func.__name__))
         self.key_dispatch[keyinfo] = func
 
-    def _bind_exit_key(self, key):
+    def _bind_exit_key(self, key: str) -> None:
         """setup the mapping from key to call the function."""
         keyinfo = make_key_press_from_key_description(key.lower()).tuple()
         self.exit_dispatch[keyinfo] = None
 
-    def init_editing_mode(self, e):  # (C-e)
+    def init_editing_mode(self, e: object) -> None:  # (C-e)
         """When in vi command mode, this causes a switch to emacs editing
         mode."""
-
         raise NotImplementedError
 
     # completion commands
 
-    def _get_completions(self):
+    def _get_completions(self) -> list[str]:
         """Return a list of possible completions for the string ending at the point.
         Also set begidx and endidx in the process."""
-        completions = []
+        completions: list[str] = []
         self.begidx = self.l_buffer.point
         self.endidx = self.l_buffer.point
         buf = self.l_buffer.line_buffer
@@ -253,7 +253,7 @@ class BaseMode(object):
             log("fnames=<%s>" % list(map(ensure_unicode, completions)))
         return completions
 
-    def _display_completions(self, completions):
+    def _display_completions(self, completions: list[str]) -> None:
         if not completions:
             return
         self.console.write("\n")
@@ -269,10 +269,10 @@ class BaseMode(object):
                     self.console.write(completions[i].ljust(wmax + 1))
             self.console.write("\n")
         if is_ironpython:
-            self.prompt = sys.ps1
+            self.prompt = sys.ps1  # type: ignore[assignment]
         self._print_prompt()
 
-    def complete(self, e):  # (TAB)
+    def complete(self, e: object) -> None:  # (TAB)
         """Attempt to perform completion on the text before point. The
         actual completion performed is application-specific. The default is
         filename completion."""
@@ -293,13 +293,13 @@ class BaseMode(object):
             self._bell()
         self.finalize()
 
-    def possible_completions(self, e):  # (M-?)
+    def possible_completions(self, e: object) -> None:  # (M-?)
         """List the possible completions of the text before point."""
         completions = self._get_completions()
         self._display_completions(completions)
         self.finalize()
 
-    def insert_completions(self, e):  # (M-*)
+    def insert_completions(self, e: Any) -> None:  # (M-*)
         """Insert all completions of the text before point that would have
         been generated by possible-completions."""
         completions = self._get_completions()
@@ -314,7 +314,7 @@ class BaseMode(object):
         self.line_cursor = b
         self.finalize()
 
-    def menu_complete(self, e):  # ()
+    def menu_complete(self, e: object) -> None:  # ()
         """Similar to complete, but replaces the word to be completed with a
         single match from the list of possible completions. Repeated
         execution of menu-complete steps through the list of possible
@@ -328,95 +328,95 @@ class BaseMode(object):
 
     # Methods below here are bindable emacs functions
 
-    def insert_text(self, string):
+    def insert_text(self, string: str | list[str]) -> None:
         """Insert text into the command line."""
         self.l_buffer.insert_text(string, self.argument_reset)
         self.finalize()
 
-    def beginning_of_line(self, e):  # (C-a)
+    def beginning_of_line(self, e: object) -> None:  # (C-a)
         """Move to the start of the current line."""
         self.l_buffer.beginning_of_line()
         self.finalize()
 
-    def end_of_line(self, e):  # (C-e)
+    def end_of_line(self, e: object) -> None:  # (C-e)
         """Move to the end of the line."""
         self.l_buffer.end_of_line()
         self.finalize()
 
-    def forward_char(self, e):  # (C-f)
+    def forward_char(self, e: object) -> None:  # (C-f)
         """Move forward a character."""
         self.l_buffer.forward_char(self.argument_reset)
         self.finalize()
 
-    def backward_char(self, e):  # (C-b)
+    def backward_char(self, e: object) -> None:  # (C-b)
         """Move back a character."""
         self.l_buffer.backward_char(self.argument_reset)
         self.finalize()
 
-    def forward_word(self, e):  # (M-f)
+    def forward_word(self, e: object) -> None:  # (M-f)
         """Move forward to the end of the next word. Words are composed of
         letters and digits."""
         self.l_buffer.forward_word(self.argument_reset)
         self.finalize()
 
-    def backward_word(self, e):  # (M-b)
+    def backward_word(self, e: object) -> None:  # (M-b)
         """Move back to the start of the current or previous word. Words are
         composed of letters and digits."""
         self.l_buffer.backward_word(self.argument_reset)
         self.finalize()
 
-    def forward_word_end(self, e):  # ()
+    def forward_word_end(self, e: object) -> None:  # ()
         """Move forward to the end of the next word. Words are composed of
         letters and digits."""
         self.l_buffer.forward_word_end(self.argument_reset)
         self.finalize()
 
-    def backward_word_end(self, e):  # ()
+    def backward_word_end(self, e: object) -> None:  # ()
         """Move forward to the end of the next word. Words are composed of
         letters and digits."""
         self.l_buffer.backward_word_end(self.argument_reset)
         self.finalize()
 
     # Movement with extend selection
-    def beginning_of_line_extend_selection(self, e):
+    def beginning_of_line_extend_selection(self, e: object) -> None:
         """Move to the start of the current line."""
         self.l_buffer.beginning_of_line_extend_selection()
         self.finalize()
 
-    def end_of_line_extend_selection(self, e):
+    def end_of_line_extend_selection(self, e: object) -> None:
         """Move to the end of the line."""
         self.l_buffer.end_of_line_extend_selection()
         self.finalize()
 
-    def forward_char_extend_selection(self, e):
+    def forward_char_extend_selection(self, e: object) -> None:
         """Move forward a character."""
         self.l_buffer.forward_char_extend_selection(self.argument_reset)
         self.finalize()
 
-    def backward_char_extend_selection(self, e):
+    def backward_char_extend_selection(self, e: object) -> None:
         """Move back a character."""
         self.l_buffer.backward_char_extend_selection(self.argument_reset)
         self.finalize()
 
-    def forward_word_extend_selection(self, e):
+    def forward_word_extend_selection(self, e: object) -> None:
         """Move forward to the end of the next word. Words are composed of
         letters and digits."""
         self.l_buffer.forward_word_extend_selection(self.argument_reset)
         self.finalize()
 
-    def backward_word_extend_selection(self, e):
+    def backward_word_extend_selection(self, e: object) -> None:
         """Move back to the start of the current or previous word. Words are
         composed of letters and digits."""
         self.l_buffer.backward_word_extend_selection(self.argument_reset)
         self.finalize()
 
-    def forward_word_end_extend_selection(self, e):
+    def forward_word_end_extend_selection(self, e: object) -> None:
         """Move forward to the end of the next word. Words are composed of
         letters and digits."""
         self.l_buffer.forward_word_end_extend_selection(self.argument_reset)
         self.finalize()
 
-    def backward_word_end_extend_selection(self, e):
+    def backward_word_end_extend_selection(self, e: object) -> None:
         """Move forward to the end of the next word. Words are composed of
         letters and digits."""
         self.l_buffer.forward_word_end_extend_selection(self.argument_reset)
@@ -424,19 +424,19 @@ class BaseMode(object):
 
     # Change case
 
-    def upcase_word(self, e):  # (M-u)
+    def upcase_word(self, e: object) -> None:  # (M-u)
         """Uppercase the current (or following) word. With a negative
         argument, uppercase the previous word, but do not move the cursor."""
         self.l_buffer.upcase_word()
         self.finalize()
 
-    def downcase_word(self, e):  # (M-l)
+    def downcase_word(self, e: object) -> None:  # (M-l)
         """Lowercase the current (or following) word. With a negative
         argument, lowercase the previous word, but do not move the cursor."""
         self.l_buffer.downcase_word()
         self.finalize()
 
-    def capitalize_word(self, e):  # (M-c)
+    def capitalize_word(self, e: object) -> None:  # (M-c)
         """Capitalize the current (or following) word. With a negative
         argument, capitalize the previous word, but do not move the cursor."""
         self.l_buffer.capitalize_word()
@@ -444,17 +444,17 @@ class BaseMode(object):
 
     # #######
 
-    def clear_screen(self, e):  # (C-l)
+    def clear_screen(self, e: object) -> None:  # (C-l)
         """Clear the screen and redraw the current line, leaving the current
         line at the top of the screen."""
         self.console.page()
         self.finalize()
 
-    def redraw_current_line(self, e):  # ()
+    def redraw_current_line(self, e: object) -> None:  # ()
         """Refresh the current line. By default, this is unbound."""
         self.finalize()
 
-    def accept_line(self, e):  # (Newline or Return)
+    def accept_line(self, e: object) -> bool:  # (Newline or Return)
         """Accept the line regardless of where the cursor is. If this line
         is non-empty, it may be added to the history list for future recall
         with add_history(). If this line is a modified history line, the
@@ -462,37 +462,37 @@ class BaseMode(object):
         self.finalize()
         return True
 
-    def delete_char(self, e):  # (C-d)
+    def delete_char(self, e: object) -> None:  # (C-d)
         """Delete the character at point. If point is at the beginning of
         the line, there are no characters in the line, and the last
         character typed was not bound to delete-char, then return EOF."""
         self.l_buffer.delete_char(self.argument_reset)
         self.finalize()
 
-    def backward_delete_char(self, e):  # (Rubout)
+    def backward_delete_char(self, e: object) -> None:  # (Rubout)
         """Delete the character behind the cursor. A numeric argument means
         to kill the characters instead of deleting them."""
         self.l_buffer.backward_delete_char(self.argument_reset)
         self.finalize()
 
-    def backward_delete_word(self, e):  # (Control-Rubout)
+    def backward_delete_word(self, e: object) -> None:  # (Control-Rubout)
         """Delete the character behind the cursor. A numeric argument means
         to kill the characters instead of deleting them."""
         self.l_buffer.backward_delete_word(self.argument_reset)
         self.finalize()
 
-    def forward_delete_word(self, e):  # (Control-Delete)
+    def forward_delete_word(self, e: object) -> None:  # (Control-Delete)
         """Delete the character behind the cursor. A numeric argument means
         to kill the characters instead of deleting them."""
         self.l_buffer.forward_delete_word(self.argument_reset)
         self.finalize()
 
-    def delete_horizontal_space(self, e):  # ()
+    def delete_horizontal_space(self, e: object) -> None:  # ()
         """Delete all spaces and tabs around point. By default, this is unbound."""
         self.l_buffer.delete_horizontal_space()
         self.finalize()
 
-    def self_insert(self, e):  # (a, b, A, 1, !, ...)
+    def self_insert(self, e: KeyPress) -> None:  # (a, b, A, 1, !, ...)
         """Insert yourself."""
         if (
             e.char and ord(e.char) != 0
@@ -502,7 +502,7 @@ class BaseMode(object):
 
     # Paste from clipboard
 
-    def paste(self, e):
+    def paste(self, e: object) -> None:
         """Paste windows clipboard.
         Assume single line strip other lines and end of line markers and trailing spaces
         """  # (Control-v)
@@ -513,7 +513,7 @@ class BaseMode(object):
             self.insert_text(txt)
         self.finalize()
 
-    def paste_mulitline_code(self, e):
+    def paste_mulitline_code(self, e: object) -> bool | None:  # type: ignore[return]
         """Paste windows clipboard as multiline code.
         Removes any empty lines in the code"""
         reg = re.compile("\r?\n")
@@ -531,7 +531,7 @@ class BaseMode(object):
                 return False
         self.finalize()
 
-    def ipython_paste(self, e):
+    def ipython_paste(self, e: object) -> None:
         """Paste windows clipboard. If enable_ipython_paste_list_of_lists is
         True then try to convert tabseparated data to repr of list of lists or
         repr of array.
@@ -547,22 +547,22 @@ class BaseMode(object):
             self.insert_text(txt)
         self.finalize()
 
-    def copy_region_to_clipboard(self, e):  # ()
+    def copy_region_to_clipboard(self, e: object) -> None:  # ()
         """Copy the text in the region to the windows clipboard."""
         self.l_buffer.copy_region_to_clipboard()
         self.finalize()
 
-    def copy_selection_to_clipboard(self, e):  # ()
+    def copy_selection_to_clipboard(self, e: object) -> None:  # ()
         """Copy the text in the region to the windows clipboard."""
         self.l_buffer.copy_selection_to_clipboard()
         self.finalize()
 
-    def cut_selection_to_clipboard(self, e):  # ()
+    def cut_selection_to_clipboard(self, e: object) -> None:  # ()
         """Copy the text in the region to the windows clipboard."""
         self.l_buffer.cut_selection_to_clipboard()
         self.finalize()
 
-    def dump_functions(self, e):  # ()
+    def dump_functions(self, e: object) -> None:  # ()
         """Print all of the functions and their key bindings to the Readline
         output stream. If a numeric argument is supplied, the output is
         formatted in such a way that it can be made part of an inputrc
@@ -574,7 +574,7 @@ class BaseMode(object):
         self.finalize()
 
 
-def commonprefix(m):
+def commonprefix(m: list[str]) -> str:
     "Given a list of pathnames, returns the longest common leading component"
     if not m:
         return ""
