@@ -61,7 +61,7 @@ def test_return_finishes_the_line() -> None:
 
 def test_self_insert_inserts_a_character() -> None:
     mode = make_mode(NotEmacsMode)
-    mode.self_insert(SimpleNamespace(char="x"))
+    mode.self_insert(SimpleNamespace(char="x"))  # type: ignore[arg-type]
     assert line_of(mode) == "x"
 
 
