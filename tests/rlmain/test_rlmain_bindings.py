@@ -36,6 +36,10 @@ def test_every_mode_has_default_key_bindings(readline: Any) -> None:
         ("tab: complete", "tab", "complete"),
         ("Control-a: end-of-line", "Control-a", "end_of_line"),
         ('"\\C-e": beginning-of-line', "Control-e", "beginning_of_line"),
+        ('"\\t": complete', "tab", "complete"),
+        ('"\t": complete', "tab", "complete"),
+        ('"\\r": beginning-of-line', "return", "beginning_of_line"),
+        ('"\\e": end-of-line', "escape", "end_of_line"),
         ("  Control-t  :  kill-whole-line  ", "Control-t", "kill_whole_line"),
     ],
 )
@@ -47,7 +51,19 @@ def test_parse_and_bind_binds_a_key_to_a_named_function(
 
 
 @pytest.mark.parametrize(
-    "line", ["# tab: complete", "", "garbage", "x: no-such-function", "set"]
+    "line",
+    [
+        "# tab: complete",
+        "",
+        "garbage",
+        "x: no-such-function",
+        "x: tabstop",
+        "set",
+        "no-such-key: complete",
+        '"\\C-x\\C-r": complete',
+        '"\\e[1;5C": forward-word',
+        '"": complete',
+    ],
 )
 def test_parse_and_bind_ignores_comments_and_unknown_input(
     readline: Any, line: str
