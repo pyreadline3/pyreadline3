@@ -12,6 +12,10 @@ Unreleased
 Removed
 ~~~~~~~
 
+* Names of other libraries which ``pyreadline3`` only carried along:
+  ``pyreadline3.os``, ``re``, ``sys``, ``time``, ``typing`` and ``glob``, and
+  the names of ``ctypes`` in ``pyreadline3.console``, such as ``byref`` and
+  ``DWORD``. Import them from where they belong.
 * Code which nothing in the package used: the modules ``clipboard.obsolete``,
   ``get_doc``, ``console.console_attributes`` and ``console.baseconsole``, and
   the functions ``write_color_old``, ``show_pos`` and ``test_positioner``, see

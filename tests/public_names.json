@@ -80,7 +80,6 @@
     "ensure_str": "pyreadline3.unicode_helper.ensure_str",
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
     "event": "pyreadline3.console.console.event",
-    "func": "<builtins.str>",
     "getconsole": "pyreadline3.console.console.getconsole",
     "hook_wrapper_23": "pyreadline3.console.console.hook_wrapper_23",
     "install_readline": "pyreadline3.console.console.install_readline",

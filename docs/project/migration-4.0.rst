@@ -48,6 +48,18 @@ These are gone without a replacement, as nothing in the package used them:
 * ``show_pos``, ``test_positioner`` and the sample ``q`` of
   ``pyreadline3.lineeditor.lineobj``
 
+Names of other libraries
+------------------------
+
+``pyreadline3`` no longer gives ``os``, ``re``, ``sys``, ``time``, ``typing``
+and ``glob``, and ``pyreadline3.console`` no longer gives the names of
+``ctypes`` and ``ctypes.wintypes``, such as ``byref`` and ``DWORD``. Import
+them from the standard library. The names of ``pyreadline3`` itself, such as
+``pyreadline3.console.getconsole`` and ``pyreadline3.console.VK_SHIFT``, are
+still there. Only ``readline_hook`` and ``readline_ref``, which were always
+``None`` in ``pyreadline3.console``, and ``func``, a left-over of a loop, are
+gone from it.
+
 Modules which have a new name
 -----------------------------
 

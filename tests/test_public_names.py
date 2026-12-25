@@ -22,6 +22,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 import pyreadline3
 
 SNAPSHOT = Path(__file__).with_name("public_names.json")
@@ -132,3 +134,17 @@ if __name__ == "__main__":
         sys.stdout.write(json.dumps(public_names()))
     else:
         SNAPSHOT.write_text(render(public_names()), encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    "module, name",
+    [
+        ("pyreadline3", "os"),
+        ("pyreadline3", "glob"),
+        ("pyreadline3.console", "sys"),
+        ("pyreadline3.console", "byref"),
+        ("pyreadline3.console", "DWORD"),
+    ],
+)
+def test_the_packages_give_no_names_of_other_libraries(module: str, name: str) -> None:
+    assert not hasattr(importlib.import_module(module), name)
