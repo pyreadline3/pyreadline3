@@ -28,7 +28,6 @@ request which fixes it removes the ignore, and its entry here.
 * ``src/pyreadline3/lineeditor/text_line.py``, ``quote_char``, ``return``: gives ``None`` for a NUL character (:pr:`112`)
 * ``src/pyreadline3/lineeditor/text_line.py``, ``TextLine.quoted_text``, ``arg-type``: ``quote_char`` can give ``None`` (:pr:`112`)
 * ``src/pyreadline3/modes/emacs_mode.py``, ``EmacsMode._process_keyevent``, ``misc``: sets ``KeyPress.meta``, which is read-only (:pr:`106`)
-* ``src/pyreadline3/modes/emacs_mode.py``, ``EmacsMode._process_keyevent``, ``arg-type``: inserts the ``KeyPress``, not its character (:pr:`105`)
 * ``src/pyreadline3/base_readline.py``, ``BaseReadline.keyboard_poll``, ``attr-defined, no-any-return``: no editing mode has this method (:pr:`107`)
 * ``src/pyreadline3/readline.py``, ``Readline.event_available``, ``attr-defined``: the editing mode has this attribute, not ``Readline`` (:pr:`109`)
 

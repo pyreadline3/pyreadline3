@@ -16,7 +16,7 @@ from ..lineeditor import EndOfLine as _EndOfLine
 from ..lineeditor import Point as Point
 from ..lineeditor import lineobj  # noqa: F401, emacs_mode.lineobj
 from ..logger import log
-from . import base_mode
+from . import base_mode, next_key
 from .digit_argument_mode import DigitArgumentMode as _DigitArgumentMode
 from .incremental_search_prompt_mode import (
     IncrementalSearchPromptMode as _IncrementalSearchPromptMode,
@@ -75,7 +75,7 @@ class EmacsMode(
             keyinfo.meta = True  # type: ignore[misc]
         keytuple = keyinfo.tuple()
         if self._insert_verbatim:
-            self.insert_text(keyinfo)  # type: ignore[arg-type]
+            self.insert_text(next_key.quoted_text(keyinfo))
             self._insert_verbatim = False
             self.argument = 0
             return False

@@ -200,10 +200,6 @@ def test_walking_the_history_does_not_add_the_unfinished_line() -> None:
     assert history(mode) == ["one"]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="quoted_insert inserts the KeyPress object, so TypeError is raised",
-)
 def test_quoted_insert_inserts_the_next_key_verbatim() -> None:
     mode = new()
     mode.quoted_insert(None)
