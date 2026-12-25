@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # *****************************************************************************
 #       Copyright (C) 2003-2006 Gary Bishop.
 #       Copyright (C) 2006-2020 Michael Graz. <mgraz@plan10.com>
@@ -8,6 +7,8 @@
 #  Distributed under the terms of the BSD License.  The full license is in
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
+
+from __future__ import annotations
 
 import os as os
 import typing
@@ -28,9 +29,12 @@ _MOVED = {
 }
 
 if typing.TYPE_CHECKING:
+    from .._types import Any, BaseReadline, Callable, Command, KeyPress, Sequence
     from .vi_event import ViEvent as ViEvent
     from .vi_external_editor import ViExternalEditor as ViExternalEditor
     from .vi_list import vi_list as vi_list
+
+    _Line = Sequence[str]
 else:
     __getattr__, __dir__ = _moved_names(__name__, _MOVED)
 
@@ -52,55 +56,49 @@ __all__ += [
 class ViMode(base_mode.BaseMode):
     mode = "vi"
 
-    def __init__(self, rlobj):
+    def __init__(self, rlobj: BaseReadline) -> None:
         super().__init__(rlobj)
+        self.__vi_insert_mode: bool | None = None
 
-        self.__vi_insert_mode = None
-
-    def __repr__(self):
+    def __repr__(self) -> str:
         return "<ViMode>"
 
-    def process_keyevent(self, keyinfo):
-        def nop(e):
+    def process_keyevent(self, keyinfo: KeyPress) -> bool | None:
+        def nop(e: object) -> None:
             pass
 
         keytuple = keyinfo.tuple()
-
         # Process exit keys. Only exit on empty line
         if keytuple in self.exit_dispatch:
             if lineeditor.EndOfLine(self.l_buffer) == 0:
                 raise EOFError
-
-        dispatch_func = self.key_dispatch.get(keytuple, self.vi_key)
+        dispatch_func: Command | None = self.key_dispatch.get(keytuple, self.vi_key)
         log("readline from keyboard:%s->%s" % (keytuple, dispatch_func))
         r = None
         if dispatch_func:
             r = dispatch_func(keyinfo)
             self.l_buffer.push_undo()
-
         self.previous_func = dispatch_func
         if r:
             self._update_line()
             return True
         return False
 
-    # Methods below here are bindable emacs functions
-
-    def init_editing_mode(self, e):  # (M-C-j)
+    def init_editing_mode(self, e: object) -> None:  # (M-C-j)
         """Initialize vi editingmode"""
         self.show_all_if_ambiguous = "on"
         self.key_dispatch = {}
         self.__vi_insert_mode = None
-        self._vi_command = None
-        self._vi_command_edit = None
-        self._vi_key_find_char = None
+        self._vi_command: ViCommand | None = None
+        self._vi_command_edit: ViCommand | None = None
+        self._vi_key_find_char: str | None = None
         self._vi_key_find_direction = True
-        self._vi_yank_buffer = None
+        self._vi_yank_buffer: str | list[str] | None = None
         self._vi_multiplier1 = ""
         self._vi_multiplier2 = ""
-        self._vi_undo_stack = []
+        self._vi_undo_stack: list[tuple[int, list[str]]] = []
         self._vi_undo_cursor = -1
-        self._vi_current = None
+        self._vi_current: list[str] | None = None
         self._vi_search_text = ""
         self._vi_search_position = 0
         self.vi_save_line()
@@ -111,13 +109,11 @@ class ViMode(base_mode.BaseMode):
         self._bind_key("BackSpace", self.vi_backspace)
         self._bind_key("Escape", self.vi_escape)
         self._bind_key("Return", self.vi_accept_line)
-
         self._bind_key("Left", self.backward_char)
         self._bind_key("Right", self.forward_char)
         self._bind_key("Home", self.beginning_of_line)
         self._bind_key("End", self.end_of_line)
         self._bind_key("Delete", self.delete_char)
-
         self._bind_key("Control-d", self.vi_eof)
         self._bind_key("Control-z", self.vi_eof)
         self._bind_key("Control-r", self.vi_redo)
@@ -127,9 +123,7 @@ class ViMode(base_mode.BaseMode):
         self._bind_key("Control-n", self.vi_down)
         self._bind_key("Tab", self.vi_complete)
 
-    #        self._bind_key('Control-e', self.emacs)
-
-    def vi_key(self, e):
+    def vi_key(self, e: KeyPress) -> None:
         if not self._vi_command:
             self._vi_command = ViCommand(self)
         elif self._vi_command.is_end:
@@ -138,15 +132,15 @@ class ViMode(base_mode.BaseMode):
             self._vi_command = ViCommand(self)
         self._vi_command.add_char(e.char)
 
-    def vi_error(self):
+    def vi_error(self) -> None:
         self._bell()
 
-    def vi_get_is_insert_mode(self):
+    def vi_get_is_insert_mode(self) -> bool | None:
         return self.__vi_insert_mode
 
     vi_is_insert_mode = property(vi_get_is_insert_mode)
 
-    def vi_escape(self, e):
+    def vi_escape(self, e: KeyPress) -> None:
         if self.vi_is_insert_mode:
             if self._vi_command:
                 self._vi_command.add_char(e.char)
@@ -159,13 +153,13 @@ class ViMode(base_mode.BaseMode):
         else:
             self.vi_error()
 
-    def vi_backspace(self, e):
+    def vi_backspace(self, e: KeyPress) -> None:
         if self._vi_command:
             self._vi_command.add_char(e.char)
         else:
             self._vi_do_backspace(self._vi_command)
 
-    def _vi_do_backspace(self, vi_cmd):
+    def _vi_do_backspace(self, vi_cmd: ViCommand | None) -> None:
         if self.vi_is_insert_mode or (self._vi_command and self._vi_command.is_search):
             if self.l_buffer.point > 0:
                 self.l_buffer.point -= 1
@@ -181,7 +175,7 @@ class ViMode(base_mode.BaseMode):
                     self.vi_save_line()
                     del self.l_buffer.line_buffer[self.l_buffer.point]
 
-    def vi_accept_line(self, e):
+    def vi_accept_line(self, e: object) -> bool:
         if self._vi_command and self._vi_command.is_search:
             self._vi_command.do_search()
             return False
@@ -194,10 +188,10 @@ class ViMode(base_mode.BaseMode):
             self.add_history(self.l_buffer.copy())
         return self.accept_line(e)
 
-    def vi_eof(self, e):
+    def vi_eof(self, e: object) -> None:
         raise EOFError
 
-    def vi_set_insert_mode(self, value):
+    def vi_set_insert_mode(self, value: bool) -> None:
         if self.__vi_insert_mode == value:
             return
         self.__vi_insert_mode = value
@@ -207,22 +201,15 @@ class ViMode(base_mode.BaseMode):
         else:
             self.cursor_size = 100
 
-    def vi_undo_restart(self):
-        tpl_undo = (
-            self.l_buffer.point,
-            self.l_buffer.line_buffer[:],
-        )
+    def vi_undo_restart(self) -> None:
+        tpl_undo = (self.l_buffer.point, self.l_buffer.line_buffer[:])
         self._vi_undo_stack = [tpl_undo]
         self._vi_undo_cursor = 0
 
-    def vi_save_line(self):
+    def vi_save_line(self) -> None:
         if self._vi_undo_stack and self._vi_undo_cursor >= 0:
             del self._vi_undo_stack[self._vi_undo_cursor + 1 :]
-        # tpl_undo = (self.l_buffer.point, self.l_buffer[:], )
-        tpl_undo = (
-            self.l_buffer.point,
-            self.l_buffer.line_buffer[:],
-        )
+        tpl_undo = (self.l_buffer.point, self.l_buffer.line_buffer[:])
         if (
             not self._vi_undo_stack
             or self._vi_undo_stack[self._vi_undo_cursor][1] != tpl_undo[1]
@@ -230,11 +217,11 @@ class ViMode(base_mode.BaseMode):
             self._vi_undo_stack.append(tpl_undo)
             self._vi_undo_cursor += 1
 
-    def vi_undo_prepare(self):
+    def vi_undo_prepare(self) -> None:
         if self._vi_undo_cursor == len(self._vi_undo_stack) - 1:
             self.vi_save_line()
 
-    def vi_undo(self, do_pop=True):
+    def vi_undo(self, do_pop: bool = True) -> None:
         self.vi_undo_prepare()
         if not self._vi_undo_stack or self._vi_undo_cursor <= 0:
             self.vi_error()
@@ -242,7 +229,7 @@ class ViMode(base_mode.BaseMode):
         self._vi_undo_cursor -= 1
         self.vi_undo_assign()
 
-    def vi_undo_all(self):
+    def vi_undo_all(self) -> None:
         self.vi_undo_prepare()
         if self._vi_undo_cursor > 0:
             self._vi_undo_cursor = 0
@@ -250,19 +237,19 @@ class ViMode(base_mode.BaseMode):
         else:
             self.vi_error()
 
-    def vi_undo_assign(self):
+    def vi_undo_assign(self) -> None:
         tpl_undo = self._vi_undo_stack[self._vi_undo_cursor]
         self.l_buffer.line_buffer = tpl_undo[1][:]
         self.l_buffer.point = tpl_undo[0]
 
-    def vi_redo(self, e):
+    def vi_redo(self, e: object) -> None:
         if self._vi_undo_cursor >= len(self._vi_undo_stack) - 1:
             self.vi_error()
             return
         self._vi_undo_cursor += 1
         self.vi_undo_assign()
 
-    def vi_search(self, rng):
+    def vi_search(self, rng: Sequence[int]) -> bool:
         for i in rng:
             line_history = self._history.history[i]
             pos = line_history.get_line_text().find(self._vi_search_text)
@@ -276,7 +263,7 @@ class ViMode(base_mode.BaseMode):
         self._bell()
         return False
 
-    def vi_search_first(self):
+    def vi_search_first(self) -> None:
         text = "".join(self.l_buffer.line_buffer[1:])
         if text:
             self._vi_search_text = text
@@ -291,18 +278,17 @@ class ViMode(base_mode.BaseMode):
             # Here: search text not found
             self.vi_undo()
 
-    def vi_search_again_backward(self):
+    def vi_search_again_backward(self) -> None:
         self.vi_search(list(range(self._vi_search_position - 1, -1, -1)))
 
-    def vi_search_again_forward(self):
+    def vi_search_again_forward(self) -> None:
         self.vi_search(
             list(range(self._vi_search_position + 1, len(self._history.history)))
         )
 
-    def vi_up(self, e):
+    def vi_up(self, e: object) -> None:
         if self._history.history_cursor == len(self._history.history):
             self._vi_current = self.l_buffer.line_buffer[:]
-        # self._history.previous_history (e)
         self._history.previous_history(self.l_buffer)
         if self.vi_is_insert_mode:
             self.end_of_line(e)
@@ -310,12 +296,11 @@ class ViMode(base_mode.BaseMode):
             self.beginning_of_line(e)
         self.vi_undo_restart()
 
-    def vi_down(self, e):
+    def vi_down(self, e: object) -> None:
         if self._history.history_cursor >= len(self._history.history):
             self.vi_error()
             return
         if self._history.history_cursor < len(self._history.history) - 1:
-            # self._history.next_history (e)
             self._history.next_history(self.l_buffer)
             if self.vi_is_insert_mode:
                 self.end_of_line(e)
@@ -333,17 +318,17 @@ class ViMode(base_mode.BaseMode):
             self.vi_error()
             return
 
-    def vi_arrow_up(self, e):
+    def vi_arrow_up(self, e: object) -> None:
         self.vi_set_insert_mode(True)
         self.vi_up(e)
         self.vi_save_line()
 
-    def vi_arrow_down(self, e):
+    def vi_arrow_down(self, e: object) -> None:
         self.vi_set_insert_mode(True)
         self.vi_down(e)
         self.vi_save_line()
 
-    def vi_complete(self, e):
+    def vi_complete(self, e: KeyPress) -> None:
         text = self.l_buffer.get_line_text()
         if text and not text.isspace():
             return self.complete(e)
@@ -364,19 +349,18 @@ _VI_TEXT = "vi_text"
 _VI_SEARCH = "vi_search"
 _VI_END = "vi_end"
 
-# vi helper class
-
 
 class ViCommand:
-    def __init__(self, readline):
+    def __init__(self, readline: ViMode) -> None:
         self.readline = readline
-        self.lst_char = []
+        self.lst_char: list[str] = []
         self.state = _VI_BEGIN
         self.action = self.movement
-        self.motion = None
-        self.motion_argument = None
-        self.text = None
-        self.pos_motion = None
+        self.motion: Callable[..., int] | None = None
+        self.motion_argument: str | None = None
+        self.text: str | None = None
+        # Every command which reads it moves first.
+        self.pos_motion: int = None  # type: ignore[assignment]
         self.is_edit = False
         self.is_overwrite = False
         self.is_error = False
@@ -402,7 +386,7 @@ class ViCommand:
             8: self.key_backspace,
         }
 
-    def add_char(self, char):
+    def add_char(self, char: str) -> None:
         self.lst_char.append(char)
         if self.state == _VI_BEGIN and self.readline.vi_is_insert_mode:
             self.readline.vi_save_line()
@@ -432,7 +416,7 @@ class ViCommand:
             self.replace_one(char)
             return
         try:
-            fcn_instance = self.dct_fcn[ord(char)]
+            fcn_instance: Callable[[str], None] | None = self.dct_fcn[ord(char)]
         except BaseException:
             fcn_instance = getattr(self, "key_%s" % char, None)
         if fcn_instance:
@@ -444,39 +428,33 @@ class ViCommand:
         # Here: could not process key
         self.error()
 
-    def set_text(self, text):
+    def set_text(self, text: str) -> None:
         if self.text is None:
             self.text = text
         else:
             self.text += text
         self.set_buffer(text)
 
-    def set_buffer(self, text):
+    def set_buffer(self, text: str) -> None:
         for char in text:
             if not self.char_isprint(char):
                 continue
-            #             self.readline.l_buffer.insert_text(char)
-            #             continue
-            #             #overwrite in l_buffer obj
             if self.is_overwrite:
                 if self.readline.l_buffer.point < len(
                     self.readline.l_buffer.line_buffer
                 ):
-                    # self.readline.l_buffer[self.l_buffer.point]=char
                     self.readline.l_buffer.line_buffer[self.readline.l_buffer.point] = (
                         char
                     )
                 else:
-                    # self.readline.l_buffer.insert_text(char)
                     self.readline.l_buffer.line_buffer.append(char)
             else:
-                # self.readline.l_buffer.insert_text(char)
                 self.readline.l_buffer.line_buffer.insert(
                     self.readline.l_buffer.point, char
                 )
             self.readline.l_buffer.point += 1
 
-    def replace_one(self, char):
+    def replace_one(self, char: str) -> None:
         if char == "\x1b":  # escape
             self.end()
             return
@@ -489,27 +467,27 @@ class ViCommand:
             self.readline.l_buffer.point += times - 1
         self.end()
 
-    def char_isprint(self, char):
+    def char_isprint(self, char: str) -> bool:
         return ord(char) >= ord(" ") and ord(char) <= ord("~")
 
-    def key_dollar(self, char):
+    def key_dollar(self, char: str) -> None:
         self.motion = self.motion_end_in_line
         self.delete_right = 1
         self.state = _VI_MOTION
         self.apply()
 
-    def key_hat(self, char):
+    def key_hat(self, char: str) -> None:
         self.motion = self.motion_beginning_of_line
         self.state = _VI_MOTION
         self.apply()
 
-    def key_0(self, char):
+    def key_0(self, char: str) -> None:
         if self.state in [_VI_BEGIN, _VI_ACTION]:
             self.key_hat(char)
         else:
             self.key_digit(char)
 
-    def key_digit(self, char):
+    def key_digit(self, char: str) -> None:
         if self.state in [_VI_BEGIN, _VI_MULTI1]:
             self.readline._vi_multiplier1 += char
             self.readline._vi_multiplier2 = ""
@@ -518,7 +496,7 @@ class ViCommand:
             self.readline._vi_multiplier2 += char
             self.state = _VI_MULTI2
 
-    def key_w(self, char):
+    def key_w(self, char: str) -> None:
         if self.action == self.change:
             self.key_e(char)
             return
@@ -526,7 +504,7 @@ class ViCommand:
         self.state = _VI_MOTION
         self.apply()
 
-    def key_W(self, char):
+    def key_W(self, char: str) -> None:
         if self.action == self.change:
             self.key_E(char)
             return
@@ -534,58 +512,58 @@ class ViCommand:
         self.state = _VI_MOTION
         self.apply()
 
-    def key_e(self, char):
+    def key_e(self, char: str) -> None:
         self.motion = self.motion_end_short
         self.state = _VI_MOTION
         self.delete_right = 1
         self.apply()
 
-    def key_E(self, char):
+    def key_E(self, char: str) -> None:
         self.motion = self.motion_end_long
         self.state = _VI_MOTION
         self.delete_right = 1
         self.apply()
 
-    def key_b(self, char):
+    def key_b(self, char: str) -> None:
         self.motion = self.motion_back_short
         self.state = _VI_MOTION
         self.apply()
 
-    def key_B(self, char):
+    def key_B(self, char: str) -> None:
         self.motion = self.motion_back_long
         self.state = _VI_MOTION
         self.apply()
 
-    def key_f(self, char):
+    def key_f(self, char: str) -> None:
         self.readline._vi_key_find_direction = True
         self.motion = self.motion_find_char_forward
         self.delete_right = 1
         self.state = _VI_MOTION_ARGUMENT
 
-    def key_F(self, char):
+    def key_F(self, char: str) -> None:
         self.readline._vi_key_find_direction = False
         self.motion = self.motion_find_char_backward
         self.delete_left = 1
         self.state = _VI_MOTION_ARGUMENT
 
-    def key_t(self, char):
+    def key_t(self, char: str) -> None:
         self.motion = self.motion_to_char_forward
         self.delete_right = 1
         self.state = _VI_MOTION_ARGUMENT
 
-    def key_T(self, char):
+    def key_T(self, char: str) -> None:
         self.motion = self.motion_to_char_backward
         self.state = _VI_MOTION_ARGUMENT
 
-    def key_j(self, char):
+    def key_j(self, char: str) -> None:
         self.readline.vi_down(_ViEvent(char))
         self.state = _VI_END
 
-    def key_k(self, char):
+    def key_k(self, char: str) -> None:
         self.readline.vi_up(_ViEvent(char))
         self.state = _VI_END
 
-    def key_semicolon(self, char):
+    def key_semicolon(self, char: str) -> None:
         if self.readline._vi_key_find_char is None:
             self.error()
             return
@@ -595,7 +573,7 @@ class ViCommand:
             self.motion = self.motion_find_char_backward
         self.set_motion_argument(self.readline._vi_key_find_char)
 
-    def key_comma(self, char):
+    def key_comma(self, char: str) -> None:
         if self.readline._vi_key_find_char is None:
             self.error()
             return
@@ -605,14 +583,14 @@ class ViCommand:
             self.motion = self.motion_find_char_forward
         self.set_motion_argument(self.readline._vi_key_find_char)
 
-    def key_percent(self, char):
+    def key_percent(self, char: str) -> None:
         """find matching <([{}])>"""
         self.motion = self.motion_matching
         self.delete_right = 1
         self.state = _VI_MOTION
         self.apply()
 
-    def key_dot(self, char):
+    def key_dot(self, char: str) -> None:
         vi_cmd_edit = self.readline._vi_command_edit
         if not vi_cmd_edit:
             return
@@ -639,13 +617,13 @@ class ViCommand:
         self.readline.vi_set_insert_mode(False)
         self.end()
 
-    def key_slash(self, char):
+    def key_slash(self, char: str) -> None:
         self.readline.vi_save_line()
         self.readline.l_buffer.line_buffer = ["/"]
         self.readline.l_buffer.point = 1
         self.state = _VI_SEARCH
 
-    def key_star(self, char):
+    def key_star(self, char: str) -> None:
         self.is_star = True
         self.is_edit = True
         self.readline.vi_save_line()
@@ -662,12 +640,12 @@ class ViCommand:
             self.error()
         self.state = _VI_TEXT
 
-    def key_bar(self, char):
+    def key_bar(self, char: str) -> None:
         self.motion = self.motion_column
         self.state = _VI_MOTION
         self.apply()
 
-    def key_tilde(self, char):
+    def key_tilde(self, char: str) -> None:
         self.is_edit = True
         self.readline.vi_save_line()
         for i in range(self.get_multiplier()):
@@ -686,12 +664,12 @@ class ViCommand:
                 break
         self.end()
 
-    def key_h(self, char):
+    def key_h(self, char: str) -> None:
         self.motion = self.motion_left
         self.state = _VI_MOTION
         self.apply()
 
-    def key_backspace(self, char):
+    def key_backspace(self, char: str) -> None:
         if self.state in [_VI_TEXT, _VI_SEARCH]:
             if self.text and len(self.text):
                 self.text = self.text[:-1]
@@ -707,59 +685,59 @@ class ViCommand:
         if self.state == _VI_SEARCH and not (self.readline.l_buffer.line_buffer):
             self.state = _VI_BEGIN
 
-    def key_l(self, char):
+    def key_l(self, char: str) -> None:
         self.motion = self.motion_right
         self.state = _VI_MOTION
         self.apply()
 
-    def key_i(self, char):
+    def key_i(self, char: str) -> None:
         self.is_edit = True
         self.state = _VI_TEXT
         self.readline.vi_set_insert_mode(True)
 
-    def key_I(self, char):
+    def key_I(self, char: str) -> None:
         self.is_edit = True
         self.state = _VI_TEXT
         self.readline.vi_set_insert_mode(True)
         self.readline.l_buffer.point = 0
 
-    def key_a(self, char):
+    def key_a(self, char: str) -> None:
         self.is_edit = True
         self.state = _VI_TEXT
         self.readline.vi_set_insert_mode(True)
         if len(self.readline.l_buffer.line_buffer):
             self.readline.l_buffer.point += 1
 
-    def key_A(self, char):
+    def key_A(self, char: str) -> None:
         self.is_edit = True
         self.state = _VI_TEXT
         self.readline.vi_set_insert_mode(True)
         self.readline.l_buffer.point = len(self.readline.l_buffer.line_buffer)
 
-    def key_d(self, char):
+    def key_d(self, char: str) -> None:
         self.is_edit = True
         self.state = _VI_ACTION
         self.action = self.delete
 
-    def key_D(self, char):
+    def key_D(self, char: str) -> None:
         self.is_edit = True
         self.state = _VI_ACTION
         self.action = self.delete_end_of_line
         self.apply()
 
-    def key_x(self, char):
+    def key_x(self, char: str) -> None:
         self.is_edit = True
         self.state = _VI_ACTION
         self.action = self.delete_char
         self.apply()
 
-    def key_X(self, char):
+    def key_X(self, char: str) -> None:
         self.is_edit = True
         self.state = _VI_ACTION
         self.action = self.delete_prev_char
         self.apply()
 
-    def key_s(self, char):
+    def key_s(self, char: str) -> None:
         self.is_edit = True
         i1 = self.readline.l_buffer.point
         i2 = self.readline.l_buffer.point + self.get_multiplier()
@@ -768,43 +746,43 @@ class ViCommand:
         del self.readline.l_buffer.line_buffer[i1:i2]
         self.state = _VI_TEXT
 
-    def key_S(self, char):
+    def key_S(self, char: str) -> None:
         self.is_edit = True
         self.readline.vi_set_insert_mode(True)
         self.readline.l_buffer.line_buffer = []
         self.readline.l_buffer.point = 0
         self.state = _VI_TEXT
 
-    def key_c(self, char):
+    def key_c(self, char: str) -> None:
         self.is_edit = True
         self.state = _VI_ACTION
         self.action = self.change
 
-    def key_C(self, char):
+    def key_C(self, char: str) -> None:
         self.is_edit = True
         self.readline.vi_set_insert_mode(True)
         del self.readline.l_buffer.line_buffer[self.readline.l_buffer.point :]
         self.state = _VI_TEXT
 
-    def key_r(self, char):
+    def key_r(self, char: str) -> None:
         self.state = _VI_REPLACE_ONE
 
-    def key_R(self, char):
+    def key_R(self, char: str) -> None:
         self.is_edit = True
         self.is_overwrite = True
         self.readline.l_buffer.overwrite = True
         self.readline.vi_set_insert_mode(True)
         self.state = _VI_TEXT
 
-    def key_y(self, char):
+    def key_y(self, char: str) -> None:
         self._state = _VI_ACTION
         self.action = self.yank
 
-    def key_Y(self, char):
+    def key_Y(self, char: str) -> None:
         self.readline._vi_yank_buffer = self.readline.l_buffer.get_line_text()
         self.end()
 
-    def key_p(self, char):
+    def key_p(self, char: str) -> None:
         if not self.readline._vi_yank_buffer:
             return
         self.is_edit = True
@@ -816,7 +794,7 @@ class ViCommand:
         self.readline.l_buffer.point -= 1
         self.state = _VI_END
 
-    def key_P(self, char):
+    def key_P(self, char: str) -> None:
         if not self.readline._vi_yank_buffer:
             return
         self.is_edit = True
@@ -827,110 +805,142 @@ class ViCommand:
         self.readline.l_buffer.point -= 1
         self.state = _VI_END
 
-    def key_u(self, char):
+    def key_u(self, char: str) -> None:
         self.readline.vi_undo()
         self.state = _VI_END
 
-    def key_U(self, char):
+    def key_U(self, char: str) -> None:
         self.readline.vi_undo_all()
         self.state = _VI_END
 
-    def key_v(self, char):
+    def key_v(self, char: str) -> None:
         editor = _ViExternalEditor(self.readline.l_buffer.line_buffer)
         self.readline.l_buffer.line_buffer = list(editor.result)
         self.readline.l_buffer.point = 0
         self.is_edit = True
         self.state = _VI_END
 
-    def error(self):
+    def error(self) -> None:
         self.readline._bell()
         self.is_error = True
 
-    def state_is_end(self):
+    def state_is_end(self) -> bool:
         return self.state == _VI_END
 
     is_end = property(state_is_end)
 
-    def state_is_search(self):
+    def state_is_search(self) -> bool:
         return self.state == _VI_SEARCH
 
     is_search = property(state_is_search)
 
-    def state_is_replace_one(self):
+    def state_is_replace_one(self) -> bool:
         return self.state == _VI_REPLACE_ONE
 
     is_replace_one = property(state_is_replace_one)
 
-    def do_search(self):
+    def do_search(self) -> None:
         self.readline.vi_search_first()
         self.state = _VI_END
 
-    def key_n(self, char):
+    def key_n(self, char: str) -> None:
         self.readline.vi_search_again_backward()
         self.state = _VI_END
 
-    def key_N(self, char):
+    def key_N(self, char: str) -> None:
         self.readline.vi_search_again_forward()
         self.state = _VI_END
 
-    def motion_beginning_of_line(self, line, index=0, count=1, **kw):
+    def motion_beginning_of_line(
+        self, line: _Line, index: int = 0, count: int = 1, **kw: Any
+    ) -> int:
         return 0
 
-    def motion_end_in_line(self, line, index=0, count=1, **kw):
+    def motion_end_in_line(
+        self, line: _Line, index: int = 0, count: int = 1, **kw: Any
+    ) -> int:
         return max(0, len(self.readline.l_buffer.line_buffer) - 1)
 
-    def motion_word_short(self, line, index=0, count=1, **kw):
+    def motion_word_short(
+        self, line: _Line, index: int = 0, count: int = 1, **kw: Any
+    ) -> int:
         return vi_pos_word_short(line, index, count)
 
-    def motion_word_long(self, line, index=0, count=1, **kw):
+    def motion_word_long(
+        self, line: _Line, index: int = 0, count: int = 1, **kw: Any
+    ) -> int:
         return vi_pos_word_long(line, index, count)
 
-    def motion_end_short(self, line, index=0, count=1, **kw):
+    def motion_end_short(
+        self, line: _Line, index: int = 0, count: int = 1, **kw: Any
+    ) -> int:
         return vi_pos_end_short(line, index, count)
 
-    def motion_end_long(self, line, index=0, count=1, **kw):
+    def motion_end_long(
+        self, line: _Line, index: int = 0, count: int = 1, **kw: Any
+    ) -> int:
         return vi_pos_end_long(line, index, count)
 
-    def motion_back_short(self, line, index=0, count=1, **kw):
+    def motion_back_short(
+        self, line: _Line, index: int = 0, count: int = 1, **kw: Any
+    ) -> int:
         return vi_pos_back_short(line, index, count)
 
-    def motion_back_long(self, line, index=0, count=1, **kw):
+    def motion_back_long(
+        self, line: _Line, index: int = 0, count: int = 1, **kw: Any
+    ) -> int:
         return vi_pos_back_long(line, index, count)
 
-    def motion_find_char_forward(self, line, index=0, count=1, char=None):
+    def motion_find_char_forward(
+        self, line: _Line, index: int = 0, count: int = 1, char: str | None = None
+    ) -> int:
         self.readline._vi_key_find_char = char
-        return vi_pos_find_char_forward(line, char, index, count)
+        return vi_pos_find_char_forward(line, char, index, count)  # type: ignore[arg-type]
 
-    def motion_find_char_backward(self, line, index=0, count=1, char=None):
+    def motion_find_char_backward(
+        self, line: _Line, index: int = 0, count: int = 1, char: str | None = None
+    ) -> int:
         self.readline._vi_key_find_char = char
-        return vi_pos_find_char_backward(line, char, index, count)
+        return vi_pos_find_char_backward(line, char, index, count)  # type: ignore[arg-type]
 
-    def motion_to_char_forward(self, line, index=0, count=1, char=None):
-        return vi_pos_to_char_forward(line, char, index, count)
+    def motion_to_char_forward(
+        self, line: _Line, index: int = 0, count: int = 1, char: str | None = None
+    ) -> int:
+        return vi_pos_to_char_forward(line, char, index, count)  # type: ignore[arg-type]
 
-    def motion_to_char_backward(self, line, index=0, count=1, char=None):
-        return vi_pos_to_char_backward(line, char, index, count)
+    def motion_to_char_backward(
+        self, line: _Line, index: int = 0, count: int = 1, char: str | None = None
+    ) -> int:
+        return vi_pos_to_char_backward(line, char, index, count)  # type: ignore[arg-type]
 
-    def motion_left(self, line, index=0, count=1, char=None):
+    def motion_left(
+        self, line: _Line, index: int = 0, count: int = 1, char: str | None = None
+    ) -> int:
         return max(0, index - count)
 
-    def motion_right(self, line, index=0, count=1, char=None):
+    def motion_right(
+        self, line: _Line, index: int = 0, count: int = 1, char: str | None = None
+    ) -> int:
         return min(len(line), index + count)
 
-    def motion_matching(self, line, index=0, count=1, char=None):
+    def motion_matching(
+        self, line: _Line, index: int = 0, count: int = 1, char: str | None = None
+    ) -> int:
         return vi_pos_matching(line, index)
 
-    def motion_column(self, line, index=0, count=1, char=None):
+    def motion_column(
+        self, line: _Line, index: int = 0, count: int = 1, char: str | None = None
+    ) -> int:
         return max(0, count - 1)
 
-    def has_multiplier(self):
+    def has_multiplier(self) -> int | str:
         return (
             self.override_multiplier
             or self.readline._vi_multiplier1
             or self.readline._vi_multiplier2
         )
 
-    def get_multiplier(self):
+    def get_multiplier(self) -> int:
         if self.override_multiplier:
             return int(self.override_multiplier)
         if self.readline._vi_multiplier1 == "":
@@ -943,10 +953,10 @@ class ViCommand:
             m2 = int(self.readline._vi_multiplier2)
         return m1 * m2
 
-    def set_override_multiplier(self, count):
+    def set_override_multiplier(self, count: int) -> None:
         self.override_multiplier = count
 
-    def apply(self):
+    def apply(self) -> None:
         if self.motion:
             self.pos_motion = self.motion(
                 self.readline.l_buffer.line_buffer,
@@ -961,13 +971,13 @@ class ViCommand:
         if self.state != _VI_TEXT:
             self.end()
 
-    def movement(self):
+    def movement(self) -> None:
         if self.pos_motion <= len(self.readline.l_buffer.line_buffer):
             self.readline.l_buffer.point = self.pos_motion
         else:
             self.readline.l_buffer.point = len(self.readline.l_buffer.line_buffer) - 1
 
-    def yank(self):
+    def yank(self) -> None:
         if self.pos_motion > self.readline.l_buffer.point:
             s = self.readline.l_buffer.line_buffer[
                 self.readline.l_buffer.point : self.pos_motion + self.delete_right
@@ -979,13 +989,9 @@ class ViCommand:
             ]
         self.readline._vi_yank_buffer = s
 
-    def delete(self):
+    def delete(self) -> None:
         self.readline.vi_save_line()
         self.yank()
-        #         point=lineobj.Point(self.readline.l_buffer)
-        #         pm=self.pos_motion
-        #         del self.readline.l_buffer[point:pm]
-        #         return
         if self.pos_motion > self.readline.l_buffer.point:
             del self.readline.l_buffer.line_buffer[
                 self.readline.l_buffer.point : self.pos_motion + self.delete_right
@@ -999,36 +1005,32 @@ class ViCommand:
             ]
             self.readline.l_buffer.point = index
 
-    def delete_end_of_line(self):
+    def delete_end_of_line(self) -> None:
         self.readline.vi_save_line()
-        # del self.readline.l_buffer [self.readline.l_buffer.point : ]
         line_text = self.readline.l_buffer.get_line_text()
         line_text = line_text[: self.readline.l_buffer.point]
         self.readline.l_buffer.set_line(line_text)
         if self.readline.l_buffer.point > 0:
             self.readline.l_buffer.point -= 1
 
-    def delete_char(self):
-        #         point=lineobj.Point(self.readline.l_buffer)
-        #         del self.readline.l_buffer[point:point+self.get_multiplier ()]
-        #         return
+    def delete_char(self) -> None:
         self.pos_motion = self.readline.l_buffer.point + self.get_multiplier()
         self.delete()
         end = max(0, len(self.readline.l_buffer) - 1)
         if self.readline.l_buffer.point > end:
             self.readline.l_buffer.point = end
 
-    def delete_prev_char(self):
+    def delete_prev_char(self) -> None:
         self.pos_motion = self.readline.l_buffer.point - self.get_multiplier()
         self.delete()
 
-    def change(self):
+    def change(self) -> None:
         self.readline.vi_set_insert_mode(True)
         self.delete()
         self.skip_multipler = True
         self.state = _VI_TEXT
 
-    def escape(self, char):
+    def escape(self, char: str) -> None:
         if self.state == _VI_TEXT:
             if not self.skip_multipler:
                 times = self.get_multiplier()
@@ -1037,11 +1039,11 @@ class ViCommand:
                     self.set_buffer(extra)
         self.state = _VI_END
 
-    def set_motion_argument(self, char):
+    def set_motion_argument(self, char: str) -> None:
         self.motion_argument = char
         self.apply()
 
-    def end(self):
+    def end(self) -> None:
         self.state = _VI_END
         if self.readline.l_buffer.point >= len(self.readline.l_buffer.line_buffer):
             self.readline.l_buffer.point = max(
@@ -1049,29 +1051,20 @@ class ViCommand:
             )
 
 
-# vi standalone functions
-
-
-def vi_is_word(char):
-    log(
-        "xx vi_is_word: type(%s), %s"
-        % (
-            type(char),
-            char,
-        )
-    )
+def vi_is_word(char: str) -> bool:
+    log("xx vi_is_word: type(%s), %s" % (type(char), char))
     return char.isalpha() or char.isdigit() or char == "_"
 
 
-def vi_is_space(char):
+def vi_is_space(char: str) -> bool:
     return char.isspace()
 
 
-def vi_is_word_or_space(char):
+def vi_is_word_or_space(char: str) -> bool:
     return vi_is_word(char) or vi_is_space(char)
 
 
-def vi_pos_word_short(line, index=0, count=1):
+def vi_pos_word_short(line: _Line, index: int = 0, count: int = 1) -> int:
     try:
         for i in range(count):
             in_word = vi_is_word(line[index])
@@ -1088,7 +1081,7 @@ def vi_pos_word_short(line, index=0, count=1):
         return len(line)
 
 
-def vi_pos_word_long(line, index=0, count=1):
+def vi_pos_word_long(line: _Line, index: int = 0, count: int = 1) -> int:
     try:
         for i in range(count):
             in_space = vi_is_space(line[index])
@@ -1102,7 +1095,7 @@ def vi_pos_word_long(line, index=0, count=1):
         return len(line)
 
 
-def vi_pos_end_short(line, index=0, count=1):
+def vi_pos_end_short(line: _Line, index: int = 0, count: int = 1) -> int:
     try:
         for i in range(count):
             index += 1
@@ -1120,7 +1113,7 @@ def vi_pos_end_short(line, index=0, count=1):
         return max(0, len(line) - 1)
 
 
-def vi_pos_end_long(line, index=0, count=1):
+def vi_pos_end_long(line: _Line, index: int = 0, count: int = 1) -> int:
     try:
         for i in range(count):
             index += 1
@@ -1133,7 +1126,7 @@ def vi_pos_end_long(line, index=0, count=1):
         return max(0, len(line) - 1)
 
 
-def vi_pos_back_short(line, index=0, count=1):
+def vi_pos_back_short(line: _Line, index: int = 0, count: int = 1) -> int:
     line = _vi_list(line)
     try:
         for i in range(count):
@@ -1152,7 +1145,7 @@ def vi_pos_back_short(line, index=0, count=1):
         return 0
 
 
-def vi_pos_back_long(line, index=0, count=1):
+def vi_pos_back_long(line: _Line, index: int = 0, count: int = 1) -> int:
     line = _vi_list(line)
     try:
         for i in range(count):
@@ -1166,7 +1159,9 @@ def vi_pos_back_long(line, index=0, count=1):
         return 0
 
 
-def vi_pos_find_char_forward(line, char, index=0, count=1):
+def vi_pos_find_char_forward(
+    line: _Line, char: str, index: int = 0, count: int = 1
+) -> int:
     try:
         for i in range(count):
             index += 1
@@ -1177,7 +1172,9 @@ def vi_pos_find_char_forward(line, char, index=0, count=1):
         return -1
 
 
-def vi_pos_find_char_backward(line, char, index=0, count=1):
+def vi_pos_find_char_backward(
+    line: _Line, char: str, index: int = 0, count: int = 1
+) -> int:
     try:
         for i in range(count):
             index -= 1
@@ -1192,14 +1189,18 @@ def vi_pos_find_char_backward(line, char, index=0, count=1):
         return -1
 
 
-def vi_pos_to_char_forward(line, char, index=0, count=1):
+def vi_pos_to_char_forward(
+    line: _Line, char: str, index: int = 0, count: int = 1
+) -> int:
     index = vi_pos_find_char_forward(line, char, index, count)
     if index > 0:
         return index - 1
     return index
 
 
-def vi_pos_to_char_backward(line, char, index=0, count=1):
+def vi_pos_to_char_backward(
+    line: _Line, char: str, index: int = 0, count: int = 1
+) -> int:
     index = vi_pos_find_char_backward(line, char, index, count)
     if index >= 0:
         return index + 1
@@ -1218,7 +1219,7 @@ _vi_dct_matching = {
 }
 
 
-def vi_pos_matching(line, index=0):
+def vi_pos_matching(line: _Line, index: int = 0) -> int:
     """find matching <([{}])>"""
     anchor = None
     target = None
@@ -1236,8 +1237,7 @@ def vi_pos_matching(line, index=0):
                     index += 1
                     continue
             else:
-                # Here the anchor has been found
-                # Need to get corresponding target
+                # The anchor has been found, look for the corresponding target
                 if index < 0:
                     return -1
                 if line[index] == anchor:

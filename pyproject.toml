@@ -268,10 +268,6 @@ module = "pyreadline3.keysyms.ironpython_keysyms"
 disable_error_code = ["import-not-found"]
 
 [[tool.mypy.overrides]]
-module = "pyreadline3.modes.vi"
-disable_error_code = ["assignment", "call-arg", "comparison-overlap", "no-untyped-call", "no-untyped-def", "operator", "truthy-function", "unreachable"]
-
-[[tool.mypy.overrides]]
 module = "pyreadline3.rlmain"
 disable_error_code = ["arg-type", "assignment", "attr-defined", "import-not-found", "misc", "no-redef", "no-untyped-call", "no-untyped-def", "unreachable"]
 
