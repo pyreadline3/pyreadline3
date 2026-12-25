@@ -504,7 +504,7 @@ class BaseMode:
             txt = clipboard.get_clipboard_text_and_convert(False)
             t = reg.split(txt)
             t = [row for row in t if row.strip() != ""]  # remove empty lines
-            if t != [""]:
+            if t:
                 self.insert_text(t[0])
                 self.add_history(self.l_buffer.copy())
                 self.paste_line_buffer = t[1:]
