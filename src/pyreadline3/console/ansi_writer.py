@@ -61,7 +61,8 @@ class AnsiWriter:
         for chunk in chunks:
             m = escape_parts.match(chunk)
             if m:
-                parts = m.group(1).split(";")
+                # An empty number is 0, and 01 is 1.
+                parts = [part.lstrip("0") or "0" for part in m.group(1).split(";")]
                 if len(parts) == 1 and parts[0] == "0":
                     attr = self.defaultstate.copy()
                     continue

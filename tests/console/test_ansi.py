@@ -108,12 +108,13 @@ def test_start_attribute_can_be_given_as_a_state() -> None:
     assert chunks[0][0].color == "green"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="a bare ESC[m does not reset the attributes",
-)
 def test_escape_without_parameters_resets_the_attributes() -> None:
     assert colored("\x1b[31ma\x1b[mb") == (2, [(4, "a"), (7, "b")])
+    assert colored("\x1b[1ma\x1b[;31mb") == (2, [(7 | BOLD, "a"), (4, "b")])
+
+
+def test_numbers_with_a_leading_zero_are_the_same_numbers() -> None:
+    assert colored("\x1b[01;32ma\x1b[00mb") == (2, [(2 | BOLD, "a"), (7, "b")])
 
 
 def test_writer_accepts_a_numeric_default_attribute() -> None:
