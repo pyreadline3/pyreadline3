@@ -66,6 +66,7 @@ need it.
    :caption: Project
 
    project/development
+   project/type-ignores
    project/changelog
    project/roadmap
    project/license
