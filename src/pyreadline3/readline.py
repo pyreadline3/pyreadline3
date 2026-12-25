@@ -104,9 +104,8 @@ class Readline(BaseReadline):
         x, y = c.pos()  # Preserve one line for Asian IME(Input Method Editor) statusbar
         w, h = c.size()
         if (y >= h - 1) or (n > 0):
-            c.scroll_window(-1)
-            c.scroll((0, 0, w, h), 0, -1)
-            n += 1
+            c.pos(0, h - 1)  # a newline keeps the top line in the scrollback
+            n += c.write_scrolling("\n")
 
         self._update_prompt_pos(n)
         if hasattr(c, "clear_to_end_of_window"):  # MockConsole has none
