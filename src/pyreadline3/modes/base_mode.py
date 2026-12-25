@@ -28,14 +28,6 @@ from ..unicode_helper import ensure_str, ensure_unicode
 if typing.TYPE_CHECKING:
     from .._types import Any, BaseReadline, Callable, Command, KeyPress, KeyTuple
 __all__ = ["BaseMode"]
-# fmt: off
-# Not the interface, but star imports of modes.basemode gave them; 4.0 drops them.
-__all__ += [
-    "ReadlineError", "clipboard", "commonprefix", "ensure_str", "ensure_unicode",
-    "is_callable", "is_ironpython", "lineobj", "log",
-    "make_key_press_from_key_description",
-]
-# fmt: on
 
 
 class BaseMode(object):

@@ -23,9 +23,6 @@ if typing.TYPE_CHECKING:
 
 __all__ = ["PrevSpace", "PrevSpacePositioner"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["LinePositioner"]
-
 
 class PrevSpacePositioner(LinePositioner):
     def __call__(self, line: TextLine) -> int:

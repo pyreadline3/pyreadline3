@@ -16,9 +16,6 @@ from .small_rect import SMALL_RECT
 
 __all__ = ["CONSOLE_SCREEN_BUFFER_INFO"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["COORD", "SMALL_RECT"]
-
 
 class CONSOLE_SCREEN_BUFFER_INFO(Structure):  # noqa: D101, no docstring: __doc__ stays None
     _fields_ = [

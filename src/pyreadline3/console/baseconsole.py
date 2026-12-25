@@ -7,10 +7,6 @@ if typing.TYPE_CHECKING:
 
 __all__: list[str] = []
 
-# Not the interface, but star imports of pyreadline3.console.consolebase, the
-# old place of this module, gave them; 4.0 drops them.
-__all__ += ["baseconsole"]
-
 
 class baseconsole(object):
     def __init__(self) -> None:

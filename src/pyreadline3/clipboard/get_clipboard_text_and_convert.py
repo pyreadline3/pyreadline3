@@ -13,10 +13,6 @@ from .api import get_clipboard_text
 
 __all__ = ["get_clipboard_text_and_convert"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["get_clipboard_text"]
-
-
 
 def _make_num(x: Any) -> Any:
     try:

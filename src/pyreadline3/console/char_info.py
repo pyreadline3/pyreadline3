@@ -15,9 +15,6 @@ from .char_union import CHAR_UNION
 
 __all__ = ["CHAR_INFO"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["CHAR_UNION"]
-
 
 class CHAR_INFO(Structure):  # noqa: D101, no docstring: __doc__ stays None
     _fields_ = [("Char", CHAR_UNION), ("Attributes", c_short)]

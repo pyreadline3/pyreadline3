@@ -43,16 +43,6 @@ else:
 
 __all__ = ["Readline"]
 
-# fmt: off
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += [
-    "BaseReadline", "GetSetError", "ReadlineError", "clipboard", "console",
-    "default_prompt", "editingmodes", "ensure_str", "ensure_unicode", "execfile",
-    "is_callable", "is_ironpython", "lineobj", "log", "logger",
-    "make_key_press_from_key_description", "pyreadline3",
-]
-# fmt: on
-
 
 class BaseReadline(object):
     def __init__(self) -> None:

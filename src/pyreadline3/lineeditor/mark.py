@@ -22,9 +22,6 @@ if typing.TYPE_CHECKING:
 
 __all__ = ["Mark"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["LinePositioner"]
-
 
 class Mark(LinePositioner):  # noqa: D101, no docstring: __doc__ stays None
     def __call__(self, line: TextLine) -> int:

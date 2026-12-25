@@ -15,9 +15,6 @@ from .char_union import CHAR_UNION
 
 __all__ = ["KEY_EVENT_RECORD"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["CHAR_UNION"]
-
 
 class KEY_EVENT_RECORD(Structure):  # noqa: D101, no docstring: __doc__ stays None
     _fields_ = [

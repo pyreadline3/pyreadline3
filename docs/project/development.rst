@@ -156,10 +156,9 @@ its ``__all__``; code imports them from ``pyreadline3.errors``.
 
 Every module lists its interface in ``__all__``: what the other modules of
 the package import from it, what the documentation describes and what other
-projects are known to import. A new public name goes into ``__all__``. The
-other names which a star import of the module gave before it had ``__all__``
-are added to it below, as a literal list, which type checkers can read, until
-4.0; ``tests/test_module_all.py`` checks both.
+projects are known to import. A new public name goes into ``__all__``.
+``from module import *`` gives only these names; every other one is imported
+by its name. ``tests/test_module_all.py`` checks it.
 
 Documentation
 -------------

@@ -15,9 +15,6 @@ from .coord import COORD
 
 __all__ = ["WINDOW_BUFFER_SIZE_RECORD"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["COORD"]
-
 
 class WINDOW_BUFFER_SIZE_RECORD(Structure):  # noqa: D101, no docstring: __doc__ stays None
     _fields_ = [("dwSize", COORD)]

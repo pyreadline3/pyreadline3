@@ -15,17 +15,6 @@ if typing.TYPE_CHECKING:
 
 __all__ = ["AnsiWriter"]
 
-# Not the interface, but star imports of pyreadline3.console.ansi, the old
-# place of this module, gave them; 4.0 drops them.
-__all__ += [
-    "defaultstate",
-    "escape_parts",
-    "terminal_escape",
-    "trtable",
-    "write_color",
-    "write_color_old",
-]
-
 
 terminal_escape = re.compile("(\001?\033\\[[0-9;]*m\002?)")
 escape_parts = re.compile("\001?\033\\[([0-9;]*)m\002?")

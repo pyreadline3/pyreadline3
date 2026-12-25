@@ -24,9 +24,6 @@ if typing.TYPE_CHECKING:
 
 __all__ = ["PointLineSlice", "PointSlice"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["LineSlice", "Point"]
-
 
 class PointLineSlice(LineSlice):
     def __call__(self, line: TextLine) -> slice:

@@ -15,9 +15,6 @@ from .coord import COORD
 
 __all__ = ["MOUSE_EVENT_RECORD"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["COORD"]
-
 
 class MOUSE_EVENT_RECORD(Structure):  # noqa: D101, no docstring: __doc__ stays None
     _fields_ = [

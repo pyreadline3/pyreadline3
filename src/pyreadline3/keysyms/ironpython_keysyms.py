@@ -15,9 +15,6 @@ from .key_press import KeyPress
 
 __all__ = ["make_key_press", "make_key_symbol"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["Alt", "CODE_TO_SYMBOL_MAP", "Control", "KeyPress", "Shift"]
-
 
 Shift = System.ConsoleModifiers.Shift
 Control = System.ConsoleModifiers.Control

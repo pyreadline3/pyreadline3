@@ -11,9 +11,6 @@ if typing.TYPE_CHECKING:
 
 __all__: list[str] = []
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["get_doc", "get_rest", "is_callable", "rl"]
-
 
 rlmain = sys.modules["readline"]
 rl = rlmain.rl

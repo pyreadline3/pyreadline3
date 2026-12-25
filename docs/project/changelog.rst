@@ -31,6 +31,10 @@ Removed
 Changed
 ~~~~~~~
 
+* ``from module import *`` of a module inside ``pyreadline3`` gives only the
+  interface of the module, its ``__all__``. In 3.x it also gave hundreds
+  of helpers and constants, such as ``BaseReadline`` from ``rlmain``; import
+  those by their name. ``readline`` is unchanged.
 * The classes and functions which moved to modules of their own name that
   module in ``__module__``, so in ``repr()``, tracebacks and new pickles:
   ``pyreadline3.errors.readline_error.ReadlineError``, no longer

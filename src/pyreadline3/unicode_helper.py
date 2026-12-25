@@ -11,9 +11,6 @@ from typing import Any, Iterable, List, Union
 
 __all__ = ["biter", "ensure_str", "ensure_unicode"]
 
-# Not the interface, but star imports of this module gave them; 4.0 drops them.
-__all__ += ["pyreadline_codepage"]
-
 
 #: Also support non-latin chars.
 _pyreadline_fallback_codepage = "utf-8"
