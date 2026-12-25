@@ -194,3 +194,36 @@ a known bug, with a ``noqa`` in the line. An entry names the rule and the file.
 * ``PLW0603``, ``scripts/**``: an example, kept short with globals
 * ``PLW1641``, ``src/pyreadline3/keysyms/key_press.py``: defines ``__eq__`` without ``__hash__``, so a key cannot be in a ``set``; nothing puts it there
 * ``PLW2901``, ``src/pyreadline3/console/ansi_writer.py``: gives the variable of a loop a new value on purpose
+
+Findings of ``pyright``
+-----------------------
+
+``pyright`` checks the package besides ``mypy``. It has these findings, by rule
+and file. ``make typecheck`` fails when there is one more or one less, see
+``.github/scripts/check_pyright.py``.
+
+* ``reportArgumentType``, ``src/pyreadline3/lineeditor/line_history.py``, 3 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
+* ``reportAttributeAccessIssue``, ``src/pyreadline3/clipboard/obsolete.py``: tests with ``hasattr`` for the ``tolist`` of a ``numpy`` array
+* ``reportAttributeAccessIssue``, ``src/pyreadline3/configuration/startup.py``, 4 times: takes ``readline`` for the module of Unix, which Windows lacks; it is ours
+* ``reportAttributeAccessIssue``, ``src/pyreadline3/console/console.py``, 92 times: the Windows functions become attributes of ``Console`` in a loop
+* ``reportAttributeAccessIssue``, ``src/pyreadline3/console/ironpython_console.py``, 6 times: runs on IronPython only
+* ``reportAttributeAccessIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``
+* ``reportCallIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
+* ``reportFunctionMemberAccess``, ``src/pyreadline3/console/ironpython_console.py``, 5 times: runs on IronPython only
+* ``reportIncompatibleVariableOverride``, ``src/pyreadline3/modes/emacs_mode.py``: the prompt is ``bytes`` in some of its base classes and text in others
+* ``reportMissingImports``, ``src/pyreadline3/clipboard/ironpython_clipboard.py``, 2 times: runs on IronPython only
+* ``reportMissingImports``, ``src/pyreadline3/console/ironpython_console.py``, 3 times: runs on IronPython only
+* ``reportMissingImports``, ``src/pyreadline3/keysyms/ironpython_constants.py``: runs on IronPython only
+* ``reportMissingImports``, ``src/pyreadline3/keysyms/ironpython_keysyms.py``: runs on IronPython only
+* ``reportOperatorIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 4 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
+* ``reportOperatorIssue``, ``src/pyreadline3/modes/not_emacs_mode.py``: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
+* ``reportOptionalOperand``, ``src/pyreadline3/lineeditor/line_history.py``, 4 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
+* ``reportOptionalOperand``, ``src/pyreadline3/modes/vi.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
+* ``reportPossiblyUnboundVariable``, ``src/pyreadline3/modes/search_prompt_mode.py``: a known bug, :kbd:`Alt+P` and :kbd:`Enter` without a text fails (:pr:`77`)
+* ``reportRedeclaration``, ``src/pyreadline3/rlmain.py``: ``setbellstyle`` is defined twice, with the same body; one can go
+* ``reportReturnType``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``
+* ``reportUndefinedVariable``, ``src/pyreadline3/console/ironpython_console.py``, 4 times: runs on IronPython only
+* ``reportUnsupportedDunderAll``, ``src/pyreadline3/__init__.py``, 2 times: names submodules, which exist once they are imported
+* ``reportUnsupportedDunderAll``, ``src/pyreadline3/keysyms/win32_constants.py``: adds a computed list to ``__all__``
+* ``reportUnsupportedDunderAll``, ``src/pyreadline3/lineeditor/__init__.py``, 4 times: names submodules, which exist once they are imported
+* ``reportWildcardImportFromLibrary``, ``src/pyreadline3/console/console.py``, 2 times: imports everything from ``ctypes``, which other projects import from here

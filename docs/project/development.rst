@@ -37,8 +37,8 @@ Make targets
    * - ``format``
      - Format the code and apply the safe lint fixes.
    * - ``typecheck``
-     - Check the types with ``mypy`` in strict mode. :doc:`type-ignores` lists
-       every exception with its reason.
+     - Check the types with ``mypy`` in strict mode and with ``pyright``.
+       :doc:`type-ignores` lists every exception with its reason.
    * - ``test``
      - Run the tests with ``pytest``.
    * - ``test-all``

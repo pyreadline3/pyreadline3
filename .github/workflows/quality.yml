@@ -19,7 +19,7 @@ concurrency:
 jobs:
   lint-and-typecheck:
     # The package raises when it is imported elsewhere than on Windows, but
-    # ruff reads the code only and mypy is told to check it for Windows.
+    # ruff reads the code only and the type checkers check it for Windows.
     name: Lint and type check
     runs-on: ubuntu-latest
 
@@ -39,7 +39,7 @@ jobs:
       - name: Run ruff
         run: make lint
 
-      - name: Run mypy
+      - name: Run mypy and pyright
         run: make typecheck
 
   build-docs:
