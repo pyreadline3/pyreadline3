@@ -28,10 +28,10 @@ jobs:
     strategy:
       matrix:
         os: [windows-latest]
-        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
         include:
           # The previous release of Windows, with the oldest and the newest Python.
-          - { os: windows-2022, python-version: "3.8" }
+          - { os: windows-2022, python-version: "3.11" }
           - { os: windows-2022, python-version: "3.15" }
           # Windows on ARM, with the oldest and the newest Python which
           # has a build for it. The full names keep uv from using an emulated one.
@@ -104,8 +104,7 @@ jobs:
         run: make test
         timeout-minutes: 20 # a hanging test fails the run, so that it is reported
 
-  # Coverage runs on one version: the subprocess measurement needs a newer
-  # coverage than Python 3.8 can install.
+  # Coverage runs on one version, which is enough to see what no test runs.
   run-coverage:
     name: Measure the coverage
     runs-on: windows-latest

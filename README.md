@@ -59,7 +59,7 @@ command = input("> ")  # arrow keys, Ctrl-R search, Tab completion
 
 ## Compatibility
 
-- Windows, and Python 3.8 or newer. Importing it on another system raises a `RuntimeError`.
+- Windows, and Python 3.11 or newer. Importing it on another system raises a `RuntimeError`.
 - Python 3.13 and newer have their own interactive prompt, which does not use `readline`. Set the environment variable `PYTHON_BASIC_REPL` to use `pyreadline3` at that prompt. `input()`, `pdb`, `cmd` and `code` still use it. See the [Python versions](https://pyreadline3.readthedocs.io/en/latest/guide/python-versions.html) page.
 
 ## Documentation

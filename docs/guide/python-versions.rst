@@ -1,8 +1,8 @@
 Python versions
 ===============
 
-The package requires Python 3.8 or newer (``requires-python = ">=3.8"``).
-Version 4.0 will require Python 3.11 or newer, see the :doc:`/project/roadmap`.
+The package requires Python 3.11 or newer (``requires-python = ">=3.11"``).
+On Python 3.8, 3.9 and 3.10, ``pip`` installs 3.8.1, the last release for them.
 The test suite runs on every version of the table below. When a new Python
 version is released, it is added to the tests.
 
@@ -13,7 +13,7 @@ version is released, it is added to the tests.
    * - Python
      - Interactive prompt
      - Notes
-   * - 3.8 to 3.12
+   * - 3.11 and 3.12
      - uses ``readline``
      - The basic REPL reads its lines through the module, so everything in
        this guide applies to the prompt, to ``input()``, ``cmd`` and ``pdb``.
