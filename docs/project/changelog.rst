@@ -52,6 +52,9 @@ Fixed
 * **Ctrl+C in the callback interface**: with ``allow_ctrl_c(True)``, the first
   :kbd:`Ctrl+C` is a key, as in ``input()``. It failed with an
   ``AttributeError`` when no ``input()`` had run before.
+* **Characters which the keyboard does not have**, such as ``€`` on an American
+  one, are inserted when a terminal sends them or when they are typed as
+  :kbd:`Alt` and digits of the number pad. They were lost.
 
 Versions
 --------

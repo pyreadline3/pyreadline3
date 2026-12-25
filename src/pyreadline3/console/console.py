@@ -80,6 +80,7 @@ from .console_screen_buffer_info import (
     CONSOLE_SCREEN_BUFFER_INFO as _CONSOLE_SCREEN_BUFFER_INFO,
 )
 from .input_record import INPUT_RECORD as _INPUT_RECORD
+from .key_filter import is_key, key_modifiers
 from .small_rect import SMALL_RECT as _SMALL_RECT
 
 if typing.TYPE_CHECKING:
@@ -121,14 +122,6 @@ funcs = [
     "WriteConsoleOutputCharacterW",
     "WriteFile",
 ]
-
-# I don't want events for these keys, they are just a bother for my application
-key_modifiers = {
-    VK_SHIFT: 1,
-    VK_CONTROL: 1,
-    VK_MENU: 1,  # alt key
-    0x5B: 1,  # windows key
-}
 
 
 def split_block(text: str, size: int = 1000) -> list[str]:
@@ -484,7 +477,7 @@ class Console:
         """Return next key press event from the queue, ignoring others."""
         while True:
             e = self.get()
-            if e.type == "KeyPress" and e.keycode not in key_modifiers:
+            if is_key(e):
                 log("console.getkeypress %s" % e)
                 if e.keyinfo.key_name == "next":
                     self.scroll_window(12)
