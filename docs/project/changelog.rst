@@ -20,6 +20,9 @@ Fixed
   folder. When the environment names no home folder, that is without
   ``USERPROFILE`` and ``HOMEPATH``, it ran ``pyreadlineconfig.ini`` of a folder
   named ``~`` in the current folder, which somebody else can have put there.
+* **Settings file with a byte order mark**: a settings file saved as "UTF-8 with
+  BOM", as some Windows editors do, is run. It was refused with a
+  ``SyntaxError``, and none of its settings took effect.
 
 Versions
 --------
