@@ -8,13 +8,14 @@
 
 """The colors and intensity of console text, as ANSI and Windows know them."""
 
+from __future__ import annotations
+
 __all__ = ["AnsiState"]
 
 
 # The class is moved unchanged from pyreadline3.console.ansi, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D102, UP004, UP031
-# mypy: disable-error-code="no-untyped-call, no-untyped-def"
 
 
 class AnsiState(object):  # noqa: D101, no docstring: __doc__ stays None
@@ -24,12 +25,12 @@ class AnsiState(object):  # noqa: D101, no docstring: __doc__ stays None
 
     def __init__(
         self,
-        bold=False,
-        inverse=False,
-        color="white",
-        background="black",
-        backgroundbold=False,
-    ):
+        bold: bool = False,
+        inverse: bool = False,
+        color: str = "white",
+        background: str = "black",
+        backgroundbold: bool = False,
+    ) -> None:
         self.bold = bold
         self.inverse = inverse
         self.color = color
@@ -48,7 +49,7 @@ class AnsiState(object):  # noqa: D101, no docstring: __doc__ stays None
     }
     revtable = dict(zip(trtable.values(), trtable.keys()))
 
-    def get_winattr(self):
+    def get_winattr(self) -> int:
         attr = 0
         if self.bold:
             attr |= 0x0008
@@ -60,7 +61,7 @@ class AnsiState(object):  # noqa: D101, no docstring: __doc__ stays None
         attr |= self.trtable[self.background] << 4
         return attr
 
-    def set_winattr(self, attr):
+    def set_winattr(self, attr: int) -> None:
         self.bold = bool(attr & 0x0008)
         self.backgroundbold = bool(attr & 0x0080)
         self.inverse = bool(attr & 0x4000)
@@ -69,7 +70,7 @@ class AnsiState(object):  # noqa: D101, no docstring: __doc__ stays None
 
     winattr = property(get_winattr, set_winattr)
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return (
             "AnsiState(bold=%s,inverse=%s,color=%9s,"
             "background=%9s,backgroundbold=%s)# 0x%x"
@@ -83,7 +84,7 @@ class AnsiState(object):  # noqa: D101, no docstring: __doc__ stays None
             )
         )
 
-    def copy(self):
+    def copy(self) -> AnsiState:
         x = AnsiState()
         x.bold = self.bold
         x.inverse = self.inverse

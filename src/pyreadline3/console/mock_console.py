@@ -9,11 +9,11 @@
 
 """The stand-in console of a readline object which has no real console yet."""
 
+from __future__ import annotations
+
 # The class is moved unchanged from pyreadline3.rlmain, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
 # ruff: noqa: D102, D205, UP004
-# mypy: disable-error-code="no-untyped-def"
-
 from ..errors import MockConsoleError
 
 __all__ = ["MockConsole"]
@@ -31,8 +31,8 @@ class MockConsole(object):
     # Keeping its old place keeps repr() and pickles unchanged.
     __module__ = "pyreadline3.rlmain"
 
-    def __setattr__(self, _name, _value):
+    def __setattr__(self, _name: str, _value: object) -> None:
         raise MockConsoleError("Should not try to get attributes from MockConsole")
 
-    def cursor(self, size=50):
+    def cursor(self, size: int = 50) -> None:
         pass

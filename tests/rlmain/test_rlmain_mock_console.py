@@ -26,8 +26,8 @@ def test_setting_an_attribute_of_the_mock_console_raises() -> None:
 
 def test_the_mock_console_cursor_does_nothing() -> None:
     console = MockConsole()
-    assert console.cursor() is None
-    assert console.cursor(size=100) is None
+    assert console.cursor() is None  # type: ignore[func-returns-value]
+    assert console.cursor(size=100) is None  # type: ignore[func-returns-value]
 
 
 def test_mock_console_error_is_an_exception() -> None:

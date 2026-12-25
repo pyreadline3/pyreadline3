@@ -8,6 +8,8 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
+from __future__ import annotations
+
 from .event import Event
 
 """Cursor control and color for the Windows console.
@@ -55,11 +57,11 @@ __all__ += [
 
 
 
-def nolog(string):
+def nolog(string: str) -> None:
     pass
 
 
-log = nolog
+log = nolog  # type: ignore[assignment]
 
 
 # some constants we need
@@ -111,6 +113,7 @@ _MOVED = {
 }
 
 if typing.TYPE_CHECKING:
+    from .._types import Any, Callable, Rect
     from .char_info import CHAR_INFO as CHAR_INFO
     from .char_union import CHAR_UNION as CHAR_UNION
     from .console_cursor_info import CONSOLE_CURSOR_INFO as CONSOLE_CURSOR_INFO
@@ -124,7 +127,7 @@ if typing.TYPE_CHECKING:
     from .key_event_record import KEY_EVENT_RECORD as KEY_EVENT_RECORD
     from .menu_event_record import MENU_EVENT_RECORD as MENU_EVENT_RECORD
     from .mouse_event_record import MOUSE_EVENT_RECORD as MOUSE_EVENT_RECORD
-    from .small_rect import SMALL_RECT as SMALL_RECT
+    from .small_rect import SMALL_RECT as SMALL_RECT  # type: ignore[assignment]
     from .window_buffer_size_record import (
         WINDOW_BUFFER_SIZE_RECORD as WINDOW_BUFFER_SIZE_RECORD,
     )
@@ -175,14 +178,14 @@ key_modifiers = {
 }
 
 
-def split_block(text, size=1000):
+def split_block(text: str, size: int = 1000) -> list[str]:
     return [text[start : start + size] for start in range(0, len(text), size)]
 
 
 class Console(object):
     """Console driver for Windows."""
 
-    def __init__(self, newbuffer=0):
+    def __init__(self, newbuffer: int = 0) -> None:
         """Initialize the Console object.
 
         newbuffer=1 will allocate a new buffer so the old content will be restored
@@ -230,14 +233,14 @@ class Console(object):
         self.pythondll.PyMem_RawMalloc.argtypes = [c_size_t]
         setattr(Console, "PyMem_Malloc", self.pythondll.PyMem_RawMalloc)
 
-    def __del__(self):
+    def __del__(self) -> None:
         """Cleanup the console when finished."""
         # I don't think this ever gets called
         self.SetConsoleTextAttribute(self.hout, self.saveattr)
         self.SetConsoleMode(self.hin, self.inmode)
         self.FreeConsole()
 
-    def _get_top_bot(self):
+    def _get_top_bot(self) -> tuple[int, int]:
         info = _CONSOLE_SCREEN_BUFFER_INFO()
         self.GetConsoleScreenBufferInfo(self.hout, byref(info))
         rect = info.srWindow
@@ -245,7 +248,7 @@ class Console(object):
         bot = rect.Bottom
         return top, bot
 
-    def fixcoord(self, x, y):
+    def fixcoord(self, x: int, y: int) -> c_int:
         """Return a long with x and y packed inside,
         also handle negative x and y."""
         if x < 0 or y < 0:
@@ -259,16 +262,16 @@ class Console(object):
         # just like a long, so this works.
         return c_int(y << 16 | x)
 
-    def pos(self, x=None, y=None):
+    def pos(self, x: int | None = None, y: int | None = None) -> Any:
         """Move or query the window cursor."""
         if x is None:
             info = _CONSOLE_SCREEN_BUFFER_INFO()
             self.GetConsoleScreenBufferInfo(self.hout, byref(info))
             return (info.dwCursorPosition.X, info.dwCursorPosition.Y)
         else:
-            return self.SetConsoleCursorPosition(self.hout, self.fixcoord(x, y))
+            return self.SetConsoleCursorPosition(self.hout, self.fixcoord(x, y))  # type: ignore[arg-type]
 
-    def home(self):
+    def home(self) -> None:
         """Move to home."""
         self.pos(0, 0)
 
@@ -300,7 +303,7 @@ class Console(object):
     # than a normal character.
     motion_char_re = re.compile("([\n\r\t\010\007])")
 
-    def write_scrolling(self, text, attr=None):
+    def write_scrolling(self, text: str | bytes, attr: int | AnsiState | None = None) -> int:
         """write text at current cursor position while watching for scrolling.
 
         If the window scrolls because you are at the bottom of the screen
@@ -357,7 +360,7 @@ class Console(object):
                     y = h - 1
         return scroll
 
-    def write_color(self, text, attr=None):
+    def write_color(self, text: str | bytes, attr: int | AnsiState | None = None) -> int:
         text = ensure_unicode(text)
         n, res = self.ansiwriter.write_color(text, attr)
         junk = DWORD(0)
@@ -371,7 +374,7 @@ class Console(object):
                 )
         return n
 
-    def write_plain(self, text, attr=None):
+    def write_plain(self, text: str | bytes, attr: int | None = None) -> int:
         """write text at current cursor position."""
         text = ensure_unicode(text)
         log('write("%s", %s)' % (text, attr))
@@ -379,7 +382,7 @@ class Console(object):
             attr = self.attr
         junk = DWORD(0)
         self.SetConsoleTextAttribute(self.hout, attr)
-        for short_chunk in split_block(chunk):
+        for short_chunk in split_block(chunk):  # type: ignore[name-defined]
             self.WriteConsoleW(
                 self.hout,
                 ensure_unicode(short_chunk),
@@ -393,7 +396,7 @@ class Console(object):
     # Emacs sets the EMACS environment variable
     if "EMACS" in os.environ:
 
-        def write_color(self, text, attr=None):
+        def write_color(self, text: str | bytes, attr: int | AnsiState | None = None) -> int:
             text = ensure_str(text)
             junk = DWORD(0)
             self.WriteFile(self.hout, text, len(text), byref(junk), None)
@@ -402,20 +405,18 @@ class Console(object):
         write_plain = write_color
 
     # make this class look like a file object
-    def write(self, text):
+    def write(self, text: str | bytes) -> int:
         text = ensure_unicode(text)
         log('write("%s")' % text)
         return self.write_color(text)
 
-    # write = write_scrolling
-
-    def isatty(self):
+    def isatty(self) -> bool:
         return True
 
-    def flush(self):
+    def flush(self) -> None:
         pass
 
-    def page(self, attr=None, fill=" "):
+    def page(self, attr: int | None = None, fill: str = " ") -> None:
         """Fill the entire screen."""
         if attr is None:
             attr = self.attr
@@ -438,7 +439,7 @@ class Console(object):
 
         self.attr = attr
 
-    def text(self, x, y, text, attr=None):
+    def text(self, x: int, y: int, text: str, attr: int | None = None) -> None:
         """Write text at the given position."""
         if attr is None:
             attr = self.attr
@@ -448,7 +449,7 @@ class Console(object):
         self.WriteConsoleOutputCharacterW(self.hout, text, len(text), pos, byref(n))
         self.FillConsoleOutputAttribute(self.hout, attr, n, pos, byref(n))
 
-    def clear_to_end_of_window(self):
+    def clear_to_end_of_window(self) -> None:
         top, bot = self._get_top_bot()
         pos = self.pos()
         w, h = self.size()
@@ -456,7 +457,7 @@ class Console(object):
         if pos[1] < bot:
             self.rectangle((0, pos[1] + 1, w, bot + 1))
 
-    def rectangle(self, rect, attr=None, fill=" "):
+    def rectangle(self, rect: Rect, attr: int | None = None, fill: str = " ") -> None:
         """Fill Rectangle."""
         x0, y0, x1, y1 = rect
         n = DWORD(0)
@@ -469,7 +470,7 @@ class Console(object):
                 self.hout, ord(fill[0]), x1 - x0, pos, byref(n)
             )
 
-    def scroll(self, rect, dx, dy, attr=None, fill=" "):
+    def scroll(self, rect: Rect, dx: int, dy: int, attr: int | None = None, fill: str = " ") -> int:
         """Scroll a rectangle."""
         if attr is None:
             attr = self.attr
@@ -480,11 +481,11 @@ class Console(object):
         style.Char.AsciiChar = ensure_str(fill[0])
         style.Attributes = attr
 
-        return self.ScrollConsoleScreenBufferW(
+        return self.ScrollConsoleScreenBufferW(  # type: ignore[no-any-return]
             self.hout, byref(source), byref(source), dest, byref(style)
         )
 
-    def scroll_window(self, lines):
+    def scroll_window(self, lines: int) -> None:
         """Scroll the window by the indicated number of lines."""
         info = _CONSOLE_SCREEN_BUFFER_INFO()
         self.GetConsoleScreenBufferInfo(self.hout, byref(info))
@@ -510,9 +511,9 @@ class Console(object):
         r = self.SetConsoleWindowInfo(self.hout, True, byref(nrect))
         log("r=%d" % r)
 
-    def get(self):
+    def get(self) -> event:
         """Get next event from queue."""
-        inputHookFunc = c_void_p.from_address(self.inputHookPtr).value
+        inputHookFunc = c_void_p.from_address(self.inputHookPtr).value  # type: ignore[arg-type]
 
         Cevent = _INPUT_RECORD()
         count = DWORD(0)
@@ -527,7 +528,7 @@ class Console(object):
                     e = event(self, Cevent)
                     return e
 
-    def getkeypress(self):
+    def getkeypress(self) -> event:
         """Return next key press event from the queue, ignoring others."""
         while True:
             e = self.get()
@@ -545,7 +546,7 @@ class Console(object):
                 log("getKeypress:%s,%s,%s" % (e.keyinfo, e.keycode, e.type))
                 return e
 
-    def getchar(self):
+    def getchar(self) -> Any:
         """Get next character from queue."""
 
         Cevent = _INPUT_RECORD()
@@ -558,20 +559,20 @@ class Console(object):
                 and (Cevent.EventType == 1)
                 and Cevent.Event.KeyEvent.bKeyDown
             ):
-                sym = keysym(Cevent.Event.KeyEvent.wVirtualKeyCode)
+                sym = keysym(Cevent.Event.KeyEvent.wVirtualKeyCode)  # type: ignore[name-defined]
                 if len(sym) == 0:
                     sym = Cevent.Event.KeyEvent.uChar.AsciiChar
                 return sym
 
-    def peek(self):
+    def peek(self) -> event | None:  # type: ignore[return]
         """Check event queue."""
         Cevent = _INPUT_RECORD()
         count = DWORD(0)
         status = self.PeekConsoleInputW(self.hin, byref(Cevent), 1, byref(count))
-        if status and count == 1:
-            return event(self, Cevent)
+        if status and count == 1:  # type: ignore[comparison-overlap]
+            return event(self, Cevent)  # type: ignore[unreachable]
 
-    def title(self, txt=None):
+    def title(self, txt: str | None = None) -> str | None:  # type: ignore[return]
         """Set/get title."""
         if txt:
             self.SetConsoleTitleW(txt)
@@ -581,7 +582,7 @@ class Console(object):
             if n > 0:
                 return buffer.value[:n]
 
-    def size(self, width=None, height=None):
+    def size(self, width: int | None = None, height: int | None = None) -> Any:
         """Set/get window size."""
         info = _CONSOLE_SCREEN_BUFFER_INFO()
         status = self.GetConsoleScreenBufferInfo(self.hout, byref(info))
@@ -590,15 +591,13 @@ class Console(object):
         if width is not None and height is not None:
             wmin = info.srWindow.Right - info.srWindow.Left + 1
             hmin = info.srWindow.Bottom - info.srWindow.Top + 1
-            # print wmin, hmin
             width = max(width, wmin)
             height = max(height, hmin)
-            # print width, height
             self.SetConsoleScreenBufferSize(self.hout, self.fixcoord(width, height))
         else:
             return (info.dwSize.X, info.dwSize.Y)
 
-    def cursor(self, visible=None, size=None):
+    def cursor(self, visible: bool | int | None = None, size: int | None = None) -> None:
         """Set cursor on or off."""
         info = _CONSOLE_CURSOR_INFO()
         if self.GetConsoleCursorInfo(self.hout, byref(info)):
@@ -608,10 +607,10 @@ class Console(object):
                 info.dwSize = size
             self.SetConsoleCursorInfo(self.hout, byref(info))
 
-    def bell(self):
+    def bell(self) -> None:
         self.write("\007")
 
-    def next_serial(self):
+    def next_serial(self) -> int:
         """Get next event serial number."""
         self.serial += 1
         return self.serial
@@ -627,10 +626,10 @@ _strncpy.restype = c_char_p
 _strncpy.argtypes = [c_char_p, c_char_p, c_size_t]
 
 
-LPVOID = c_void_p
-LPCVOID = c_void_p
+LPVOID = c_void_p  # type: ignore[misc]
+LPCVOID = c_void_p  # type: ignore[misc]
 FARPROC = c_void_p
-LPDWORD = POINTER(DWORD)
+LPDWORD = POINTER(DWORD)  # type: ignore[assignment, misc]
 
 Console.AllocConsole.restype = BOOL
 Console.AllocConsole.argtypes = []  # void
@@ -739,7 +738,7 @@ VkKeyScan = windll.user32.VkKeyScanA
 class event(Event):
     """Represent events from the console."""
 
-    def __init__(self, console, input):
+    def __init__(self, console: Console, input: _INPUT_RECORD) -> None:
         """Initialize an event from the Windows input structure."""
         self.type = "??"
         self.serial = console.next_serial()
@@ -751,7 +750,7 @@ class event(Event):
         self.keycode = 0
         self.keysym = "??"
         # a tuple with (control, meta, shift, keycode) for dispatch
-        self.keyinfo = None
+        self.keyinfo = None  # type: ignore[assignment]
         self.width = None
 
         if input.EventType == KEY_EVENT:
@@ -786,7 +785,7 @@ class event(Event):
             self.state = input.Event.MenuEvent.dwCommandId
 
 
-def getconsole(buffer=1):
+def getconsole(buffer: int = 1) -> Console:
     """Get a console handle.
 
     If buffer is non-zero, a new console buffer is allocated and
@@ -821,11 +820,11 @@ readline_hook = None  # the python hook goes here
 readline_ref = None  # reference to the c-callable to keep it alive
 
 
-def hook_wrapper_23(stdin, stdout, prompt):
+def hook_wrapper_23(stdin: Any, stdout: Any, prompt: bytes) -> Any:
     """Wrap a Python readline so it behaves like GNU readline."""
     try:
         # call the Python hook
-        res = ensure_str(readline_hook(prompt))
+        res = ensure_str(readline_hook(prompt))  # type: ignore[misc]
         # make sure it returned the right sort of thing
         if res and not isinstance(res, bytes):
             raise TypeError("readline must return a string.")
@@ -846,7 +845,7 @@ def hook_wrapper_23(stdin, stdout, prompt):
     return p
 
 
-def install_readline(hook):
+def install_readline(hook: Callable[[bytes], str | bytes]) -> None:
     """Set up things for the interpreter to call
     our function like GNU readline."""
     global readline_hook, readline_ref
