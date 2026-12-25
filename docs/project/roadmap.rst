@@ -36,7 +36,8 @@ Bugs
   the vi mode.
 * The vi command ``v`` passes ``EDITOR`` and the name of the file to the shell
   without quotes, so a temporary folder with a space in its path breaks it.
-* A startup hook which fails hides its traceback behind a ``NameError``.
+* The startup hook runs only before the first input, and a pre-input hook
+  which raises is removed. In CPython both run before every input.
 * :kbd:`Ctrl+Y` after :kbd:`Ctrl+K` fails with a ``TypeError`` and loses the
   line. Killing a word does not keep it for :kbd:`Ctrl+Y`.
 * :kbd:`Ctrl+R` fails with an ``IndexError`` when only the first line of the

@@ -15,6 +15,7 @@ import math
 import os
 import re
 import typing
+from contextlib import suppress
 
 from .. import clipboard
 from ..errors import ReadlineError
@@ -120,11 +121,8 @@ class BaseMode:
         if self.first_prompt:
             self.first_prompt = False
             if self.startup_hook:
-                try:
+                with suppress(BaseException):  # as CPython does
                     self.startup_hook()
-                except BaseException:
-                    print("startup hook failed")
-                    traceback.print_exc()  # type: ignore[name-defined]
 
         self.l_buffer.reset_line()
         self.prompt = prompt
@@ -133,8 +131,6 @@ class BaseMode:
             try:
                 self.pre_input_hook()
             except BaseException:
-                print("pre_input_hook failed")
-                traceback.print_exc()  # type: ignore[name-defined]
                 self.pre_input_hook = None
 
     # ###################################
