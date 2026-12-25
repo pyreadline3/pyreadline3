@@ -3,6 +3,7 @@
 import ctypes
 import importlib
 import pickle
+from typing import Any
 
 import pytest
 
@@ -28,9 +29,16 @@ STRUCTURES = {
 }
 
 
+def moved(name: str) -> Any:
+    """Return a structure from its new module, which does not warn."""
+    return getattr(
+        importlib.import_module(f"pyreadline3.console.{STRUCTURES[name]}"), name
+    )
+
+
 @pytest.mark.parametrize("name", sorted(STRUCTURES))
 def test_structures_name_their_old_module(name: str) -> None:
-    cls = getattr(console, name)
+    cls = moved(name)
     assert cls.__module__ == OLD
     assert cls.__qualname__ == name
     assert repr(cls) == f"<class '{OLD}.{name}'>"
@@ -40,24 +48,27 @@ def test_structures_name_their_old_module(name: str) -> None:
 @pytest.mark.parametrize("name", sorted(STRUCTURES))
 def test_structures_are_the_same_in_both_modules(name: str) -> None:
     new = importlib.import_module(f"pyreadline3.console.{STRUCTURES[name]}")
-    assert getattr(new, name) is getattr(console, name)
+    with pytest.warns(DeprecationWarning, match=f"console.{name} is deprecated"):
+        assert getattr(new, name) is getattr(console, name)
 
 
 @pytest.mark.parametrize("name", sorted(STRUCTURES))
 def test_fields_name_the_structures_of_the_old_module(name: str) -> None:
-    for _, kind in getattr(console, name)._fields_:
+    for _, kind in moved(name)._fields_:
         if kind.__module__ == OLD:
-            assert getattr(console, kind.__name__) is kind
+            assert moved(kind.__name__) is kind
 
 
 def test_structures_survive_pickling() -> None:
-    record = console.INPUT_RECORD()
+    record = moved("INPUT_RECORD")()
     record.EventType = console.KEY_EVENT
     record.Event.KeyEvent.wVirtualKeyCode = 0x41
-    copy = pickle.loads(pickle.dumps(record))
-    assert type(copy) is console.INPUT_RECORD
+    # Pickle finds the structure under its old place, which warns.
+    with pytest.warns(DeprecationWarning, match="INPUT_RECORD is deprecated"):
+        copy = pickle.loads(pickle.dumps(record))
+    assert type(copy) is moved("INPUT_RECORD")
     assert bytes(copy) == bytes(record)
-    assert ctypes.sizeof(copy) == ctypes.sizeof(console.INPUT_RECORD)
+    assert ctypes.sizeof(copy) == ctypes.sizeof(moved("INPUT_RECORD"))
 
 
 def test_event_and_console_stay_in_the_console_module() -> None:

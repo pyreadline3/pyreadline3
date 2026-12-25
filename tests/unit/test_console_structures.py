@@ -5,12 +5,12 @@ field and the type of each field must match the Windows headers.
 """
 
 import ctypes
-from typing import List, Tuple
+from typing import Any, List, Tuple
 
 import pytest
 
 import pyreadline3.console
-from pyreadline3.console import console
+from pyreadline3.console import INPUT_RECORD, console
 
 # For each structure: its size, then each field with its offset and type. A
 # type is a name of ctypes, or of another structure of the console module.
@@ -79,17 +79,22 @@ LAYOUTS = {
 UNIONS = {"CHAR_UNION", "INPUT_UNION"}
 
 
+def structure(name: str) -> Any:
+    """Return a structure from the package, which exports it without a warning."""
+    return getattr(pyreadline3.console, name)
+
+
 def field_type(name: str) -> object:
     """Return the type which a name of LAYOUTS stands for."""
     if name.startswith("c_"):
         return getattr(ctypes, name)
-    return getattr(console, name)
+    return structure(name)
 
 
 @pytest.mark.parametrize("name", sorted(LAYOUTS))
 def test_structure_layout_is_kept(name: str) -> None:
     size, fields = LAYOUTS[name]
-    cls = getattr(console, name)
+    cls = structure(name)
     assert ctypes.sizeof(cls) == size
     found: List[Tuple[str, int, object]] = [
         (field, getattr(cls, field).offset, kind) for field, kind in cls._fields_
@@ -101,14 +106,22 @@ def test_structure_layout_is_kept(name: str) -> None:
 
 @pytest.mark.parametrize("name", sorted(LAYOUTS))
 def test_structure_base_class_is_kept(name: str) -> None:
-    cls = getattr(console, name)
+    cls = structure(name)
     base = ctypes.Union if name in UNIONS else ctypes.Structure
     assert cls.__mro__[1] is base
 
 
 @pytest.mark.parametrize("name", sorted(LAYOUTS))
 def test_package_exports_the_structures(name: str) -> None:
-    assert getattr(pyreadline3.console, name) is getattr(console, name)
+    assert getattr(pyreadline3.console, name) is structure(name)
+
+
+@pytest.mark.parametrize("name", sorted(LAYOUTS))
+def test_console_module_serves_the_structures_with_a_warning(name: str) -> None:
+    # The warning says to import from the package, which exports them.
+    message = f"{name} is deprecated.*import it from pyreadline3.console$"
+    with pytest.warns(DeprecationWarning, match=message):
+        assert getattr(console, name) is structure(name)
 
 
 @pytest.mark.parametrize("name", ["Console", "event"])
@@ -118,7 +131,7 @@ def test_package_exports_the_console_classes(name: str) -> None:
 
 
 def test_an_input_record_reads_a_key_event() -> None:
-    record = console.INPUT_RECORD()
+    record = INPUT_RECORD()
     record.EventType = console.KEY_EVENT
     record.Event.KeyEvent.bKeyDown = 1
     record.Event.KeyEvent.uChar.UnicodeChar = "a"

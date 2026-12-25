@@ -19,6 +19,13 @@ Changed
 Deprecated
 ~~~~~~~~~~
 
+* ``pyreadline3.console.console``: the ctypes structures ``CHAR_INFO``,
+  ``CHAR_UNION``, ``CONSOLE_CURSOR_INFO``, ``CONSOLE_SCREEN_BUFFER_INFO``,
+  ``COORD``, ``FOCUS_EVENT_RECORD``, ``INPUT_RECORD``, ``INPUT_UNION``,
+  ``KEY_EVENT_RECORD``, ``MENU_EVENT_RECORD``, ``MOUSE_EVENT_RECORD``,
+  ``SMALL_RECT`` and ``WINDOW_BUFFER_SIZE_RECORD`` import from
+  ``pyreadline3.console``, which exports them as before. The old place warns
+  until 4.0 removes it.
 * ``pyreadline3.lineeditor.lineobj``: ``NotAWordError`` imports from
   ``pyreadline3.errors``; ``CurrentWord``, ``EndOfLine``, ``LinePositioner``,
   ``LineSlice``, ``Mark``, ``NextChar``, ``NextWordEnd``, ``NextWordStart``,
