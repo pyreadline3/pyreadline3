@@ -8,7 +8,7 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-from .event import Event
+from .event import Event as Event
 
 """Cursor control and color for the Windows console.
 
@@ -26,8 +26,8 @@ from .. import unicode_helper
 from ..keysyms import KeyPress, make_key_press
 from ..logger import log
 from ..unicode_helper import ensure_str, ensure_unicode
-from .ansi import AnsiWriter
-from .ansi_state import AnsiState
+from .ansi import AnsiWriter as AnsiWriter
+from .ansi_state import AnsiState as AnsiState
 
 try:
     import ctypes.util

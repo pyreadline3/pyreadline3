@@ -1,4 +1,5 @@
 from ..py3k_compat import is_ironpython
+from .mock_console import MockConsole as MockConsole
 
 if is_ironpython:
     try:
