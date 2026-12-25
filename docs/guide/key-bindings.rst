@@ -117,6 +117,15 @@ Changing text
      - ``kill_word``
    * - :kbd:`Ctrl-W`
      - ``unix_word_rubout``: delete the word before the cursor
+   * - :kbd:`Ctrl-U`
+     - ``unix_line_discard``: delete the text before the cursor, into the kill
+       ring
+   * - :kbd:`Ctrl-T`, :kbd:`Alt-T`
+     - ``transpose_chars``, ``transpose_words``: swap the two characters or
+       words at the cursor
+   * - :kbd:`Alt-U`, :kbd:`Alt-L`, :kbd:`Alt-C`
+     - ``upcase_word``, ``downcase_word``, ``capitalize_word``: change the
+       case of the word at the cursor
    * - :kbd:`Escape`
      - ``kill_whole_line``: clears the line (this differs from GNU Readline,
        where :kbd:`Esc` is the Meta prefix)

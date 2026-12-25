@@ -113,15 +113,21 @@ def test_undo_removes_the_last_typed_character() -> None:
 
 
 @pytest.mark.parametrize(
-    "key", ["Control-t", "Alt-t", "Control-u", "Alt-u", "Alt-l", "Alt-c"]
+    ("key", "expected"),
+    [
+        ("Control-t", "foo abr"),
+        ("Alt-t", "bar foo"),
+        ("Control-u", "ar"),
+        ("Alt-u", "foo BAR"),
+        ("Alt-l", "foo bar"),
+        ("Alt-c", "foo Bar"),
+    ],
 )
-@pytest.mark.xfail(
-    strict=True,
-    reason="the readline default binding is missing from init_editing_mode",
-)
-def test_readline_default_edit_keys_are_bound(key: str) -> None:
-    mode = new("foo bar")
+def test_readline_default_edit_keys_are_bound(key: str, expected: str) -> None:
+    mode = new("foo bar", 5)
     assert key_event(key).tuple() in mode.key_dispatch
+    press(mode, key)
+    assert line_of(mode) == expected
 
 
 def test_selection_keys_select_and_typing_replaces_the_selection() -> None:
