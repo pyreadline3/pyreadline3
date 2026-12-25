@@ -27,8 +27,6 @@ Bugs
   output reaches the bottom of the terminal (:issue:`45`). Not reproduced yet;
   check it again since the fix of :issue:`40`, which changed how the window
   scrolls for the prompt.
-* :kbd:`Ctrl+L` clears the screen but leaves the prompt where it was
-  (:issue:`43`).
 * The history file is written in the encoding of the system, which loses
   other characters (:issue:`3`).
 * A history length of -1, which means no limit, drops the oldest command at
