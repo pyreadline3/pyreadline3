@@ -19,6 +19,15 @@ The prompt now has:
 * tab completion of names, because Python's ``site`` module binds
   :kbd:`Tab` and installs the completer when it starts an interactive session
 
+.. image:: ../_static/screenshot-prompt.png
+   :width: 604
+   :alt: The Python prompt: after name.is and Tab, it lists the methods of the
+         text which start with is.
+
+The colors of this picture come from ``set_prompt_color("green")`` and
+``set_input_color("yellow")`` in the settings file, see
+:doc:`../guide/configuration`.
+
 In your own program
 -------------------
 
@@ -46,6 +55,13 @@ Tab completion for words of your own:
    readline.set_completer(complete)
    readline.parse_and_bind("tab: complete")  # Tab is not bound by default
    command = input("> ")
+
+After ``st`` and :kbd:`Tab`:
+
+.. image:: ../_static/screenshot-completion.png
+   :width: 604
+   :alt: The program in a terminal: after st and Tab, it lists start, status
+         and stop, and the prompt shows st again.
 
 The :ref:`library page <library-functions>` lists every function of the
 module and says which functions of CPython's ``readline`` are missing.

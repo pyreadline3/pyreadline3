@@ -47,6 +47,14 @@ readline.parse_and_bind("tab: complete")
 command = input("> ")  # arrow keys, Ctrl-R search, Tab completion
 ```
 
+Type `st` and press Tab:
+
+<img src="https://raw.githubusercontent.com/pyreadline3/pyreadline3/master/docs/_static/screenshot-completion.png" width="604" alt="The example in a terminal: after st and Tab, it lists start, status and stop, and the prompt shows st again">
+
+The interactive prompt of Python, with Tab after `name.is` and colors from the settings file:
+
+<img src="https://raw.githubusercontent.com/pyreadline3/pyreadline3/master/docs/_static/screenshot-prompt.png" width="604" alt="The Python prompt in green with yellow input: after name.is and Tab, it lists the methods of the text which start with is">
+
 ## Features
 
 - The functions of CPython's `readline` module, apart from a few listed in the documentation
