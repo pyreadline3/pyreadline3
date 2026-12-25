@@ -9,7 +9,13 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
-Nothing yet.
+Fixed
+~~~~~
+
+* **Colors in the settings file**: ``set_prompt_color`` and
+  ``set_input_color`` color the prompt and the text typed. They raised
+  ``AttributeError``, which made ``import readline`` fail, and the colors
+  they set were reset afterwards.
 
 Versions
 --------

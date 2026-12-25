@@ -105,8 +105,6 @@ Appearance and bell
    ``darkyellow``, ``darkblue``, ``darkmagenta``, ``darkcyan``, and the bright
    colors ``red``, ``green``, ``yellow``, ``blue``, ``magenta``, ``cyan``. An
    unknown name gives gray.
-   They fail at present, and with them ``import readline``; see the
-   :doc:`roadmap </project/roadmap>`.
 
 History
 -------
