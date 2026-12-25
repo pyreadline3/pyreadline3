@@ -474,10 +474,10 @@ class Console:
                 call_function(inputHookFunc, ())
             # Wait for input 50 ms at most: Python acts on Ctrl+C in between.
             if self.WaitForSingleObject(HANDLE(self.hin), 50) != 0x102:  # WAIT_TIMEOUT
-                status = self.ReadConsoleInputW(self.hin, byref(Cevent), 1, byref(count))
-                if status and count.value == 1:
-                    e = ConsoleEvent(self, Cevent)
-                    return e
+                if not self.ReadConsoleInputW(self.hin, byref(Cevent), 1, byref(count)):
+                    raise EOFError  # The input is no console but a file, as NUL.
+                if count.value == 1:
+                    return ConsoleEvent(self, Cevent)
 
     def getkeypress(self) -> ConsoleEvent:
         """Return next key press event from the queue, ignoring others."""
