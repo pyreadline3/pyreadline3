@@ -659,7 +659,7 @@
     "stop_socket_log": "pyreadline3.logger.control.stop_socket_log"
   },
   "pyreadline3.logger.log": {
-    "ensure_str": "pyreadline3.unicode_helper.ensure_str",
+    "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
     "log": "pyreadline3.logger.log.log"
   },
   "pyreadline3.logger.logger": {

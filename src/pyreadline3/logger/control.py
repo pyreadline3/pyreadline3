@@ -62,7 +62,9 @@ def start_file_log(filename: str) -> None:
     if FILE_HANDLER is not None:
         return
 
-    FILE_HANDLER = FileHandler(filename, "w")
+    FILE_HANDLER = FileHandler(
+        filename, "w", encoding="utf-8", errors="backslashreplace"
+    )
     LOGGER.addHandler(FILE_HANDLER)
 
 

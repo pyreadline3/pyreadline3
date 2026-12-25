@@ -6,13 +6,13 @@
 #  the file COPYING, distributed as part of this software.
 # *****************************************************************************
 
-from ..unicode_helper import ensure_str
+from ..unicode_helper import ensure_unicode
 from .logger import LOGGER
 
 __all__ = ["log"]
 
 
 def log(record: str) -> None:
-    s = ensure_str(record)
+    s = ensure_unicode(record)
 
     LOGGER.debug(s)

@@ -35,17 +35,24 @@ def test_start_file_log_writes_the_records_to_the_file(tmp_path: Path) -> None:
     assert "first message" in path.read_text()
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="log() passes bytes to the logger, so the file holds b'...' "
-    "instead of the message",
-)
 def test_logged_text_is_written_without_a_bytes_marker(tmp_path: Path) -> None:
     path = tmp_path / "log.txt"
     logger.start_file_log(str(path))
     logger.log("plain message")
     logger.stop_file_log()
     assert path.read_text().strip() == "plain message"
+
+
+def test_any_character_can_be_logged(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "log.txt"
+    logger.start_file_log(str(path))
+    logger.log("\u4e2d \U0001f600 \ud83d")
+    logger.stop_file_log()
+    text = path.read_text(encoding="utf-8").strip()
+    assert text == "\u4e2d \U0001f600 \\ud83d"
+    assert capsys.readouterr().err == ""
 
 
 def test_starting_the_file_log_twice_keeps_the_first_file(tmp_path: Path) -> None:

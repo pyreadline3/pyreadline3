@@ -75,6 +75,8 @@ Fixed
 * **Color escapes** in the prompt: ``ESC[m`` resets the colors, as ``ESC[0m``
   does, and ``ESC[01;32m`` is bold. Both were ignored in part, so a color went
   on after its end, or was not bright.
+* **Debug log**: the log file of ``debug_output`` holds the messages as text,
+  in UTF-8. Each line was written as ``b'...'``.
 
 Versions
 --------
