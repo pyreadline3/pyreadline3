@@ -34,7 +34,6 @@ Bugs
   which raises is removed. In CPython both run before every input.
 * :kbd:`Ctrl+R` fails with an ``IndexError`` when no line of the history
   matches.
-* :kbd:`Alt+1` and then :kbd:`Alt+2` repeats a command 2 times, not 12.
 * In the vi mode, :kbd:`Ctrl+D` ends the input although the line has text, and
   ``dd`` does nothing.
 
