@@ -5,7 +5,7 @@ from typing import Any, List
 import pytest
 
 from pyreadline3.modes import base_mode
-from pyreadline3.modes.emacs import EmacsMode
+from pyreadline3.modes.emacs_mode import EmacsMode
 from tests.modes.helpers import line_of, make_mode
 
 

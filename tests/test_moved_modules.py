@@ -30,6 +30,7 @@ RENAMED: List[Tuple[str, str, str]] = [
         "LineHistory",
     ),
     ("pyreadline3.modes.basemode", "pyreadline3.modes.base_mode", "BaseMode"),
+    ("pyreadline3.modes.emacs", "pyreadline3.modes.emacs_mode", "EmacsMode"),
 ]
 
 

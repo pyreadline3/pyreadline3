@@ -168,7 +168,7 @@ def test_emacs_helpers_are_the_same_in_both_modules(name: str) -> None:
 
 
 def test_emacs_mode_keeps_its_bases_and_mro() -> None:
-    emacs = importlib.import_module("pyreadline3.modes.emacs")
+    emacs = importlib.import_module("pyreadline3.modes.emacs_mode")
     digit = importlib.import_module("pyreadline3.modes.digit_argument_mode")
     isearch = importlib.import_module(
         "pyreadline3.modes.incremental_search_prompt_mode"
