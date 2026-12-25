@@ -35,7 +35,7 @@ from .word_start_positioner import WordStart as _WordStart  # noqa: F401, for al
 if typing.TYPE_CHECKING:
     from typing import Self
 
-    from .._types import Any, Iterable
+    from .._types import Any
     from .line_positioner import LinePositioner
     from .line_slice import LineSlice
 
@@ -678,36 +678,3 @@ class ReadLineTextBuffer(TextLine):
     def paste_from_kill_ring(self) -> None:
         if self.kill_ring:
             self.insert_text(self.kill_ring[0])  # type: ignore[arg-type]
-
-
-q: TextLine = ReadLineTextBuffer("asff asFArw  ewrWErhg", point=8)
-q = TextLine("asff asFArw  ewrWErhg", point=8)
-
-
-def show_pos(buff: TextLine, pos: int, chr: str = ".") -> str:
-    l_n = len(buff.line_buffer)
-
-    def choice(is_bool: bool) -> str:
-        if is_bool:
-            return chr
-        else:
-            return " "
-    return "".join([choice(pos == idx) for idx in range(l_n + 1)])
-
-
-def test_positioner(
-    buff: TextLine, points: Iterable[int], positioner: LinePositioner
-) -> None:
-    print((" %s " % positioner.__class__.__name__).center(40, "-"))
-    buffstr = buff.line_buffer
-    print('"%s"' % (buffstr))
-    for point in points:
-        b = TextLine(buff, point=point)
-        out = [" "] * (len(buffstr) + 1)
-        pos = positioner(b)
-        if pos == point:
-            out[pos] = "&"
-        else:
-            out[point] = "."
-            out[pos] = "^"
-        print('"%s"' % ("".join(out)))

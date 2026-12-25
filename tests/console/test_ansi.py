@@ -4,7 +4,6 @@ from pyreadline3.console import AnsiState, AnsiWriter
 from pyreadline3.console.ansi_writer import (
     defaultstate,
     write_color,
-    write_color_old,
 )
 
 BOLD = 0x0008
@@ -196,19 +195,3 @@ def test_module_default_state_is_white_on_black() -> None:
 
 def test_writer_default_is_the_module_default_state() -> None:
     assert AnsiWriter().defaultstate is defaultstate
-
-
-@pytest.mark.parametrize(
-    ("text", "attr", "expected"),
-    [
-        ("plain", None, [("0xf", "plain")]),
-        ("\x1b[1;31mab\x1b[0mc", None, [("0xc", "ab"), ("0x0", "c")]),
-        ("\x1b[7;44mx", 0, [("0x4010", "x")]),
-        ("\x1b[4mx", None, [("0xf", "x")]),
-        ("", None, []),
-    ],
-)
-def test_old_write_color_returns_hexadecimal_attributes(
-    text: str, attr: int | None, expected: list[tuple[str, str]]
-) -> None:
-    assert write_color_old(text, attr) == expected

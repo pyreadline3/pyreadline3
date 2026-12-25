@@ -32,9 +32,6 @@
     "get_clipboard_text": "pyreadline3.clipboard.no_clipboard.get_clipboard_text",
     "set_clipboard_text": "pyreadline3.clipboard.no_clipboard.set_clipboard_text"
   },
-  "pyreadline3.clipboard.obsolete": {
-    "set_clipboard_text": "pyreadline3.clipboard.win32_clipboard.set_clipboard_text"
-  },
   "pyreadline3.clipboard.win32_clipboard": {
     "CF_UNICODETEXT": "13",
     "GHND": "66",
@@ -98,11 +95,7 @@
   "pyreadline3.console.ansi_writer": {
     "AnsiWriter": "pyreadline3.console.ansi_writer.AnsiWriter",
     "defaultstate": "<pyreadline3.console.ansi_state.AnsiState>",
-    "write_color": "pyreadline3.console.ansi_writer.write_color",
-    "write_color_old": "pyreadline3.console.ansi_writer.write_color_old"
-  },
-  "pyreadline3.console.baseconsole": {
-    "baseconsole": "pyreadline3.console.baseconsole.baseconsole"
+    "write_color": "pyreadline3.console.ansi_writer.write_color"
   },
   "pyreadline3.console.char_info": {
     "CHAR_INFO": "pyreadline3.console.char_info.CHAR_INFO",
@@ -147,23 +140,6 @@
     "nolog": "pyreadline3.console.console.nolog",
     "readline_hook": "pyreadline3.rlmain.Readline.readline",
     "split_block": "pyreadline3.console.console.split_block"
-  },
-  "pyreadline3.console.console_attributes": {
-    "BACKGROUND_BLUE": "16",
-    "BACKGROUND_GREEN": "32",
-    "BACKGROUND_INTENSITY": "128",
-    "BACKGROUND_RED": "64",
-    "COMMON_LVB_GRID_HORIZONTAL": "1024",
-    "COMMON_LVB_GRID_LVERTICAL": "2048",
-    "COMMON_LVB_GRID_RVERTICAL": "4096",
-    "COMMON_LVB_LEADING_BYTE": "256",
-    "COMMON_LVB_REVERSE_VIDEO": "8192",
-    "COMMON_LVB_TRAILING_BYTE": "512",
-    "COMMON_LVB_UNDERSCORE": "16384",
-    "FOREGROUND_BLUE": "1",
-    "FOREGROUND_GREEN": "2",
-    "FOREGROUND_INTENSITY": "8",
-    "FOREGROUND_RED": "4"
   },
   "pyreadline3.console.console_cursor_info": {
     "CONSOLE_CURSOR_INFO": "pyreadline3.console.console_cursor_info.CONSOLE_CURSOR_INFO"
@@ -242,12 +218,6 @@
   },
   "pyreadline3.errors.readline_error": {
     "ReadlineError": "pyreadline3.errors.readline_error.ReadlineError"
-  },
-  "pyreadline3.get_doc": {
-    "get_doc": "pyreadline3.get_doc.get_doc",
-    "get_rest": "pyreadline3.get_doc.get_rest",
-    "is_callable": "pyreadline3.py3k_compat.is_callable",
-    "rl": "<pyreadline3.rlmain.Readline>"
   },
   "pyreadline3.keysyms": {
     "KeyPress": "pyreadline3.keysyms.key_press.KeyPress",
@@ -495,10 +465,7 @@
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
     "k": "<pyreadline3.lineeditor.mark.Mark>",
     "kill_ring_to_clipboard": "False",
-    "q": "<pyreadline3.lineeditor.lineobj.TextLine>",
-    "quote_char": "pyreadline3.lineeditor.lineobj.quote_char",
-    "show_pos": "pyreadline3.lineeditor.lineobj.show_pos",
-    "test_positioner": "pyreadline3.lineeditor.lineobj.test_positioner"
+    "quote_char": "pyreadline3.lineeditor.lineobj.quote_char"
   },
   "pyreadline3.lineeditor.mark": {
     "LinePositioner": "pyreadline3.lineeditor.line_positioner.LinePositioner",

@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 
 from pyreadline3 import clipboard
-from pyreadline3.clipboard import api, no_clipboard, obsolete
+from pyreadline3.clipboard import api, no_clipboard
 
 # The package attribute of this name is the function, not the module.
 convert_module = importlib.import_module(
@@ -83,19 +83,6 @@ def test_complex_numbers_are_recognised_as_numbers(
 ) -> None:
     with_text(monkeypatch, "1+2j\t3")
     assert get_text_and_convert(True) == "array([[(1+2j),3]])"
-
-
-def test_obsolete_helper_joins_rows_with_tabs_and_newlines() -> None:
-    assert obsolete._make_tab([[1, 2], (3, 4), 5]) == "1\t2\n3\t4\n5"
-
-
-def test_obsolete_helper_sends_the_table_to_the_clipboard(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    sent: list[str] = []
-    monkeypatch.setattr(obsolete, "set_clipboard_text", sent.append)
-    obsolete._send_data([[1, 2]])
-    assert sent == ["1\t2"]
 
 
 def test_api_exports_the_getter_and_setter() -> None:

@@ -34,8 +34,6 @@
 
 from ctypes import (
     addressof,
-    c_buffer,
-    c_char_p,
     c_int,
     c_size_t,
     c_void_p,
@@ -64,15 +62,9 @@ GetClipboardData = windll.user32.GetClipboardData
 GetClipboardData.argtypes = [wintypes.UINT]
 GetClipboardData.restype = wintypes.HANDLE
 
-GetClipboardFormatName = windll.user32.GetClipboardFormatNameA
-GetClipboardFormatName.argtypes = [wintypes.UINT, c_char_p, c_int]
-
 SetClipboardData = windll.user32.SetClipboardData
 SetClipboardData.argtypes = [wintypes.UINT, wintypes.HANDLE]
 SetClipboardData.restype = wintypes.HANDLE
-
-EnumClipboardFormats = windll.user32.EnumClipboardFormats
-EnumClipboardFormats.argtypes = [c_int]
 
 CloseClipboard = windll.user32.CloseClipboard
 CloseClipboard.argtypes = []
@@ -90,29 +82,6 @@ GlobalUnlock.argtypes = [c_int]
 _strncpy = windll.kernel32.lstrcpynW
 _strncpy.restype = c_wchar_p
 _strncpy.argtypes = [c_wchar_p, c_wchar_p, c_size_t]
-
-
-def _enum() -> None:
-    OpenClipboard(0)
-
-    q = EnumClipboardFormats(0)
-    while q:
-        q = EnumClipboardFormats(q)
-
-    CloseClipboard()
-
-
-def _get_format_name(format_str: str) -> bytes:
-    buffer = c_buffer(100)
-    bufferSize = sizeof(buffer)
-
-    OpenClipboard(0)
-
-    GetClipboardFormatName(format_str, buffer, bufferSize)
-
-    CloseClipboard()
-
-    return buffer.value
 
 
 def get_clipboard_text() -> str:

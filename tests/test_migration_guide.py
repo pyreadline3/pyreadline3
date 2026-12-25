@@ -23,8 +23,8 @@ NAMES: list[tuple[str, str, str, str]] = re.findall(ROW.format(IMPORT), TEXT)
 
 def test_the_tables_are_found() -> None:
     assert ("pyreadline3.error", "pyreadline3.errors") in MODULES
-    assert len(MODULES) == 6
-    assert len(NAMES) == 77
+    assert len(MODULES) == 5
+    assert len(NAMES) == 75
 
 
 @pytest.mark.parametrize("old, new", MODULES)
@@ -39,3 +39,21 @@ def test_a_name_moved(old: str, name: str, new: str, new_name: str) -> None:
     with pytest.raises(ImportError):
         exec(f"from {old} import {name}", {})
     exec(f"from {new} import {new_name}", {})
+
+
+@pytest.mark.parametrize(
+    "module, name",
+    [
+        ("pyreadline3.clipboard", "obsolete"),
+        ("pyreadline3", "get_doc"),
+        ("pyreadline3.console", "baseconsole"),
+        ("pyreadline3.console", "console_attributes"),
+        ("pyreadline3.console.ansi_writer", "write_color_old"),
+        ("pyreadline3.lineeditor.lineobj", "show_pos"),
+        ("pyreadline3.lineeditor.lineobj", "test_positioner"),
+    ],
+)
+def test_code_without_a_use_is_gone(module: str, name: str) -> None:
+    assert f"``{name}``" in TEXT or f"``{module}.{name}``" in TEXT
+    with pytest.raises(ImportError):
+        exec(f"from {module} import {name}", {})
