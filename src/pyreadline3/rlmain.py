@@ -70,7 +70,7 @@ class BaseReadline(object):
         self.debug = False
         self.bell_style = "none"
         self.mark = -1
-        self.console = _MockConsole()
+        self.console: typing.Any = _MockConsole()
         self.disable_readline = False
         # this code needs to follow l_buffer and history creation
         self.editingmodes = [mode(self) for mode in editingmodes]

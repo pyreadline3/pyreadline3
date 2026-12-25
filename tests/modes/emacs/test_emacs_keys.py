@@ -237,7 +237,7 @@ def test_tab_insert_inserts_spaces_up_to_the_next_tab_stop() -> None:
 def test_abort_rings_the_bell() -> None:
     mode = new("ab")
     mode.abort(None)
-    mode.rlobj._bell.assert_called_once()
+    mode.rlobj._bell.assert_called_once()  # type: ignore[attr-defined]
 
 
 def test_key_logger_receives_the_dispatched_function_and_buffer() -> None:

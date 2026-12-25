@@ -101,7 +101,7 @@ class EmacsMode(
         log("readline from keyboard:<%s,%s>" % (keytuple, dispatch_func))
 
         r = None
-        if dispatch_func:
+        if dispatch_func:  # type: ignore[truthy-function]
             r = dispatch_func(keyinfo)
             self._keylog(dispatch_func, self.l_buffer)
             self.l_buffer.push_undo()

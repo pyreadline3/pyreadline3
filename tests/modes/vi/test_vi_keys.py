@@ -37,7 +37,7 @@ def test_escape_leaves_insert_mode_and_steps_back_one_character() -> None:
 def test_escape_in_command_mode_rings_the_bell() -> None:
     mode = command_mode("abc")
     press(mode, "Escape")
-    mode.rlobj._bell.assert_called_once()
+    mode.rlobj._bell.assert_called_once()  # type: ignore[attr-defined]
 
 
 @pytest.mark.parametrize(
@@ -182,7 +182,7 @@ def test_history_keys_recall_older_lines() -> None:
 def test_unknown_command_key_rings_the_bell() -> None:
     mode = command_mode("abc")
     type_text(mode, "Q")
-    mode.rlobj._bell.assert_called()
+    mode.rlobj._bell.assert_called()  # type: ignore[attr-defined]
 
 
 def test_representation_names_the_mode() -> None:

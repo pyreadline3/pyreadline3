@@ -50,7 +50,7 @@ class NotEmacsMode(base_mode.BaseMode):
             dispatch_func = self.key_dispatch.get(event.keyinfo, self.self_insert)
             log("readline from keyboard:%s" % (event.keyinfo,))
             r = None
-            if dispatch_func:
+            if dispatch_func:  # type: ignore[truthy-function]
                 r = dispatch_func(event)
                 self.l_buffer.push_undo()
 
