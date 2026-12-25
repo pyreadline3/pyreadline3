@@ -2,6 +2,7 @@ Python versions
 ===============
 
 The package requires Python 3.8 or newer (``requires-python = ">=3.8"``).
+Version 4.0 will require Python 3.11 or newer, see the :doc:`/project/roadmap`.
 The test suite runs on every version of the table below. When a new Python
 version is released, it is added to the tests.
 
