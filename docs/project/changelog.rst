@@ -57,6 +57,8 @@ Fixed
   :kbd:`Alt` and digits of the number pad. They were lost.
 * **Emoji** and other characters above ``U+FFFF`` are inserted when they are
   typed or pasted into the terminal. They became ``??``.
+* **Text after an emoji** in the prompt or the line is shown whole. The last
+  character was missing for every emoji before it.
 
 Versions
 --------

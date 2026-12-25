@@ -9,7 +9,12 @@ from ..keysyms import KeyPress
 if typing.TYPE_CHECKING:
     from .event import Event
 
-__all__ = ["join_surrogates"]
+__all__ = ["join_surrogates", "utf16_length"]
+
+
+def utf16_length(text: str) -> int:
+    """Return the length which Windows counts, two for such a character."""
+    return len(text) + sum(char > "\uffff" for char in text)
 
 
 def join_surrogates(event: Event, lead: str) -> str:
