@@ -80,16 +80,20 @@ def test_overwrite_replaces_characters_under_point() -> None:
     assert state(buffer) == ("axy", 3)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="overwrite mode at the end of the line raises IndexError "
-    "instead of appending",
-)
 def test_overwrite_at_end_of_line_appends() -> None:
     buffer = buf("abc", 3)
     buffer.overwrite = True
     buffer.insert_text("x")
     assert state(buffer) == ("abcx", 4)
+
+
+def test_yank_in_overwrite_mode_goes_past_the_end_of_the_line() -> None:
+    buffer = buf("foo bar", 4)
+    buffer.kill_line()
+    buffer.point = 3
+    buffer.overwrite = True
+    buffer.yank()
+    assert state(buffer) == ("foobar", 6)
 
 
 @pytest.mark.parametrize(
