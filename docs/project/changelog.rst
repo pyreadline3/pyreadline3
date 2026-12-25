@@ -9,7 +9,12 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
-Nothing yet.
+Removed
+~~~~~~~
+
+* **Python 3.8, 3.9 and 3.10**: ``pyreadline3`` needs Python 3.11 or newer.
+  Python itself no longer fixes security problems of the older versions.
+  ``pip`` installs 3.8.1 there, the last release for them.
 
 Versions
 --------

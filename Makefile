@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 
 # Every Python version which the package supports.
-PYTHONS := 3.8 3.9 3.10 3.11 3.12 3.13 3.14 3.15
+PYTHONS := 3.11 3.12 3.13 3.14 3.15
 
 .PHONY: help install install-test install-latest lint format typecheck test test-all \
 	coverage check docs docs-live docs-clean version build check-release check-line-endings check-contents publish \
