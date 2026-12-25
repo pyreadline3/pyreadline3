@@ -152,6 +152,21 @@ def test_a_deletion_of_nothing_keeps_the_yanked_text(keys: str) -> None:
     assert line_of(mode) == "abc"
 
 
+def test_paste_after_an_overwrite_inserts() -> None:
+    mode = command_mode("abc def")
+    type_text(mode, "ywRxy")
+    press(mode, "Escape")
+    type_text(mode, "$P")
+    assert line_of(mode) == "xyc deabc f"
+
+
+def test_an_overwrite_ends_with_the_line() -> None:
+    mode = command_mode("abc")
+    type_text(mode, "Rxy")
+    press(mode, "Return")
+    assert not mode.l_buffer.overwrite
+
+
 def test_paste_after_the_cursor() -> None:
     mode = command_mode("hello world")
     type_text(mode, "dwp")

@@ -466,8 +466,8 @@ class ViCommand:
     def key_R(self, char: str) -> None:
         self.is_edit = True
         self.is_overwrite = True
-        self.readline.l_buffer.overwrite = True
         self.readline.vi_set_insert_mode(True)
+        self.readline.l_buffer.overwrite = True
         self.state = _VI_TEXT
 
     def key_y(self, char: str) -> None:

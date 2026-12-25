@@ -173,6 +173,8 @@ Fixed
 * **Text deleted in the vi mode** with ``D``, ``C``, ``s`` or ``S`` can be
   inserted with ``p``. It was not kept. A deletion which deletes nothing, such as
   ``x`` on an empty line, no longer clears the text kept before.
+* **After R in the vi mode**, ``p`` and ``P`` insert the text. They wrote it over
+  the line, and failed with an ``IndexError`` at its end.
 
 Versions
 --------
