@@ -165,16 +165,29 @@ def test_prompt_color_is_stored(readline: Any, tmp_path: Path) -> None:
     assert readline.prompt_color == 12
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="an error in the config file is re-raised as it is; import readline "
-    "fails instead of reporting ReadlineError and carrying on",
+@pytest.mark.parametrize(
+    "text, error",
+    [
+        (b"no_such_function()\n", "line 2: NameError: "),
+        (b"def f():\n    1 / 0\nf()\n", "line 3: ZeroDivisionError: "),
+        (b"if True\n", "line 2: SyntaxError: "),
+        (b"# caf\xe9\n", "line ?: UnicodeDecodeError: "),
+    ],
 )
-def test_broken_config_file_is_reported_as_readline_error(
-    readline: Any, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+def test_an_error_in_the_config_file_is_reported(
+    readline: Any,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    text: bytes,
+    error: str,
 ) -> None:
-    from pyreadline3.errors import ReadlineError
-
-    with pytest.raises(ReadlineError):
-        load(readline, tmp_path, "this is not python\n")
-    capsys.readouterr()
+    config = tmp_path / "pyreadlineconfig.ini"
+    config.write_bytes(b"history_length(7)\n" + text + b"history_length(8)\n")
+    readline.read_inputrc(str(config))
+    shown = capsys.readouterr()
+    assert shown.out == ""
+    assert shown.err.startswith(f"{config}: {error}")
+    assert shown.err.count("\n") == 1
+    # Python compiles the whole file before it runs the first line.
+    ran = "SyntaxError" not in error and "Unicode" not in error
+    assert readline.get_history_length() == (7 if ran else 100)

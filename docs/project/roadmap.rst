@@ -32,7 +32,6 @@ Bugs
   other characters (:issue:`3`).
 * A history length of -1, which means no limit, drops the oldest command at
   every save, and a length of 0 saves everything.
-* An error in the settings file makes ``import readline`` fail.
 * ``set_mode("vi")`` in the settings file does not make ``bind_key`` bind in
   the vi mode.
 * The vi command ``v`` passes ``EDITOR`` and the name of the file to the shell

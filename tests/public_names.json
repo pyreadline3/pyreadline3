@@ -18,7 +18,6 @@
   "pyreadline3.base_readline": {
     "BaseReadline": "pyreadline3.base_readline.BaseReadline",
     "MockConsole": "pyreadline3.console.mock_console.MockConsole",
-    "ReadlineError": "pyreadline3.errors.readline_error.ReadlineError",
     "TextLine": "pyreadline3.lineeditor.text_line.TextLine",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str",
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
