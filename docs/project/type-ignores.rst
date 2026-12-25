@@ -61,7 +61,6 @@ The code accepts more at run time than the called function says, or tests the
 type in a way which ``mypy`` does not follow.
 
 * ``src/pyreadline3/keysyms/key_press.py``, ``KeyPress.__repr__``, ``arg-type``: ``ensure_unicode`` gets the ``bool`` values of the key too, and returns them as they are
-* ``src/pyreadline3/lineeditor/line_history.py``, ``LineHistory.add_history``, ``arg-type``, 2 times: tells a line from a text with ``hasattr``
 * ``src/pyreadline3/modes/vi_external_editor.py``, ``ViExternalEditor.__init__``, ``arg-type``: tests for a list with ``type([])``
 * ``src/pyreadline3/py3k_compat.py``, ``is_callable``, ``arg-type``: ``isinstance(x, Callable)`` works; ``callable(x)`` would need no ignore
 * ``src/pyreadline3/base_readline.py``, ``BaseReadline.read_history_file``, ``arg-type``: the name of the file can be a path object, which goes to the log only
@@ -137,7 +136,6 @@ and file. ``make typecheck`` fails when there is one more or one less, see
 * ``reportArgumentType``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/configuration/startup.py``, 4 times: takes ``readline`` for the module of Unix, which Windows lacks; it is ours
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/console/console.py``, 91 times: the Windows functions become attributes of ``Console`` in a loop
-* ``reportAttributeAccessIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``
 * ``reportCallIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportIncompatibleVariableOverride``, ``src/pyreadline3/modes/emacs_mode.py``: the prompt is ``bytes`` in some of its base classes and text in others
 * ``reportOperatorIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``

@@ -172,3 +172,13 @@ def test_prefix_search_forward_from_the_typed_line_keeps_it() -> None:
 def test_prefix_search_in_empty_history_keeps_the_text_after_the_cursor() -> None:
     found = LineHistory().history_search_backward(ReadLineTextBuffer("abc", point=2))
     assert (found.get_line_text(), found.point) == ("abc", 2)
+
+
+def test_add_history_copies_the_line_which_the_caller_goes_on_editing() -> None:
+    history = LineHistory()
+    line = ReadLineTextBuffer("one")
+    history.add_history(line)
+    line.reset_line()
+    line.insert_text("two")
+    history.add_history(line)
+    assert texts(history) == ["one", "two"]

@@ -118,6 +118,9 @@ Fixed
   in the history.
 * **Alt+<** shows the first line of the history, as in GNU readline. The line
   did not change.
+* **Lines given to the history as an object**, which only programs using the
+  parts of the package do, are copied. ``callback_read_char()`` hands over the
+  line buffer itself, which goes on changing with the next line.
 
 Versions
 --------
