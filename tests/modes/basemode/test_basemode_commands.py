@@ -7,7 +7,7 @@ from pyreadline3 import clipboard
 from pyreadline3.errors import ReadlineError
 from pyreadline3.keysyms import KeyPress
 from pyreadline3.modes.base_mode import BaseMode
-from pyreadline3.modes.emacs import EmacsMode
+from pyreadline3.modes.emacs_mode import EmacsMode
 from tests.modes.helpers import line_of, make_mode, make_rlobj
 
 

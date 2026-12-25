@@ -3,7 +3,7 @@ from typing import List, Optional
 import pytest
 
 from pyreadline3.keysyms import KeyPress
-from pyreadline3.modes.emacs import EmacsMode
+from pyreadline3.modes.emacs_mode import EmacsMode
 from tests.modes.helpers import key_event, line_of, make_mode, press, type_text
 
 

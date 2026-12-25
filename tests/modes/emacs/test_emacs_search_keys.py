@@ -1,6 +1,6 @@
 """Keys of the Emacs search and argument prompts which other tests skip."""
 
-from pyreadline3.modes.emacs import EmacsMode
+from pyreadline3.modes.emacs_mode import EmacsMode
 from tests.modes.helpers import line_of, make_mode, press, type_text
 
 
