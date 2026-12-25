@@ -13,10 +13,13 @@
 from __future__ import annotations
 
 import os
+import re
+import shutil
+import subprocess
 
 # The class is moved unchanged from pyreadline3.modes.vi, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D102, S605, UP031
+# ruff: noqa: D102, S602, UP031
 import typing
 
 if typing.TYPE_CHECKING:
@@ -61,11 +64,15 @@ class ViExternalEditor:  # noqa: D101, no docstring: __doc__ stays None
             return "notepad"  # ouch
 
     def run_editor(self, filename: str) -> None:
-        cmd = "%s %s" % (
-            self.get_editor(),
-            filename,
-        )
-        self.run_command(cmd)
+        editor = self.get_editor()
+        if shutil.which(editor):  # one program, not a program with arguments
+            editor = self.quote(editor)
+        self.run_command("%s %s" % (editor, self.quote(filename)))
+
+    def quote(self, path: str) -> str:
+        """Return the path in quotes if the shell would split it."""
+        return path if re.fullmatch(r"[\w.:\\~-]+", path) else '"%s"' % path
 
     def run_command(self, command: str) -> None:
-        os.system(command)
+        # Unlike os.system, it keeps the quotes of a command which starts with one.
+        subprocess.call(command, shell=True)

@@ -200,6 +200,9 @@ Fixed
   cursor, :kbd:`Ctrl+U` everything before it, and :kbd:`Ctrl+H` one character, as
   in GNU readline. Other keys with :kbd:`Ctrl` or :kbd:`Alt` which have no meaning
   ring the bell. All of them typed their letter: :kbd:`Ctrl+W` typed ``W``.
+* **The vi command v** works when the path of the temporary folder has a space or
+  a sign such as ``&``, and when ``EDITOR`` is such a path without quotes.
+  ``EDITOR`` may still have arguments, such as ``code --wait``.
 
 Versions
 --------
