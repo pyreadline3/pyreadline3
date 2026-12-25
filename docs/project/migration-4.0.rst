@@ -17,6 +17,14 @@ first and update later. ``pyreadline3.errors`` exists since 3.6.0.
 Version 4.0 needs Python 3.11 or newer. On an older Python, ``pip`` installs
 3.8.1.
 
+IronPython
+----------
+
+Version 4.0 does not run on IronPython, whose newest release runs the language
+of Python 3.4, and its modules ``ironpython_console``,
+``ironpython_clipboard``, ``ironpython_constants`` and ``ironpython_keysyms``
+are gone. ``pyreadline3.py3k_compat.is_ironpython`` stays and is ``False``.
+
 The notemacs mode
 -----------------
 

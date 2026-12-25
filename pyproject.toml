@@ -95,7 +95,6 @@ log_cli_date_format = "%Y-%m-%d %H:%M:%S"
 
 [tool.coverage.run]
 source = ["pyreadline3", "readline"]
-omit = ["*/ironpython_*"]
 parallel = true
 # Cover the programs which the tests start. This needs coverage 7.10, which
 # is the one that make coverage runs on.
@@ -150,7 +149,6 @@ convention = "pep257"
 "src/pyreadline3/clipboard/__init__.py" = ["D104"]
 "src/pyreadline3/clipboard/api.py" = ["D100"]
 "src/pyreadline3/clipboard/get_clipboard_text_and_convert.py" = ["D100", "D202", "D205", "D209", "D400", "UP031"]
-"src/pyreadline3/clipboard/ironpython_clipboard.py" = ["D100", "D103"]
 "src/pyreadline3/clipboard/no_clipboard.py" = ["D100", "D103", "PLW0603"]
 "src/pyreadline3/clipboard/obsolete.py" = ["D100", "UP031"]
 "src/pyreadline3/clipboard/win32_clipboard.py" = ["D100", "D103"]
@@ -161,13 +159,10 @@ convention = "pep257"
 "src/pyreadline3/console/console_attributes.py" = ["D100"]
 "src/pyreadline3/console/baseconsole.py" = ["D100", "D101", "D102", "D403"]
 "src/pyreadline3/console/event.py" = ["D100", "UP031"]
-"src/pyreadline3/console/ironpython_console.py" = ["D100", "D102", "D103", "D403", "E402", "E501", "E741", "F401", "F821", "F841", "UP031"]
 "src/pyreadline3/get_doc.py" = ["D100", "D103"]
 "src/pyreadline3/keysyms/__init__.py" = ["D104"]
 "src/pyreadline3/keysyms/api.py" = ["D100"]
 "src/pyreadline3/keysyms/constant_values.py" = ["D100"]
-"src/pyreadline3/keysyms/ironpython_constants.py" = ["D100"]
-"src/pyreadline3/keysyms/ironpython_keysyms.py" = ["D100", "D103"]
 "src/pyreadline3/keysyms/key_press.py" = ["D100", "D101", "D102", "PLW1641", "UP031"]
 "src/pyreadline3/keysyms/keysyms.py" = ["D100", "D103", "T201"]
 "src/pyreadline3/keysyms/make_key_press_from_key_description.py" = ["D100", "D103"]
@@ -232,28 +227,8 @@ disallow_untyped_calls = false
 # override. Never add a module or an error code; new modules are strict.
 
 [[tool.mypy.overrides]]
-module = "pyreadline3.clipboard.ironpython_clipboard"
-disable_error_code = ["import-not-found"]
-
-[[tool.mypy.overrides]]
-module = "pyreadline3.console"
-disable_error_code = ["assignment"]
-
-[[tool.mypy.overrides]]
 module = "pyreadline3.console.console"
 disable_error_code = ["attr-defined"]
-
-[[tool.mypy.overrides]]
-module = "pyreadline3.console.ironpython_console"
-disable_error_code = ["attr-defined", "import-not-found", "misc", "name-defined", "no-any-unimported"]
-
-[[tool.mypy.overrides]]
-module = "pyreadline3.keysyms.ironpython_constants"
-disable_error_code = ["import-not-found"]
-
-[[tool.mypy.overrides]]
-module = "pyreadline3.keysyms.ironpython_keysyms"
-disable_error_code = ["import-not-found"]
 
 [[tool.mypy.overrides]]
 module = ["tests.modes.common_event", "tests.modes.common_mock_console", "tests.modes.common_mock_readline"]

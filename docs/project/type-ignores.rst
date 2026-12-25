@@ -41,16 +41,6 @@ request which fixes it removes the ignore, and its entry here.
 * ``src/pyreadline3/rlmain.py``, ``BaseReadline.read_inputrc``, ``unreachable``: ``raise`` stands before the report of the error (:pr:`65`)
 * ``src/pyreadline3/rlmain.py``, ``Readline.event_available``, ``attr-defined``: the editing mode has this attribute, not ``Readline`` (:pr:`109`)
 
-IronPython only
----------------
-
-These lines run on IronPython, whose modules and values ``mypy`` does not know,
-checking CPython as it does. They go when the code for IronPython goes.
-
-* ``src/pyreadline3/console/ironpython_console.py``, ``Console.size``, ``unreachable``: the same condition is tested twice, so the second ``else`` never runs
-* ``src/pyreadline3/modes/base_mode.py``, ``BaseMode._display_completions``, ``assignment``: ``sys.ps1`` can be any object
-* ``src/pyreadline3/rlmain.py``, ``-``, ``import-not-found``: ``System`` is the .NET library
-
 A function which ends without a value
 -------------------------------------
 
@@ -115,6 +105,7 @@ Ways to write Python which ``mypy`` does not follow
 The code is correct.
 
 * ``src/pyreadline3/configuration/startup.py``, ``-``, ``attr-defined``: replaces a private method of ``rlcompleter``, so that Tab adds no parenthesis
+* ``src/pyreadline3/clipboard/api.py``, ``-``, ``assignment``: the stand-in without a clipboard takes only ``str``, which is all that the package gives it
 * ``src/pyreadline3/console/console.py``, ``-``, ``assignment``: replaces the imported ``log`` by a function which does nothing
 * ``src/pyreadline3/lineeditor/lineobj.py``, ``TextLine.visible_line_width``, ``no-any-return``: an index of a line gives another type for each kind of index, so its result is ``Any``
 * ``src/pyreadline3/modes/base_mode.py``, ``BaseMode._gs``, ``misc``: a helper which runs while the class is created, not a method
@@ -150,8 +141,6 @@ Exemptions of whole modules
 ``pyproject.toml`` switches errors off for whole modules, between ``BEGIN
 LEGACY MYPY`` and ``END LEGACY MYPY``. That list only shrinks.
 
-* ``pyreadline3.clipboard.ironpython_clipboard``, ``pyreadline3.console.ironpython_console``, ``pyreadline3.keysyms.ironpython_constants``, ``pyreadline3.keysyms.ironpython_keysyms``: use the .NET library, which only IronPython has
-* ``pyreadline3.console``: gives the console of the running Python, one of several classes, the same name
 * ``pyreadline3.console.console``: sets the Windows functions as attributes of ``Console`` in a loop, so ``mypy`` does not see them
 * ``tests.*``: the oldest tests and their helpers have no type hints yet
 
@@ -184,21 +173,14 @@ and file. ``make typecheck`` fails when there is one more or one less, see
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/clipboard/obsolete.py``: tests with ``hasattr`` for the ``tolist`` of a ``numpy`` array
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/configuration/startup.py``, 4 times: takes ``readline`` for the module of Unix, which Windows lacks; it is ours
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/console/console.py``, 92 times: the Windows functions become attributes of ``Console`` in a loop
-* ``reportAttributeAccessIssue``, ``src/pyreadline3/console/ironpython_console.py``, 6 times: runs on IronPython only
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``
 * ``reportCallIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
-* ``reportFunctionMemberAccess``, ``src/pyreadline3/console/ironpython_console.py``, 5 times: runs on IronPython only
 * ``reportIncompatibleVariableOverride``, ``src/pyreadline3/modes/emacs_mode.py``: the prompt is ``bytes`` in some of its base classes and text in others
-* ``reportMissingImports``, ``src/pyreadline3/clipboard/ironpython_clipboard.py``, 2 times: runs on IronPython only
-* ``reportMissingImports``, ``src/pyreadline3/console/ironpython_console.py``, 3 times: runs on IronPython only
-* ``reportMissingImports``, ``src/pyreadline3/keysyms/ironpython_constants.py``: runs on IronPython only
-* ``reportMissingImports``, ``src/pyreadline3/keysyms/ironpython_keysyms.py``: runs on IronPython only
 * ``reportOperatorIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 4 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportOptionalOperand``, ``src/pyreadline3/lineeditor/line_history.py``, 4 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportOptionalOperand``, ``src/pyreadline3/modes/vi.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportPossiblyUnboundVariable``, ``src/pyreadline3/modes/search_prompt_mode.py``: a known bug, :kbd:`Alt+P` and :kbd:`Enter` without a text fails (:pr:`77`)
 * ``reportRedeclaration``, ``src/pyreadline3/rlmain.py``: ``setbellstyle`` is defined twice, with the same body; one can go
 * ``reportReturnType``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``
-* ``reportUndefinedVariable``, ``src/pyreadline3/console/ironpython_console.py``, 4 times: runs on IronPython only
 * ``reportUnsupportedDunderAll``, ``src/pyreadline3/lineeditor/__init__.py``, 3 times: names submodules, which exist once they are imported
 * ``reportWildcardImportFromLibrary``, ``src/pyreadline3/console/console.py``, 2 times: imports everything from ``ctypes``, which other projects import from here

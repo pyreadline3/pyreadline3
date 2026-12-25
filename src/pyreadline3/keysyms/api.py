@@ -7,18 +7,10 @@
 # *****************************************************************************
 
 
-from ..py3k_compat import is_ironpython
-
-if is_ironpython:
-    try:
-        from .ironpython_keysyms import make_key_press, make_key_symbol
-    except ImportError as e:
-        raise ImportError("Could not import keysym for local ironpython version") from e
-else:
-    try:
-        from .keysyms import make_key_press, make_key_symbol
-    except ImportError as e:
-        raise ImportError("Could not import keysym for local python version") from e
+try:
+    from .keysyms import make_key_press, make_key_symbol
+except ImportError as e:
+    raise ImportError("Could not import keysym for local python version") from e
 
 __all__ = [
     "make_key_press",
