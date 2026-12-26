@@ -59,6 +59,9 @@ Fixed
   typed or pasted into the terminal. They became ``??``.
 * **Text after an emoji** in the prompt or the line is shown whole. The last
   character was missing for every emoji before it.
+* **Long lines with wide characters**, such as Chinese ones, taken from the
+  history at the bottom of the window no longer leave a second prompt on the
+  screen.
 
 Versions
 --------
