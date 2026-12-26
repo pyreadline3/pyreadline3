@@ -46,16 +46,18 @@ Editing mode
 ``set_mode(name)``
    Select the editing mode: ``"emacs"`` (the default) or ``"vi"``. See
    :doc:`key-bindings`. The mode ``"notemacs"`` is gone in 4.0: a settings
-   file which selects it gets ``"emacs"`` and a message. The bindings made with ``bind_key``
-   always go to the ``emacs`` mode, whatever ``set_mode`` selected.
+   file which selects it gets ``"emacs"`` and a message. The lines after
+   ``set_mode`` which bind or unbind keys, such as ``bind_key``, change the
+   keys of that mode; those before it change the keys of the ``emacs`` mode.
+   The other settings hold for both modes.
 
 Key bindings
 ------------
 
 ``bind_key(key, command)``
-   Bind a key to a command. ``command`` is the name of a method of the
-   ``emacs`` editing mode, such as ``"kill_line"`` (the names of
-   :doc:`key-bindings`). It can also be a function which takes the mode and
+   Bind a key to a command, in the mode which ``set_mode`` selected on a line
+   before, or in the ``emacs`` mode. ``command`` is the name of a method of
+   that mode, such as ``"kill_line"`` (the names of :doc:`key-bindings`). It can also be a function which takes the mode and
    the key event as arguments. An unknown name prints a message and binds
    nothing.
 

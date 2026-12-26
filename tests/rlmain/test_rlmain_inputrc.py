@@ -100,6 +100,65 @@ def test_set_mode_switches_the_active_editing_mode(
     assert isinstance(readline.mode, ViMode)
 
 
+def test_key_functions_follow_set_mode(readline: Any, tmp_path: Path) -> None:
+    emacs = readline.mode
+    before = dict(emacs.key_dispatch), dict(emacs.exit_dispatch)
+    load(
+        readline,
+        tmp_path,
+        'set_mode("vi")\n'
+        'bind_key("Control-t", "vi_undo_all")\n'
+        'bind_key("Control-g", lambda self, e: self.insert_text(self.mode))\n'
+        'un_bind_key("Tab")\n'
+        'bind_exit_key("Control-q")\n'
+        'bind_exit_key("Control-w")\n'
+        'un_bind_exit_key("Control-w")\n',
+    )
+    vi = readline.mode
+    assert vi.key_dispatch[key_of("Control-t")] == vi.vi_undo_all
+    vi.key_dispatch[key_of("Control-g")](None)
+    assert readline.get_line_buffer() == "vi"
+    assert key_of("Tab") not in vi.key_dispatch
+    assert key_of("Control-q") in vi.exit_dispatch
+    assert key_of("Control-w") not in vi.exit_dispatch
+    assert (emacs.key_dispatch, emacs.exit_dispatch) == before
+
+
+def test_keys_bound_before_set_mode_stay_in_the_first_mode(
+    readline: Any, tmp_path: Path
+) -> None:
+    emacs = readline.mode
+    load(
+        readline,
+        tmp_path,
+        'bind_key("Control-t", "kill_whole_line")\nset_mode("vi")\n',
+    )
+    assert emacs.key_dispatch[key_of("Control-t")] == emacs.kill_whole_line
+    assert key_of("Control-t") not in readline.mode.key_dispatch
+
+
+@pytest.mark.parametrize("before", [True, False])
+def test_settings_hold_before_and_after_set_mode(
+    readline: Any, tmp_path: Path, before: bool
+) -> None:
+    target = tmp_path / "history.txt"
+    settings = (
+        f"history_filename({str(target)!r})\n"
+        "history_length(7)\n"
+        'completer_delims(" ,")\n'
+        'mark_directories("off")\n'
+    )
+    mode = 'set_mode("vi")\n'
+    load(readline, tmp_path, settings + mode if before else mode + settings)
+    assert isinstance(readline.mode, ViMode)
+    assert readline.get_history_length() == 7
+    assert readline.get_completer_delims() == " ,"
+    assert readline.mode.mark_directories == "off"
+    readline.add_history("one")
+    readline.write_history_file()
+    assert target.read_text(encoding="utf-8") == "one\n"
+
+
 def test_the_removed_notemacs_mode_gives_emacs_and_says_so(
     readline: Any, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

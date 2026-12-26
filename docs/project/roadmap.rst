@@ -28,8 +28,6 @@ Bugs
   output reaches the bottom of the terminal (:issue:`45`). Not reproduced yet;
   check it again since the fix of :issue:`40`, which changed how the window
   scrolls for the prompt.
-* ``set_mode("vi")`` in the settings file does not make ``bind_key`` bind in
-  the vi mode.
 * The vi command ``v`` passes ``EDITOR`` and the name of the file to the shell
   without quotes, so a temporary folder with a space in its path breaks it.
 * The startup hook runs only before the first input, and a pre-input hook

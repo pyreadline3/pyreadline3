@@ -31,7 +31,7 @@ EXEMPT = frozenset({"uv.lock", "tests/public_names.json"})
 
 # BEGIN GRANDFATHERED LINES
 GRANDFATHERED_LINES: dict[str, int] = {
-    "src/pyreadline3/base_readline.py": 421,
+    "src/pyreadline3/base_readline.py": 419,
     "src/pyreadline3/console/console.py": 766,
     "src/pyreadline3/lineeditor/read_line_text_buffer.py": 390,
     "src/pyreadline3/modes/base_mode.py": 574,

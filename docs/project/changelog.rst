@@ -28,6 +28,11 @@ Fixed
   ``readline.backend`` is the text ``"pyreadline"``, and functions such as
   ``get_line_buffer()`` and ``get_current_history_length()`` give an empty text
   or 0. ``backend`` was a function, and all of them gave ``None``.
+* **The vi mode in the settings file**: after ``set_mode("vi")``, the functions
+  ``bind_key``, ``un_bind_key``, ``bind_exit_key`` and ``un_bind_exit_key``
+  change the keys of the vi mode. They changed those of the emacs mode, which
+  had no effect. Settings on the lines before ``set_mode("vi")``, such as
+  ``history_length``, hold too; they were lost.
 
 Versions
 --------
