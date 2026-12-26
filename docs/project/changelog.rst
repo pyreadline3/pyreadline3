@@ -144,6 +144,9 @@ Fixed
 * **Overwriting past the end of the line**, as with ``insert_text()`` after the
   vi command ``R``, appends the rest of the text. It failed with an
   ``IndexError``.
+* **The last letter of a word** belongs to the word for the commands which
+  change or delete the word at the cursor, such as ``upcase_word``. With the
+  cursor on it, the word was changed without that letter.
 
 Versions
 --------

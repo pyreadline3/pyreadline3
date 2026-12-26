@@ -30,12 +30,7 @@ __all__ = ["WordEnd", "WordEndPositioner"]
 class WordEndPositioner(LinePositioner):
     def __call__(self, line: TextLine) -> int:
         if line.is_word_token(line.get_line_text()[Point(line) : Point(line) + 1]):
-            if line.is_word_token(
-                line.get_line_text()[Point(line) + 1 : Point(line) + 2]
-            ):
-                return NextWordEnd(line)
-            else:
-                return line.point
+            return NextWordEnd(line)
         else:
             raise NotAWordError("Point is not in a word")
 

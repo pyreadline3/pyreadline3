@@ -192,6 +192,17 @@ def test_case_commands_change_the_current_word_and_keep_point(
     assert state(buffer) == (expected, 5)
 
 
+@pytest.mark.parametrize(
+    ("text", "point", "expected"), [("foo bar", 2, "FOO bar"), ("a b", 2, "a B")]
+)
+def test_case_command_on_the_last_letter_changes_the_whole_word(
+    text: str, point: int, expected: str
+) -> None:
+    buffer = buf(text, point)
+    buffer.upcase_word()
+    assert state(buffer) == (expected, point)
+
+
 def test_case_command_between_words_changes_nothing() -> None:
     buffer = buf("foo  bar", 4)
     buffer.upcase_word()
