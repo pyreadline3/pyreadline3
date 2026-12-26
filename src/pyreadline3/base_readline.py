@@ -303,8 +303,8 @@ class BaseReadline:
             _lineobj.kill_ring_to_clipboard = killring
 
         def sethistoryfilename(filename: str) -> None:
-            self.mode._history.history_filename = os.path.expanduser(
-                ensure_str(filename)
+            self.mode._history.history_filename = os.fsencode(
+                os.path.expanduser(filename)
             )
 
         def setbellstyle(mode: str) -> None:
