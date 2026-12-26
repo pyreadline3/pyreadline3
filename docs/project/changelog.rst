@@ -196,6 +196,10 @@ Fixed
 * **r in the vi mode** takes only a character. A function key put a NUL character
   into the line. ``5rx`` replaces up to the end of the line and does not make it
   longer, and ``rx`` on an empty line does nothing.
+* **Ctrl and Alt in the vi mode**: :kbd:`Ctrl+W` deletes the word before the
+  cursor, :kbd:`Ctrl+U` everything before it, and :kbd:`Ctrl+H` one character, as
+  in GNU readline. Other keys with :kbd:`Ctrl` or :kbd:`Alt` which have no meaning
+  ring the bell. All of them typed their letter: :kbd:`Ctrl+W` typed ``W``.
 
 Versions
 --------

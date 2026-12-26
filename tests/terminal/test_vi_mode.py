@@ -57,3 +57,9 @@ def test_dd_deletes_the_line(start_vi: Callable[..., Session]) -> None:
     session.wait_until(lambda: session.cursor == (4, 0))
     session.press("ddinew\r")
     session.wait_for("got 'new'")
+
+
+def test_control_w_deletes_a_word(start_vi: Callable[..., Session]) -> None:
+    session = start_vi()
+    session.press("abc def\x17x\x18\r")
+    session.wait_for("got 'abc x'")
