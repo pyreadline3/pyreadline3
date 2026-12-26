@@ -96,5 +96,12 @@ VALID_KEYS = set(
 ESCAPE_SEQUENCE_TO_SPECIAL_KEY = {
     "\\e[a": "up",
     "\\e[b": "down",
+    "\\e[c": "right",
+    "\\e[d": "left",
     "del": "delete",
+    "enter": "return",
+    "esc": "escape",
+    "ret": "return",
+    "rubout": "backspace",
+    "spc": "space",
 }

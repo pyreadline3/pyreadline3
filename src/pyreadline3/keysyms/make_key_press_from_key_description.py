@@ -50,8 +50,8 @@ def make_key_press_from_key_description(key_description: str) -> KeyPress:
             key_description = key_description[3:]
             continue
 
-        if key_description in ESCAPE_SEQUENCE_TO_SPECIAL_KEY:
-            key_description = ESCAPE_SEQUENCE_TO_SPECIAL_KEY[key_description]
+        if l_key_name in ESCAPE_SEQUENCE_TO_SPECIAL_KEY:
+            key_description = ESCAPE_SEQUENCE_TO_SPECIAL_KEY[l_key_name]
             continue
 
         if l_key_name.startswith("meta-"):
