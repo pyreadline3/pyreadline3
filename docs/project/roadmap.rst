@@ -35,9 +35,9 @@ Bugs
 * The startup hook runs only before the first input, and a pre-input hook
   which raises is removed. In CPython both run before every input.
 * Killing a word does not keep it for :kbd:`Ctrl+Y`.
-* :kbd:`Ctrl+R` fails with an ``IndexError`` when only the first line of the
-  history matches. Pressed again, it stops at lines which do not match, and it
-  shows the prompt of the forward search.
+* :kbd:`Ctrl+R` fails with an ``IndexError`` when no line of the history
+  matches. Pressed again with no older match, it stops at a line which does not
+  match, and it shows the prompt of the forward search.
 * :kbd:`Alt+P` and then :kbd:`Enter`, without a text to search, fails.
 * :kbd:`Alt+1` and then :kbd:`Alt+2` repeats a command 2 times, not 12.
 * ``parse_and_bind`` ignores ``set editing-mode vi``.
