@@ -13,7 +13,7 @@ from __future__ import annotations
 
 # The class is moved unchanged from pyreadline3.modes.emacs, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D400, E712, F841, UP031
+# ruff: noqa: D400, F841, UP031
 import typing
 
 from ..errors import LeaveModeTryNext
@@ -39,6 +39,8 @@ class DigitArgumentMode:  # noqa: D101, no docstring: __doc__ stays None
     prompt: str | bytes
     # What it keeps while the prompt is open.
     _digit_argument_oldprompt: str | bytes
+    # True after Meta-minus alone: the next digit replaces its 1.
+    _digit_argument_only_sign: bool
 
     def __init__(self, rlobj: BaseReadline) -> None:
         pass
@@ -47,19 +49,23 @@ class DigitArgumentMode:  # noqa: D101, no docstring: __doc__ stays None
         log("DigitArgumentMode.keyinfo %s" % keyinfo)
         keytuple = keyinfo.tuple()
         log("DigitArgumentMode.keytuple %s %s" % (keyinfo, keytuple))
-        if keyinfo.key_name in ["return"]:
+        if keyinfo.key_name == "return":
             self.prompt = self._digit_argument_oldprompt
             self.process_keyevent_queue = self.process_keyevent_queue[:-1]
             return True
+        elif keyinfo.char and keyinfo.char in "0123456789" and not keyinfo.control:
+            # With Meta or without it, as in GNU readline.
+            log("arg %s %s" % (self.argument, keyinfo.char))
+            digit = int(keyinfo.char)
+            if self._digit_argument_only_sign:
+                self.argument = -digit
+            elif self.argument < 0:
+                self.argument = self.argument * 10 - digit
+            else:
+                self.argument = self.argument * 10 + digit
+            self._digit_argument_only_sign = False
         elif keyinfo.key_name:
             pass
-        elif (
-            keyinfo.char in "0123456789"
-            and keyinfo.control == False
-            and keyinfo.meta == False
-        ):
-            log("arg %s %s" % (self.argument, keyinfo.char))
-            self.argument = self.argument * 10 + int(keyinfo.char)
         else:
             self.prompt = self._digit_argument_oldprompt
             raise LeaveModeTryNext
@@ -74,6 +80,7 @@ class DigitArgumentMode:  # noqa: D101, no docstring: __doc__ stays None
         queue = self.process_keyevent_queue
         queue.append(self._process_digit_argument_keyevent)
 
+        self._digit_argument_only_sign = keyinfo.char == "-"
         if keyinfo.char == "-":
             self.argument = -1
         elif keyinfo.char in "0123456789":

@@ -29,15 +29,21 @@ def test_further_digits_extend_the_argument() -> None:
     assert mode.l_buffer.point == 26 - 12
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="a second Meta-digit starts a new argument instead of adding "
-    "its digit (M-1 M-2 gives 2, GNU readline gives 12)",
+@pytest.mark.parametrize(
+    ("keys", "argument"),
+    [
+        (("Alt-1", "Alt-2"), 12),
+        (("Alt-1", "2", "Alt-0"), 120),
+        (("Alt--", "2"), -2),
+        (("Alt--", "Alt-1", "Alt-2"), -12),
+    ],
 )
-def test_two_meta_digits_make_a_two_digit_argument() -> None:
+def test_every_digit_is_added_to_the_argument(
+    keys: "tuple[str, ...]", argument: int
+) -> None:
     mode = new()
-    press(mode, "Alt-1", "Alt-2")
-    assert mode.argument == 12
+    press(mode, *keys)
+    assert mode.argument == argument
 
 
 def test_argument_repeats_a_typed_character() -> None:

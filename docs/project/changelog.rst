@@ -103,6 +103,9 @@ Fixed
   search with :kbd:`Ctrl+R` or :kbd:`Alt+P`, the next line was still in the
   search; a count such as that of :kbd:`Alt+3` applied to it, and :kbd:`Up`
   went on from the line of the history shown before.
+* **Counts of several digits**: :kbd:`Alt+1` and then :kbd:`Alt+2` is a count
+  of 12, as in GNU readline, and :kbd:`Alt+-` and then :kbd:`2` one of -2.
+  They gave 2 and -8.
 
 Versions
 --------
