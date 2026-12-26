@@ -164,6 +164,7 @@ class ViMode(BaseMode):
         raise EOFError
 
     def vi_set_insert_mode(self, value: bool) -> None:
+        self.l_buffer.overwrite = False
         if self.__vi_insert_mode == value:
             return
         self.__vi_insert_mode = value
@@ -174,8 +175,7 @@ class ViMode(BaseMode):
             self.cursor_size = 100
 
     def vi_undo_restart(self) -> None:
-        tpl_undo = (self.l_buffer.point, self.l_buffer.line_buffer[:])
-        self._vi_undo_stack = [tpl_undo]
+        self._vi_undo_stack = [(self.l_buffer.point, self.l_buffer.line_buffer[:])]
         self._vi_undo_cursor = 0
 
     def vi_save_line(self) -> None:
