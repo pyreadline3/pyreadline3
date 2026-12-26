@@ -1,4 +1,4 @@
-"""The functions of ``Console`` which read events."""
+"""Functions of ``Console`` which ``input()`` does not use."""
 
 from .conftest import Start
 
@@ -51,3 +51,41 @@ def test_event_available_tells_about_keys_and_pasted_lines(start: Start) -> None
     session.press("a")
     session.wait_for("typed: True")
     session.wait_for("pasted: True")
+
+
+GETCHAR = """
+from pyreadline3.console import Console
+console = Console()
+print("ready")
+for _ in range(2):
+    print("char:", repr(console.getchar()))
+"""
+
+
+def test_getchar_gives_the_character_or_the_name_of_the_key(start: Start) -> None:
+    session = start(GETCHAR)
+    session.wait_for("ready")
+    session.press("a")
+    session.wait_for("char: 'a'")
+    session.press("\x1b[A")
+    session.wait_for("char: 'up'")
+
+
+WRITE_PLAIN = """
+from pyreadline3.console import Console
+console = Console()
+console.write("\\r\\n")
+count = console.write_plain("plain \\x1b[31m text", 0x0A)
+console.write("\\r\\n")
+print("count", count)
+"""
+
+
+def test_write_plain_writes_the_text_in_one_color(start: Start) -> None:
+    session = start(WRITE_PLAIN)
+    session.wait_for("count 16")
+    line = next(n for n, text in enumerate(session.screen) if text.startswith("plain"))
+    [(text, green), *_] = session.colors(line, 5)
+    assert text == "plain"
+    # Windows versions name the colors differently.
+    assert green in ("brightgreen", "00ff00")
