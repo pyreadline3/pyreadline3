@@ -202,12 +202,9 @@ def test_undo_with_one_entry_clears_the_line() -> None:
     assert line.get_line_text() == ""
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="quoted_text() raises TypeError for a NUL character in the line",
-)
 def test_quoted_text_survives_a_nul_character() -> None:
-    assert TextLine("a\0b").quoted_text() is not None
+    line = TextLine("a\0b")
+    assert (line.quoted_text(), line.get_line_text()) == ("ab", "a\0b")
 
 
 @pytest.mark.xfail(

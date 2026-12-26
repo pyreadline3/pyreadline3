@@ -33,9 +33,9 @@ if typing.TYPE_CHECKING:
 __all__ = ["TextLine"]
 
 
-def quote_char(c: str) -> str | None:  # type: ignore[return]
-    if ord(c) > 0:
-        return c
+def quote_char(c: str) -> str:
+    # The console cannot show a NUL character.
+    return c if ord(c) > 0 else ""
 
 
 class TextLine:
@@ -141,7 +141,7 @@ class TextLine:
 
     def quoted_text(self) -> str:
         quoted = [quote_char(c) for c in self.line_buffer]
-        return "".join(map(ensure_unicode, quoted))  # type: ignore[arg-type]
+        return "".join(map(ensure_unicode, quoted))
 
     def get_line_text(self) -> str:
         buf = self.line_buffer

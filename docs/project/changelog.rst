@@ -33,6 +33,9 @@ Fixed
 * **Meta as a key of its own**: ``prefix_meta``, which no key runs by default,
   makes the next key a Meta key, as :kbd:`Esc` does in GNU readline. It failed
   with an ``AttributeError``, and the line was lost.
+* **NUL characters** in text which is pasted, or inserted with
+  ``insert_text()``, are dropped: Python cannot return them from ``input()``.
+  They made it fail with a ``TypeError``, and the line was lost.
 
 Versions
 --------
