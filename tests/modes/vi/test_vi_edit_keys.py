@@ -2,6 +2,7 @@
 
 import pytest
 
+from pyreadline3.keysyms import KeyPress
 from tests.modes.helpers import press, type_text
 
 from .command_mode import command_mode, state
@@ -64,3 +65,31 @@ def test_cw_changes_up_to_the_end_of_the_word(
     mode = command_mode(text, start)
     type_text(mode, keys + "X")
     assert state(mode)[0] == expected
+
+
+@pytest.mark.parametrize("char", ["\0", "\x1a", "\x7f", ""])
+def test_r_takes_no_key_without_a_character(char: str) -> None:
+    mode = command_mode("abc")
+    type_text(mode, "r")
+    mode.process_keyevent(KeyPress(char, key_name="f5"))
+    assert state(mode) == ("abc", 0)
+    type_text(mode, "x")
+    assert state(mode) == ("bc", 0)
+
+
+@pytest.mark.parametrize(
+    ("text", "keys", "expected"),
+    [
+        ("abc", "2rx", ("xxc", 1)),
+        ("abc", "3rx", ("xxx", 2)),
+        ("abc", "5rx", ("xxx", 2)),
+        ("abc", "l5ré", ("aéé", 2)),
+        ("", "rx", ("", 0)),
+    ],
+)
+def test_r_replaces_only_characters_of_the_line(
+    text: str, keys: str, expected: "tuple[str, int]"
+) -> None:
+    mode = command_mode(text)
+    type_text(mode, keys)
+    assert state(mode) == expected

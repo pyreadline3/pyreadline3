@@ -32,16 +32,16 @@ class ViEditKeys(ViMotionKeys):
     """The keys which start, or are, an edit of the line."""
 
     def replace_one(self, char: str) -> None:
-        if char == "\x1b":  # escape
-            self.end()
+        cursor = self.readline.l_buffer.point
+        end = cursor + self.get_multiplier()
+        end = min(end, len(self.readline.l_buffer.line_buffer))
+        if not self.char_isprint(char) or cursor == end:
+            self.error()
             return
         self.is_edit = True
         self.readline.vi_save_line()
-        times = self.get_multiplier()
-        cursor = self.readline.l_buffer.point
-        self.readline.l_buffer.line_buffer[cursor : cursor + times] = char * times
-        if times > 1:
-            self.readline.l_buffer.point += times - 1
+        self.readline.l_buffer.line_buffer[cursor:end] = char * (end - cursor)
+        self.readline.l_buffer.point = end - 1
         self.end()
 
     def key_tilde(self, char: str) -> None:
