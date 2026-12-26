@@ -180,6 +180,8 @@ Fixed
   waits for more, and so does a motion which fails, such as ``fz`` without a
   ``z``. The command went on with the next keys: ``d``, :kbd:`Escape`, ``w``
   deleted a word.
+* **dF in the vi mode**: ``dFx`` deletes back to the ``x`` and no further, and so
+  do ``cFx`` and ``yFx``. They took one character more, before the ``x``.
 
 Versions
 --------
