@@ -104,9 +104,9 @@ Appearance and bell
 -------------------
 
 ``bell_style(style)``
-   ``"none"`` (the default) or ``"audible"``. ``"visible"`` is accepted, but
-   ringing the bell then raises ``NotImplementedError``. Any other value
-   raises ``ReadlineError`` when the bell would ring.
+   ``"none"`` (the default), ``"audible"`` or ``"visible"``. ``"visible"`` rings
+   the audible bell, as GNU readline does in a terminal without a visible one.
+   Any other value raises ``ReadlineError`` when the bell would ring.
 
 ``set_prompt_color(name)``, ``set_input_color(name)``
    The color of the prompt and of the text typed. The names are ``black``,

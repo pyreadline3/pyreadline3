@@ -33,6 +33,9 @@ Fixed
   change the keys of the vi mode. They changed those of the emacs mode, which
   had no effect. Settings on the lines before ``set_mode("vi")``, such as
   ``history_length``, hold too; they were lost.
+* **Visible bell**: with ``bell_style("visible")`` in the settings file, the
+  audible bell rings, as in GNU readline in a terminal without a visible one. It
+  failed with a ``NotImplementedError``, and the line was lost.
 
 Versions
 --------

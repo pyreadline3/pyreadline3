@@ -43,9 +43,8 @@ class Readline(BaseReadline):
         """ring the bell if requested."""
         if self.bell_style == "none":
             pass
-        elif self.bell_style == "visible":
-            raise NotImplementedError("Bellstyle visible is not implemented yet.")
-        elif self.bell_style == "audible":
+        # As GNU readline does in a terminal without a visible bell.
+        elif self.bell_style in ("audible", "visible"):
             self.console.bell()
         else:
             raise ReadlineError("Bellstyle %s unknown." % self.bell_style)
