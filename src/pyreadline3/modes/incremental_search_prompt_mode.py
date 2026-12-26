@@ -46,7 +46,7 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
     subsearch_old_line: str
     subsearch_oldprompt: str | bytes
     subsearch_query: str
-    line: Any  # text, or what processing a key returned
+    line: str
     reverse_search_history: Callable[[KeyPress], None]
 
     def __init__(self, rlobj: BaseReadline) -> None:
@@ -68,10 +68,10 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
         if keyinfo.key_name == "backspace":
             self.subsearch_query = self.subsearch_query[:-1]
             if len(self.subsearch_query) > 0:
-                self.line = self.subsearch_fun(self.subsearch_query)
+                self._search_again()
             else:
                 self._bell()
-                self.line = ""  # empty query means no search result
+                self.line = self.subsearch_old_line  # nothing to search for
         elif keyinfo.key_name in ["return", "escape"]:
             self._bell()
             self.prompt = self.subsearch_oldprompt
@@ -85,14 +85,14 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
         elif keytuple in revtuples:
             self.subsearch_fun = self._history.reverse_search_history
             self.subsearch_prompt = "reverse-i-search%d`%s': "
-            self.line = self.subsearch_fun(self.subsearch_query)
+            self._search_again()
         elif keytuple in fwdtuples:
             self.subsearch_fun = self._history.forward_search_history
             self.subsearch_prompt = "forward-i-search%d`%s': "
-            self.line = self.subsearch_fun(self.subsearch_query)
+            self._search_again()
         elif keyinfo.control == False and keyinfo.meta == False:
             self.subsearch_query += keyinfo.char
-            self.line = self.subsearch_fun(self.subsearch_query)
+            self._search_again()
         else:
             pass
         self.prompt = self.subsearch_prompt % (
@@ -100,6 +100,14 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
             self.subsearch_query,
         )
         self.l_buffer.set_line(self.line)
+
+    def _search_again(self) -> None:
+        """Show the line found, or stay on the one which is shown."""
+        found = self.subsearch_fun(self.subsearch_query)
+        if self.subsearch_query in found:
+            self.line = found
+        else:
+            self._bell()
 
     def _init_incremental_search(
         self, searchfun: Callable[[str], str], init_event: KeyPress
@@ -128,7 +136,6 @@ class IncrementalSearchPromptMode:  # noqa: D101, no docstring: __doc__ stays No
 
         self.prompt = self.subsearch_prompt % (self._history.history_cursor, "")
 
+        self.line = self.subsearch_old_line
         if self.subsearch_query:
-            self.line = self._process_incremental_search_keyevent(init_event)
-        else:
-            self.line = ""
+            self._process_incremental_search_keyevent(init_event)

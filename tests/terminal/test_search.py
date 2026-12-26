@@ -92,3 +92,11 @@ def test_alt_p_with_an_empty_query_repeats_the_last_search(start: Start) -> None
     session.wait_until(lambda: session.screen[0] != "ready> :")
     session.press("\r")
     session.wait_for("got 'two'")
+
+
+@pytest.mark.parametrize("keys", ["\x12zz\x7f\x7f", "\x1bpzz\r", "\x1bnzz\r"])
+def test_a_search_without_a_match_keeps_the_line(start: Start, keys: str) -> None:
+    session = start(PROGRAM.format(history=["one", "two"]))
+    session.wait_for("ready> ")
+    session.press("draft\x1b[H" + keys + "\r")
+    session.wait_for("got 'draft'")

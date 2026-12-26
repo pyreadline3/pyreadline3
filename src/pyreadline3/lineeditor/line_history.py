@@ -119,14 +119,14 @@ class LineHistory:
             self.history.append(entry)
         self.history_cursor = len(self.history)
 
-    def _keep_typed_line(self, current: TextLine) -> None:
+    def keep_typed_line(self, current: TextLine) -> None:
         """Remember the line being entered before a line of the history is shown."""
         if self._history_cursor >= len(self.history):
             self._typed_line = current.get_line_text()
 
     def previous_history(self, current: ReadLineTextBuffer) -> None:  # (C-p)
         """Move back through the history list, fetching the previous command."""
-        self._keep_typed_line(current)
+        self.keep_typed_line(current)
         if self.history_cursor > 0:
             self.history_cursor -= 1
             current.set_line(self.history[self.history_cursor].get_line_text())
@@ -145,7 +145,7 @@ class LineHistory:
     ) -> None:
         """Move to the first line in the history, and show it in current."""
         if current is not None and self.history:
-            self._keep_typed_line(current)
+            self.keep_typed_line(current)
             current.set_line(self.history[0].get_line_text())
         self.history_cursor = 0
 
@@ -157,69 +157,36 @@ class LineHistory:
         self.history_cursor = len(self.history)
 
     def reverse_search_history(self, searchfor: str, startpos: int | None = None) -> str:
-        if startpos is None:
-            startpos = self.history_cursor
-        origpos = startpos
-
-        result: ReadLineTextBuffer | str = ReadLineTextBuffer("")
-
-        for idx, line in list(enumerate(self.history))[startpos::-1]:
-            if searchfor in line:
-                startpos = idx
-                break
-
-        # If we get a new search without change in search term it means
-        # someone pushed ctrl-r and we should find the next match
-        if self.last_search_for == searchfor and startpos > 0:
-            for idx, line in list(enumerate(self.history))[startpos - 1 :: -1]:
-                if searchfor in line:
-                    startpos = idx
-                    break
-
-        if self.history:
-            result = self.history[startpos].get_line_text()
-        else:
-            result = ""
-        self.history_cursor = startpos
-        self.last_search_for = searchfor
-        log(
-            "reverse_search_history: old:%d new:%d result:%r"
-            % (origpos, self.history_cursor, result)
-        )
-        return result
+        """Return the last line with the text up to the position, see _search_text."""
+        return self._search_text(searchfor, startpos, -1)
 
     def forward_search_history(self, searchfor: str, startpos: int | None = None) -> str:
+        """Return the first line with the text from the position, see _search_text."""
+        return self._search_text(searchfor, startpos, 1)
+
+    def _search_text(self, searchfor: str, startpos: int | None, direction: int) -> str:
+        """Go to a line with the text and return it.
+
+        The same text again finds the next match when the position is on one.
+        Without a match the position stays, and so the result is the line
+        there, or an empty text after the end of the history.
+        """
         if startpos is None:
-            startpos = min(
-                self.history_cursor, max(0, self.get_current_history_length() - 1)
-            )
-        # origpos = startpos
-
-        result: ReadLineTextBuffer | str = ReadLineTextBuffer("")
-
-        for idx, line in list(enumerate(self.history))[startpos:]:
-            if searchfor in line:
-                startpos = idx
-                break
-
-        # If we get a new search without change in search term it means
-        # someone pushed ctrl-r and we should find the next match
-        if (
-            self.last_search_for == searchfor
-            and startpos < self.get_current_history_length() - 1
-        ):
-            for idx, line in list(enumerate(self.history))[startpos + 1 :]:
-                if searchfor in line:
-                    startpos = idx
-                    break
-
-        if self.history:
-            result = self.history[startpos].get_line_text()
-        else:
-            result = ""
-        self.history_cursor = startpos
+            startpos = self._history_cursor
+        end = len(self.history)
+        begin = max(min(startpos, end - 1), 0)
+        matches = (
+            index
+            for index in range(begin, end if direction > 0 else -1, direction)
+            if index < end and searchfor in self.history[index]
+        )
+        found = next(matches, startpos)
+        if found == startpos and self.last_search_for == searchfor:
+            found = next(matches, found)
+        self._history_cursor = found
         self.last_search_for = searchfor
-        return result
+        log("search_history: old:%d new:%d" % (startpos, found))
+        return self.history[found].get_line_text() if found < end else ""
 
     def _search(
         self, direction: int, partial: ReadLineTextBuffer
@@ -227,7 +194,7 @@ class LineHistory:
         commands = (self.history_search_forward, self.history_search_backward)
         if self.lastcommand not in commands:
             self.query = partial[0 : partial.point].get_line_text()
-        self._keep_typed_line(partial)
+        self.keep_typed_line(partial)
         cursor = self._history_cursor
         end = len(self.history)
 
