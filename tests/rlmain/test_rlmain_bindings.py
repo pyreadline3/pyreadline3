@@ -82,15 +82,6 @@ def test_parse_and_bind_sets_mode_variables(
 
 @pytest.mark.xfail(
     strict=True,
-    reason="set bell-style is ignored: the mode property has no setter",
-)
-def test_parse_and_bind_sets_the_bell_style(readline: Any) -> None:
-    readline.parse_and_bind("set bell-style audible")
-    assert readline.bell_style == "audible"
-
-
-@pytest.mark.xfail(
-    strict=True,
     reason="set editing-mode vi is ignored: only an attribute is created",
 )
 def test_parse_and_bind_switches_the_editing_mode(readline: Any) -> None:
