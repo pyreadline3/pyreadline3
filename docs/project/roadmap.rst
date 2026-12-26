@@ -51,8 +51,6 @@ Compatibility with CPython
 To be decided
 -------------
 
-* The settings file is executed as Python although it is called ``.ini``
-  (:issue:`42`).
 * The default name and length of the history file (:issue:`4`, :issue:`2`).
 * A way to turn the package off and on again in a running program (:issue:`16`).
 

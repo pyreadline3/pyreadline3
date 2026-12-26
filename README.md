@@ -62,7 +62,7 @@ The interactive prompt of Python, with Tab after `name.is` and colors from the s
 - History, with incremental search, saved to and loaded from a file
 - Tab completion through the completer function of your program
 - Selection with the Shift keys, and copy and paste with the Windows clipboard
-- Settings and key bindings in `~/pyreadlineconfig.ini`, which is executed as Python code
+- Settings and key bindings in `~/pyreadlinerc.py`, which is executed as Python code
 - Pure Python, with no dependencies
 
 ## Compatibility
