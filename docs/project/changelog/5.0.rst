@@ -1,6 +1,33 @@
 5.0
 ===
 
+5.0.5 (2026-12-25)
+------------------
+
+:release:`5.0.5`
+
+Fixes of functions for other programs, which failed at every call or gave a
+wrong result. Nothing else changes.
+
+Fixed
+~~~~~
+
+* **Callback interface**: ``callback_read_char()`` reads a key, and calls the
+  handler when the line is complete. It always failed with an
+  ``AttributeError``.
+* **Console events**: ``Console.peek()`` gives the next event when there is
+  one. It always gave ``None``.
+* **Waiting input**: ``event_available()`` of ``pyreadline3.Readline``
+  tells whether there is input, as ``True`` or ``False``. It failed with an
+  ``AttributeError`` when there was none.
+* **Console functions**: ``Console.getchar()`` and ``Console.write_plain()``
+  work. They always failed with a ``NameError``.
+* **Default color as a number**: ``AnsiWriter(0x4F)`` works. Its
+  ``write_color`` failed with an ``AttributeError``.
+* **Own positions in the line**: a subclass of ``LinePositioner`` or
+  ``LineSlice`` without ``__call__`` raises ``NotImplementedError`` when it is
+  used. It gave ``None``, which failed later in another place.
+
 5.0.4 (2026-12-25)
 ------------------
 

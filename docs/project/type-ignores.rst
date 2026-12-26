@@ -11,13 +11,6 @@ An entry names the file, the function or class, or ``-`` for the level of the
 module, and the error which is ignored. The number says how many there are,
 when there are several.
 
-Known bugs, with a fix ready
-----------------------------
-
-``mypy`` is right: the line fails or does nothing when it runs. The pull
-request which fixes it removes the ignore, and its entry here.
-
-
 A function which ends without a value
 -------------------------------------
 
