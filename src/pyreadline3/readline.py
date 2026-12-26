@@ -128,7 +128,7 @@ class Readline(BaseReadline):
             self.callback(line)  # type: ignore[misc]
 
     def event_available(self) -> bool:
-        return self.console.peek() or (len(self.paste_line_buffer) > 0)  # type: ignore[attr-defined]
+        return bool(self.console.peek() or self.mode.paste_line_buffer)
 
     def _readline_from_keyboard(self) -> None:
         while True:

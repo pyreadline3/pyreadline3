@@ -17,6 +17,9 @@ Fixed
   ``AttributeError``.
 * **Console events**: ``Console.peek()`` gives the next event when there is
   one. It always gave ``None``.
+* **Waiting input**: ``event_available()`` of ``pyreadline3.Readline``
+  tells whether there is input, as ``True`` or ``False``. It failed with an
+  ``AttributeError`` when there was none.
 
 Versions
 --------

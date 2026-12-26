@@ -23,7 +23,6 @@ request which fixes it removes the ignore, and its entry here.
 * ``src/pyreadline3/console/console.py``, ``Console.getchar``, ``name-defined``: ``keysym`` is named ``make_key_symbol`` now (:pr:`110`)
 * ``src/pyreadline3/lineeditor/line_positioner.py``, ``LinePositioner.__call__``, ``return``: creates ``NotImplementedError`` without raising it (:pr:`113`)
 * ``src/pyreadline3/lineeditor/line_slice.py``, ``LineSlice.__call__``, ``return``: creates ``NotImplementedError`` without raising it (:pr:`113`)
-* ``src/pyreadline3/readline.py``, ``Readline.event_available``, ``attr-defined``: the editing mode has this attribute, not ``Readline`` (:pr:`109`)
 
 A function which ends without a value
 -------------------------------------
