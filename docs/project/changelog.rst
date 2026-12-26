@@ -20,6 +20,10 @@ Fixed
   ``set_history_length(-1)``, saves the whole history, and a length of 0
   saves no line, as in CPython. -1 dropped the oldest line at every save, other
   negative lengths saved too few lines, and 0 saved everything.
+* **History shared with Python's own prompt**: the history file ends its
+  lines with ``\n``, as Python's own prompt of 3.13 and later does. That
+  prompt read a file ending its lines with ``\r\n`` as one multi-line entry.
+  Files with either line end are still read.
 
 Versions
 --------
