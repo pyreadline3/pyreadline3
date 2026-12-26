@@ -94,7 +94,7 @@ class ViCommand(ViEditKeys):
             self.replace_one(char)
             return
         if self.action != self.movement and not (
-            char in VI_AFTER_ACTION or char.isdigit()
+            char in VI_AFTER_ACTION or "0" <= char <= "9"
         ):
             self.error()
             return
@@ -105,7 +105,7 @@ class ViCommand(ViEditKeys):
         if fcn_instance:
             fcn_instance(char)
             return
-        if char.isdigit():
+        if "0" <= char <= "9":
             self.key_digit(char)
             return
         # Here: could not process key

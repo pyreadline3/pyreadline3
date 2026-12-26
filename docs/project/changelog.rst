@@ -185,6 +185,9 @@ Fixed
 * **; and , in the vi mode** also repeat ``t`` and ``T``. They repeated only ``f``
   and ``F``. After ``d``, ``c`` or ``y`` they take the character found, as ``f``
   does; ``d;`` left it.
+* **Characters such as ² in the vi command mode** ring the bell, as other keys
+  without a meaning do. They were taken for a count, and the next command
+  failed with a ``ValueError``, which lost the line.
 
 Versions
 --------

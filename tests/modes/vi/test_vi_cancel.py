@@ -40,3 +40,13 @@ def test_a_canceled_command_is_not_repeated() -> None:
     press(mode, "Escape")
     type_text(mode, "ldQ.")
     assert state(mode) == ("b def", 1)
+
+
+@pytest.mark.parametrize("keys", ["²", "2²", "d²", "٣"])
+def test_a_digit_outside_ascii_is_no_count(keys: str) -> None:
+    mode = command_mode("abc def")
+    type_text(mode, keys)
+    bell: Any = mode.rlobj._bell
+    bell.assert_called_once()
+    type_text(mode, "x")
+    assert state(mode) == ("bc def", 0)
