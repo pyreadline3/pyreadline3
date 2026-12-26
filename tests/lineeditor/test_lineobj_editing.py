@@ -227,15 +227,22 @@ def test_transpose(
     assert state(buffer) == expected
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="transpose_words at the start of a word swaps the first and "
-    "the third word instead of the first and the second",
+@pytest.mark.parametrize(
+    ("text", "point", "expected"),
+    [
+        ("foo bar baz", 4, ("bar foo baz", 7)),
+        ("foo bar baz", 5, ("bar foo baz", 7)),
+        ("one  three", 5, ("three  one", 10)),
+        ("foo bar ", 8, ("bar foo ", 7)),
+        ("  foo", 3, ("  foo", 3)),
+    ],
 )
-def test_transpose_words_at_start_of_word_swaps_with_previous() -> None:
-    buffer = buf("foo bar baz", 4)
+def test_transpose_words_swaps_the_word_at_the_cursor_with_the_one_before(
+    text: str, point: int, expected: "tuple[str, int]"
+) -> None:
+    buffer = buf(text, point)
     buffer.transpose_words()
-    assert buffer.get_line_text() == "bar foo baz"
+    assert state(buffer) == expected
 
 
 @pytest.mark.parametrize(

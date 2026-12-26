@@ -147,6 +147,9 @@ Fixed
 * **The last letter of a word** belongs to the word for the commands which
   change or delete the word at the cursor, such as ``upcase_word``. With the
   cursor on it, the word was changed without that letter.
+* **transpose_words** swaps the word at the cursor with the word before it, as
+  in GNU readline. With the cursor at the start of a word or in it, it swapped
+  others.
 
 Versions
 --------

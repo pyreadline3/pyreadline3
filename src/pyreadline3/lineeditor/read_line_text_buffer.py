@@ -270,20 +270,18 @@ class ReadLineTextBuffer(TextLine):
         self.point = p2 + 1
 
     def transpose_words(self) -> None:
-        word1 = TextLine(self)
-        word2 = TextLine(self)
-        if self.point == len(self):
-            word2.point = PrevWordStart
-            word1.point = PrevWordStart(word2)
-        else:
-            word1.point = PrevWordStart
-            word2.point = NextWordStart
-        stop1 = NextWordEnd(word1)
-        stop2 = NextWordEnd(word2)
-        start1 = word1.point
-        start2 = word2.point
-        self[start2:stop2] = word1[Point:NextWordEnd]
-        self[start1:stop1] = word2[Point:NextWordEnd]
+        # The word which ends after the point, and the one before it.
+        line = TextLine(self)
+        line.point = NextWordEnd
+        line.point = start2 = PrevWordStart(line)
+        stop2 = NextWordEnd(line)
+        line.point = start1 = PrevWordStart(line)
+        stop1 = NextWordEnd(line)
+        if stop1 > start2:  # there is one word only
+            return
+        text = self.line_buffer
+        between = text[stop1:start2]
+        self[start1:stop2] = text[start2:stop2] + between + text[start1:stop1]
         self.point = stop2
 
     # Kill
