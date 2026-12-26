@@ -36,7 +36,7 @@ GRANDFATHERED_LINES: dict[str, int] = {
     "src/pyreadline3/lineeditor/read_line_text_buffer.py": 388,
     "src/pyreadline3/modes/base_mode.py": 572,
     "src/pyreadline3/modes/emacs_mode.py": 525,
-    "src/pyreadline3/modes/vi_command.py": 744,
+    "src/pyreadline3/modes/vi_command.py": 743,
     "src/pyreadline3/modes/vi_mode.py": 307,
 }
 # END GRANDFATHERED LINES

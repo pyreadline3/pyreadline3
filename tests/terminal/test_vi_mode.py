@@ -47,3 +47,13 @@ def test_control_d_ends_the_input_only_on_an_empty_line(
     session.wait_for("next>")
     session.press("\x04")
     session.wait_for("end of input")
+
+
+def test_dd_deletes_the_line(start_vi: Callable[..., Session]) -> None:
+    session = start_vi()
+    session.press("abc")
+    session.wait_for("> abc")
+    session.press("\x1b")
+    session.wait_until(lambda: session.cursor == (4, 0))
+    session.press("ddinew\r")
+    session.wait_for("got 'new'")

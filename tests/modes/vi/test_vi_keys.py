@@ -132,14 +132,47 @@ def test_paste_into_an_empty_line_inserts_the_yanked_text() -> None:
     assert line_of(mode) == "ab"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="dd is ignored; vi deletes the whole line",
-)
-def test_dd_deletes_the_whole_line() -> None:
+@pytest.mark.parametrize("text", ["hello world", "x", ""])
+@pytest.mark.parametrize("keys", ["dd", "3dd", "d2d"])
+def test_dd_deletes_the_whole_line(keys: str, text: str) -> None:
+    mode = command_mode(text)
+    type_text(mode, keys)
+    assert state(mode) == ("", 0)
+
+
+def test_dd_keeps_the_line_for_undo_and_paste() -> None:
+    mode = command_mode("hello world", 4)
+    type_text(mode, "ddP")
+    assert line_of(mode) == "hello world"
+    type_text(mode, "ddu")
+    assert line_of(mode) == "hello world"
+
+
+def test_dd_is_repeated_by_dot() -> None:
     mode = command_mode("hello world")
-    type_text(mode, "dd")
-    assert line_of(mode) == ""
+    type_text(mode, "dduw.")
+    assert state(mode) == ("", 0)
+
+
+@pytest.mark.parametrize("keys", ["yy", "2yy", "y2y"])
+def test_yy_yanks_the_whole_line_and_leaves_the_cursor(keys: str) -> None:
+    mode = command_mode("abc", 1)
+    type_text(mode, keys)
+    assert state(mode) == ("abc", 1)
+    type_text(mode, "P")
+    assert line_of(mode) == "aabcbc"
+
+
+@pytest.mark.parametrize("keys", ["cc", "3cc"])
+def test_cc_changes_the_whole_line(keys: str) -> None:
+    mode = command_mode("abc", 1)
+    type_text(mode, keys)
+    assert mode.vi_is_insert_mode
+    type_text(mode, "X")
+    press(mode, "Escape")
+    assert state(mode) == ("X", 0)
+    type_text(mode, "P")
+    assert line_of(mode) == "abcX"
 
 
 def test_return_accepts_the_line_into_history() -> None:
