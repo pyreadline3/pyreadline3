@@ -148,6 +148,7 @@
     "getconsole": "pyreadline3.console.console.getconsole",
     "hook_wrapper_23": "pyreadline3.console.console.hook_wrapper_23",
     "install_readline": "pyreadline3.console.console.install_readline",
+    "is_key": "pyreadline3.console.key_filter.is_key",
     "log": "pyreadline3.console.console.nolog",
     "make_key_press": "pyreadline3.keysyms.keysyms.make_key_press",
     "nolog": "pyreadline3.console.console.nolog",
@@ -162,9 +163,11 @@
     "Event": "pyreadline3.console.event.Event",
     "FOCUS_EVENT": "16",
     "KEY_EVENT": "1",
+    "KeyPress": "pyreadline3.keysyms.key_press.KeyPress",
     "MENU_EVENT": "8",
     "MOUSE_EVENT": "2",
     "MOUSE_MOVED": "1",
+    "VK_MENU": "18",
     "WINDOW_BUFFER_SIZE_EVENT": "4",
     "make_key_press": "pyreadline3.keysyms.keysyms.make_key_press"
   },
@@ -197,6 +200,13 @@
   "pyreadline3.console.key_event_record": {
     "CHAR_UNION": "pyreadline3.console.char_union.CHAR_UNION",
     "KEY_EVENT_RECORD": "pyreadline3.console.key_event_record.KEY_EVENT_RECORD"
+  },
+  "pyreadline3.console.key_filter": {
+    "LEFT_OR_RIGHT_ALT": "3",
+    "LEFT_OR_RIGHT_CTRL": "12",
+    "VK_NUMPAD0": "96",
+    "VK_NUMPAD9": "105",
+    "is_key": "pyreadline3.console.key_filter.is_key"
   },
   "pyreadline3.console.menu_event_record": {
     "MENU_EVENT_RECORD": "pyreadline3.console.menu_event_record.MENU_EVENT_RECORD"

@@ -39,7 +39,6 @@ from .console import VkKeyScan as VkKeyScan
 from .console import funcs as funcs
 from .console import getconsole as getconsole
 from .console import hook_wrapper_23 as hook_wrapper_23
-from .console import key_modifiers as key_modifiers
 from .console import nolog as log  # noqa: F401, this one writes nothing
 from .console import nolog as nolog
 from .console import split_block as split_block
@@ -59,6 +58,7 @@ from .focus_event_record import FOCUS_EVENT_RECORD
 from .input_record import INPUT_RECORD
 from .input_union import INPUT_UNION
 from .key_event_record import KEY_EVENT_RECORD
+from .key_filter import key_modifiers as key_modifiers
 from .menu_event_record import MENU_EVENT_RECORD
 from .mouse_event_record import MOUSE_EVENT_RECORD
 from .small_rect import SMALL_RECT

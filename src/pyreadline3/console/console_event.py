@@ -13,7 +13,8 @@ from __future__ import annotations
 
 import typing
 
-from ..keysyms import make_key_press
+from ..keysyms import KeyPress, make_key_press
+from ..keysyms.win32_constants import VK_MENU
 from .event import Event
 
 if typing.TYPE_CHECKING:
@@ -58,6 +59,16 @@ class ConsoleEvent(Event):
             self.keycode = input.Event.KeyEvent.wVirtualKeyCode
             self.state = input.Event.KeyEvent.dwControlKeyState
             self.keyinfo = make_key_press(self.char, self.state, self.keycode)
+            if (
+                self.type == "KeyRelease"
+                and self.keycode == VK_MENU
+                and self.char >= " "
+            ):
+                # A character which no key of the keyboard has, as the Euro sign
+                # on some, comes with the release of Alt. It is typed text.
+                self.type = "KeyPress"
+                self.keycode = 0
+                self.keyinfo = KeyPress(self.char)
 
         elif input.EventType == MOUSE_EVENT:
             if input.Event.MouseEvent.dwEventFlags & MOUSE_MOVED:
