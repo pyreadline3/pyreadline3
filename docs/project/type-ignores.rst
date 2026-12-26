@@ -164,7 +164,7 @@ and file. ``make typecheck`` fails when there is one more or one less, see
 * ``reportOperatorIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportOptionalOperand``, ``src/pyreadline3/lineeditor/line_history.py``, 6 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportOptionalOperand``, ``src/pyreadline3/modes/vi_mode.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
-* ``reportPossiblyUnboundVariable``, ``src/pyreadline3/modes/search_prompt_mode.py``: a known bug, :kbd:`Alt+P` and :kbd:`Enter` without a text fails (:pr:`77`)
+* ``reportPossiblyUnboundVariable``, ``src/pyreadline3/modes/search_prompt_mode.py``: ``res`` is used only when there is a text to search, and then it is set; ``pyright`` does not see that both conditions are the same
 * ``reportRedeclaration``, ``src/pyreadline3/base_readline.py``: ``setbellstyle`` is defined twice, with the same body; one can go
 * ``reportReturnType``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``
 * ``reportUnsupportedDunderAll``, ``src/pyreadline3/lineeditor/__init__.py``, 3 times: names submodules, which exist once they are imported
