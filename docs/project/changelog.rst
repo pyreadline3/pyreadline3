@@ -16,6 +16,10 @@ Fixed
   settings file takes a name such as ``~/José.txt`` also when the output of the
   program goes to a file or a pipe. It went through the code page of the output,
   and reading or writing the history then failed with a ``UnicodeDecodeError``.
+* **Security**: ``import readline`` runs only the settings file of the home
+  folder. When the environment names no home folder, that is without
+  ``USERPROFILE`` and ``HOMEPATH``, it ran ``pyreadlineconfig.ini`` of a folder
+  named ``~`` in the current folder, which somebody else can have put there.
 
 Versions
 --------
