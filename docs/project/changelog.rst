@@ -77,6 +77,9 @@ Fixed
   on after its end, or was not bright.
 * **Debug log**: the log file of ``debug_output`` holds the messages as text,
   in UTF-8. Each line was written as ``b'...'``.
+* **PYREADLINE_LOG**: a number, such as 1, a level in small letters or an
+  unknown word in this environment variable no longer makes
+  ``import readline`` fail with a ``ValueError``.
 
 Versions
 --------
