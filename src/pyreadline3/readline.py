@@ -125,7 +125,6 @@ class Readline(BaseReadline):
             # self.mode.readline_setup(prompt) which is called by callback_handler_install
             # this differs from GNU readline
             self.add_history(self.mode.l_buffer)
-            # TADA:
             self.callback(line)  # type: ignore[misc]
 
     def event_available(self) -> bool:
