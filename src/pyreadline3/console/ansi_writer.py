@@ -34,11 +34,11 @@ trtable = {
 
 class AnsiWriter:
     def __init__(self, default: int | AnsiState = defaultstate) -> None:
-        if isinstance(defaultstate, _AnsiState):
-            self.defaultstate: AnsiState = default  # type: ignore[assignment]
+        if isinstance(default, _AnsiState):
+            self.defaultstate: AnsiState = default
         else:
-            self.defaultstate = _AnsiState()  # type: ignore[unreachable]
-            self.defaultstate.winattr = defaultstate
+            self.defaultstate = _AnsiState()
+            self.defaultstate.winattr = default
 
     def write_color(
         self, text: str, attr: int | AnsiState | None = None

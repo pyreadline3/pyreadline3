@@ -116,14 +116,10 @@ def test_escape_without_parameters_resets_the_attributes() -> None:
     assert colored("\x1b[31ma\x1b[mb") == (2, [(4, "a"), (7, "b")])
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="AnsiWriter tests the module-level defaultstate instead of its "
-    "argument, so a numeric default is never converted",
-)
 def test_writer_accepts_a_numeric_default_attribute() -> None:
     writer = AnsiWriter(0x4F)
-    assert writer.write_color("x")[0] == 1
+    count, chunks = writer.write_color("x")
+    assert (count, chunks[0][0].winattr) == (1, 0x4F)
 
 
 def test_state_converts_to_and_from_windows_attributes() -> None:
