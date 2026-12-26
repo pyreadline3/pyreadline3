@@ -139,8 +139,10 @@ Tests
   console proves nothing about the console.
 
 A test never reads or writes the history, the settings or the clipboard of the
-user who runs it: the terminal tests give each program a temporary folder as
-its home.
+user who runs it. ``tests/temporary_home.py``, which ``addopts`` in
+``pyproject.toml`` loads before pytest itself imports ``readline``, makes the
+home folder a temporary one, and the terminal tests give each program a folder
+of its own as its home.
 
 A fix comes with a test which fails without it. The coverage requirement
 only goes up.
