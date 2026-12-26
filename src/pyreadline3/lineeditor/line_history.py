@@ -105,18 +105,18 @@ class LineHistory:
 
     def add_history(self, line: str | bytes | TextLine) -> None:
         """Append a line to the history buffer, as if it was the last line typed."""
-        line = ensure_unicode(line)  # type: ignore[arg-type]
-        if not hasattr(line, "get_line_text"):
-            line = ReadLineTextBuffer(line)
-        if not line.get_line_text():
+        if not isinstance(line, TextLine):
+            line = ensure_unicode(line)
+        entry = ReadLineTextBuffer(line)  # a copy: the caller can edit its line
+        if not entry.get_line_text():
             pass
         elif (
             len(self.history) > 0
-            and self.history[-1].get_line_text() == line.get_line_text()
+            and self.history[-1].get_line_text() == entry.get_line_text()
         ):
             pass
         else:
-            self.history.append(line)  # type: ignore[arg-type]
+            self.history.append(entry)
         self.history_cursor = len(self.history)
 
     def _keep_typed_line(self, current: TextLine) -> None:
