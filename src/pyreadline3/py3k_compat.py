@@ -21,7 +21,7 @@ def execfile(
 
     with open(
         fname,
-        encoding="utf-8",
+        encoding="utf-8-sig",
     ) as file:
         file_contents = file.read()
 
