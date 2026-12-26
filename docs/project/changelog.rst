@@ -9,6 +9,19 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
+Added
+~~~~~
+
+* **A new name of the settings file**: ``~/pyreadlinerc.py``, since the file is
+  executed as Python, see :issue:`42`. The environment variable ``PYREADLINERC``
+  names a file in another place, see :doc:`/guide/configuration`.
+
+Deprecated
+~~~~~~~~~~
+
+* **pyreadlineconfig.ini**: the old name of the settings file still works when
+  there is no ``pyreadlinerc.py``, until 6.0. Rename the file.
+
 Fixed
 ~~~~~
 

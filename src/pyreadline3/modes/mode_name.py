@@ -12,6 +12,6 @@ def present_mode_name(name: str) -> str:
     if sys.stderr is not None:
         sys.stderr.write(
             'pyreadline3: the editing mode "notemacs" is gone, using "emacs". '
-            "Remove set_mode from your pyreadlineconfig.ini.\n"
+            "Remove set_mode from your settings file.\n"
         )
     return "emacs"

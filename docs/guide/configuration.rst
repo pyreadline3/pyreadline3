@@ -17,24 +17,34 @@ before the error take effect, the rest of the file does not, and
 The file
 --------
 
-The settings file is ``pyreadlineconfig.ini`` in your home folder
-(``~/pyreadlineconfig.ini``, which is ``%USERPROFILE%\pyreadlineconfig.ini``
-on Windows). Without the file, or when the environment names no home folder
-with its drive, the defaults apply. The file is read once, when
-``readline`` is imported; changes need a new Python process. The path cannot
-be changed.
+The settings file is ``pyreadlinerc.py`` in your home folder
+(``~/pyreadlinerc.py``, which is ``%USERPROFILE%\pyreadlinerc.py`` on
+Windows). The environment variable ``PYREADLINERC`` names another file, with
+its full path or with a path which starts with ``~``; no other settings file
+is read then. A relative path is ignored, as it would run a file of whatever
+folder Python is started in.
 
-Despite its extension, the file is a Python script. Save it in UTF-8, with or
-without a byte order mark; in another encoding, characters outside ASCII are
-reported as an error. The functions of this page
-are available in it as global names, with no ``import``. A sample file is installed
-with the package, as ``pyreadline3/configuration/pyreadlineconfig.ini``
-in ``site-packages``. Copy it to your home folder and
-edit it. Lines which start with ``#`` are comments, as in any Python file.
+Without the file, or when the environment names no home folder with its drive,
+the defaults apply. The file is read once, when ``readline`` is imported;
+changes need a new Python process.
+
+.. deprecated:: 5.1
+   The settings file was called ``pyreadlineconfig.ini``, although it is not an
+   INI file. That name is still read when there is no ``pyreadlinerc.py``, with
+   a ``DeprecationWarning``, which Python hides by default. Version 6.0 will not
+   read it any more. Rename the file; its contents stay the same.
+
+The file is a Python script. Save it in UTF-8, with or without a byte order
+mark; in another encoding, characters outside ASCII are reported as an error.
+The functions of this page are available in it as global names, with no
+``import``. A sample file is installed with the package, as
+``pyreadline3/configuration/pyreadlineconfig.ini`` in ``site-packages``. Copy
+it to your home folder as ``pyreadlinerc.py`` and edit it. Lines which start
+with ``#`` are comments, as in any Python file.
 
 .. code-block:: python
 
-   # ~/pyreadlineconfig.ini
+   # ~/pyreadlinerc.py
    history_filename("~/.my_python_history")
    history_length(1000)
    bind_key("Control-w", "backward_kill_word")

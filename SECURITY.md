@@ -4,7 +4,7 @@
 
 Two behaviors are intended and documented, and are not vulnerabilities:
 
-- **The settings file is executed as Python.** `pyreadlineconfig.ini` in your home folder is code, and runs with your rights each time `readline` is imported. Whoever can write that file can already run programs as you.
+- **The settings file is executed as Python.** `pyreadlinerc.py` in your home folder, or the file which `PYREADLINERC` names, is code, and runs with your rights each time `readline` is imported. Whoever can write that file or set that variable can already run programs as you.
 - **The history is stored in plain text.** Every line you enter at a prompt is saved, passwords typed at an ordinary prompt included. Programs should read secrets with `getpass`, which does not use the history. The file has the rights of your home folder and is not encrypted.
 
 A vulnerability is, for example:
