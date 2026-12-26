@@ -150,6 +150,8 @@ Fixed
 * **transpose_words** swaps the word at the cursor with the word before it, as
   in GNU readline. With the cursor at the start of a word or in it, it swapped
   others.
+* **Alt+F** moves to the end of the word, as in GNU readline and as its
+  description says. It moved to the start of the next word.
 
 Versions
 --------

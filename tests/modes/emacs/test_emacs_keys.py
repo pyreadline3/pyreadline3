@@ -55,11 +55,6 @@ def test_movement_keys(keys: "tuple[str, ...]", point: int) -> None:
     assert mode.l_buffer.point == point
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Alt-f moves to the start of the next word; GNU readline and the "
-    "docstring move to the end of the current word",
-)
 def test_alt_f_moves_to_the_end_of_the_word() -> None:
     mode = new("foo bar baz")
     press(mode, "Control-a", "Alt-f")

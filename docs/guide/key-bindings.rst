@@ -59,7 +59,7 @@ Moving
    * - :kbd:`Alt-B`, :kbd:`Ctrl-Left`
      - ``backward_word``
    * - :kbd:`Alt-F`
-     - ``forward_word``
+     - ``forward_word`` (to the end of the word)
    * - :kbd:`Ctrl-Right`
      - ``forward_word_end`` (to the end of the word)
    * - :kbd:`Ctrl-L`, :kbd:`Clear`
