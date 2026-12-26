@@ -13,11 +13,12 @@ from __future__ import annotations
 
 # The class is moved unchanged from pyreadline3.modes.emacs, which is a legacy
 # file, and keeps its exemptions here: pyproject.toml may not grow.
-# ruff: noqa: D205, D209, E712, UP031
+# ruff: noqa: D205, D209, UP031
 import typing
 
 from ..logger import log
 from ..unicode_helper import ensure_unicode as _ensure_unicode
+from . import next_key
 
 if typing.TYPE_CHECKING:
     from collections.abc import Callable
@@ -78,12 +79,8 @@ class SearchPromptMode:  # noqa: D101, no docstring: __doc__ stays None
             else:
                 self.l_buffer.set_line(res)
             return False
-        elif keyinfo.key_name:
-            pass
-        elif keyinfo.control == False and keyinfo.meta == False:
-            self.non_inc_query += keyinfo.char
         else:
-            pass
+            self.non_inc_query += next_key.typed_text(keyinfo)
         self.prompt = _ensure_unicode(self.non_inc_oldprompt) + ":" + self.non_inc_query
 
     def _init_non_i_search(self, direction: int) -> None:

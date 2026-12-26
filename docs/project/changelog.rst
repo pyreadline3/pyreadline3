@@ -131,6 +131,9 @@ Fixed
   :kbd:`Ctrl+R` or :kbd:`Alt+P` skipped it when the search before was for the
   same text. :kbd:`Alt+P` and :kbd:`Enter` without a text, again and again,
   go on to every match; they stopped at the second one.
+* **Spaces in the text searched for** with :kbd:`Ctrl+R`, :kbd:`Ctrl+S`,
+  :kbd:`Alt+P` and :kbd:`Alt+N` count. They were ignored, and so were the keys
+  of the number pad.
 
 Versions
 --------
