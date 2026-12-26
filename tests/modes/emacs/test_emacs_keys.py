@@ -270,3 +270,14 @@ def test_alt_greater_keeps_the_line_when_the_history_is_empty() -> None:
     mode = new("foo")
     press(mode, "Alt->")
     assert line_of(mode) == "foo"
+
+
+def test_alt_less_shows_the_first_line_of_the_history() -> None:
+    mode = new()
+    mode.add_history("one")
+    mode.add_history("two")
+    type_text(mode, "draft")
+    press(mode, "Alt-<")
+    assert (line_of(mode), mode.l_buffer.point) == ("one", 3)
+    press(mode, "Alt->")
+    assert line_of(mode) == "draft"
