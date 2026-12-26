@@ -72,6 +72,9 @@ Fixed
   ``RET``, ``RUBOUT``, ``SPC`` and ``DEL`` of GNU readline, ``Enter``, and the
   arrow keys as ``"\e[A"`` to ``"\e[D"``. A key bound as ``num_lock`` works. They
   were no valid keys, or had no effect.
+* **Color escapes** in the prompt: ``ESC[m`` resets the colors, as ``ESC[0m``
+  does, and ``ESC[01;32m`` is bold. Both were ignored in part, so a color went
+  on after its end, or was not bright.
 
 Versions
 --------
