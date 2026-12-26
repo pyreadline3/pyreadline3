@@ -82,6 +82,7 @@ from .console_screen_buffer_info import (
 from .input_record import INPUT_RECORD as _INPUT_RECORD
 from .key_filter import is_key, key_modifiers
 from .small_rect import SMALL_RECT as _SMALL_RECT
+from .surrogates import join_surrogates
 
 if typing.TYPE_CHECKING:
     from .._types import Any, Callable, Rect
@@ -137,11 +138,6 @@ class Console:
         newbuffer=1 will allocate a new buffer so the old content will be restored
         on exit.
         """
-        # Do I need the following line? It causes a console to be created whenever
-        # readline is imported into a pythonw application which seems wrong. Things
-        # seem to work without it...
-        # self.AllocConsole()
-
         if newbuffer:
             self.hout = self.CreateConsoleScreenBuffer(
                 GENERIC_READ | GENERIC_WRITE, 0, None, 1, None
@@ -475,9 +471,13 @@ class Console:
 
     def getkeypress(self) -> ConsoleEvent:
         """Return next key press event from the queue, ignoring others."""
+        lead = ""
         while True:
             e = self.get()
             if is_key(e):
+                lead = join_surrogates(e, lead)
+                if lead:
+                    continue
                 log("console.getkeypress %s" % e)
                 if e.keyinfo.key_name == "next":
                     self.scroll_window(12)
