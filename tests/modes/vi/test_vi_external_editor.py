@@ -1,6 +1,7 @@
 """Editing the line in an external editor, the vi command ``v``."""
 
 import os
+import sys
 import tempfile
 from pathlib import Path
 
@@ -56,3 +57,50 @@ def test_the_line_goes_through_the_editor_and_the_file_is_removed(
     program, filename = command.split(" ", 1)
     assert program == "myeditor"
     assert not os.path.exists(filename)
+
+
+#: An "editor" which writes its arguments and the text it finds into the file.
+EDITOR = """
+import sys
+with open(sys.argv[-1], encoding="utf-8") as file:
+    text = file.read()
+with open(sys.argv[-1], "w", encoding="utf-8") as file:
+    file.write(repr(sys.argv[1:-1]) + text)
+"""
+
+
+@pytest.fixture
+def folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Return a folder with an editor, whose name needs quotes, for the edits too."""
+    path = tmp_path / "a folder & more"
+    path.mkdir()
+    (path / "editor.py").write_text(EDITOR, encoding="utf-8")
+    (path / "my editor.cmd").write_text(
+        f'@"{sys.executable}" "%~dp0editor.py" %*\n', encoding="utf-8"
+    )
+    monkeypatch.setattr(tempfile, "tempdir", str(path))
+    return path
+
+
+def test_an_editor_with_arguments(
+    folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    editor = f'"{sys.executable}" "{folder / "editor.py"}" --wait "a b"'
+    monkeypatch.setenv("EDITOR", editor)
+    assert ViExternalEditor("abc").result == "['--wait', 'a b']abc"
+
+
+def test_the_path_of_an_editor_without_quotes(
+    folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("EDITOR", str(folder / "my editor.cmd"))
+    assert ViExternalEditor("abc").result == "[]abc"
+
+
+def test_the_name_of_an_editor_on_the_path_with_an_argument(
+    folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (folder / "my editor.cmd").rename(folder / "myeditor.cmd")
+    monkeypatch.setenv("PATH", str(folder), prepend=os.pathsep)
+    monkeypatch.setenv("EDITOR", "myeditor --wait")
+    assert ViExternalEditor("abc").result == "['--wait']abc"
