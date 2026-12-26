@@ -1,5 +1,3 @@
-import pytest
-
 from pyreadline3.modes.emacs_mode import EmacsMode
 from tests.modes.helpers import line_of, make_mode, press, type_text
 
@@ -98,10 +96,6 @@ def test_non_incremental_search_escape_restores_the_line() -> None:
     assert line_of(mode) == "draft"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Return with an empty query raises UnboundLocalError",
-)
 def test_non_incremental_search_with_empty_query_keeps_the_line() -> None:
     mode = with_history("one", "two", text="draft")
     press(mode, "Alt-p", "Return")
