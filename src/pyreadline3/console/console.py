@@ -82,7 +82,7 @@ from .console_screen_buffer_info import (
 from .input_record import INPUT_RECORD as _INPUT_RECORD
 from .key_filter import is_key, key_modifiers
 from .small_rect import SMALL_RECT as _SMALL_RECT
-from .surrogates import join_surrogates
+from .surrogates import join_surrogates, utf16_length
 
 if typing.TYPE_CHECKING:
     from .._types import Any, Callable, Rect
@@ -91,8 +91,7 @@ if typing.TYPE_CHECKING:
 globals().pop("SMALL_RECT", None)
 
 
-# I didn't want to have to individually import these so I made a list, they are
-# added to the Console class later in this file.
+# These are added to the Console class later in this file.
 
 funcs = [
     "AllocConsole",
@@ -200,8 +199,7 @@ class Console:
                 x = info.srWindow.Right - x
                 y = info.srWindow.Bottom + y
 
-        # this is a hack! ctypes won't pass structures but COORD is
-        # just like a long, so this works.
+        # ctypes does not pass a structure, but a COORD is just like a long.
         return c_int(y << 16 | x)
 
     def pos(self, x: int | None = None, y: int | None = None) -> Any:
@@ -312,7 +310,7 @@ class Console:
             self.SetConsoleTextAttribute(self.hout, attr.winattr)
             for short_chunk in split_block(chunk):
                 self.WriteConsoleW(
-                    self.hout, short_chunk, len(short_chunk), byref(junk), None
+                    self.hout, short_chunk, utf16_length(short_chunk), byref(junk), None
                 )
         return n
 
@@ -328,7 +326,7 @@ class Console:
             self.WriteConsoleW(
                 self.hout,
                 ensure_unicode(short_chunk),
-                len(short_chunk),
+                utf16_length(short_chunk),
                 byref(junk),
                 None,
             )
@@ -388,7 +386,9 @@ class Console:
 
         pos = self.fixcoord(x, y)
         n = DWORD(0)
-        self.WriteConsoleOutputCharacterW(self.hout, text, len(text), pos, byref(n))
+        self.WriteConsoleOutputCharacterW(
+            self.hout, text, utf16_length(text), pos, byref(n)
+        )
         self.FillConsoleOutputAttribute(self.hout, attr, n, pos, byref(n))
 
     def clear_to_end_of_window(self) -> None:

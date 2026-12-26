@@ -154,7 +154,8 @@
     "make_key_press": "pyreadline3.keysyms.keysyms.make_key_press",
     "nolog": "pyreadline3.console.console.nolog",
     "readline_hook": "pyreadline3.readline.Readline.readline",
-    "split_block": "pyreadline3.console.console.split_block"
+    "split_block": "pyreadline3.console.console.split_block",
+    "utf16_length": "pyreadline3.console.surrogates.utf16_length"
   },
   "pyreadline3.console.console_cursor_info": {
     "CONSOLE_CURSOR_INFO": "pyreadline3.console.console_cursor_info.CONSOLE_CURSOR_INFO"
@@ -225,7 +226,8 @@
   },
   "pyreadline3.console.surrogates": {
     "KeyPress": "pyreadline3.keysyms.key_press.KeyPress",
-    "join_surrogates": "pyreadline3.console.surrogates.join_surrogates"
+    "join_surrogates": "pyreadline3.console.surrogates.join_surrogates",
+    "utf16_length": "pyreadline3.console.surrogates.utf16_length"
   },
   "pyreadline3.console.window_buffer_size_record": {
     "COORD": "pyreadline3.console.coord.COORD",
