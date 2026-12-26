@@ -204,15 +204,13 @@ class BaseMode:
             while True:
                 try:
                     r = self.completer(ensure_unicode(text), i)
-                except IndexError:
+                except BaseException:  # as CPython does, also for Ctrl+C
                     break
                 i += 1
-                if r is None:
+                if not isinstance(r, str):
                     break
                 elif r and r not in completions:
                     completions.append(r)
-                else:
-                    pass
             log("text completions=<%s>" % list(map(ensure_unicode, completions)))
         if (self.complete_filesystem == "on") and not completions:
             # get the filename to complete

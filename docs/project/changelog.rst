@@ -95,6 +95,10 @@ Fixed
   default, do so too. The text was lost.
 * **Undo** ends at the start of the line. :kbd:`Ctrl+Z` went on to the lines
   typed before, so an earlier answer to ``input()`` could come back.
+* **Errors in the completer** end the list of completions, as in CPython, and
+  the line goes on. An error in the function given to ``set_completer`` ended
+  ``input()``, and the line was lost. A result which is not a string ends the
+  list too.
 
 Versions
 --------
