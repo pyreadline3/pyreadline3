@@ -56,6 +56,17 @@ class ViCommandBase(ViMotions):
     def error(self) -> None:
         self.readline._bell()
         self.is_error = True
+        self.cancel()
+
+    def cancel(self) -> None:
+        # "." does not repeat it then.
+        self.is_edit = False
+        self.state = VI_END
+
+    def state_is_pending(self) -> bool:
+        return self.state not in (VI_BEGIN, VI_TEXT, VI_SEARCH, VI_END)
+
+    is_pending = property(state_is_pending)
 
     def state_is_end(self) -> bool:
         return self.state == VI_END

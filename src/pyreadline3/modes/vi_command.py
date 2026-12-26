@@ -30,6 +30,7 @@ from .vi_edit_keys import ViEditKeys
 from .vi_event import ViEvent as ViEvent
 from .vi_external_editor import ViExternalEditor as ViExternalEditor
 from .vi_states import (
+    VI_AFTER_ACTION,
     VI_BEGIN,
     VI_END,
     VI_MOTION_ARGUMENT,
@@ -90,6 +91,11 @@ class ViCommand(ViEditKeys):
             return
         if self.state == VI_REPLACE_ONE:
             self.replace_one(char)
+            return
+        if self.action != self.movement and not (
+            char in VI_AFTER_ACTION or char.isdigit()
+        ):
+            self.error()
             return
         try:
             fcn_instance: Callable[[str], None] | None = self.dct_fcn[ord(char)]
@@ -170,9 +176,9 @@ class ViCommand(ViEditKeys):
             prefix_len = self.readline.endidx - self.readline.begidx
             self.readline.l_buffer.point += len(text) - prefix_len
             self.readline.vi_set_insert_mode(True)
+            self.state = VI_TEXT
         else:
             self.error()
-        self.state = VI_TEXT
 
     def key_backspace(self, char: str) -> None:
         if self.state in [VI_TEXT, VI_SEARCH]:

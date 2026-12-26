@@ -11,6 +11,7 @@
 """The states of a command of the vi mode, in the order in which they follow."""
 
 __all__ = [
+    "VI_AFTER_ACTION",
     "VI_ACTION",
     "VI_BEGIN",
     "VI_END",
@@ -33,3 +34,6 @@ VI_REPLACE_ONE = "vi_replace_one"
 VI_TEXT = "vi_text"
 VI_SEARCH = "vi_search"
 VI_END = "vi_end"
+
+# The keys which may follow the command d, c or y; digits may too.
+VI_AFTER_ACTION = frozenset("dcyhl0^$|wWeEbBfFtT;,%\x08")
