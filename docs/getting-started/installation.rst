@@ -7,9 +7,8 @@ Install the package with ``pip`` into the environment of the Python you use:
 
    pip install pyreadline3
 
-The package works on Windows only. Importing it on another system raises a
-``RuntimeError`` (``pyreadline3 is for Windows only``), because it calls the
-Windows console API. It needs Python 3.11 or newer and has no dependencies.
+The package works on Windows only. Importing it on another system raises an
+``ImportError``, because it calls the Windows console API. It needs Python 3.11 or newer and has no dependencies.
 See :doc:`../guide/python-versions` for what each version does with it.
 
 Installing it as a dependency
