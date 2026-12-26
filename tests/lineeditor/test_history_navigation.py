@@ -88,11 +88,6 @@ def test_beginning_of_history_moves_cursor_to_first_entry() -> None:
     assert history.history_cursor == 0
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="previous_history leaves the unfinished line in the history, so "
-    "Control-p then Return adds an empty entry",
-)
 def test_previous_history_does_not_leave_the_typed_line_in_history() -> None:
     history = make("one")
     history.previous_history(ReadLineTextBuffer(""))
@@ -156,3 +151,24 @@ def test_prefix_search_with_empty_prefix_steps_through_every_entry() -> None:
 def test_prefix_search_in_empty_history_keeps_the_typed_line() -> None:
     result = LineHistory().history_search_backward(ReadLineTextBuffer("ab", point=2))
     assert (result.get_line_text(), result.point) == ("ab", 2)
+
+
+def test_prefix_search_forward_returns_to_the_typed_line() -> None:
+    history = make("foo1", "bar", "foo2")
+    typed = ReadLineTextBuffer("foxy", point=2)
+    found = history.history_search_backward(typed)
+    history.lastcommand = history.history_search_backward
+    found = history.history_search_forward(found)
+    assert (found.get_line_text(), found.point) == ("foxy", 2)
+    assert history.history_cursor == 3
+
+
+def test_prefix_search_forward_from_the_typed_line_keeps_it() -> None:
+    typed = ReadLineTextBuffer("foo", point=0)
+    found = make("one").history_search_forward(typed)
+    assert (found.get_line_text(), found.point) == ("foo", 0)
+
+
+def test_prefix_search_in_empty_history_keeps_the_text_after_the_cursor() -> None:
+    found = LineHistory().history_search_backward(ReadLineTextBuffer("abc", point=2))
+    assert (found.get_line_text(), found.point) == ("abc", 2)

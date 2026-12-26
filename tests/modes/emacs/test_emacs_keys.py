@@ -189,10 +189,6 @@ def test_up_arrow_recalls_lines_starting_with_the_typed_prefix() -> None:
     assert line_of(mode) == "foo2"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Control-p then Return leaves an empty entry in the history",
-)
 def test_walking_the_history_does_not_add_the_unfinished_line() -> None:
     mode = new()
     mode.add_history("one")
@@ -253,3 +249,24 @@ def test_up_drops_the_selection() -> None:
     press(mode, "Shift-Right", "Shift-Left", "Up")
     type_text(mode, "x")
     assert line_of(mode) == "abcx"
+
+
+@pytest.mark.parametrize("keys", [("Up", "Down"), ("Control-p", "Alt->")])
+def test_going_back_down_the_history_gives_the_typed_line(
+    keys: "tuple[str, ...]",
+) -> None:
+    mode = new()
+    mode.add_history("one")
+    mode.add_history("two")
+    type_text(mode, "t")
+    press(mode, keys[0])
+    assert line_of(mode) == "two"
+    press(mode, keys[1])
+    assert line_of(mode) == "t"
+    assert history(mode) == ["one", "two"]
+
+
+def test_alt_greater_keeps_the_line_when_the_history_is_empty() -> None:
+    mode = new("foo")
+    press(mode, "Alt->")
+    assert line_of(mode) == "foo"

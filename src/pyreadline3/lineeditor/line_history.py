@@ -28,6 +28,8 @@ class LineHistory:
         self.history: list[ReadLineTextBuffer] = []
         self._history_length = 100
         self._history_cursor = 0
+        #: The line being entered, while a line of the history is shown.
+        self._typed_line: str | None = None
         self.history_filename = os.path.expanduser(ensure_str("~/.history"))
         self.lastcommand: Callable[..., Any] | None = None
         self.query = ""
@@ -117,12 +119,14 @@ class LineHistory:
             self.history.append(line)  # type: ignore[arg-type]
         self.history_cursor = len(self.history)
 
+    def _keep_typed_line(self, current: TextLine) -> None:
+        """Remember the line being entered before a line of the history is shown."""
+        if self._history_cursor >= len(self.history):
+            self._typed_line = current.get_line_text()
+
     def previous_history(self, current: ReadLineTextBuffer) -> None:  # (C-p)
         """Move back through the history list, fetching the previous command."""
-        if self.history_cursor == len(self.history):
-            # do not use add_history since we do not want to increment cursor
-            self.history.append(current.copy())
-
+        self._keep_typed_line(current)
         if self.history_cursor > 0:
             self.history_cursor -= 1
             current.set_line(self.history[self.history_cursor].get_line_text())
@@ -133,6 +137,8 @@ class LineHistory:
         if self.history_cursor < len(self.history) - 1:
             self.history_cursor += 1
             current.set_line(self.history[self.history_cursor].get_line_text())
+        elif self._typed_line is not None:
+            self.end_of_history(current)
 
     def beginning_of_history(self) -> None:  # (M-<)
         """Move to the first line in the history."""
@@ -143,8 +149,9 @@ class LineHistory:
     def end_of_history(self, current: ReadLineTextBuffer) -> None:  # (M->)
         """Move to the end of the input history, i.e., the line currently
         being entered."""
+        if self._history_cursor < len(self.history) and self._typed_line is not None:
+            current.set_line(self._typed_line)
         self.history_cursor = len(self.history)
-        current.set_line(self.history[-1].get_line_text())
 
     def reverse_search_history(self, searchfor: str, startpos: int | None = None) -> str:
         if startpos is None:
@@ -214,52 +221,32 @@ class LineHistory:
     def _search(
         self, direction: int, partial: ReadLineTextBuffer
     ) -> ReadLineTextBuffer:
-        try:
-            if (
-                self.lastcommand != self.history_search_forward
-                and self.lastcommand != self.history_search_backward
-            ):
-                self.query = "".join(partial[0 : partial.point].get_line_text())
-            hcstart = max(self.history_cursor, 0)
-            hc = self.history_cursor + direction
-            while (direction < 0 and hc >= 0) or (
-                direction > 0 and hc < len(self.history)
-            ):
-                h = self.history[hc]
-                if not self.query:
-                    self.history_cursor = hc
-                    result = ReadLineTextBuffer(h, point=len(h.get_line_text()))
-                    return result
-                elif h.get_line_text().startswith(self.query) and (
-                    h != partial.get_line_text()
-                ):
-                    self.history_cursor = hc
-                    result = ReadLineTextBuffer(h, point=partial.point)
-                    return result
-                hc += direction
-            else:
-                if len(self.history) == 0:
-                    pass
-                elif hc >= len(self.history) and not self.query:
-                    self.history_cursor = len(self.history)
-                    return ReadLineTextBuffer("", point=0)
-                elif (
-                    self.history[max(min(hcstart, len(self.history) - 1), 0)]
-                    .get_line_text()
-                    .startswith(self.query)
-                    and self.query
-                ):
-                    return ReadLineTextBuffer(
-                        self.history[max(min(hcstart, len(self.history) - 1), 0)],
-                        point=partial.point,
-                    )
-                else:
-                    return ReadLineTextBuffer(partial, point=partial.point)
-                return ReadLineTextBuffer(
-                    self.query, point=min(len(self.query), partial.point)
-                )
-        except IndexError:
-            raise
+        commands = (self.history_search_forward, self.history_search_backward)
+        if self.lastcommand not in commands:
+            self.query = partial[0 : partial.point].get_line_text()
+        self._keep_typed_line(partial)
+        cursor = self._history_cursor
+        end = len(self.history)
+
+        def matches(index: int) -> bool:
+            return self._line_at(index).startswith(self.query)
+
+        found = cursor + direction
+        while 0 <= found <= end and not matches(found):
+            found += direction
+        if not 0 <= found <= end or (found == end and self._typed_line is None):
+            if cursor >= end or not matches(cursor):
+                return ReadLineTextBuffer(partial, point=partial.point)
+            found = cursor
+        self.history_cursor = found
+        text = self._line_at(found)
+        return ReadLineTextBuffer(text, point=len(self.query) or len(text))
+
+    def _line_at(self, index: int) -> str:
+        """Return a line of the history, or after its end the typed line."""
+        if index < len(self.history):
+            return self.history[index].get_line_text()
+        return self._typed_line or ""
 
     def history_search_forward(  # ()
         self, partial: ReadLineTextBuffer

@@ -121,7 +121,6 @@ the code. These files break one, and are exempted in ``pyproject.toml`` or, for
 a known bug, with a ``noqa`` in the line. An entry names the rule and the file.
 
 * ``PLE0605``, ``src/pyreadline3/keysyms/win32_constants.py``: adds a computed list to ``__all__``, which ``ruff`` cannot read
-* ``PLW0120``, ``src/pyreadline3/lineeditor/line_history.py``: an ``else`` of a loop without a ``break``, which always runs; it can lose its ``else``
 * ``PLW0603``, ``src/pyreadline3/clipboard/no_clipboard.py``: keeps the text of the clipboard in a global, since there is no other clipboard
 * ``PLW0603``, ``src/pyreadline3/console/console.py``: keeps the hook of Python in a global, so that it stays alive as long as Python calls it
 * ``PLW0603``, ``src/pyreadline3/logger/control.py``: keeps the handlers of the log in globals, to remove them when the log stops
@@ -135,7 +134,7 @@ Findings of ``pyright``
 and file. ``make typecheck`` fails when there is one more or one less, see
 ``.github/scripts/check_pyright.py``.
 
-* ``reportArgumentType``, ``src/pyreadline3/lineeditor/line_history.py``, 3 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
+* ``reportArgumentType``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: the cursor of the history is a ``property()``, whose type ``pyright`` does not know to be ``int``
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/configuration/startup.py``, 4 times: takes ``readline`` for the module of Unix, which Windows lacks; it is ours
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/console/console.py``, 91 times: the Windows functions become attributes of ``Console`` in a loop
 * ``reportAttributeAccessIssue``, ``src/pyreadline3/lineeditor/line_history.py``, 2 times: tells a line from a text with ``hasattr``
