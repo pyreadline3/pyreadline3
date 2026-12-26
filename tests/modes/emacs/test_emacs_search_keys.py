@@ -21,11 +21,11 @@ def test_incremental_search_backspace_to_an_empty_query_clears_the_line() -> Non
     mode.rlobj._bell.assert_called()  # type: ignore[attr-defined]
 
 
-def test_incremental_search_ignores_named_and_control_keys() -> None:
+def test_incremental_search_ignores_keys_without_a_command() -> None:
     mode = with_history("one", "two")
     press(mode, "Control-r")
     type_text(mode, "tw")
-    press(mode, "Left", "Control-x")
+    press(mode, "F5", "Control-x")
     assert mode.subsearch_query == "tw"
     assert line_of(mode) == "two"
 

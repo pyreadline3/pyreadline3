@@ -96,7 +96,7 @@ The tests give the code stand-ins, or wrong values on purpose.
 * ``tests/modes/basemode/test_basemode_completion.py``, ``test_complete_rings_bell_without_matches``, ``attr-defined``: the attribute is a mock, which has the ``assert_called`` methods
 * ``tests/modes/emacs/common_emacs_mode.py``, ``EmacsModeTest.__init__``, ``arg-type``: a stand-in, or a wrong value on purpose
 * ``tests/modes/emacs/test_emacs_keys.py``, ``test_abort_rings_the_bell``, ``attr-defined``: the attribute is a mock, which has the ``assert_called`` methods
-* ``tests/modes/emacs/test_emacs_search.py``, ``test_incremental_search_escape_restores_the_original_line``, ``attr-defined``: the attribute is a mock, which has the ``assert_called`` methods
+* ``tests/modes/emacs/test_emacs_search.py``, ``test_incremental_search_control_g_restores_the_original_line``, ``attr-defined``: the attribute is a mock, which has the ``assert_called`` methods
 * ``tests/modes/emacs/test_emacs_search_keys.py``, ``test_incremental_search_backspace_to_an_empty_query_clears_the_line``, ``attr-defined``: the attribute is a mock, which has the ``assert_called`` methods
 * ``tests/modes/vi/common_vi_mode.py``, ``ViModeTest.__init__``, ``arg-type``: a stand-in, or a wrong value on purpose
 * ``tests/modes/vi/test_vi_keys.py``, ``test_escape_in_command_mode_rings_the_bell``, ``attr-defined``: the attribute is a mock, which has the ``assert_called`` methods

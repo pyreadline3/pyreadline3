@@ -108,3 +108,22 @@ def test_the_text_searched_for_can_have_a_space(start: Start, keys: str) -> None
     session.wait_for("ready> ")
     session.press(keys + "\r")
     session.wait_for("got 'a b'")
+
+
+@pytest.mark.parametrize(
+    ("keys", "expected"),
+    [("\x1b", "alphax"), ("\x1b[D", "alphxa"), ("\x07", "draftx")],
+    ids=["Escape", "Left", "Ctrl+G"],
+)
+def test_ctrl_r_can_be_left_to_edit_the_line(
+    start: Start, keys: str, expected: str
+) -> None:
+    session = start(PROGRAM.format(history=["alpha", "beta"]))
+    session.wait_for("ready> ")
+    session.press("draft\x1b[H\x12lph")
+    session.wait_for("`lph': alpha")
+    session.press(keys)
+    session.wait_until(lambda: session.screen[0].startswith("ready> "))
+    session.press("\x1b[Fx" if expected == "draftx" else "x")
+    session.press("\r")
+    session.wait_for(f"got {expected!r}")

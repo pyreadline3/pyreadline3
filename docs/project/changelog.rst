@@ -134,6 +134,13 @@ Fixed
 * **Spaces in the text searched for** with :kbd:`Ctrl+R`, :kbd:`Ctrl+S`,
   :kbd:`Alt+P` and :kbd:`Alt+N` count. They were ignored, and so were the keys
   of the number pad.
+* **Editing the line found** with :kbd:`Ctrl+R` or :kbd:`Ctrl+S`:
+  :kbd:`Escape` ends the search and leaves the line found, and a key with a
+  command, such as :kbd:`Left`, does so and runs its command. :kbd:`Ctrl+G`
+  gives the line before the search back, also after :kbd:`Alt+P` and
+  :kbd:`Alt+N`. This is as in GNU readline. :kbd:`Escape` accepted the line
+  before the search as if :kbd:`Enter` were pressed, and the other keys did
+  nothing.
 
 Versions
 --------
