@@ -99,6 +99,10 @@ Fixed
   the line goes on. An error in the function given to ``set_completer`` ended
   ``input()``, and the line was lost. A result which is not a string ends the
   list too.
+* **The line after Ctrl+C** starts afresh. When :kbd:`Ctrl+C` interrupted a
+  search with :kbd:`Ctrl+R` or :kbd:`Alt+P`, the next line was still in the
+  search; a count such as that of :kbd:`Alt+3` applied to it, and :kbd:`Up`
+  went on from the line of the history shown before.
 
 Versions
 --------

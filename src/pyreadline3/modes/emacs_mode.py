@@ -42,9 +42,19 @@ class EmacsMode(
         self._keylog: Callable[[Any, Any], object] = lambda x, y: None
         self.previous_func: Command | None = None
         self.prompt = ">>> "
+        self._reset_keys()
+
+    def _reset_keys(self) -> None:
+        """Take the next key as a command, without an argument or a prompt."""
+        self.argument = 0
         self._insert_verbatim = False
         self.next_meta = False  # True to force meta on next character
         self.process_keyevent_queue = [self._process_keyevent]
+
+    def readline_setup(self, prompt: str | bytes = "") -> None:
+        """Begin a line, whatever Ctrl+C left open in the line before."""
+        self._reset_keys()
+        super().readline_setup(prompt)
 
     def __repr__(self) -> str:
         return "<EmacsMode>"
@@ -490,24 +500,12 @@ class EmacsMode(
         self._bind_key("Shift-Control-Left", self.backward_word_extend_selection)
         self._bind_key("Shift-Home", self.beginning_of_line_extend_selection)
         self._bind_key("Shift-End", self.end_of_line_extend_selection)
-        self._bind_key("numpad0", self.self_insert)
-        self._bind_key("numpad1", self.self_insert)
-        self._bind_key("numpad2", self.self_insert)
-        self._bind_key("numpad3", self.self_insert)
-        self._bind_key("numpad4", self.self_insert)
-        self._bind_key("numpad5", self.self_insert)
-        self._bind_key("numpad6", self.self_insert)
-        self._bind_key("numpad7", self.self_insert)
-        self._bind_key("numpad8", self.self_insert)
-        self._bind_key("numpad9", self.self_insert)
-        self._bind_key("add", self.self_insert)
-        self._bind_key("subtract", self.self_insert)
-        self._bind_key("multiply", self.self_insert)
-        self._bind_key("divide", self.self_insert)
-        self._bind_key("vk_decimal", self.self_insert)
+        for key in ("add", "subtract", "multiply", "divide", "vk_decimal"):
+            self._bind_key(key, self.self_insert)
         log("RUNNING INIT EMACS")
         for i in range(0, 10):
             self._bind_key("alt-%d" % i, self.digit_argument)
+            self._bind_key("numpad%d" % i, self.self_insert)
         self._bind_key("alt--", self.digit_argument)
 
 

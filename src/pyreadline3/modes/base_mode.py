@@ -34,7 +34,6 @@ class BaseMode:
     mode = "base"
 
     def __init__(self, rlobj: BaseReadline) -> None:
-        self.argument = 0
         self.rlobj = rlobj
         self.exit_dispatch: dict[KeyTuple, None] = {}
         self.key_dispatch: dict[KeyTuple, Command] = {}
@@ -125,6 +124,7 @@ class BaseMode:
 
         self.l_buffer.reset_line()
         self.l_buffer.undo_stack = []
+        self._history.history_cursor = len(self._history.history)
         self.prompt = prompt
 
         if self.pre_input_hook:
