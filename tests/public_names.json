@@ -806,6 +806,7 @@
   },
   "pyreadline3.modes.vi_motions": {
     "ViMotions": "pyreadline3.modes.vi_motions.ViMotions",
+    "vi_is_space": "pyreadline3.modes.vi.vi_is_space",
     "vi_pos_back_long": "pyreadline3.modes.vi.vi_pos_back_long",
     "vi_pos_back_short": "pyreadline3.modes.vi.vi_pos_back_short",
     "vi_pos_end_long": "pyreadline3.modes.vi.vi_pos_end_long",

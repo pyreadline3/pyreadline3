@@ -61,18 +61,18 @@ class ViMotionKeys(ViCommandBase):
             self.state = VI_MULTI2
 
     def key_w(self, char: str) -> None:
-        if self.action == self.change:
-            self.key_e(char)
-            return
         self.motion = self.motion_word_short
+        if self.action == self.change:
+            self.motion = self.motion_change_short
+            self.delete_right = 1
         self.state = VI_MOTION
         self.apply()
 
     def key_W(self, char: str) -> None:
-        if self.action == self.change:
-            self.key_E(char)
-            return
         self.motion = self.motion_word_long
+        if self.action == self.change:
+            self.motion = self.motion_change_long
+            self.delete_right = 1
         self.state = VI_MOTION
         self.apply()
 
