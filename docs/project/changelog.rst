@@ -141,6 +141,9 @@ Fixed
   :kbd:`Alt+N`. This is as in GNU readline. :kbd:`Escape` accepted the line
   before the search as if :kbd:`Enter` were pressed, and the other keys did
   nothing.
+* **Overwriting past the end of the line**, as with ``insert_text()`` after the
+  vi command ``R``, appends the rest of the text. It failed with an
+  ``IndexError``.
 
 Versions
 --------

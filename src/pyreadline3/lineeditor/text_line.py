@@ -166,7 +166,7 @@ class TextLine:
         text = text * argument
         if self.overwrite:
             for c in biter(text):
-                self.line_buffer[self.point] = c
+                self.line_buffer[self.point : self.point + 1] = [c]
                 self.point += 1
         else:
             for c in biter(text):
