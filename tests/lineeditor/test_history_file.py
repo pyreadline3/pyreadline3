@@ -1,5 +1,6 @@
 """The history file: what is saved, and what is read back."""
 
+import cProfile
 import importlib
 import sys
 from pathlib import Path
@@ -104,3 +105,56 @@ def test_python_s_own_prompt_reads_and_writes_the_same_file(
     history.read_history_file(str(path))
     assert history.get_current_history_length() == 1
     assert history.get_history_item(1) == "c = 3"
+
+
+ODD_FILES = [
+    b"",
+    b"\n\n \n",
+    b"no newline at the end",
+    b"twice\ntwice\n\ntwice\nother\ntwice",
+    b"a\r\nb\rc\n",
+    b"cannot be \x81 decoded \xff\n\x81\n",
+    "\u4e2d\u6587 \U0001f600\ne\u0301\n\u3000\n".encode(),
+    b"nul \x00\nform\x0cfeed\nseparator\x1c\n",
+]
+
+
+@pytest.mark.parametrize("content", ODD_FILES)
+@pytest.mark.parametrize("before", [(), ("one", "twice")])
+def test_a_file_gives_what_adding_its_lines_gives(
+    tmp_path: Path, content: bytes, before: tuple[str, ...]
+) -> None:
+    (tmp_path / "history").write_bytes(content)
+    history, expected = filled(*before), filled(*before)
+    history.read_history_file(str(tmp_path / "history"))
+    for data in content.splitlines():
+        try:
+            line = data.decode("utf-8")
+        except UnicodeDecodeError:
+            line = data.decode("mbcs", "replace")
+        expected.add_history(line.rstrip())
+    assert list(map(repr, history.history)) == list(map(repr, expected.history))
+    assert history.history_cursor == expected.history_cursor
+
+
+@pytest.mark.parametrize("content, cursor", [(b"", 1), (b"\n", 3), (b"four", 4)])
+def test_the_cursor_moves_to_the_end_if_the_file_has_a_line(
+    tmp_path: Path, content: bytes, cursor: int
+) -> None:
+    (tmp_path / "history").write_bytes(content)
+    history = filled("one", "two", "three")
+    history.history_cursor = 1
+    history.read_history_file(str(tmp_path / "history"))
+    assert history.history_cursor == cursor
+
+
+def test_loading_a_file_does_not_work_character_by_character(tmp_path: Path) -> None:
+    """Count the calls, which do not depend on how busy the machine is."""
+    path = tmp_path / "history"
+    path.write_text("".join(f"{number:060}\n" for number in range(200)))
+    history = LineHistory()
+    profile = cProfile.Profile()
+    profile.runcall(history.read_history_file, str(path))
+    assert history.get_current_history_length() == 200
+    calls = sum(entry.callcount for entry in profile.getstats())
+    assert calls < 200 * 60

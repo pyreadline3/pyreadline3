@@ -83,15 +83,19 @@ class LineHistory:
             filename = self.history_filename
         try:
             with open(filename, "rb") as fd:
-                for data in fd.read().splitlines():
-                    try:
-                        line = data.decode("utf-8")
-                    except UnicodeDecodeError:  # older versions wrote the code page
-                        line = data.decode("mbcs", "replace")
-                    self.add_history(ReadLineTextBuffer(line.rstrip()))
+                lines = fd.read().splitlines()
         except OSError:
             self.history = []
             self.history_cursor = 0
+            return
+        for data in lines:
+            try:
+                line = data.decode("utf-8")
+            except UnicodeDecodeError:  # older versions wrote the code page
+                line = data.decode("mbcs", "replace")
+            self._append(line.rstrip())
+        if lines:  # once, not for each line: every change is logged
+            self.history_cursor = len(self.history)
 
     def write_history_file(self, filename: Filename | None = None) -> None:
         """Save a readline history file."""
@@ -105,19 +109,15 @@ class LineHistory:
 
     def add_history(self, line: str | bytes | TextLine) -> None:
         """Append a line to the history buffer, as if it was the last line typed."""
-        if not isinstance(line, TextLine):
-            line = ensure_unicode(line)
-        entry = ReadLineTextBuffer(line)  # a copy: the caller can edit its line
-        if not entry.get_line_text():
-            pass
-        elif (
-            len(self.history) > 0
-            and self.history[-1].get_line_text() == entry.get_line_text()
-        ):
-            pass
-        else:
-            self.history.append(entry)
+        self._append(line if isinstance(line, TextLine) else ensure_unicode(line))
         self.history_cursor = len(self.history)
+
+    def _append(self, line: str | TextLine) -> None:
+        """Append a copy of the line unless it is empty or repeats the last one."""
+        entry = ReadLineTextBuffer(line)
+        text = entry.get_line_text()
+        if text and not (self.history and self.history[-1].get_line_text() == text):
+            self.history.append(entry)
 
     def keep_typed_line(self, current: TextLine) -> None:
         """Remember the line being entered before a line of the history is shown."""
