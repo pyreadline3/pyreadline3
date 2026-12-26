@@ -165,6 +165,11 @@ Fixed
   deletes 4. It yanked 22.
 * **The whole line in the vi mode**: ``dd`` deletes it, ``yy`` yanks it and
   ``cc`` changes it, as in vi. They did nothing.
+* **After the last character in the vi mode**: ``p`` on an empty line, and
+  ``a`` or ``p`` after :kbd:`End`, insert the text. They failed with an
+  ``AssertionError``, and the line was lost. :kbd:`End` and :kbd:`Right` of the
+  command mode stop on the last character, as in vi, and ``5|`` on an empty
+  line stays at its start.
 
 Versions
 --------

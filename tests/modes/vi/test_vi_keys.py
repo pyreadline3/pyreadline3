@@ -104,6 +104,15 @@ def test_counts_of_a_yank_are_multiplied(keys: str) -> None:
     assert line_of(mode) == "1 2 3 4 1 2 3 4 5 6"
 
 
+@pytest.mark.parametrize("keys", ["5|", "5l", "$", "w", "e"])
+def test_motions_on_an_empty_line_stay_at_its_start(keys: str) -> None:
+    mode = command_mode("")
+    type_text(mode, keys)
+    assert state(mode) == ("", 0)
+    type_text(mode, "iX")
+    assert line_of(mode) == "X"
+
+
 def test_undo_restores_the_text_before_the_last_change() -> None:
     mode = command_mode("hello", 0)
     type_text(mode, "xu")
@@ -122,14 +131,26 @@ def test_paste_after_the_cursor() -> None:
     assert line_of(mode) == "whello orld"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="p on an empty line raises AssertionError: the point goes past the end",
-)
 def test_paste_into_an_empty_line_inserts_the_yanked_text() -> None:
     mode = command_mode("ab")
     type_text(mode, "dwp")
-    assert line_of(mode) == "ab"
+    assert state(mode) == ("ab", 1)
+
+
+@pytest.mark.parametrize("key", ["End", "Right"])
+@pytest.mark.parametrize(
+    ("keys", "expected"),
+    [("", "abc"), ("p", "abca"), ("aX", "abcX"), ("iX", "abXc"), ("x", "ab")],
+)
+def test_the_cursor_of_the_command_mode_stays_on_the_line(
+    keys: str, expected: str, key: str
+) -> None:
+    mode = command_mode("abc")
+    type_text(mode, "yl$")
+    press(mode, key)
+    assert mode.l_buffer.point == 2
+    type_text(mode, keys)
+    assert line_of(mode) == expected
 
 
 @pytest.mark.parametrize("text", ["hello world", "x", ""])
