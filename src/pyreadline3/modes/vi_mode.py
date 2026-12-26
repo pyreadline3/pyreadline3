@@ -67,7 +67,7 @@ class ViMode(ViUndo):
         self._vi_command: ViCommand | None = None
         self._vi_command_edit: ViCommand | None = None
         self._vi_key_find_char: str | None = None
-        self._vi_key_find_direction = True
+        self._vi_key_find_command = "f"
         self._vi_yank_buffer: str | list[str] | None = None
         self._vi_multiplier1 = ""
         self._vi_multiplier2 = ""
