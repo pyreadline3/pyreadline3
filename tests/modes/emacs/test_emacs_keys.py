@@ -236,3 +236,20 @@ def test_key_logger_receives_the_dispatched_function_and_buffer() -> None:
 
 def test_representation_names_the_mode() -> None:
     assert repr(new()) == "<EmacsMode>"
+
+
+def test_up_keeps_the_kill_ring_and_the_settings_of_the_line() -> None:
+    mode = new("foo bar", 3)
+    mode.add_history("one")
+    mode.l_buffer.enable_selection = False
+    press(mode, "Control-k", "Escape", "Up", "Control-y")
+    assert line_of(mode) == "onefoo"
+    assert mode.l_buffer.enable_selection is False
+
+
+def test_up_drops_the_selection() -> None:
+    mode = new("ab", 0)
+    mode.add_history("abc")
+    press(mode, "Shift-Right", "Shift-Left", "Up")
+    type_text(mode, "x")
+    assert line_of(mode) == "abcx"

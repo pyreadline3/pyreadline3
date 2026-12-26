@@ -83,6 +83,9 @@ Fixed
 * **Pasting a table as a list**, with ``ipython_paste``, keeps the spaces in
   its texts: ``New York`` became ``NewYork``. Lines which end with ``\n`` only
   become rows too.
+* **Up and Down** keep the text which was killed, so :kbd:`Ctrl+Y` still
+  inserts it. They put a new line without it in the place of the line, and
+  settings of the line were lost too.
 
 Versions
 --------
