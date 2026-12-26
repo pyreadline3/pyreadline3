@@ -206,6 +206,8 @@ Fixed
 * **The vi command v and any character**: the text goes to the editor in UTF-8.
   A character outside the code page of Windows made the command fail with a
   ``UnicodeEncodeError``, and the line was lost.
+* **The end of the line after the vi command v**: the line which comes back from
+  the editor no longer has the line end which most editors add to a file.
 
 Versions
 --------

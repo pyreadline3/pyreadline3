@@ -1,5 +1,6 @@
 """The vi mode in a real console."""
 
+import sys
 from collections.abc import Callable
 from pathlib import Path
 
@@ -63,3 +64,24 @@ def test_control_w_deletes_a_word(start_vi: Callable[..., Session]) -> None:
     session = start_vi()
     session.press("abc def\x17x\x18\r")
     session.wait_for("got 'abc x'")
+
+
+def test_v_edits_the_line_in_an_editor(
+    start_vi: Callable[..., Session], tmp_path: Path
+) -> None:
+    editor = tmp_path / "editor.py"
+    editor.write_text(
+        "import sys\n"
+        "with open(sys.argv[1], 'a', encoding='utf-8') as file:\n"
+        "    file.write(' \\u65e5 edited\\n')\n",
+        encoding="utf-8",
+    )
+    session = start_vi(env={"EDITOR": f'"{sys.executable}" "{editor}"'})
+    session.press("n\u00e9")
+    session.wait_until(lambda: session.cursor == (4, 0))
+    session.press("\x1b")
+    session.wait_until(lambda: session.cursor == (3, 0))
+    session.press("v")
+    session.wait_for("edited")
+    session.press("\r")
+    session.wait_for(r"got 'n\xe9 \u65e5 edited'")

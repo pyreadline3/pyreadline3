@@ -46,3 +46,11 @@ def test_an_editor_which_saves_in_the_code_page(set_editor: SetEditor) -> None:
     code_page = locale.getpreferredencoding(False)
     expected = "é-".encode("mbcs").decode(code_page, errors="replace")
     assert ViExternalEditor("é").result == expected
+
+
+@pytest.mark.parametrize(("end", "kept"), [("N", ""), ("NN", "\n"), ("Nb", "\nb")])
+def test_the_end_of_the_last_line_is_not_text(
+    set_editor: SetEditor, end: str, kept: str
+) -> None:
+    set_editor("utf-8", end)
+    assert ViExternalEditor("abc").result == "abc" + kept
