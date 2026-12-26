@@ -116,6 +116,8 @@ def win32(monkeypatch: pytest.MonkeyPatch) -> Any:
     monkeypatch.setattr(module, "GlobalAlloc", record("alloc", 77))
     monkeypatch.setattr(module, "GlobalUnlock", record("unlock"))
     monkeypatch.setattr(module, "GlobalLock", record("lock", ctypes.addressof(memory)))
+    size = ctypes.sizeof(memory)
+    monkeypatch.setattr(module, "GlobalSize", record("size", size))
     monkeypatch.setattr(module, "_strncpy", copy)
     monkeypatch.setattr(module, "GetClipboardData", record("get", 77))
     module.calls = calls

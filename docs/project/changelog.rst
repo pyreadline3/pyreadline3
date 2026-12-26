@@ -65,6 +65,9 @@ Fixed
 * **A second Console object** no longer takes the console from the program when
   it is deleted, or when it replaces the first one. Output and ``input()``
   failed after that.
+* **Clipboard**: copied text no longer stays locked in memory, and a paste
+  reads only the text. Text without an end, which another program may put
+  there, gave the memory behind it too or stopped Python.
 
 Versions
 --------
