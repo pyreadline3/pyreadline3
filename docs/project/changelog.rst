@@ -27,6 +27,9 @@ Fixed
 * **Alt+P or Alt+N and then Enter without a text** search again for the
   previous text, as in GNU readline, or keep the line if there was none. They
   failed with an ``UnboundLocalError``, and the line was lost.
+* **Inserting a key as it is**: ``quoted_insert``, which no key runs by default,
+  inserts the next key, also a control character such as :kbd:`Ctrl+A`. It
+  failed with a ``TypeError``, and the line was lost.
 
 Versions
 --------
