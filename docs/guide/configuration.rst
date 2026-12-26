@@ -152,8 +152,9 @@ Switching it off and debugging
 
 ``disable_readline(value)``
    With ``True``, ``import readline`` still succeeds, but the functions of
-   the module do nothing (they take one argument at most) and the prompt functions of Python are not
-   replaced.
+   the module do nothing, and the prompt functions of Python are not replaced.
+   The functions give what they give before the first input: for example,
+   ``get_current_history_length()`` gives 0.
 
 ``debug_output(mode, filename="pyreadline_debug_log.txt")``
    ``"on"`` writes a log to ``filename`` in the current folder and to a
