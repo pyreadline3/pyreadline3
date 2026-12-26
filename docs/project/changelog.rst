@@ -208,6 +208,8 @@ Fixed
   ``UnicodeEncodeError``, and the line was lost.
 * **The end of the line after the vi command v**: the line which comes back from
   the editor no longer has the line end which most editors add to a file.
+* **u after the vi command v** takes back only the edit in the editor. It took
+  back the change before it as well.
 
 Versions
 --------

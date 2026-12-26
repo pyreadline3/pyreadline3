@@ -8,6 +8,9 @@ from pathlib import Path
 import pytest
 
 from pyreadline3.modes.vi_external_editor import ViExternalEditor
+from tests.modes.helpers import line_of, type_text
+
+from .command_mode import command_mode
 
 SetEditor = Callable[..., None]
 
@@ -54,3 +57,12 @@ def test_the_end_of_the_last_line_is_not_text(
 ) -> None:
     set_editor("utf-8", end)
     assert ViExternalEditor("abc").result == "abc" + kept
+
+
+def test_undo_takes_back_only_the_edit(set_editor: SetEditor) -> None:
+    set_editor("utf-8")
+    mode = command_mode("abc")
+    type_text(mode, "xv")
+    assert line_of(mode) == "bc-"
+    type_text(mode, "u")
+    assert line_of(mode) == "bc"
