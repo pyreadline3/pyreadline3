@@ -210,6 +210,8 @@ Fixed
   the editor no longer has the line end which most editors add to a file.
 * **u after the vi command v** takes back only the edit in the editor. It took
   back the change before it as well.
+* **A long history** loads about five times faster, and with it the interactive
+  prompt starts sooner, see :issue:`17`.
 
 Versions
 --------

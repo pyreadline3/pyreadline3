@@ -58,15 +58,13 @@ class TextLine:
             else:
                 self.mark = mark
         else:
-            self._insert_text(txtstr)
-            if point is None:
-                self.point = 0
+            if type(txtstr) is str:
+                # What _insert_text does, at once, for the lines of a history.
+                self.line_buffer = list(txtstr)
             else:
-                self.point = point
-            if mark is None:
-                self.mark = -1
-            else:
-                self.mark = mark
+                self._insert_text(txtstr)
+            self.point = 0 if point is None else point
+            self.mark = -1 if mark is None else mark
         self.is_word_token = wordmatcher.is_word_token
         self.next_start_segment = wordmatcher.next_start_segment
         self.next_end_segment = wordmatcher.next_end_segment
@@ -145,8 +143,10 @@ class TextLine:
 
     def get_line_text(self) -> str:
         buf = self.line_buffer
-        buf = list(map(ensure_unicode, buf))
-        return "".join(buf)
+        try:
+            return "".join(buf)
+        except TypeError:  # characters given as bytes
+            return "".join(map(ensure_unicode, buf))
 
     def set_line(self, text: str, cursor: int | None = None) -> None:
         self.line_buffer = [c for c in str(text)]

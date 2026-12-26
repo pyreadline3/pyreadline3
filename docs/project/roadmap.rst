@@ -37,7 +37,6 @@ and smaller differences in detail.
 Speed
 -----
 
-* Loading a long history is slow (:issue:`17`).
 * ``import readline`` takes longer than it should.
 
 Compatibility with CPython
