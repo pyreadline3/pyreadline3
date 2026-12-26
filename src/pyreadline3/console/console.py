@@ -520,8 +520,8 @@ class Console:
         Cevent = _INPUT_RECORD()
         count = DWORD(0)
         status = self.PeekConsoleInputW(self.hin, byref(Cevent), 1, byref(count))
-        if status and count == 1:  # type: ignore[comparison-overlap]
-            return ConsoleEvent(self, Cevent)  # type: ignore[unreachable]
+        if status and count.value == 1:
+            return ConsoleEvent(self, Cevent)
 
     def title(self, txt: str | None = None) -> str | None:  # type: ignore[return]
         """Set/get title."""

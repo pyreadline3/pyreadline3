@@ -15,6 +15,8 @@ Fixed
 * **Callback interface**: ``callback_read_char()`` reads a key, and calls the
   handler when the line is complete. It always failed with an
   ``AttributeError``.
+* **Console events**: ``Console.peek()`` gives the next event when there is
+  one. It always gave ``None``.
 
 Versions
 --------

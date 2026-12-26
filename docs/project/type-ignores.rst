@@ -21,8 +21,6 @@ request which fixes it removes the ignore, and its entry here.
 * ``src/pyreadline3/console/ansi_writer.py``, ``AnsiWriter.__init__``, ``unreachable``: so the branch for a number never runs (:pr:`111`)
 * ``src/pyreadline3/console/console.py``, ``Console.write_plain``, ``name-defined``: ``chunk`` does not exist there (:pr:`110`)
 * ``src/pyreadline3/console/console.py``, ``Console.getchar``, ``name-defined``: ``keysym`` is named ``make_key_symbol`` now (:pr:`110`)
-* ``src/pyreadline3/console/console.py``, ``Console.peek``, ``comparison-overlap``: compares the ``DWORD`` object with 1, not its value (:pr:`108`)
-* ``src/pyreadline3/console/console.py``, ``Console.peek``, ``unreachable``: so it never returns an event (:pr:`108`)
 * ``src/pyreadline3/lineeditor/line_positioner.py``, ``LinePositioner.__call__``, ``return``: creates ``NotImplementedError`` without raising it (:pr:`113`)
 * ``src/pyreadline3/lineeditor/line_slice.py``, ``LineSlice.__call__``, ``return``: creates ``NotImplementedError`` without raising it (:pr:`113`)
 * ``src/pyreadline3/readline.py``, ``Readline.event_available``, ``attr-defined``: the editing mode has this attribute, not ``Readline`` (:pr:`109`)
