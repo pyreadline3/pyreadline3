@@ -188,7 +188,8 @@ cursor is thin in insert mode and a block in command mode.
    * - :kbd:`Return`
      - accept the line, from either mode
    * - :kbd:`Ctrl-D`, :kbd:`Ctrl-Z`
-     - end of input (``EOFError``), also on a line with text
+     - end of input (``EOFError``) on an empty line; on a line with text, accept
+       it
    * - :kbd:`Tab`
      - complete the word, when the line has text; on an empty line it types
        spaces up to the next tab stop of four

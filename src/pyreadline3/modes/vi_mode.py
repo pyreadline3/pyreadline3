@@ -36,9 +36,6 @@ class ViMode(BaseMode):
         return "<ViMode>"
 
     def process_keyevent(self, keyinfo: KeyPress) -> bool | None:
-        def nop(e: object) -> None:
-            pass
-
         keytuple = keyinfo.tuple()
         # Process exit keys. Only exit on empty line
         if keytuple in self.exit_dispatch:
@@ -160,7 +157,9 @@ class ViMode(BaseMode):
             self.add_history(self.l_buffer.copy())
         return self.accept_line(e)
 
-    def vi_eof(self, e: object) -> None:
+    def vi_eof(self, e: object) -> bool:
+        if self.l_buffer.line_buffer:
+            return self.vi_accept_line(e)
         raise EOFError
 
     def vi_set_insert_mode(self, value: bool) -> None:

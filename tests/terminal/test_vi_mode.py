@@ -29,3 +29,21 @@ def test_characters_outside_ascii_are_typed(start_vi: Callable[..., Session]) ->
     session = start_vi()
     session.press("né日\r")
     session.wait_for(r"got 'n\xe9\u65e5'")
+
+
+def test_control_d_ends_the_input_only_on_an_empty_line(
+    start_vi: Callable[..., Session],
+) -> None:
+    session = start_vi(
+        "import readline\n"
+        "print('got', input('> '))\n"
+        "try:\n"
+        "    input('next> ')\n"
+        "except EOFError:\n"
+        "    print('end of input')\n"
+    )
+    session.press("abc\x04")
+    session.wait_for("got abc")
+    session.wait_for("next>")
+    session.press("\x04")
+    session.wait_for("end of input")

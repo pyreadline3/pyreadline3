@@ -32,8 +32,7 @@ Bugs
   without quotes, so a temporary folder with a space in its path breaks it.
 * The startup hook runs only before the first input, and a pre-input hook
   which raises is removed. In CPython both run before every input.
-* In the vi mode, :kbd:`Ctrl+D` ends the input although the line has text, and
-  ``dd`` does nothing.
+* In the vi mode, ``dd`` does nothing.
 
 The tests which are marked as expected failures, ``xfail``, show these
 and smaller differences in detail.

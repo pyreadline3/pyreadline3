@@ -158,6 +158,9 @@ Fixed
   word. They did nothing.
 * **Any character in the vi mode**: characters outside ASCII, such as ``é``, can
   be typed. The insert mode dropped them.
+* **Ctrl+D in the vi mode** accepts a line with text, as in GNU readline, and so
+  does :kbd:`Ctrl+Z`. They end the input only on an empty line. They always
+  ended it, so the line was lost and the interactive prompt closed.
 
 Versions
 --------
