@@ -9,7 +9,13 @@ versions are announced on the `releases page
 Unreleased
 ----------
 
-Nothing yet.
+Fixed
+~~~~~
+
+* **Any character in the name of the history file**: ``history_filename`` in the
+  settings file takes a name such as ``~/José.txt`` also when the output of the
+  program goes to a file or a pipe. It went through the code page of the output,
+  and reading or writing the history then failed with a ``UnicodeDecodeError``.
 
 Versions
 --------

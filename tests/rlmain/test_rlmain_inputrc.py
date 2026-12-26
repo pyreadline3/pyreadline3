@@ -3,6 +3,7 @@ from typing import Any
 
 import pytest
 
+from pyreadline3 import unicode_helper
 from pyreadline3.keysyms import make_key_press_from_key_description
 from pyreadline3.lineeditor import lineobj
 from pyreadline3.modes import ViMode
@@ -145,6 +146,17 @@ def test_history_filename_is_expanded_and_stored(readline: Any, tmp_path: Path) 
     load(readline, tmp_path, f"history_filename({str(target)!r})\n")
     stored = readline.mode._history.history_filename
     assert Path(stored.decode() if isinstance(stored, bytes) else stored) == target
+
+
+def test_history_filename_does_not_depend_on_the_code_page_of_the_output(
+    readline: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(unicode_helper, "pyreadline_codepage", "cp437")
+    target = tmp_path / "José 日本.txt"
+    load(readline, tmp_path, f"history_filename({str(target)!r})\n")
+    readline.add_history("one")
+    readline.write_history_file()
+    assert target.read_text(encoding="utf-8") == "one\n"
 
 
 def test_kill_ring_to_clipboard_switches_the_module_flag(
