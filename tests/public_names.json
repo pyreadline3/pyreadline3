@@ -736,7 +736,14 @@
     "vi_pos_word_short": "pyreadline3.modes.vi.vi_pos_word_short"
   },
   "pyreadline3.modes.vi_command": {
+    "VI_BEGIN": "<builtins.str>",
+    "VI_END": "<builtins.str>",
+    "VI_MOTION_ARGUMENT": "<builtins.str>",
+    "VI_REPLACE_ONE": "<builtins.str>",
+    "VI_SEARCH": "<builtins.str>",
+    "VI_TEXT": "<builtins.str>",
     "ViCommand": "pyreadline3.modes.vi_command.ViCommand",
+    "ViEditKeys": "pyreadline3.modes.vi_edit_keys.ViEditKeys",
     "ViEvent": "pyreadline3.modes.vi_event.ViEvent",
     "ViExternalEditor": "pyreadline3.modes.vi_external_editor.ViExternalEditor",
     "vi_pos_back_long": "pyreadline3.modes.vi.vi_pos_back_long",
@@ -751,6 +758,24 @@
     "vi_pos_word_long": "pyreadline3.modes.vi.vi_pos_word_long",
     "vi_pos_word_short": "pyreadline3.modes.vi.vi_pos_word_short"
   },
+  "pyreadline3.modes.vi_command_base": {
+    "VI_BEGIN": "<builtins.str>",
+    "VI_END": "<builtins.str>",
+    "VI_REPLACE_ONE": "<builtins.str>",
+    "VI_SEARCH": "<builtins.str>",
+    "VI_TEXT": "<builtins.str>",
+    "ViCommandBase": "pyreadline3.modes.vi_command_base.ViCommandBase",
+    "ViMotions": "pyreadline3.modes.vi_motions.ViMotions"
+  },
+  "pyreadline3.modes.vi_edit_keys": {
+    "VI_ACTION": "<builtins.str>",
+    "VI_END": "<builtins.str>",
+    "VI_REPLACE_ONE": "<builtins.str>",
+    "VI_TEXT": "<builtins.str>",
+    "ViEditKeys": "pyreadline3.modes.vi_edit_keys.ViEditKeys",
+    "ViExternalEditor": "pyreadline3.modes.vi_external_editor.ViExternalEditor",
+    "ViMotionKeys": "pyreadline3.modes.vi_motion_keys.ViMotionKeys"
+  },
   "pyreadline3.modes.vi_event": {
     "ViEvent": "pyreadline3.modes.vi_event.ViEvent"
   },
@@ -764,7 +789,50 @@
     "BaseMode": "pyreadline3.modes.base_mode.BaseMode",
     "ViCommand": "pyreadline3.modes.vi_command.ViCommand",
     "ViMode": "pyreadline3.modes.vi_mode.ViMode",
+    "ViUndo": "pyreadline3.modes.vi_undo.ViUndo",
     "log": "pyreadline3.logger.log.log"
+  },
+  "pyreadline3.modes.vi_motion_keys": {
+    "VI_ACTION": "<builtins.str>",
+    "VI_BEGIN": "<builtins.str>",
+    "VI_END": "<builtins.str>",
+    "VI_MOTION": "<builtins.str>",
+    "VI_MOTION_ARGUMENT": "<builtins.str>",
+    "VI_MULTI1": "<builtins.str>",
+    "VI_MULTI2": "<builtins.str>",
+    "ViCommandBase": "pyreadline3.modes.vi_command_base.ViCommandBase",
+    "ViEvent": "pyreadline3.modes.vi_event.ViEvent",
+    "ViMotionKeys": "pyreadline3.modes.vi_motion_keys.ViMotionKeys"
+  },
+  "pyreadline3.modes.vi_motions": {
+    "ViMotions": "pyreadline3.modes.vi_motions.ViMotions",
+    "vi_pos_back_long": "pyreadline3.modes.vi.vi_pos_back_long",
+    "vi_pos_back_short": "pyreadline3.modes.vi.vi_pos_back_short",
+    "vi_pos_end_long": "pyreadline3.modes.vi.vi_pos_end_long",
+    "vi_pos_end_short": "pyreadline3.modes.vi.vi_pos_end_short",
+    "vi_pos_find_char_backward": "pyreadline3.modes.vi.vi_pos_find_char_backward",
+    "vi_pos_find_char_forward": "pyreadline3.modes.vi.vi_pos_find_char_forward",
+    "vi_pos_matching": "pyreadline3.modes.vi.vi_pos_matching",
+    "vi_pos_to_char_backward": "pyreadline3.modes.vi.vi_pos_to_char_backward",
+    "vi_pos_to_char_forward": "pyreadline3.modes.vi.vi_pos_to_char_forward",
+    "vi_pos_word_long": "pyreadline3.modes.vi.vi_pos_word_long",
+    "vi_pos_word_short": "pyreadline3.modes.vi.vi_pos_word_short"
+  },
+  "pyreadline3.modes.vi_states": {
+    "VI_ACTION": "<builtins.str>",
+    "VI_BEGIN": "<builtins.str>",
+    "VI_END": "<builtins.str>",
+    "VI_MOTION": "<builtins.str>",
+    "VI_MOTION_ARGUMENT": "<builtins.str>",
+    "VI_MULTI1": "<builtins.str>",
+    "VI_MULTI2": "<builtins.str>",
+    "VI_REPLACE_ONE": "<builtins.str>",
+    "VI_SEARCH": "<builtins.str>",
+    "VI_TEXT": "<builtins.str>"
+  },
+  "pyreadline3.modes.vi_undo": {
+    "BaseMode": "pyreadline3.modes.base_mode.BaseMode",
+    "ViUndo": "pyreadline3.modes.vi_undo.ViUndo"
   },
   "pyreadline3.py3k_compat": {
     "execfile": "pyreadline3.py3k_compat.execfile",

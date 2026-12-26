@@ -46,11 +46,11 @@ line runs.
 * ``src/pyreadline3/console/console_event.py``, ``ConsoleEvent.__init__``, ``assignment``: set right after, for the events which have a key
 * ``src/pyreadline3/console/console.py``, ``hook_wrapper_23``, ``misc``: Python calls it only after the hook is installed
 * ``src/pyreadline3/console/event.py``, ``Event.__repr__``, ``str-format``: an event of this type always has a size
-* ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.__init__``, ``assignment``: every command which reads it moves first
-* ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.motion_find_char_forward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
-* ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.motion_find_char_backward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
-* ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.motion_to_char_forward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
-* ``src/pyreadline3/modes/vi_command.py``, ``ViCommand.motion_to_char_backward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
+* ``src/pyreadline3/modes/vi_command_base.py``, ``ViCommandBase.__init__``, ``assignment``: every command which reads it moves first
+* ``src/pyreadline3/modes/vi_motions.py``, ``ViMotions.motion_find_char_forward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
+* ``src/pyreadline3/modes/vi_motions.py``, ``ViMotions.motion_find_char_backward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
+* ``src/pyreadline3/modes/vi_motions.py``, ``ViMotions.motion_to_char_forward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
+* ``src/pyreadline3/modes/vi_motions.py``, ``ViMotions.motion_to_char_backward``, ``arg-type``: the character to find is always given; only the signature allows ``None``
 * ``src/pyreadline3/base_readline.py``, ``BaseReadline.callback_read_char``, ``misc``: the callback is set by ``callback_handler_install``
 * ``src/pyreadline3/readline.py``, ``Readline.callback_read_char``, ``misc``: the callback is set by ``callback_handler_install``
 
