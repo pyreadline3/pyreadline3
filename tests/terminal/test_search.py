@@ -45,3 +45,13 @@ def test_search_again_goes_to_the_next_match_or_stays(
     session.wait_for("ready> ")
     session.press(keys + "\r")
     session.wait_for(f"got {expected!r}")
+
+
+def test_ctrl_r_shows_the_reverse_search_prompt(start: Start) -> None:
+    session = start(PROGRAM.format(history=["one", "two"]))
+    session.wait_for("ready> ")
+    session.press("\x12tw")
+    session.wait_for("`tw': two")
+    assert session.screen[0].startswith("reverse-i-search")
+    session.press("\r")
+    session.wait_for("got 'two'")

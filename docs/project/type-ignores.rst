@@ -29,8 +29,6 @@ request which fixes it removes the ignore, and its entry here.
 * ``src/pyreadline3/lineeditor/text_line.py``, ``TextLine.quoted_text``, ``arg-type``: ``quote_char`` can give ``None`` (:pr:`112`)
 * ``src/pyreadline3/modes/emacs_mode.py``, ``EmacsMode._process_keyevent``, ``misc``: sets ``KeyPress.meta``, which is read-only (:pr:`106`)
 * ``src/pyreadline3/modes/emacs_mode.py``, ``EmacsMode._process_keyevent``, ``arg-type``: inserts the ``KeyPress``, not its character (:pr:`105`)
-* ``src/pyreadline3/modes/incremental_search_prompt_mode.py``, ``IncrementalSearchPromptMode._init_incremental_search``, ``comparison-overlap``: compares the search of the history with the command (:pr:`74`)
-* ``src/pyreadline3/modes/incremental_search_prompt_mode.py``, ``IncrementalSearchPromptMode._init_incremental_search``, ``unreachable``: so the prompt of the reverse search is never shown (:pr:`74`)
 * ``src/pyreadline3/modes/search_prompt_mode.py``, ``SearchPromptMode._process_non_incremental_search_keyevent``, ``operator``: adds text to a prompt which can be ``bytes`` (:pr:`76`)
 * ``src/pyreadline3/modes/search_prompt_mode.py``, ``SearchPromptMode._init_non_i_search``, ``operator``: adds text to a prompt which can be ``bytes`` (:pr:`76`)
 * ``src/pyreadline3/base_readline.py``, ``BaseReadline.keyboard_poll``, ``attr-defined, no-any-return``: no editing mode has this method (:pr:`107`)
