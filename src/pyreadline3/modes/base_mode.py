@@ -358,7 +358,7 @@ class BaseMode:
         self.finalize()
 
     def backward_word_end(self, e: object) -> None:  # ()
-        """Move forward to the end of the next word. Words are composed of
+        """Move back to the end of the previous word. Words are composed of
         letters and digits."""
         self.l_buffer.backward_word_end(self.argument_reset)
         self.finalize()
@@ -403,9 +403,9 @@ class BaseMode:
         self.finalize()
 
     def backward_word_end_extend_selection(self, e: object) -> None:
-        """Move forward to the end of the next word. Words are composed of
+        """Move back to the end of the previous word. Words are composed of
         letters and digits."""
-        self.l_buffer.forward_word_end_extend_selection(self.argument_reset)
+        self.l_buffer.backward_word_end_extend_selection(self.argument_reset)
         self.finalize()
 
     # Change case

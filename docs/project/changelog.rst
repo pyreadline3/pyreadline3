@@ -36,6 +36,9 @@ Fixed
 * **NUL characters** in text which is pasted, or inserted with
   ``insert_text()``, are dropped: Python cannot return them from ``input()``.
   They made it fail with a ``TypeError``, and the line was lost.
+* **Back to the end of a word**: ``backward_word_end`` and
+  ``backward_word_end_extend_selection``, which no key runs by default, move
+  back to the end of the previous word. They moved forward.
 
 Versions
 --------
