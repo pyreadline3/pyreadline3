@@ -156,6 +156,8 @@ Fixed
   :kbd:`Alt+C` run the commands of GNU readline in the Emacs mode: kill the
   text before the cursor, swap characters or words, and change the case of a
   word. They did nothing.
+* **Any character in the vi mode**: characters outside ASCII, such as ``é``, can
+  be typed. The insert mode dropped them.
 
 Versions
 --------

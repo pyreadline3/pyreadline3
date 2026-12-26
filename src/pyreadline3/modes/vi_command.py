@@ -138,23 +138,13 @@ class ViCommand:
         self.set_buffer(text)
 
     def set_buffer(self, text: str) -> None:
-        for char in text:
-            if not self.char_isprint(char):
-                continue
-            if self.is_overwrite:
-                if self.readline.l_buffer.point < len(
-                    self.readline.l_buffer.line_buffer
-                ):
-                    self.readline.l_buffer.line_buffer[self.readline.l_buffer.point] = (
-                        char
-                    )
-                else:
-                    self.readline.l_buffer.line_buffer.append(char)
+        buffer = self.readline.l_buffer
+        for char in filter(self.char_isprint, text):
+            if self.is_overwrite and buffer.point < len(buffer.line_buffer):
+                buffer.line_buffer[buffer.point] = char
             else:
-                self.readline.l_buffer.line_buffer.insert(
-                    self.readline.l_buffer.point, char
-                )
-            self.readline.l_buffer.point += 1
+                buffer.line_buffer.insert(buffer.point, char)
+            buffer.point += 1
 
     def replace_one(self, char: str) -> None:
         if char == "\x1b":  # escape
@@ -170,7 +160,8 @@ class ViCommand:
         self.end()
 
     def char_isprint(self, char: str) -> bool:
-        return ord(char) >= ord(" ") and ord(char) <= ord("~")
+        # Everything but the control characters, chr(127) to chr(159) among them.
+        return char >= " " and not "\x7f" <= char <= "\x9f"
 
     def key_dollar(self, char: str) -> None:
         self.motion = self.motion_end_in_line
