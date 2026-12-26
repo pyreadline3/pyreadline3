@@ -152,6 +152,10 @@ Fixed
   others.
 * **Alt+F** moves to the end of the word, as in GNU readline and as its
   description says. It moved to the start of the next word.
+* **Ctrl+U**, :kbd:`Ctrl+T`, :kbd:`Alt+T`, :kbd:`Alt+U`, :kbd:`Alt+L` and
+  :kbd:`Alt+C` run the commands of GNU readline in the Emacs mode: kill the
+  text before the cursor, swap characters or words, and change the case of a
+  word. They did nothing.
 
 Versions
 --------

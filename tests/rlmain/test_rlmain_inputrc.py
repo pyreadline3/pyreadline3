@@ -67,9 +67,9 @@ def test_bind_key_accepts_a_function_which_gets_the_mode(
 def test_bind_key_reports_an_unknown_command(
     readline: Any, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    load(readline, tmp_path, 'bind_key("Control-t", "no_such_command")\n')
+    load(readline, tmp_path, 'bind_key("Control-o", "no_such_command")\n')
     assert "unknown command 'no_such_command'" in capsys.readouterr().out
-    assert key_of("Control-t") not in readline.mode.key_dispatch
+    assert key_of("Control-o") not in readline.mode.key_dispatch
 
 
 def test_un_bind_key_removes_a_binding(readline: Any, tmp_path: Path) -> None:
@@ -80,7 +80,7 @@ def test_un_bind_key_removes_a_binding(readline: Any, tmp_path: Path) -> None:
 def test_un_bind_key_ignores_a_key_without_binding(
     readline: Any, tmp_path: Path
 ) -> None:
-    load(readline, tmp_path, 'un_bind_key("Control-t")\n')
+    load(readline, tmp_path, 'un_bind_key("Control-o")\n')
 
 
 def test_exit_keys_can_be_added_and_removed(readline: Any, tmp_path: Path) -> None:

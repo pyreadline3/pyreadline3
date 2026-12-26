@@ -24,3 +24,12 @@ def test_ctrl_w_then_ctrl_y_gives_the_word_back(start: Start) -> None:
     session.wait_until(lambda: session.screen[0] == "ready> foo")
     session.press("\x19\r")
     session.wait_for("got 'foo bar'")
+
+
+def test_ctrl_u_kills_the_line_before_the_cursor(start: Start) -> None:
+    session = start(PROGRAM)
+    session.wait_for("ready> ")
+    session.press("foo bar\x15")
+    session.wait_until(lambda: session.screen[0] == "ready>")
+    session.press("\x1bu\x19\x14\r")
+    session.wait_for("got 'foo bra'")

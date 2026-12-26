@@ -36,9 +36,7 @@ class EmacsMode(
 
     def __init__(self, rlobj: BaseReadline) -> None:
         base_mode.BaseMode.__init__(self, rlobj)
-        _IncrementalSearchPromptMode.__init__(self, rlobj)
         _SearchPromptMode.__init__(self, rlobj)
-        _DigitArgumentMode.__init__(self, rlobj)
         self._keylog: Callable[[Any, Any], object] = lambda x, y: None
         self.previous_func: Command | None = None
         self.prompt = ">>> "
@@ -249,7 +247,6 @@ class EmacsMode(
     def unix_line_discard(self, e: object) -> None:  # (C-u)
         """Kill backward from the cursor to the beginning of the current
         line."""
-        # how is this different from backward_kill_line?
         self.l_buffer.unix_line_discard()
         self.finalize()
 
@@ -446,9 +443,9 @@ class EmacsMode(
         self._bind_exit_key("Control-z")
 
         # I often accidentally hold the shift or control while typing space
-        self._bind_key("space", self.self_insert)
-        self._bind_key("Shift-space", self.self_insert)
-        self._bind_key("Control-space", self.self_insert)
+        spaces = ("space", "Shift-space", "Control-space")
+        for key in (*spaces, "add", "subtract", "multiply", "divide", "vk_decimal"):
+            self._bind_key(key, self.self_insert)
         self._bind_key("Return", self.accept_line)
         self._bind_key("Left", self.backward_char)
         self._bind_key("Control-b", self.backward_char)
@@ -485,6 +482,12 @@ class EmacsMode(
         self._bind_key("Meta-d", self.kill_word)
         self._bind_key("Control-Delete", self.forward_delete_word)
         self._bind_key("Control-w", self.unix_word_rubout)
+        self._bind_key("Control-u", self.unix_line_discard)
+        self._bind_key("Control-t", self.transpose_chars)
+        self._bind_key("Alt-t", self.transpose_words)
+        self._bind_key("Alt-u", self.upcase_word)
+        self._bind_key("Alt-l", self.downcase_word)
+        self._bind_key("Alt-c", self.capitalize_word)
         self._bind_key("Control-v", self.paste)
         self._bind_key("Alt-v", self.ipython_paste)
         self._bind_key("Control-y", self.yank)
@@ -500,9 +503,6 @@ class EmacsMode(
         self._bind_key("Shift-Control-Left", self.backward_word_extend_selection)
         self._bind_key("Shift-Home", self.beginning_of_line_extend_selection)
         self._bind_key("Shift-End", self.end_of_line_extend_selection)
-        for key in ("add", "subtract", "multiply", "divide", "vk_decimal"):
-            self._bind_key(key, self.self_insert)
-        log("RUNNING INIT EMACS")
         for i in range(0, 10):
             self._bind_key("alt-%d" % i, self.digit_argument)
             self._bind_key("numpad%d" % i, self.self_insert)
