@@ -109,8 +109,9 @@ def test_mark_slices_and_base_classes_still_work() -> None:
     assert lineobj.k(line) == 4
     assert moved("PointSlice")(line) == slice(1, 2, None)
     assert line[moved("PointSlice")].get_line_text() == "b"
-    assert moved("LinePositioner")()(line) is None
-    assert moved("LineSlice")()(line) is None
+    for name in ("LinePositioner", "LineSlice"):
+        with pytest.raises(NotImplementedError):
+            moved(name)()(line)
 
 
 @pytest.mark.parametrize("name", sorted({**INSTANCES, **CLASSES}))

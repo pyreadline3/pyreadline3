@@ -24,5 +24,5 @@ __all__ = ["LinePositioner"]
 
 
 class LinePositioner:  # noqa: D101, no docstring: __doc__ stays None
-    def __call__(self, line: TextLine) -> int:  # type: ignore[return]
-        NotImplementedError("Base class !!!")  # noqa: PLW0133, a known bug
+    def __call__(self, line: TextLine) -> int:
+        raise NotImplementedError("Base class !!!")

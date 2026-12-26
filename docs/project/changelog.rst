@@ -24,6 +24,9 @@ Fixed
   work. They always failed with a ``NameError``.
 * **Default color as a number**: ``AnsiWriter(0x4F)`` works. Its
   ``write_color`` failed with an ``AttributeError``.
+* **Own positions in the line**: a subclass of ``LinePositioner`` or
+  ``LineSlice`` without ``__call__`` raises ``NotImplementedError`` when it is
+  used. It gave ``None``, which failed later in another place.
 
 Versions
 --------
