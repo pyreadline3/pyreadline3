@@ -155,10 +155,6 @@ def test_kill_line_saves_text_on_the_kill_ring() -> None:
     assert buffer.kill_ring[0].get_line_text() == " bar"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="yank raises TypeError: it inserts the TextLine kept on the kill ring",
-)
 def test_yank_inserts_the_killed_text() -> None:
     buffer = buf("foo bar", 3)
     buffer.kill_line()
