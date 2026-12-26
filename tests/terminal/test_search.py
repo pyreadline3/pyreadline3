@@ -22,3 +22,26 @@ def test_ctrl_r_finds_the_first_history_entry(start: Start, history: list[str]) 
     session.press("\r")
     session.wait_for("got 'alpha'")
     assert "Traceback" not in "\n".join(session.scrollback + session.screen)
+
+
+@pytest.mark.parametrize(
+    ("history", "keys", "expected"),
+    [
+        (["alpha one", "beta two", "alpha three"], "\x12alpha\x12", "alpha one"),
+        (["beta two", "alpha three"], "\x12alpha\x12", "alpha three"),
+        # Ctrl+S pauses the output of the console, and Ctrl+Q resumes it.
+        (
+            ["alpha one", "beta two", "alpha three"],
+            "\x12alpha\x12\x13\x11",
+            "alpha three",
+        ),
+        (["alpha one", "beta two"], "\x12alpha\x13\x11", "alpha one"),
+    ],
+)
+def test_search_again_goes_to_the_next_match_or_stays(
+    start: Start, history: list[str], keys: str, expected: str
+) -> None:
+    session = start(PROGRAM.format(history=history))
+    session.wait_for("ready> ")
+    session.press(keys + "\r")
+    session.wait_for(f"got {expected!r}")
