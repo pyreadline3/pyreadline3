@@ -80,10 +80,6 @@ def test_parse_and_bind_sets_mode_variables(
     assert getattr(readline.mode, attribute) == value
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="set editing-mode vi is ignored: only an attribute is created",
-)
 def test_parse_and_bind_switches_the_editing_mode(readline: Any) -> None:
     readline.parse_and_bind("set editing-mode vi")
     assert isinstance(readline.mode, ViMode)

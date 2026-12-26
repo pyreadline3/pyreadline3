@@ -15,6 +15,7 @@ import os
 import re
 import sys
 import traceback
+import types
 import typing
 
 import pyreadline3
@@ -69,9 +70,7 @@ class BaseReadline:
             if string.startswith("set"):
                 m = re.compile(r"set\s+([-a-zA-Z0-9]+)\s+(.+)\s*$").match(string)
                 if m:
-                    var_name = m.group(1)
-                    val = m.group(2)
-                    set_variable(self, var_name, val)
+                    set_variable(self, m.group(1), m.group(2))
                 else:
                     log('bad set "%s"' % string)
                 return
@@ -235,7 +234,10 @@ class BaseReadline:
         return self.mode.process_keyevent(keyinfo)
 
     def readline_setup(self, prompt: str | bytes = "") -> None:
-        return self.mode.readline_setup(prompt)
+        mode = self.mode
+        mode.readline_setup(prompt)
+        if self.mode is not mode:  # a hook selected another editing mode
+            self.mode.prompt = mode.prompt
 
     def keyboard_poll(self) -> bool | None:
         return self._readline_from_keyboard_poll()
@@ -274,8 +276,6 @@ class BaseReadline:
             switch_editing_mode(self, mode_name.present_mode_name(name))
 
         def bind_key(key: str, name: str | Callable[..., Any]) -> None:
-            import types
-
             if is_callable(name):
                 self.mode._bind_key(key, types.MethodType(name, self.mode))  # type: ignore[arg-type]
             elif hasattr(self.mode, name):  # type: ignore[arg-type]
