@@ -45,6 +45,10 @@ Fixed
 * **parse_and_bind("set editing-mode vi")** selects the vi mode, and
   ``set editing-mode emacs`` the emacs mode. The history, the completer and the
   hooks stay. The line was ignored.
+* **parse_and_bind** takes ``"\t"`` in quotes for :kbd:`Tab`, ``"\r"`` for
+  :kbd:`Enter` and ``"\e"`` for :kbd:`Escape`, as GNU readline does. It ignores a
+  key which it does not know, such as ``"\e[1;5C"``, as it does an unknown
+  command. All of these raised an ``IndexError``.
 
 Versions
 --------

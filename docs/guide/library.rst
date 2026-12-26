@@ -28,7 +28,7 @@ Differences from CPython:
   ``"tab: complete"``) and ``"set variable value"`` lines. The command is the
   name of a method of the current editing mode, written with ``-``
   instead of ``_``: ``kill-line``, not ``kill_line``. A line with ``_``, or
-  with an unknown command, is ignored without a message.
+  with an unknown key or command, is ignored without a message.
   A ``set`` line knows the variables ``bell-style``, ``editing-mode``,
   ``mark-directories`` and ``show-all-if-ambiguous`` of GNU Readline, and as
   its own ``allow-ctrl-c``, ``complete-filesystem``, ``completer-delims``,

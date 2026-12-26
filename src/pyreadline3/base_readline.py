@@ -23,6 +23,7 @@ import pyreadline3
 from . import logger
 from .console import MockConsole
 from .editing_mode import switch_editing_mode
+from .key_binding import bind_named_command
 from .keysyms import make_key_press_from_key_description
 from .lineeditor import TextLine
 from .logger import log
@@ -74,22 +75,9 @@ class BaseReadline:
                 else:
                     log('bad set "%s"' % string)
                 return
-            m = re.compile(r"\s*(\S+)\s*:\s*([-a-zA-Z]+)\s*$").match(string)
+            m = re.compile(r'\s*("\t"|\S+)\s*:\s*([-a-zA-Z]+)\s*$').match(string)
             if m:
-                key = m.group(1)
-                func_name = m.group(2)
-                py_name = func_name.replace("-", "_")
-                try:
-                    func = getattr(self.mode, py_name)
-                except AttributeError:
-                    log('unknown func key="%s" func="%s"' % (key, func_name))
-                    if self.debug:
-                        print(
-                            "pyreadline3 parse_and_bind error, unknown "
-                            'function to bind: "%s"' % func_name
-                        )
-                    return
-                self.mode._bind_key(key, func)
+                bind_named_command(self, m.group(1), m.group(2))
         except BaseException:
             log("error")
             raise

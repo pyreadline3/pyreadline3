@@ -19,6 +19,7 @@
     "BaseReadline": "pyreadline3.base_readline.BaseReadline",
     "MockConsole": "pyreadline3.console.mock_console.MockConsole",
     "TextLine": "pyreadline3.lineeditor.text_line.TextLine",
+    "bind_named_command": "pyreadline3.key_binding.bind_named_command",
     "ensure_str": "pyreadline3.unicode_helper.ensure_str",
     "ensure_unicode": "pyreadline3.unicode_helper.ensure_unicode",
     "execfile": "pyreadline3.py3k_compat.execfile",
@@ -244,6 +245,10 @@
   },
   "pyreadline3.errors.readline_error": {
     "ReadlineError": "pyreadline3.errors.readline_error.ReadlineError"
+  },
+  "pyreadline3.key_binding": {
+    "bind_named_command": "pyreadline3.key_binding.bind_named_command",
+    "log": "pyreadline3.logger.log.log"
   },
   "pyreadline3.keysyms": {
     "KeyPress": "pyreadline3.keysyms.key_press.KeyPress",
