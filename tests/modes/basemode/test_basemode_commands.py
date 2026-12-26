@@ -115,11 +115,6 @@ def test_paste_multiline_code_inserts_first_line_and_queues_the_rest(
     assert mode._history.get_history_item(1) == "a = 1"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="a clipboard of only blank lines raises IndexError instead of "
-    "returning False",
-)
 @pytest.mark.parametrize("clipboard", ["", "\r\n \r\n"])
 def test_paste_multiline_code_of_blank_clipboard_returns_false(
     monkeypatch: pytest.MonkeyPatch, clipboard: str

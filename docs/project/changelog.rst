@@ -121,6 +121,8 @@ Fixed
 * **Lines given to the history as an object**, which only programs using the
   parts of the package do, are copied. ``callback_read_char()`` hands over the
   line buffer itself, which goes on changing with the next line.
+* **Ctrl+Shift+V** with a clipboard which is empty or has only blank lines
+  does nothing. It failed with an ``IndexError``, and the line was lost.
 
 Versions
 --------
