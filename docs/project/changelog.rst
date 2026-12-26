@@ -106,6 +106,10 @@ Fixed
 * **Counts of several digits**: :kbd:`Alt+1` and then :kbd:`Alt+2` is a count
   of 12, as in GNU readline, and :kbd:`Alt+-` and then :kbd:`2` one of -2.
   They gave 2 and -8.
+* **Keys after a count**: :kbd:`Enter` drops the count, which applied to the
+  first key of the next line, so :kbd:`Alt+3`, :kbd:`Enter` and :kbd:`x` typed
+  ``xxx``. The arrow keys, :kbd:`Backspace`, :kbd:`Space` and other keys with
+  a name take the count. They did nothing.
 
 Versions
 --------

@@ -34,6 +34,7 @@ class DigitArgumentMode:  # noqa: D101, no docstring: __doc__ stays None
     # What the mode has which this class is a part of.
     argument: int
     console: Any
+    key_dispatch: dict[tuple[bool, bool, bool, str], Callable[[Any], Any]]
     l_buffer: ReadLineTextBuffer
     process_keyevent_queue: list[Callable[[KeyPress], bool | None]]
     prompt: str | bytes
@@ -49,11 +50,7 @@ class DigitArgumentMode:  # noqa: D101, no docstring: __doc__ stays None
         log("DigitArgumentMode.keyinfo %s" % keyinfo)
         keytuple = keyinfo.tuple()
         log("DigitArgumentMode.keytuple %s %s" % (keyinfo, keytuple))
-        if keyinfo.key_name == "return":
-            self.prompt = self._digit_argument_oldprompt
-            self.process_keyevent_queue = self.process_keyevent_queue[:-1]
-            return True
-        elif keyinfo.char and keyinfo.char in "0123456789" and not keyinfo.control:
+        if keyinfo.char and keyinfo.char in "0123456789" and not keyinfo.control:
             # With Meta or without it, as in GNU readline.
             log("arg %s %s" % (self.argument, keyinfo.char))
             digit = int(keyinfo.char)
@@ -64,7 +61,7 @@ class DigitArgumentMode:  # noqa: D101, no docstring: __doc__ stays None
             else:
                 self.argument = self.argument * 10 + digit
             self._digit_argument_only_sign = False
-        elif keyinfo.key_name:
+        elif keyinfo.key_name and keytuple not in self.key_dispatch:
             pass
         else:
             self.prompt = self._digit_argument_oldprompt

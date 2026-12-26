@@ -63,8 +63,8 @@ def test_non_incremental_search_ignores_named_and_control_keys() -> None:
     assert mode.prompt == ">>> :tw"
 
 
-def test_argument_prompt_ignores_named_keys() -> None:
+def test_argument_prompt_ignores_named_keys_without_a_command() -> None:
     mode = make_mode(EmacsMode, "abc")
-    press(mode, "Alt-2", "Left")
+    press(mode, "Alt-2", "F5")
     assert mode.prompt == "(arg: 2) "
     assert mode.argument == 2
