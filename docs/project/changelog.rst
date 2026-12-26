@@ -161,6 +161,8 @@ Fixed
 * **Ctrl+D in the vi mode** accepts a line with text, as in GNU readline, and so
   does :kbd:`Ctrl+Z`. They end the input only on an empty line. They always
   ended it, so the line was lost and the interactive prompt closed.
+* **Counts of a yank in the vi mode**: ``2y2w`` yanks 4 words, as ``2d2w``
+  deletes 4. It yanked 22.
 
 Versions
 --------

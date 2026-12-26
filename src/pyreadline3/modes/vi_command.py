@@ -468,7 +468,7 @@ class ViCommand:
         self.state = _VI_TEXT
 
     def key_y(self, char: str) -> None:
-        self._state = _VI_ACTION
+        self.state = _VI_ACTION
         self.action = self.yank
 
     def key_Y(self, char: str) -> None:

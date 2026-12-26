@@ -97,6 +97,13 @@ def test_insert_commands_enter_insert_mode_at_the_right_place() -> None:
     assert line_of(mode) == "YabXcZ"
 
 
+@pytest.mark.parametrize("keys", ["y4w", "4yw", "2y2w"])
+def test_counts_of_a_yank_are_multiplied(keys: str) -> None:
+    mode = command_mode("1 2 3 4 5 6")
+    type_text(mode, keys + "P")
+    assert line_of(mode) == "1 2 3 4 1 2 3 4 5 6"
+
+
 def test_undo_restores_the_text_before_the_last_change() -> None:
     mode = command_mode("hello", 0)
     type_text(mode, "xu")
