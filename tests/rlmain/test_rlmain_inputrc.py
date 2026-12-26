@@ -31,6 +31,16 @@ def test_missing_config_file_is_not_an_error(readline: Any, tmp_path: Path) -> N
     assert readline.mode.mark_directories == "on"
 
 
+def test_a_config_file_can_start_with_a_byte_order_mark(
+    readline: Any, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    config = tmp_path / "pyreadlineconfig.ini"
+    config.write_text("# é\nhistory_length(7)\n", encoding="utf-8-sig")
+    readline.read_inputrc(str(config))
+    assert capsys.readouterr().err == ""
+    assert readline.get_history_length() == 7
+
+
 def test_bind_key_binds_a_command_of_the_first_mode(
     readline: Any, tmp_path: Path
 ) -> None:
