@@ -2,12 +2,9 @@
 
 from __future__ import annotations
 
-import typing
+from ..keysyms import KeyPress
 
-if typing.TYPE_CHECKING:
-    from ..keysyms import KeyPress
-
-__all__ = ["quoted_text"]
+__all__ = ["quoted_text", "with_meta"]
 
 
 def quoted_text(keyinfo: KeyPress) -> str:
@@ -16,3 +13,9 @@ def quoted_text(keyinfo: KeyPress) -> str:
     if keyinfo.control and "@" <= char <= "_":
         char = chr(ord(char) - 64)  # the console gives Ctrl+A as A
     return char.strip("\0")
+
+
+def with_meta(keyinfo: KeyPress) -> KeyPress:
+    """Return the same key with Meta."""
+    k = keyinfo
+    return KeyPress(k.char, k.shift, k.control, True, k.key_name)

@@ -1,4 +1,4 @@
-"""Inserting a key as it is, instead of running its command."""
+"""Commands which change what the next key does."""
 
 import pytest
 
@@ -18,3 +18,15 @@ def test_quoted_insert_inserts_the_next_key(start: Start, key: str, text: str) -
     session.wait_for("ready>")
     session.press("x\x14" + key + "\r")
     session.wait_for("got " + repr(text))
+
+
+def test_prefix_meta_makes_the_next_key_a_meta_key(start: Start) -> None:
+    session = start(
+        "import readline\n"
+        'readline.parse_and_bind("Control-t: prefix-meta")\n'
+        'line = input("ready> ")\n'
+        'print("got", repr(line))\n'
+    )
+    session.wait_for("ready>")
+    session.press("foo bar\x01\x14d\r")
+    session.wait_for("got ' bar'")

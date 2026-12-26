@@ -72,7 +72,7 @@ class EmacsMode(
             pass
         if self.next_meta:
             self.next_meta = False
-            keyinfo.meta = True  # type: ignore[misc]
+            keyinfo = next_key.with_meta(keyinfo)
         keytuple = keyinfo.tuple()
         if self._insert_verbatim:
             self.insert_text(next_key.quoted_text(keyinfo))
